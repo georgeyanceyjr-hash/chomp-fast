@@ -1,3 +1,17 @@
+# Chomp — Forward Sieve V1
+
+Forward Sieve V1 has enumerated all P-positions through **21×21**. Fresh measured times on an Apple M4 Pro with 24 GiB RAM: **20×20 in 11m 36s**, **21×21 in 1h 00m 33s**, using 12 workers and a 512 MiB bitmap. Both complete catalogs match our saved validated references.
+
+- [Forward Sieve V1 source](forward_sieve_v1.cpp)
+- [Build, usage and validation instructions](README_FORWARD_V1.md)
+- [Timings, hardware and comparison caveats](timing-forward-v1.md)
+- [Code-only release](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/forward-v1)
+- [Existing complete 20×20 data](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20)
+
+No additional result catalogs are uploaded with V1. The 21×21 catalog remains local because of its size. V1 is the forward-marking solver; earlier V12 remains available for its own traversal and restart features. **The fastest V1 build does not support resume.**
+
+---
+
 # Fast Chomp sieve — V12
 
 V12 supports both square and rectangular computations, preserving V11's move logic and adding rectangular traversal bounds.
