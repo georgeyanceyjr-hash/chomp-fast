@@ -19,7 +19,7 @@ header p{margin:2px 0 0;color:var(--soft);max-width:62ch}
 form{display:flex;gap:6px;align-items:center;margin-left:auto}
 input{width:210px;font:inherit;padding:7px 8px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
 button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
-#hl{width:74px}#f label{margin-left:10px;color:var(--soft)}
+#hb{display:flex;gap:6px;align-items:center;color:var(--soft);margin-left:-8px}#hl{width:74px}
 :focus-visible{outline:3px solid var(--three);outline-offset:2px}
 #key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 18px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
 #key button{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
@@ -43,7 +43,7 @@ a{color:inherit}
 <header>
   <a href="https://github.com/georgeyanceyjr-hash/chomp-fast"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast on GitHub"></picture></a>
   <div><h1>Every known winning first bite</h1></div>
-  <form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Find a size, like 42×10" aria-label="Find a size, columns by rows"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="1000" placeholder="any"></form>
+  <form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Find a size, like 42×10" aria-label="Find a size, columns by rows"></form><div id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="1000" placeholder="any"></div>
 </header>
 <div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--sq);border-color:var(--dot)"></i>squares, always 2,2</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><span id="n" role="status"></span><span id="z"><button type="button" id="all">Show all</button><button type="button" id="pat">See the pattern</button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
