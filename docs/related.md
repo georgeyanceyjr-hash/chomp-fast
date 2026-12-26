@@ -18,6 +18,7 @@
 **Papers**
 - Zeilberger, [Three-rowed Chomp](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) (2001), with a [table of winning positions](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115).
 - Brouwer, Horváth, Molnár-Sáska and Szabó, [On three-rowed Chomp](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf) (2005).
+- O'Gorman, [Chomp solver software is released](https://doi.org/10.3233/ICG-2013-36104) (2013): every board up to 16×16.
 - Byrnes, [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf) (2003).
 - Friedman and Landsberg, [Renormalizing Chomp](https://core.ac.uk/download/70970358.pdf) (2007).
 - Garg, [Structural results for 4×n Chomp](https://arxiv.org/abs/2604.25952) (2026).
