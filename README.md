@@ -11,6 +11,8 @@ Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a
 <p align="center">
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite"></picture></a>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open the doubles: every rectangle with more than one winning first bite"></picture></a>
+  <br>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="98.5%" alt="Play Chomp against the bot or a friend"></picture></a>
 </p>
 
 <p align="center">
