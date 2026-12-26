@@ -57,5 +57,3 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
 The sorted 20×20 output is byte-for-byte identical to that catalog, and small boards are checked against a separate slow solver.
-
-By George Yancey.
