@@ -6,11 +6,15 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <thread>
 #include <tuple>
 #include <vector>
+#include <fcntl.h>
+#include <unistd.h>
 #if defined(__AVX512F__)
 #include <immintrin.h>
 #elif defined(__ARM_NEON)
@@ -158,9 +162,35 @@ static inline u64 reverse64(u64 x){x=__builtin_bswap64(x);x=(x>>4&0x0f0f0f0f0f0f
   x=(x>>2&0x3333333333333333ull)|(x&0x3333333333333333ull)<<2;return (x>>1&0x5555555555555555ull)|(x&0x5555555555555555ull)<<1;}
 #endif
 static inline u64 now(){return std::chrono::steady_clock::now().time_since_epoch().count();}
-struct Block{std::vector<u64> keys;u32 pre;int phi;int k;int last=-1;u32 count=0;std::vector<u32> dir;u16*low=nullptr;};
+struct Block{std::vector<u64> keys;u64 sum=0;int64_t disk=-1;u32 pre;int phi;int k;int last=-1;u32 count=0;std::vector<u32> dir;u16*low=nullptr;};
+
+// ---- scratch file for boards whose blocks do not fit in memory ----
+// Plain reads and writes at 4 KB boundaries. Every block carries a checksum that is tested each time it comes back.
+struct Scratch{
+  static constexpr u64 A=4096;int fd=-1,fd2=-1;u64 cap=~0ull,end=0,readBytes=0,wroteBytes=0;std::map<u64,u64> holes;   // offset -> length
+  static u64 pad(u64 n){return (n+A-1)/A*A;}
+  // A second file, on another disk, takes whatever lies beyond the first `cap` bytes.
+  static int open(const char*p){int fd=::open(p,O_RDWR|O_CREAT|O_EXCL,0600);if(fd<0)throw std::runtime_error("scratch file exists or cannot be created");unlink(p);
+#ifdef F_NOCACHE
+    fcntl(fd,F_NOCACHE,1);
+#endif
+    return fd;}
+  int at(u64&o)const{if(o<cap)return fd;o-=cap;return fd2;}
+  u64 take(u64 n){for(auto i=holes.begin();i!=holes.end();++i)if(i->second>=n){u64 o=i->first,l=i->second;holes.erase(i);if(l>n)holes[o+n]=l-n;return o;}
+    if(end<cap&&end+n>cap)end=cap;u64 o=end;end+=n;return o;}
+  void give(u64 o,u64 n){auto i=holes.lower_bound(o);if(i!=holes.end()&&o+n==i->first&&i->first!=cap){n+=i->second;i=holes.erase(i);}
+    if(i!=holes.begin()){auto j=std::prev(i);if(j->first+j->second==o&&o!=cap){j->second+=n;return;}}holes[o]=n;}
+  static u64 sum(const u16*p,u32 c){u64 h=c;const u64 n=c*2ull;u64 i=0,x;for(;i+8<=n;i+=8){memcpy(&x,(const char*)p+i,8);h=(h^x)*0x9e3779b97f4a7c15ull;h^=h>>32;}
+    if(i<n){x=0;memcpy(&x,(const char*)p+i,n-i);h=(h^x)*0x9e3779b97f4a7c15ull;h^=h>>32;}return h;}
+  [[noreturn]] static void fail(const char*m){fprintf(stderr,"%s\n",m);exit(1);}
+  void write(const Block&b){u64 n=pad(b.count*2ull),d=0,o=b.disk;const int f=at(o);while(d<n){ssize_t g=pwrite(f,(char*)b.low+d,n-d,o+d);if(g<=0)fail("scratch file: write failed (disk full?)");d+=g;}}
+  void read(Block&b){u64 n=pad(b.count*2ull),d=0,o=b.disk;const int f=at(o);b.low=(u16*)malloc(n);if(!b.low)fail("out of memory");
+    while(d<n){ssize_t g=pread(f,(char*)b.low+d,n-d,o+d);if(g<=0)fail("scratch file: read failed");d+=g;}
+    if(sum(b.low,b.count)!=b.sum)fail("scratch file: a block came back changed; do not trust this disk");}
+};
 
 struct Sieve{
+  Scratch scratch;u64 budget=0,ram=0;           // budget 0: keep everything in memory
   int W,H,H0,M,AN;unsigned T;std::vector<Block> bl;std::vector<int> at;std::vector<u32> order;
   FILE*out=nullptr;bool wantOpenings=false;std::vector<Worker> ws;u64 live=0,peak=0;
   Sieve(int w,int h,unsigned t,int m):W(w),H(h),H0(h),T(t){
@@ -174,7 +204,7 @@ struct Sieve{
     order.resize(bl.size());for(u32 i=0;i<bl.size();++i)order[i]=i;
     std::stable_sort(order.begin(),order.end(),[&](u32 x,u32 y){return bl[x].phi!=bl[y].phi?bl[x].phi<bl[y].phi:sz(M,bl[x].k)>sz(M,bl[y].k);});
   }
-  const Block&get(u32 a)const{return bl[at[a]];}
+  const Block&get(u32 a)const{const Block&b=bl[at[a]];if(b.count&&!b.low)Scratch::fail("internal error: block not loaded");return b;}
   template<class F>static void range(const Block&b,u64 lo,u64 hi,F f){   // bit addresses [lo,hi)
     if(!b.count||lo>=hi)return;
     for(u64 c=lo>>16;c<=(hi-1)>>16;++c){const u16*p=b.low+b.dir[c],*e=b.low+b.dir[c+1];u64 base=c<<16;
@@ -213,7 +243,7 @@ struct Sieve{
     b.count=w.solve(M,k,S,w.P.data());
     t1=now();w.ns[2]+=t1-t0;t0=t1;
     // Compress to 16-bit addresses; decode, count and hash in the same pass.
-    const u64*P=w.P.data();b.dir.assign((n+1023)/1024+1,0);b.low=(u16*)malloc(b.count*2ull+2);if(!b.low){fprintf(stderr,"out of memory\n");exit(1);}u32 c=0;
+    const u64*P=w.P.data();b.dir.assign((n+1023)/1024+1,0);b.low=(u16*)calloc(1,Scratch::pad(b.count*2ull+2));if(!b.low){fprintf(stderr,"out of memory\n");exit(1);}u32 c=0;
     const int extra=H-H0,nb=W+H;u32 nextDir=0;const bool keep=out!=nullptr;w.keys.clear();
     auto rec=[&](auto&&self,int m,int kk,u32 off,u64 pre)->void{
       if(m>L){if(kk<m)self(self,m-1,kk,off,pre<<1);if(kk>0)self(self,m-1,kk-1,off+sz(m-1,kk),pre<<1|1);return;}
@@ -228,6 +258,7 @@ struct Sieve{
 
           if(wantOpenings&&__builtin_popcountll(key&~(key>>1))==2){int a=__builtin_ctzll(key);u64 q=key>>a;int d=__builtin_ctzll(~q);q>>=d;int b2=__builtin_ctzll(q),v=__builtin_popcountll(q);w.openings.push_back({v+d,a+b2,v+1,a+1});}}}};
     rec(rec,M,k,0,b.pre);b.dir.back()=c;if(c!=b.count)abort();
+    if(budget)b.sum=Scratch::sum(b.low,b.count);
     if(keep&&!w.keys.empty()){std::vector<u64> kv(w.keys);b.keys.swap(kv);}
     w.ns[3]+=now()-t0;
   }
@@ -240,13 +271,58 @@ struct Sieve{
     for(u32 i=0;i<bl.size();++i)expire[std::max(bl[i].last,bl[i].phi)].push_back(i);
     // equal phi => no bite connects the blocks, so a whole level runs in parallel
     std::atomic<u32> next{0};std::atomic<unsigned> done{0};u32 end=0;std::atomic<int> gen{0};
-    std::vector<std::thread> pool;std::atomic<bool> stop{false};
-    auto work=[&](unsigned t){for(u32 i;(i=next.fetch_add(1))<end;)block(ws[t],bl[order[i]]);};
+    std::vector<std::thread> pool;std::atomic<bool> stop{false};std::function<void(unsigned,u32)> job;
+    auto work=[&](unsigned t){for(u32 i;(i=next.fetch_add(1))<end;)job(t,i);};
     for(unsigned t=1;t<T;++t)pool.emplace_back([&,t]{int g=0;for(;;){int spins=0;while(gen.load()==g)if(++spins>2000)std::this_thread::yield();++g;if(stop)return;work(t);done.fetch_add(1);}});
-    for(u32 i=0;i<order.size();){u32 e=i;while(e<order.size()&&bl[order[e]].phi==bl[order[i]].phi)++e;
-      end=e;next=i;done=0;gen.fetch_add(1);work(0);while(done.load()<T-1)std::this_thread::yield();
+    auto each=[&](u32 lo,u32 hi,std::function<void(unsigned,u32)> f){if(lo>=hi)return;job=f;end=hi;next=lo;done=0;gen.fetch_add(1);work(0);while(done.load()<T-1)std::this_thread::yield();};
+    // With a budget, a level runs in batches: load what a batch reads, and first move out whatever is needed latest.
+    const u32 NB=bl.size(),LW2=(maxPhi+64)/64;std::vector<u64> useAt,batchMask;std::vector<u32> stamp,held;
+    if(budget){useAt.assign((u64)NB*LW2,0);batchMask.assign(NB,0);stamp.assign(NB,0);
+      for(auto&b:bl)sources(b.pre,[&](u32 c){int i=at[c];if(i>=0)useAt[(u64)i*LW2+b.phi/64]|=1ull<<(b.phi&63);});}
+    auto bytes=[](const Block&b){return Scratch::pad(b.count*2ull+2);};
+    auto drop=[&](Block&b){ram-=bytes(b);free(b.low);b.low=nullptr;};
+    double bits=0,found=0;u32 stampNo=0;
+    for(u32 i=0;i<order.size();){const int phi=bl[order[i]].phi;u32 e=i;while(e<order.size()&&bl[order[e]].phi==phi)++e;
+      std::vector<u32> cut{i};
+      if(budget){                                               // split the level into batches
+        std::sort(order.begin()+i,order.begin()+e,[&](u32 x,u32 y){return bl[x].pre<bl[y].pre;});
+        const double dens=bits?1.3*2*found/bits:0;double need=0;++stampNo;std::vector<u32> touched;
+        for(u32 j=i;j<e;++j){double add=0;const Block&b=bl[order[j]];const double made=dens*sz(M,b.k)*64+4096;
+          auto scan=[&]{add=made;sources(b.pre,[&](u32 c){int q=at[c];if(q>=0&&bl[q].count&&stamp[q]!=stampNo){stamp[q]=stampNo;add+=bytes(bl[q]);}});};
+          scan();if(need+add>budget&&j>cut.back()){cut.push_back(j);need=0;++stampNo;scan();}
+          need+=add;const u64 bit=1ull<<std::min<size_t>(cut.size()-1,63);
+          sources(b.pre,[&](u32 c){int q=at[c];if(q>=0&&bl[q].count){if(!batchMask[q])touched.push_back(q);batchMask[q]|=bit;}});}
+        cut.push_back(e);
+        for(size_t c=0;c+1<cut.size();++c){const u32 lo=cut[c],hi=cut[c+1];
+          std::sort(order.begin()+lo,order.begin()+hi,[&](u32 x,u32 y){return sz(M,bl[x].k)>sz(M,bl[y].k);});
+          ++stampNo;std::vector<u32> load;double want=0;
+          for(u32 j=lo;j<hi;++j){want+=dens*sz(M,bl[order[j]].k)*64+4096;
+            sources(bl[order[j]].pre,[&](u32 a){int q=at[a];if(q>=0&&bl[q].count&&stamp[q]!=stampNo){stamp[q]=stampNo;if(!bl[q].low){load.push_back(q);want+=bytes(bl[q]);}}});}
+          if(ram+want>budget){                                   // move out blocks, latest next use first
+            std::vector<std::vector<u32>> far(66+maxPhi);
+            for(u32 q:held)if(bl[q].low&&stamp[q]!=stampNo){
+              u64 m=c<63?batchMask[q]>>c:batchMask[q]>>63;int f=65+maxPhi;
+              if(m)f=__builtin_ctzll(m);
+              else for(int l=phi+1;l<=maxPhi;++l){u64 x=useAt[(u64)q*LW2+l/64]>>(l&63);if(x){f=64+l+__builtin_ctzll(x);break;}l|=63;}
+              far[f].push_back(q);}
+            std::vector<u32> go,wr;double left=ram+want;
+            for(size_t f=far.size();f-->0&&left>budget;)for(u32 q:far[f]){if(left<=budget)break;left-=bytes(bl[q]);go.push_back(q);
+              if(bl[q].disk<0){u64 n=Scratch::pad(bl[q].count*2ull);bl[q].disk=scratch.take(n);scratch.wroteBytes+=n;wr.push_back(q);}}
+            each(0,wr.size(),[&](unsigned,u32 x){scratch.write(bl[wr[x]]);});
+            for(u32 q:go)drop(bl[q]);}
+          std::sort(load.begin(),load.end(),[&](u32 x,u32 y){return bl[x].disk<bl[y].disk;});
+          each(0,load.size(),[&](unsigned,u32 x){scratch.read(bl[load[x]]);});
+          for(u32 q:load){ram+=bytes(bl[q]);scratch.readBytes+=Scratch::pad(bl[q].count*2ull);held.push_back(q);}
+          each(lo,hi,[&](unsigned t,u32 x){block(ws[t],bl[order[x]]);});
+          for(u32 j=lo;j<hi;++j){Block&b=bl[order[j]];ram+=bytes(b);bits+=sz(M,b.k)*64.0;found+=b.count;held.push_back(order[j]);}
+          size_t n=0;for(u32 q:held)if(bl[q].low)held[n++]=q;held.resize(n);}
+        for(u32 q:touched)batchMask[q]=0;
+      }else each(i,e,[&](unsigned t,u32 x){block(ws[t],bl[order[x]]);});
       for(u32 j=i;j<e;++j){Block&b=bl[order[j]];live+=b.count*2ull+b.dir.size()*4;if(out&&!b.keys.empty()){if(fwrite(b.keys.data(),8,b.keys.size(),out)!=b.keys.size())throw std::runtime_error("write failed");std::vector<u64>().swap(b.keys);}}
-      peak=std::max(peak,live);for(u32 j:expire[bl[order[i]].phi]){Block&b=bl[j];live-=b.count*2ull+b.dir.size()*4;free(b.low);b.low=nullptr;std::vector<u32>().swap(b.dir);}
+      peak=std::max(peak,live);for(u32 j:expire[phi]){Block&b=bl[j];live-=b.count*2ull+b.dir.size()*4;
+        if(budget){if(b.low)drop(b);if(b.disk>=0)scratch.give(b.disk,Scratch::pad(b.count*2ull));b.disk=-1;b.count=0;}else{free(b.low);b.low=nullptr;}std::vector<u32>().swap(b.dir);}
+      if(budget){size_t n=0;for(u32 q:held)if(bl[q].low)held[n++]=q;held.resize(n);
+        if(getenv("CHOMP_PROGRESS"))fprintf(stderr,"level %d/%d batches %zu live %.2f GB ram %.2f file %.2f read %.0f wrote %.0f\n",phi,maxPhi,cut.size()-1,live/1e9,ram/1e9,scratch.end/1e9,scratch.readBytes/1e9,scratch.wroteBytes/1e9);}
       i=e;}
     stop=true;gen.fetch_add(1);for(auto&t:pool)t.join();
   }
@@ -258,10 +334,13 @@ struct Sieve{
   }
 };
 int main(int c,char**v){try{
-  if(c<4){fprintf(stderr,"usage: %s WIDTH HEIGHT WORKERS [OUTPUT.bin|openings|-] [BLOCK=24]\n",v[0]);return 2;}
+  if(c<4){fprintf(stderr,"usage: %s WIDTH HEIGHT WORKERS [OUTPUT.bin|openings|-] [BLOCK=24] [MEMORY_GB SCRATCH_FILE [FIRST_GB SECOND_FILE]]\n",v[0]);return 2;}
   auto t0=now();Sieve s(atoi(v[1]),atoi(v[2]),atoi(v[3]),c>5?atoi(v[5]):24);
   if(c>4&&!strcmp(v[4],"openings"))s.wantOpenings=true;
   else if(c>4&&strcmp(v[4],"-")){s.out=fopen(v[4],"wbx");if(!s.out)throw std::runtime_error("output exists or cannot be opened");}
+  if(c>6&&c!=8&&c!=10)throw std::runtime_error("MEMORY_GB needs a SCRATCH_FILE, and FIRST_GB a SECOND_FILE");
+  if(c>7){double g=atof(v[6]);if(!(g>0))throw std::runtime_error("MEMORY_GB must be positive");s.budget=(u64)(g*1e9);s.scratch.fd=Scratch::open(v[7]);
+    if(c>9){s.scratch.cap=Scratch::pad((u64)(atof(v[8])*1e9));s.scratch.fd2=Scratch::open(v[9]);}}
   s.run();if(s.out&&fclose(s.out))throw std::runtime_error("write failed");
   if(s.wantOpenings){std::vector<Opening> o;for(auto&w:s.ws)o.insert(o.end(),w.openings.begin(),w.openings.end());
     std::sort(o.begin(),o.end(),[](const Opening&x,const Opening&y){return std::tie(x.h,x.w,x.r,x.c)<std::tie(y.h,y.w,y.r,y.c);});
