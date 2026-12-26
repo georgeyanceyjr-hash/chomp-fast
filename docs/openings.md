@@ -47,10 +47,12 @@ Sizes are columns × rows. Bites are (column,row), counted from the poison at (1
 | 30×15 | (10,5), (9,6) | ✓ |
 | 23×17 | (21,10), (14,11) | ✓ |
 | 22×19 | (14,7), (10,8) | ✓ |
-| 24×19 | (21,15), (14,17) |  |
+| 24×19 | (21,15), (14,17) | ✓ |
 
 ✓ means this solver recomputed that rectangle and got the same answer.
-It has checked every rectangle that fits in 45×11, 36×13, 30×15, 23×17, 22×22, either way up.
+It has checked every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 22×22, either way up.
+
+Sizes solved here that we could not find published anywhere: 26×18, 25×19, 26×19.
 
 Squares always have exactly one winning first bite, (2,2). That is a theorem, not a search result.
 
