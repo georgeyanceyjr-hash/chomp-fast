@@ -73,8 +73,8 @@ It was confirmed on a second computer with a different processor and build, solv
 
 ## How far has this solver looked?
 
-Every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 23×23, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
-26×18, 25×19, 26×19, 23×20, 23×21, 23×22 are the sizes here that we could not find published before.
+Every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 24×24, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
+26×18, 25×19, 26×19, 23×20, 23×21, 23×22 and 24×20 to 24×23 are the sizes here that we could not find published before.
 
 Squares always have exactly one, (2,2). That is a theorem, not a search result.
 

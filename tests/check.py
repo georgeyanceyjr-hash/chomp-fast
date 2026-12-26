@@ -75,10 +75,15 @@ def main():
                 name, *moves = line.split()
                 got[name] = sorted(tuple(map(int, m[1:-1].split(','))) for m in moves)
             assert got == expected, ('openings', w, h)
-    for (w, h), (count, digest) in KNOWN.items():
-        r = json.loads(run(w, h, 2)[-1])
-        assert (r['p_positions'], r['set_hash']) == (count, digest), (w, h, r)
-    print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals')
+        spill = 0
+        for (w, h), (count, digest) in KNOWN.items():
+            a, b = os.path.join(tmp, 'a'), os.path.join(tmp, 'b')
+            # all in memory, then with a scratch file, then with two
+            for extra in ([], ['-', 18, 0.0005, a], ['-', 18, 0.001, a, 0.001, b]):
+                r = json.loads(run(w, h, 2, *extra)[-1])
+                assert (r['p_positions'], r['set_hash']) == (count, digest), (w, h, extra, r)
+                spill += bool(extra)
+    print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals, {spill} runs with a scratch file')
 
 
 if __name__ == '__main__':

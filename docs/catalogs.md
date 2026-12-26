@@ -74,6 +74,7 @@ If you only want to check the answer and not keep the list, `./chomp 21 21 12` t
 | 21×21 | 1825627339 | `1b46c43b811b7208` |
 | 22×22 | 5943237416 | `e7a4a60cb69c6a59` |
 | 23×23 | 21852642965 | `6f183b0c9cd04e60` |
+| 24×24 | 71209164430 | `702636b7dade8b57` |
 
 `set_hash` is a fingerprint of the positions themselves, whatever order they were found in.
 

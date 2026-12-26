@@ -64,16 +64,30 @@ For 21×21 that peaks at 789 MB, for 1.8 billion positions.
 ## Options
 
 ```
-./chomp WIDTH HEIGHT WORKERS [OUTPUT.bin | openings | -] [BLOCK]
+./chomp WIDTH HEIGHT WORKERS [OUTPUT.bin | openings | -] [BLOCK] [MEMORY_GB SCRATCH_FILE [FIRST_GB SECOND_FILE]]
 ```
 
 - `OUTPUT.bin` writes every P-position as a little-endian 64-bit word, unsorted, with the padding ones removed. The file must not exist yet.
 - `openings` lists every winning first bite for every rectangle in the box, as `(column,row)` from the poison at `(1,1)`.
 - `-` prints only the summary.
 - `BLOCK` (12 to 32, default 24) sets the block size. Use 26 for 22×22 and 30 for long thin boxes such as 42×10.
+- `MEMORY_GB SCRATCH_FILE` is for boards too big for your memory: at most this much is used for finished blocks, and the rest waits in the file. See below.
+- `FIRST_GB SECOND_FILE` splits the scratch space over two disks: this much on the first, the rest on the second.
 
 `./catalog raw.bin sorted.bin WIDTH HEIGHT` sorts a raw file into the `CHOMPP02` format used by our
 [downloads](catalogs.md), which explains the format and how to look a board up.
+
+## When a board doesn't fit in memory
+
+```sh
+./chomp 24 24 12 - 28 14 scratch.tmp
+```
+
+This solves 24×24 with 14 GB for finished blocks and the rest in `scratch.tmp`, which grew to 28.5 GB. The file must not exist yet, and it disappears by itself when the run ends.
+Allow a few GB of memory on top for the solver itself.
+
+The order of the work is known from the start, so the solver always knows when each block will be needed next. When memory is full it moves out the block that will wait the longest.
+Every block has a checksum that is tested each time it is read back, and the run stops if one has changed.
 
 ## Checking a run against itself
 
@@ -88,5 +102,5 @@ c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
 
 - Width + height can be at most 56.
 - There is no pause and resume.
-- Everything has to fit in memory. 23×23 needs about 11 GB. We estimate about 40 GB for 24×24.
+- 23×23 needs about 11 GB of memory, or less with a scratch file. 24×24 keeps 29 GB of positions at its busiest moment.
 - For long boxes, put the long side first. 42×10 runs about twice as fast as 10×42.

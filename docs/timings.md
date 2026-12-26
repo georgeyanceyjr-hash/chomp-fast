@@ -11,8 +11,22 @@ Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march
 | 21×21 | 26 | 22.8 s | 0.87 GB |
 | 22×22 | 26 | 85.3 s | 2.7 GB |
 | 23×23 | 26 | 344.8 s | 8.7 GB |
+| 24×24 | 28 | 1967.4 s | 29.1 GB, with 14 GB of memory and the rest on disk |
 
 The 22×22 and 23×23 runs also listed the winning first bites. Total memory for 23×23 was 10.9 GB.
+24×24 also listed them and ran its self-checks.
+
+## With less memory than the board needs
+
+Blocks that don't fit go to a scratch file on the internal drive.
+
+| Board | Memory for positions | Time | Time with everything in memory |
+|---|---:|---:|---:|
+| 22×22 | 1.1 GB | 115.0 s | 92.6 s |
+| 23×23 | 3.7 GB | 470.6 s | 344.8 s |
+| 24×24 | 14 GB | 1967.4 s | not possible on this Mac |
+
+24×24 wrote 120 GB, read back 967 GB, and never used more than 28.5 GB of disk at once.
 
 ## Against Forward Sieve
 

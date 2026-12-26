@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><b>The winning position finder.</b><br>
-Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 23×23.</p>
+Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 24×24.</p>
 
 <p align="center">
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite"></picture></a>
@@ -45,8 +45,9 @@ You need a C++17 compiler. `make check` tests your build.
 | 21×21 | 23 s | 1,825,627,339 |
 | 22×22 | 1 min 25 s | 5,943,237,416 |
 | 23×23 | 5 min 45 s | 21,852,642,965 |
+| 24×24 | 32 min 47 s | 71,209,164,430 |
 
-Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. [All the timings](docs/timings.md).
+Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. [All the timings](docs/timings.md).
 
 **About 80 times faster than our last version.** With both writing every 20×20 position to disk on the same Mac, Forward Sieve took 11 min 39 s and this took 8.6 s.
 
@@ -57,7 +58,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 ## More results
 
 - [All 43 doubles and the only triple, as text](docs/openings.md), with credits
-- [Winning position counts, 1×1 to 23×23](docs/counts.md)
+- [Winning position counts, 1×1 to 24×24](docs/counts.md)
 - Every winning position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
