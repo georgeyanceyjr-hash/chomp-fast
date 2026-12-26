@@ -72,9 +72,8 @@ For 21×21 that peaks at 789 MB, for 1.8 billion positions.
 - `-` prints only the summary.
 - `BLOCK` (12 to 32, default 24) sets the block size. Use 26 for 22×22 and 30 for long thin boxes such as 42×10.
 
-`./catalog raw.bin sorted.bin WIDTH HEIGHT` sorts a raw file into the `CHOMPP02` format used by the
-[20×20 download](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20):
-8-byte magic, 64-bit count, 64-bit largest key, 32-bit width, 32-bit height, then the sorted keys.
+`./catalog raw.bin sorted.bin WIDTH HEIGHT` sorts a raw file into the `CHOMPP02` format used by our
+[downloads](catalogs.md), which explains the format and how to look a board up.
 
 ## Checking a run against itself
 
