@@ -50,10 +50,14 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 ## Results
 
 - **[The grid](https://georgeyanceyjr-hash.github.io/chomp-fast/)**: scroll through the winning first bites of every rectangle solved so far, by us or anyone else
-- **[Rectangles with more than one winning first bite](docs/openings.md)**: all 43 known doubles, including our new one, 23×22, and the only known triple, with credits
+- **[Rectangles with more than one winning first bite](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html)**: all 43 known doubles, including our new one, 23×22, and the only known triple, with credits
 - [Winning position counts, 1×1 to 23×23](docs/counts.md)
 - [The complete 20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20), 451 million positions to download
 - [Every version so far](docs/history.md)
 - [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
 The sorted 20×20 output is byte-for-byte identical to that catalog, and small boards are checked against a separate slow solver.
+
+## Get in touch
+
+Working on Chomp too? Found a new double, a mistake, or an earlier source? [Open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new). New results are welcome, and you'll be credited.

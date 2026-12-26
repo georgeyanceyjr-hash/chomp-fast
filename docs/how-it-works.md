@@ -76,19 +76,18 @@ For 21×21 that peaks at 789 MB, for 1.8 billion positions.
 [20×20 download](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20):
 8-byte magic, 64-bit count, 64-bit largest key, 32-bit width, 32-bit height, then the sorted keys.
 
-## Boards bigger than memory
+## Checking a run against itself
 
-Set `CHOMP_SPILL` to a new file on a fast drive, and finished blocks go there instead of memory:
+Build with `-DCROSSCHECK` and a square run prints two more facts. `mirror_hash` must equal `set_hash`, because flipping every position gives the same set.
+`inner_count` and `inner_hash` must equal the result for the next smaller square. The solver uses neither fact, so they catch real errors.
 
 ```sh
-CHOMP_SPILL=/Volumes/SSD/chomp.tmp ./chomp 24 24 12 - 26
+c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
 ```
-
-The file is deleted automatically, even if the run is stopped. Allow 2 bytes per winning position over the whole run:
-about 12 GB for 22×22, and roughly 50 GB for 23×23 and 200 GB for 24×24 if growth continues as it has. Spilling has been tested up to 22×22.
 
 ## Limits
 
 - Width + height can be at most 56.
 - There is no pause and resume.
+- Everything has to fit in memory. 23×23 needs about 11 GB. We estimate about 40 GB for 24×24.
 - For long boxes, put the long side first. 42×10 runs about twice as fast as 10×42.

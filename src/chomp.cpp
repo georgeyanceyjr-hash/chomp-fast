@@ -6,15 +6,11 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <mutex>
 #include <stdexcept>
 #include <string>
 #include <thread>
 #include <tuple>
 #include <vector>
-#include <fcntl.h>
-#include <sys/mman.h>
-#include <unistd.h>
 #if defined(__AVX512F__)
 #include <immintrin.h>
 #elif defined(__ARM_NEON)
@@ -164,31 +160,7 @@ static inline u64 reverse64(u64 x){x=__builtin_bswap64(x);x=(x>>4&0x0f0f0f0f0f0f
 static inline u64 now(){return std::chrono::steady_clock::now().time_since_epoch().count();}
 struct Block{std::vector<u64> keys;u32 pre;int phi;int k;int last=-1;u32 count=0;std::vector<u32> dir;u16*low=nullptr;};
 
-// Where finished blocks live: ordinary memory, or a scratch file mapped into memory (CHOMP_SPILL)
-// so that the system can move idle blocks to disk. The file is unlinked at once, so it cleans itself up.
-struct Store{
-  static constexpr size_t SEG=1ull<<30;int fd=-1;std::mutex m;char*seg=nullptr;size_t used=SEG,segs=0;
-  void open(const char*path){fd=::open(path,O_RDWR|O_CREAT|O_EXCL,0600);if(fd<0)throw std::runtime_error("CHOMP_SPILL: file exists or cannot be created");unlink(path);}
-  u16*get(size_t bytes){
-    if(fd<0){u16*p=(u16*)malloc(bytes);if(!p)fail();return p;}
-    bytes=(bytes+63)&~size_t(63);std::lock_guard<std::mutex> l(m);
-    if(bytes>SEG)fail();
-    if(used+bytes>SEG){                                     // reserve real space, so a full disk fails here
-#ifdef __APPLE__
-      fstore_t f={F_ALLOCATEALL,F_PEOFPOSMODE,0,(off_t)SEG,0};(void)fcntl(fd,F_PREALLOCATE,&f);
-      if(ftruncate(fd,(off_t)((segs+1)*SEG)))fail();
-#else
-      if(posix_fallocate(fd,(off_t)(segs*SEG),(off_t)SEG))fail();
-#endif
-      void*p=mmap(nullptr,SEG,PROT_READ|PROT_WRITE,MAP_SHARED,fd,(off_t)(segs*SEG));if(p==MAP_FAILED)fail();
-      seg=(char*)p;used=0;++segs;}
-    u16*r=(u16*)(seg+used);used+=bytes;return r;}
-  void put(u16*p){if(fd<0)free(p);}                         // spilled space is not reused
-  [[noreturn]] static void fail(){fprintf(stderr,"out of memory or scratch disk space\n");exit(1);}
-};
-
 struct Sieve{
-  Store store;
   int W,H,H0,M,AN;unsigned T;std::vector<Block> bl;std::vector<int> at;std::vector<u32> order;
   FILE*out=nullptr;bool wantOpenings=false;std::vector<Worker> ws;u64 live=0,peak=0;
   Sieve(int w,int h,unsigned t,int m):W(w),H(h),H0(h),T(t){
@@ -241,7 +213,7 @@ struct Sieve{
     b.count=w.solve(M,k,S,w.P.data());
     t1=now();w.ns[2]+=t1-t0;t0=t1;
     // Compress to 16-bit addresses; decode, count and hash in the same pass.
-    const u64*P=w.P.data();b.dir.assign((n+1023)/1024+1,0);b.low=store.get(b.count*2ull+2);u32 c=0;
+    const u64*P=w.P.data();b.dir.assign((n+1023)/1024+1,0);b.low=(u16*)malloc(b.count*2ull+2);if(!b.low){fprintf(stderr,"out of memory\n");exit(1);}u32 c=0;
     const int extra=H-H0,nb=W+H;u32 nextDir=0;const bool keep=out!=nullptr;w.keys.clear();
     auto rec=[&](auto&&self,int m,int kk,u32 off,u64 pre)->void{
       if(m>L){if(kk<m)self(self,m-1,kk,off,pre<<1);if(kk>0)self(self,m-1,kk-1,off+sz(m-1,kk),pre<<1|1);return;}
@@ -274,7 +246,7 @@ struct Sieve{
     for(u32 i=0;i<order.size();){u32 e=i;while(e<order.size()&&bl[order[e]].phi==bl[order[i]].phi)++e;
       end=e;next=i;done=0;gen.fetch_add(1);work(0);while(done.load()<T-1)std::this_thread::yield();
       for(u32 j=i;j<e;++j){Block&b=bl[order[j]];live+=b.count*2ull+b.dir.size()*4;if(out&&!b.keys.empty()){if(fwrite(b.keys.data(),8,b.keys.size(),out)!=b.keys.size())throw std::runtime_error("write failed");std::vector<u64>().swap(b.keys);}}
-      peak=std::max(peak,live);for(u32 j:expire[bl[order[i]].phi]){Block&b=bl[j];live-=b.count*2ull+b.dir.size()*4;store.put(b.low);b.low=nullptr;std::vector<u32>().swap(b.dir);}
+      peak=std::max(peak,live);for(u32 j:expire[bl[order[i]].phi]){Block&b=bl[j];live-=b.count*2ull+b.dir.size()*4;free(b.low);b.low=nullptr;std::vector<u32>().swap(b.dir);}
       i=e;}
     stop=true;gen.fetch_add(1);for(auto&t:pool)t.join();
   }
@@ -288,7 +260,6 @@ struct Sieve{
 int main(int c,char**v){try{
   if(c<4){fprintf(stderr,"usage: %s WIDTH HEIGHT WORKERS [OUTPUT.bin|openings|-] [BLOCK=24]\n",v[0]);return 2;}
   auto t0=now();Sieve s(atoi(v[1]),atoi(v[2]),atoi(v[3]),c>5?atoi(v[5]):24);
-  if(const char*p=getenv("CHOMP_SPILL"))s.store.open(p);
   if(c>4&&!strcmp(v[4],"openings"))s.wantOpenings=true;
   else if(c>4&&strcmp(v[4],"-")){s.out=fopen(v[4],"wbx");if(!s.out)throw std::runtime_error("output exists or cannot be opened");}
   s.run();if(s.out&&fclose(s.out))throw std::runtime_error("write failed");

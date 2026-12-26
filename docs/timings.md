@@ -28,10 +28,6 @@ Both programs wrote the same positions. The new 20×20 file, once sorted, is byt
 
 21×21 with all 1.8 billion positions written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.
 
-## With the scratch file on an SSD
-
-22×22 with `CHOMP_SPILL` on the external SSD took 97.9 s, against 85.3 s in memory.
-
 ## On a small cloud machine
 
 Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
