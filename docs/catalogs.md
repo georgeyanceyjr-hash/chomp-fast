@@ -17,6 +17,10 @@ GitHub limits each file to 2 GB, so the catalog comes in three parts. Put them i
 cat chomp_21x21.bin.gz.part-* | gunzip > chomp_21x21.bin
 ```
 
+That needs 14.6 GB of free disk on top of the download. For something smaller, the
+[20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/download/v11-20x20/chomp_ppositions_20x20_v11.bin.gz) is one 1.1 GB file:
+`gunzip chomp_ppositions_20x20_v11.bin.gz`. Both have the same format, and everything below works for either.
+
 `cat` glues the parts together in order and `gunzip` unpacks the result. One part alone is not usable.
 
 If something goes wrong, check the three downloads with `shasum -a 256 chomp_21x21.bin.gz.part-*`:

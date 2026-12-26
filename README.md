@@ -56,7 +56,10 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 - [All 43 doubles and the only triple, as text](docs/openings.md), with credits
 - [Winning position counts, 1×1 to 23×23](docs/counts.md)
-- [The complete 21×21 catalog](docs/catalogs.md): all 1,825,627,339 winning positions, to download or make yourself, step by step
+- Every winning position, to download:
+  - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
+  - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
+  - [Step by step](docs/catalogs.md): unpack one, make your own, check that it matches, look a board up
 - [Every version so far](docs/history.md)
 - [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
