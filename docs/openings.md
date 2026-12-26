@@ -1,7 +1,7 @@
 # Rectangles with more than one winning first bite
 
 A full rectangle almost always has exactly one winning first bite. These are all the exceptions we know of:
-**43 doubles and one triple, 42×10.**
+**44 doubles and one triple, 42×10.**
 
 Sizes are columns × rows. Bites are (column,row), counted from the poison at (1,1). Flipped copies are listed once.
 The same list is in [openings.csv](openings.csv). To see the winning bites of every solved rectangle, open the **[scrollable grid](https://georgeyanceyjr-hash.github.io/chomp-fast/)**.
@@ -49,6 +49,7 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 | 23×14 | (14,6), (12,7) | Kitajima, Dec 2026 † | ✓ |
 | 29×15 | (25,10), (17,14) | Kitajima, Dec 2026 † | ✓ |
 | 30×15 | (10,5), (9,6) | Kitajima, Dec 2026 † | ✓ |
+| 33×16 | (8,4), (7,9) | **This project, Dec 2026** | ✓ |
 | 23×17 | (21,10), (14,11) | Kitajima, Dec 2026 † | ✓ |
 | 22×19 | (14,7), (10,8) | Kitajima, Dec 2026 † | ✓ |
 | 24×19 | (21,15), (14,17) | Kitajima, Dec 2026 | ✓ |
@@ -59,9 +60,12 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 
 "First published" means the earliest public source we could find. If we have missed one, please email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
 
-## New: 23×22
+## New: 33×16 and 23×22
 
-23×22 has two winning first bites, (17,13) and (16,16). We found it on 26 December 2026 while solving 23×23 and could not find it published anywhere.
+33×16 has two winning first bites, (8,4) and (7,9). We found it on 26 December 2026 while filling in the grid, and could not find it published anywhere.
+Two more runs gave the same answer, one with a different block size and one solving the board the other way round (16×33).
+
+23×22 has two winning first bites, (17,13) and (16,16). We found it the same day while solving 23×23, and could not find it published anywhere.
 It was confirmed on a second computer with a different processor and build, solving the board the other way round (22×23).
 
 ## Thanks
@@ -73,8 +77,8 @@ It was confirmed on a second computer with a different processor and build, solv
 
 ## How far has this solver looked?
 
-Every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 24×24, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
-26×18, 25×19, 26×19, 23×20, 23×21, 23×22 and 24×20 to 24×23 are the sizes here that we could not find published before.
+Every rectangle that fits in 300×4, 51×5, 50×6, 49×7, 48×8, 47×9, 46×10, 45×11, 44×12, 43×13, 39×14, 33×16, 26×19, 24×24, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
+These 23 sizes we could not find published before: 41–43 columns by 13 rows; 37–39, 41–42 columns by 14 rows; 33 columns by 15 rows; 30–33 columns by 16 rows; 26 columns by 18 rows; 25–26 columns by 19 rows; 23–24 columns by 20 rows; 23–24 columns by 21 rows; 23–24 columns by 22 rows; 24 columns by 23 rows.
 
 Squares always have exactly one, (2,2). That is a theorem, not a search result.
 

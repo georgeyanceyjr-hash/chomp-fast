@@ -28,6 +28,20 @@ Blocks that don't fit go to a scratch file on the internal drive.
 
 24×24 wrote 120 GB, read back 967 GB, and never used more than 28.5 GB of disk at once.
 
+## Long boards
+
+These list the winning first bites of every rectangle inside them.
+
+| Board | Block size | Time | Winning positions |
+|---|---:|---:|---:|
+| 45×11 | 32 | 39 s | 753,158,333 |
+| 44×12 | 32 | 1 min 53 s | 2,616,376,803 |
+| 43×13 | 32 | 5 min 4 s | 7,670,836,944 |
+| 33×16 | 26 | 3 min 54 s | 13,605,458,036 |
+| 42×14 | 32 | 14 min 33 s | 24,153,979,416 |
+
+Boards at the width + height limit of 56 need blocks of 32, which are slower.
+
 ## Against Forward Sieve
 
 One after the other on the same Mac, both writing every winning position to an external SSD.

@@ -57,7 +57,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 ## More results
 
-- [All 43 doubles and the only triple, as text](docs/openings.md), with credits
+- [All 44 doubles and the only triple, as text](docs/openings.md), with credits
 - [Winning position counts, 1×1 to 24×24](docs/counts.md)
 - Every winning position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts

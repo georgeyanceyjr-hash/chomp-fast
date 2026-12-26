@@ -4033,12 +4033,12 @@ columns,rows,bites_column_row,first_published,checked_here
 43,5,16:2,Padhi (Aug 2026),yes
 44,5,40:5,Padhi (Aug 2026),yes
 45,5,32:4,Padhi (Aug 2026),yes
-46,5,41:5,Padhi (Aug 2026),no
-47,5,23:3,Padhi (Aug 2026),no
-48,5,17:2,Padhi (Aug 2026),no
-49,5,46:5,Padhi (Aug 2026),no
-50,5,18:2,Padhi (Aug 2026),no
-51,5,42:5,Padhi (Aug 2026),no
+46,5,41:5,Padhi (Aug 2026),yes
+47,5,23:3,Padhi (Aug 2026),yes
+48,5,17:2,Padhi (Aug 2026),yes
+49,5,46:5,Padhi (Aug 2026),yes
+50,5,18:2,Padhi (Aug 2026),yes
+51,5,42:5,Padhi (Aug 2026),yes
 52,5,37:4,Padhi (Aug 2026),no
 53,5,19:2,Padhi (Aug 2026),no
 54,5,27:3,Padhi (Aug 2026),no
@@ -4284,11 +4284,11 @@ columns,rows,bites_column_row,first_published,checked_here
 43,6,30:5,Padhi (Aug 2026),yes
 44,6,13:2,Padhi (Aug 2026),yes
 45,6,24:4,Padhi (Aug 2026),yes
-46,6,26:4,Padhi (Aug 2026),no
-47,6,25:2,Padhi (Aug 2026),no
-48,6,21:3,Padhi (Aug 2026),no
-49,6,22:3,Padhi (Aug 2026),no
-50,6,47:6,Padhi (Aug 2026),no
+46,6,26:4,Padhi (Aug 2026),yes
+47,6,25:2,Padhi (Aug 2026),yes
+48,6,21:3,Padhi (Aug 2026),yes
+49,6,22:3,Padhi (Aug 2026),yes
+50,6,47:6,Padhi (Aug 2026),yes
 51,6,15:2,Padhi (Aug 2026),no
 52,6,48:6,Padhi (Aug 2026),no
 53,6,16:2,Padhi (Aug 2026),no
@@ -4534,10 +4534,10 @@ columns,rows,bites_column_row,first_published,checked_here
 43,7,16:3,Padhi (Aug 2026),yes
 44,7,25:4,Padhi (Aug 2026),yes
 45,7,11:2,Padhi (Aug 2026),yes
-46,7,17:3,Padhi (Aug 2026),no
-47,7,24:4,Padhi (Aug 2026),no
-48,7,12:2,Padhi (Aug 2026),no
-49,7,38:6,Padhi (Aug 2026),no
+46,7,17:3,Padhi (Aug 2026),yes
+47,7,24:4,Padhi (Aug 2026),yes
+48,7,12:2,Padhi (Aug 2026),yes
+49,7,38:6,Padhi (Aug 2026),yes
 50,7,24:3,Padhi (Aug 2026),no
 51,7,13:2,Padhi (Aug 2026),no
 52,7,19:3,Padhi (Aug 2026),no
@@ -4692,9 +4692,9 @@ columns,rows,bites_column_row,first_published,checked_here
 43,8,30:6,Padhi (Aug 2026),yes
 44,8,15:3,Padhi (Aug 2026),yes
 45,8,10:2,Padhi (Aug 2026),yes
-46,8,31:6,Padhi (Aug 2026),no
-47,8,16:3,Padhi (Aug 2026),no
-48,8,27:5,Padhi (Aug 2026),no
+46,8,31:6,Padhi (Aug 2026),yes
+47,8,16:3,Padhi (Aug 2026),yes
+48,8,27:5,Padhi (Aug 2026),yes
 49,8,13:2,Padhi (Aug 2026),no
 50,8,23:4,Padhi (Aug 2026),no
 51,8,11:2,Padhi (Aug 2026),no
@@ -4793,8 +4793,8 @@ columns,rows,bites_column_row,first_published,checked_here
 43,9,24:4,Padhi (Aug 2026),yes
 44,9,32:7,Padhi (Aug 2026),yes
 45,9,9:2,Padhi (Aug 2026),yes
-46,9,23:5,Padhi (Aug 2026),no
-47,9,14:3,Padhi (Aug 2026),no
+46,9,23:5,Padhi (Aug 2026),yes
+47,9,14:3,Padhi (Aug 2026),yes
 48,9,14:7,Padhi (Aug 2026),no
 49,9,29:6,Padhi (Aug 2026),no
 50,9,10:2,Padhi (Aug 2026),no
@@ -4864,7 +4864,7 @@ columns,rows,bites_column_row,first_published,checked_here
 43,10,40:10,Padhi (Aug 2026),yes
 44,10,12:3,Padhi (Aug 2026),yes
 45,10,8:2,Padhi (Aug 2026),yes
-46,10,19:4,Kitajima (Dec 2026),no
+46,10,19:4,Kitajima (Dec 2026),yes
 47,10,13:3,Kitajima (Dec 2026),no
 48,10,11:2,Kitajima (Dec 2026),no
 49,10,29:4,Kitajima (Dec 2026),no
@@ -4957,14 +4957,14 @@ columns,rows,bites_column_row,first_published,checked_here
 34,12,11:4,Kitajima (Dec 2026),yes
 35,12,8:3,Kitajima (Dec 2026),yes
 36,12,18:6,Kitajima (Dec 2026),yes
-37,12,15:5,Kitajima (Dec 2026),no
-38,12,6:2,Kitajima (Dec 2026),no
-39,12,19:6,Kitajima (Dec 2026),no
-40,12,19:5,Kitajima (Dec 2026),no
-41,12,22:7,Kitajima (Dec 2026),no
-42,12,28:8,Kitajima (Dec 2026),no
-43,12,8:2,Kitajima (Dec 2026),no
-44,12,10:3,Kitajima (Dec 2026),no
+37,12,15:5,Kitajima (Dec 2026),yes
+38,12,6:2,Kitajima (Dec 2026),yes
+39,12,19:6,Kitajima (Dec 2026),yes
+40,12,19:5,Kitajima (Dec 2026),yes
+41,12,22:7,Kitajima (Dec 2026),yes
+42,12,28:8,Kitajima (Dec 2026),yes
+43,12,8:2,Kitajima (Dec 2026),yes
+44,12,10:3,Kitajima (Dec 2026),yes
 45,12,23:6 18:8,Kitajima (Dec 2026),earlier
 46,12,7:2,Kitajima (Dec 2026),no
 13,13,2:2,Schuh (1952),proved
@@ -4991,10 +4991,13 @@ columns,rows,bites_column_row,first_published,checked_here
 34,13,13:4,Kitajima (Dec 2026),yes
 35,13,21:9,Kitajima (Dec 2026),yes
 36,13,24:8 23:12,Kitajima (Dec 2026),yes
-37,13,5:2,Kitajima (Dec 2026),no
-38,13,8:3,Kitajima (Dec 2026),no
-39,13,12:4,Kitajima (Dec 2026),no
-40,13,17:6,Kitajima (Dec 2026),no
+37,13,5:2,Kitajima (Dec 2026),yes
+38,13,8:3,Kitajima (Dec 2026),yes
+39,13,12:4,Kitajima (Dec 2026),yes
+40,13,17:6,Kitajima (Dec 2026),yes
+41,13,11:3,This project (Dec 2026),yes
+42,13,6:2,This project (Dec 2026),yes
+43,13,14:5,This project (Dec 2026),yes
 14,14,2:2,Schuh (1952),proved
 15,14,7:3,Kitajima (2025),yes
 16,14,12:3 10:9,Kitajima (2025),yes
@@ -5012,12 +5015,17 @@ columns,rows,bites_column_row,first_published,checked_here
 28,14,11:6,Kitajima (Dec 2026),yes
 29,14,28:13,Kitajima (Dec 2026),yes
 30,14,4:2,Kitajima (Dec 2026),yes
-31,14,10:6,Kitajima (Dec 2026),no
-32,14,10:4,Kitajima (Dec 2026),no
-33,14,25:12,Kitajima (Dec 2026),no
-34,14,18:6,Kitajima (Dec 2026),no
-35,14,31:13,Kitajima (Dec 2026),no
-36,14,5:2,Kitajima (Dec 2026),no
+31,14,10:6,Kitajima (Dec 2026),yes
+32,14,10:4,Kitajima (Dec 2026),yes
+33,14,25:12,Kitajima (Dec 2026),yes
+34,14,18:6,Kitajima (Dec 2026),yes
+35,14,31:13,Kitajima (Dec 2026),yes
+36,14,5:2,Kitajima (Dec 2026),yes
+37,14,23:9,This project (Dec 2026),yes
+38,14,20:8,This project (Dec 2026),yes
+39,14,14:5,This project (Dec 2026),yes
+41,14,18:3,This project (Dec 2026),yes
+42,14,15:3,This project (Dec 2026),yes
 15,15,2:2,Schuh (1952),proved
 16,15,15:14,Kitajima (2025),yes
 17,15,9:8,Kitajima (2025),yes
@@ -5034,8 +5042,9 @@ columns,rows,bites_column_row,first_published,checked_here
 28,15,17:10,Kitajima (Dec 2026),yes
 29,15,25:10 17:14,Kitajima (Dec 2026),yes
 30,15,10:5 9:6,Kitajima (Dec 2026),yes
-31,15,6:3,Kitajima (Dec 2026),no
-32,15,4:2,Kitajima (Dec 2026),no
+31,15,6:3,Kitajima (Dec 2026),yes
+32,15,4:2,Kitajima (Dec 2026),yes
+33,15,17:8,This project (Dec 2026),yes
 16,16,2:2,Schuh (1952),proved
 17,16,6:9,Kitajima (2025),yes
 18,16,10:10,Kitajima (2025),yes
@@ -5047,9 +5056,13 @@ columns,rows,bites_column_row,first_published,checked_here
 24,16,3:2,Kitajima (Dec 2026),yes
 25,16,13:7,Kitajima (Dec 2026),yes
 26,16,12:11,Kitajima (Dec 2026),yes
-27,16,8:5,Kitajima (Dec 2026),no
-28,16,14:6,Kitajima (Dec 2026),no
-29,16,5:3,Kitajima (Dec 2026),no
+27,16,8:5,Kitajima (Dec 2026),yes
+28,16,14:6,Kitajima (Dec 2026),yes
+29,16,5:3,Kitajima (Dec 2026),yes
+30,16,19:11,This project (Dec 2026),yes
+31,16,20:9,This project (Dec 2026),yes
+32,16,7:4,This project (Dec 2026),yes
+33,16,8:4 7:9,This project (Dec 2026),yes
 17,17,2:2,Schuh (1952),proved
 18,17,3:3,Kitajima (2025),yes
 19,17,11:10,Kitajima (2025),yes
