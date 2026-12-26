@@ -49,13 +49,13 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 | 23×14 | (14,6), (12,7) | Kitajima, Dec 2026 † | ✓ |
 | 29×15 | (25,10), (17,14) | Kitajima, Dec 2026 † | ✓ |
 | 30×15 | (10,5), (9,6) | Kitajima, Dec 2026 † | ✓ |
-| 33×16 | (8,4), (7,9) | **This project, Dec 2026** | ✓ |
+| 33×16 | (8,4), (7,9) | **The chomp-fast project, Dec 2026** | ✓ |
 | 23×17 | (21,10), (14,11) | Kitajima, Dec 2026 † | ✓ |
 | 22×19 | (14,7), (10,8) | Kitajima, Dec 2026 † | ✓ |
 | 24×19 | (21,15), (14,17) | Kitajima, Dec 2026 | ✓ |
-| 23×22 | (17,13), (16,16) | **This project, Dec 2026** | ✓ |
+| 23×22 | (17,13), (16,16) | **The chomp-fast project, Dec 2026** | ✓ |
 
-† Also found independently in this project.<br>
+† Also found independently in the chomp-fast project.<br>
 ‡ [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that 13×6 has two winning first bites, without giving them or naming who found them.<br>
 ✓ Recomputed with this solver, with the same answer.
 

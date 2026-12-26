@@ -54,7 +54,7 @@ const R='https://github.com/',K=R+'Kitatai/chomp-forward-sieve/blob/main/',SRC={
   'Zeilberger (2001)':'https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115','Brouwer (2004)':'https://aeb.win.tue.nl/games/chomp.html','Ekhad and Zeilberger (2018)':'https://sites.math.rutgers.edu/~zeilberg/tokhniot/oCHOMP1a.txt',
   'Kitajima (2025)':R+'Kitatai/chomp-memoized-search/blob/main/images/chomp_winning_moves_color.png','Kitajima (Dec 2026)':(w,h,n)=>K+(n>1?'README.md#chomp-boards-with-2-winning-first-moves-42-sizes-up-to-transposition':h===4?'results/research/four-row-opening-check-1000.json':'results/atlas/results.json'),
   'Garg (2026)':'https://doi.org/10.5281/zenodo.19543929','Padhi (Aug 2026)':(w,h,n)=>n>1?'https://arxiv.org/abs/2608.11290':R+'jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_'+{5:'5x150',6:'7x110',7:'7x110',8:'8x60',9:'9x55',10:'10x45'}[h]+'.out',
-  'This project (Dec 2026)':(w,h,n)=>R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/'+(n>1?'openings.md':'first-moves.csv')},
+  'The chomp-fast project (Dec 2026)':(w,h,n)=>R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/'+(n>1?'openings.md':'first-moves.csv')},
   cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(w,h,n)}" target="_blank" rel="noopener">${x}</a>`:x};
 
 const NEWEST='33x16';let on=null,raf=0;
@@ -82,9 +82,9 @@ $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if
 addEventListener('resize',again);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=0;const D=[];
   for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2)solved++;if(m.length<2)continue;D.push({w:+w,h:+h,n:m.length,by});
-    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('This project')?'<i class="new">new</i>':''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
+    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('The chomp-fast project')?'<i class="new">new</i>':''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
   $('b').innerHTML=o;
-  const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('This project')),count=n=>D.filter(d=>d.n===n).length;
+  const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('The chomp-fast project')),count=n=>D.filter(d=>d.n===n).length;
   $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours.find(d=>d.w+'x'+d.h===NEWEST)||ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
 show($('b').querySelector('[data-w="42"][data-h="10"]')||$('b').firstChild);
 }).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});

@@ -11,7 +11,7 @@
 - Berlekamp, Conway and Guy, *Winning Ways* (1982), printed the first table of winning bites.
 
 **Solvers**
-- [Kitatai/chomp-forward-sieve](https://github.com/Kitatai/chomp-forward-sieve): a separate C++ solver whose sieve is based on this project's Forward Sieve. It has the widest survey of first bites. All the rectangles we have both solved agree.
+- [Kitatai/chomp-forward-sieve](https://github.com/Kitatai/chomp-forward-sieve): a separate C++ solver whose sieve is based on the chomp-fast project's Forward Sieve. It has the widest survey of first bites. All the rectangles we have both solved agree.
 - [jaideepsaipadhi/chomp-three-winning-moves](https://github.com/jaideepsaipadhi/chomp-three-winning-moves): the search that found 42×10.
 - [gargarnav/chomp-4xn](https://github.com/gargarnav/chomp-4xn): four rows, very long boards.
 
