@@ -1,5 +1,26 @@
 # How it works
 
+## From trial division to a sieve, to a stamp
+
+Finding winning positions is a lot like finding primes. In both, you go through the numbers in order, and whatever nothing earlier rules out is a keeper.
+This project has gone through the same three stages.
+
+| | Finding primes | Finding winning positions |
+|---|---|---|
+| **Trial division**<br>V4 to V12 | Take each number. Try dividing it by the primes found so far. | Take each board. Try its bites, and look for one that lands on a winning position found so far. |
+| **Sieve of Eratosthenes**<br>Forward Sieve | Take each prime. Cross out its multiples. | Take each winning position. Cross out every bigger board that can be bitten down to it. |
+| **Stamping**<br>Block Sieve | Prepare a whole strip of crossed-out multiples, then press it onto the page in one go. | Combine a whole batch of winning positions into one pattern of crossed-out boards, then press it on, hundreds of boards at a time. |
+
+Trial division asks a question about every board, and most of the answers are "no". The sieve turns that around: it only does work for the few
+boards that are winning positions, about 1 in 300. But it still makes its marks one by one, scattered all over memory, which is slow.
+
+The stamp fixes that. Many winning positions cross out overlapping sets of boards, and those sets have the same shape inside. So the solver builds the shared
+pieces once, copies them where they are needed, and marks 128 to 512 boards with a single instruction, depending on the processor. The fastest prime sieves use the same idea:
+they work in small segments that fit in the processor's cache, and mark the smallest primes with ready-made patterns.
+
+The analogy has one limit. Multiples of a prime are evenly spaced, so a stamp for primes is easy to make. The boards that lead to a winning position are not.
+Finding a stamp for Chomp took the two ideas below: a bite is a sort, and sorted words can be solved in halves.
+
 ## A bite is a sort
 
 Trace the edge of a board from top to bottom. Write `1` for each new column and `0` for each row.
@@ -7,7 +28,7 @@ The 5-3-2 board becomes `11010110`.
 
 A bite picks a `1` and a later `0`, then **sorts** everything between them: zeros first, then ones.
 
-<img src="../assets/bite.svg" width="620" alt="Biting the 5-3-2 board turns 11010110 into 10011110 by sorting 1010 into 0011">
+<img src="assets/bite.svg" width="620" alt="Biting the 5-3-2 board turns 11010110 into 10011110 by sorting 1010 into 0011">
 
 Sorting always makes the word smaller, so in numerical order every board comes after all the boards it can be bitten down to.
 Boards smaller than the full box are padded: leading zeros for missing rows, trailing ones for unused columns.
@@ -28,7 +49,7 @@ V(a,b) = 0·( V(a+1,b) ∪ X(a,b+1) )  ∪  1·V(a,b+1)
 ```
 
 There are only `d+1` such sets at depth `d`, each about `1/2^d` of the total, so the whole bitmap costs a few passes of plain
-64-bit ORs. Each word handles up to 64 boards; the older sieve wrote one mark at a time.
+64-bit ORs. That bitmap is the stamp.
 
 The halving stops at 12-symbol leaves, at most 924 boards each, which use small lookup tables.
 
@@ -64,7 +85,7 @@ CHOMP_SPILL=/Volumes/SSD/chomp.tmp ./chomp 24 24 12 - 26
 ```
 
 The file is deleted automatically, even if the run is stopped. Allow 2 bytes per winning position over the whole run:
-about 12 GB for 22×22, and roughly 50 GB for 23×23 and 200 GB for 24×24 if growth continues as it has. Spilling has been tested up to 20×20.
+about 12 GB for 22×22, and roughly 50 GB for 23×23 and 200 GB for 24×24 if growth continues as it has. Spilling has been tested up to 22×22.
 
 ## Limits
 

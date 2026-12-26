@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo-light.svg" width="560" alt="chomp-fast">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" width="560" alt="chomp-fast">
   </picture>
 </p>
 
 <p align="center"><b>The winning position finder.</b><br>
-Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 22×22.</p>
+Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 23×23.</p>
 
 <p align="center">
   <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml"><img src="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml/badge.svg" alt="check"></a>
@@ -33,21 +33,25 @@ You need a C++17 compiler. `make check` tests your build.
 
 | Board | Time | Winning positions |
 |---|---:|---:|
-| 18×18 | 2.7 s | 37,993,832 |
-| 19×19 | 9.6 s | 146,561,777 |
-| 20×20 | 35 s | 451,253,296 |
-| 21×21 | 2 min 39 s | 1,825,627,339 |
-| 22×22 | 16 min 11 s | 5,943,237,416 |
+| 18×18 | 0.38 s | 37,993,832 |
+| 20×20 | 5.5 s | 451,253,296 |
+| 21×21 | 23 s | 1,825,627,339 |
+| 22×22 | 1 min 25 s | 5,943,237,416 |
+| 23×23 | 5 min 45 s | 21,852,642,965 |
 
-Counting only, on two cloud CPU cores (2.3 GHz Xeon). The previous version took 97 s for 18×18 on the same machine.
+Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. [All the timings](docs/timings.md).
 
-The trick: write a board's edge as 0s and 1s, and every bite becomes a *sort*. That lets one instruction handle hundreds of boards.
-[How it works →](docs/how-it-works.md)
+**About 80 times faster than our last version.** With both writing every 20×20 position to disk on the same Mac, Forward Sieve took 11 min 39 s and this took 8.6 s.
+
+**From trial division, to the sieve of Eratosthenes, to a stamp.** Our first solvers worked like trial division: take each board and test it against
+the winning positions found so far. Forward Sieve worked like Eratosthenes: take each winning position and cross out every board that leads to it.
+This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](docs/how-it-works.md)
 
 ## Results
 
-- **[Rectangles with more than one winning first bite](docs/openings.md)**: all 42 known doubles and the only known triple, with credits
-- [Winning position counts, 1×1 to 22×22](docs/counts.md)
+- **[The grid](https://georgeyanceyjr-hash.github.io/chomp-fast/)**: scroll through the winning first bites of every rectangle solved so far, by us or anyone else
+- **[Rectangles with more than one winning first bite](docs/openings.md)**: all 43 known doubles, including our new one, 23×22, and the only known triple, with credits
+- [Winning position counts, 1×1 to 23×23](docs/counts.md)
 - [The complete 20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20), 451 million positions to download
 - [Every version so far](docs/history.md)
 - [Chomp elsewhere](docs/related.md): papers, other solvers and open problems

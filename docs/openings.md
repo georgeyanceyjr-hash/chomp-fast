@@ -1,10 +1,10 @@
 # Rectangles with more than one winning first bite
 
 A full rectangle almost always has exactly one winning first bite. These are all the exceptions we know of:
-**42 doubles and one triple, 42×10.**
+**43 doubles and one triple, 42×10.**
 
 Sizes are columns × rows. Bites are (column,row), counted from the poison at (1,1). Flipped copies are listed once.
-The same list is in [openings.csv](openings.csv).
+The same list is in [openings.csv](openings.csv). To see the winning bites of every solved rectangle, open the **[scrollable grid](https://georgeyanceyjr-hash.github.io/chomp-fast/)**.
 
 | Rectangle | All winning first bites | First published by | Checked here |
 |---|---|---|:---:|
@@ -51,11 +51,17 @@ The same list is in [openings.csv](openings.csv).
 | 23×17 | (21,10), (14,11) | Kitajima, Dec 2026 † | ✓ |
 | 22×19 | (14,7), (10,8) | Kitajima, Dec 2026 † | ✓ |
 | 24×19 | (21,15), (14,17) | Kitajima, Dec 2026 | ✓ |
+| 23×22 | (17,13), (16,16) | **This project, Dec 2026** | ✓ |
 
 † Also found independently by George Yancey in this project.<br>
 ✓ Recomputed with this solver, with the same answer.
 
 "First published" means the earliest public source we could find. If we have missed one, please open an issue.
+
+## New: 23×22
+
+23×22 has two winning first bites, (17,13) and (16,16). We found it on 26 December 2026 while solving 23×23 and could not find it published anywhere.
+It was confirmed on a second computer with a different processor and build, solving the board the other way round (22×23).
 
 ## Thanks
 
@@ -66,11 +72,16 @@ The same list is in [openings.csv](openings.csv).
 
 ## How far has this solver looked?
 
-Every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 22×22, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
-26×18, 25×19, 26×19 have one winning first bite each, and we could not find those three sizes published before.
+Every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 23×23, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
+26×18, 25×19, 26×19, 23×20, 23×21, 23×22 are the sizes here that we could not find published before.
 
 Squares always have exactly one, (2,2). That is a theorem, not a search result.
+
+## Make this list yourself
 
 ```sh
 ./chomp 42 10 12 openings 30 | awk 'NF>2'
 ```
+
+This solves every rectangle up to 42 columns by 10 rows, using 12 workers. `openings` prints the winning first bites of each one,
+and `30` is a speed setting that suits long thin boards. The `awk` part hides every rectangle with only one winning bite, so only the exceptions are left.
