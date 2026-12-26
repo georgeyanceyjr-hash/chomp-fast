@@ -41,6 +41,8 @@ These list the winning first bites of every rectangle inside them.
 | 42×14 | 32 | 14 min 33 s | 24,153,979,416 |
 | 27×20 | 26 | 9 min 54 s | 36,528,452,428 |
 | 33×17 | 26 | 15 min 10 s | 36,714,497,498 |
+| 29×19 | 26 | 11 min 8 s | 37,086,206,166 |
+| 31×18 | 26 | 17 min 27 s | 44,277,133,503 |
 
 Boards at the width + height limit of 56 need blocks of 32, which are slower.
 

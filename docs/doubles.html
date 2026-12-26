@@ -57,7 +57,7 @@ const R='https://github.com/',K=R+'Kitatai/chomp-forward-sieve/blob/main/',SRC={
   'The chomp-fast project (Dec 2026)':(w,h,n)=>R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/'+(n>1?'openings.md':'first-moves.csv')},
   cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(w,h,n)}" target="_blank" rel="noopener">${x}</a>`:x};
 
-const NEWEST='33x16';let on=null,raf=0;
+const NEWEST='27x19';let on=null,raf=0;
 function paint(w,h,m,q){                                 // q runs 0 to 1 while the bitten squares fade
   const B=$('box'),W=B.clientWidth,H=Math.min(B.clientHeight-(innerWidth>760?56:0),innerWidth>760?270:400),z=Math.min(W/w,H/h,30),k=devicePixelRatio||1,c=B.firstChild,t=c.getContext('2d');
   c.width=Math.round(w*z*k);c.height=Math.round(h*z*k);c.style.width=w*z+'px';c.style.height=h*z+'px';t.scale(k,k);
