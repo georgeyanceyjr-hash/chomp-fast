@@ -26,6 +26,8 @@ Winning positions (P-positions) that fit in an n×n box. The poisoned square alo
 | 20×20 | 451,253,296 |
 | 21×21 | 1,825,627,339 |
 | 22×22 | 5,943,237,416 |
+| 23×23 | 21,852,642,965 |
 
-18×18 through 21×21 match earlier solvers in this project. 22×22 has only been computed by Block Sieve.
+18×18 through 21×21 match earlier solvers in this project. 22×22 and 23×23 have only been computed by Block Sieve; we found no complete solve of either published.
+22×22 was run on two different kinds of computer (Intel and Apple), with identical results.
 It contains the exact 21×21 set and equals its own mirror image, a symmetry the solver never uses.

@@ -95,7 +95,7 @@ static void tables(int M){
 // A bite of a full rectangle: row lengths w (a times) then v (b times), so the bite is (v+1,a+1).
 struct Opening{int w,h,c,r;};
 struct Worker{std::vector<Opening> openings;
-  std::vector<u64> S,P,Y,b0,b1; u64 found=0,hash=0,ns[4]={};std::vector<u64> keys;
+  std::vector<u64> S,P,Y,b0,b1; u64 mirrorHash=0,innerCount=0,innerHash=0,found=0,hash=0,ns[4]={};std::vector<u64> keys;
   void init(size_t w){S.resize(w+8);P.resize(w+8);Y.resize(w+8);b0.resize(w*2+4096);b1.resize(w*2+4096);}
   u32 leaf(int k,u64*s,u64*p){
     const u32 n=sz(L,k);u32 cnt=0;const u16*lw=leafWord[k];
@@ -155,6 +155,12 @@ struct Worker{std::vector<Opening> openings;
 
 // ---- finished blocks, 2 bytes per P-position ----
 static inline u64 mix(u64 x){x^=x>>30;x*=0xbf58476d1ce4e5b9ull;x^=x>>27;x*=0x94d049bb133111ebull;return x^x>>31;}
+#ifdef CROSSCHECK
+// Build with -DCROSSCHECK to test a square run against itself: the set must equal its mirror image,
+// and the positions that fit in the next smaller square must be that square's own set.
+static inline u64 reverse64(u64 x){x=__builtin_bswap64(x);x=(x>>4&0x0f0f0f0f0f0f0f0full)|(x&0x0f0f0f0f0f0f0f0full)<<4;
+  x=(x>>2&0x3333333333333333ull)|(x&0x3333333333333333ull)<<2;return (x>>1&0x5555555555555555ull)|(x&0x5555555555555555ull)<<1;}
+#endif
 static inline u64 now(){return std::chrono::steady_clock::now().time_since_epoch().count();}
 struct Block{std::vector<u64> keys;u32 pre;int phi;int k;int last=-1;u32 count=0;std::vector<u32> dir;u16*low=nullptr;};
 
@@ -244,6 +250,10 @@ struct Sieve{
         for(u64 f=P[q];f;f&=f-1){int bit=__builtin_ctzll(f);b.low[c++]=(q&1023)*64+bit;
           u64 word=pre<<L|lw[i*64+bit];if(extra&&(word>>(nb-extra)))continue;
           u64 key=word>>__builtin_ctzll(~word);++w.found;w.hash+=mix(key);if(keep)w.keys.push_back(key);
+#ifdef CROSSCHECK
+          {u64 r=reverse64(~word)>>(64-nb);w.mirrorHash+=mix(r>>__builtin_ctzll(~r));if((word&1)&&!(word>>(nb-1))){++w.innerCount;w.innerHash+=mix(key);}}
+#endif
+
           if(wantOpenings&&__builtin_popcountll(key&~(key>>1))==2){int a=__builtin_ctzll(key);u64 q=key>>a;int d=__builtin_ctzll(~q);q>>=d;int b2=__builtin_ctzll(q),v=__builtin_popcountll(q);w.openings.push_back({v+d,a+b2,v+1,a+1});}}}};
     rec(rec,M,k,0,b.pre);b.dir.back()=c;if(c!=b.count)abort();
     if(keep&&!w.keys.empty()){std::vector<u64> kv(w.keys);b.keys.swap(kv);}
@@ -286,6 +296,10 @@ int main(int c,char**v){try{
     std::sort(o.begin(),o.end(),[](const Opening&x,const Opening&y){return std::tie(x.h,x.w,x.r,x.c)<std::tie(y.h,y.w,y.r,y.c);});
     for(size_t i=0;i<o.size();++i){bool same=i&&o[i].w==o[i-1].w&&o[i].h==o[i-1].h;if(!same)printf("%s%dx%d",i?"\n":"",o[i].w,o[i].h);printf(" (%d,%d)",o[i].c,o[i].r);}
     if(!o.empty())puts("");}
+#ifdef CROSSCHECK
+  {u64 a=0,b=0,d=0;for(auto&w:s.ws){a+=w.mirrorHash;b+=w.innerCount;d+=w.innerHash;}
+   printf("mirror_hash %016llx inner_count %llu inner_hash %016llx\n",(unsigned long long)a,(unsigned long long)b,(unsigned long long)d);}
+#endif
   u64 cnt=0,h=0,ns[4]={};for(auto&w:s.ws){cnt+=w.found;h+=w.hash;for(int i=0;i<4;++i)ns[i]+=w.ns[i];}
   printf("{\"width\":%d,\"height\":%d,\"workers\":%u,\"block\":%d,\"p_positions\":%llu,\"set_hash\":\"%016llx\",\"peak_store_bytes\":%llu,\"cpu_seconds\":{\"gather\":%.2f,\"lift\":%.2f,\"solve\":%.2f,\"store\":%.2f},\"seconds\":%.3f}\n",s.W,s.H0,s.T,s.M,(unsigned long long)cnt,(unsigned long long)h,(unsigned long long)s.peak,ns[0]/1e9,ns[1]/1e9,ns[2]/1e9,ns[3]/1e9,(now()-t0)/1e9);
 }catch(const std::exception&e){fprintf(stderr,"%s\n",e.what());return 1;}}
