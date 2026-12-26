@@ -9,13 +9,13 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 
 | Rectangle | All winning first bites | First published by | Checked here |
 |---|---|---|:---:|
-| 13×6 | (12,4), (9,5) | Ekhad and Zeilberger, 2018 | ✓ |
+| 13×6 | (12,4), (9,5) | Ekhad and Zeilberger, 2018 ‡ | ✓ |
 | 93×6 | (52,2), (39,3) | Padhi, Aug 2026 |  |
 | 29×7 | (25,6), (20,7) | Padhi, Aug 2026 | ✓ |
 | 30×7 | (21,4), (20,5) | Padhi, Aug 2026 | ✓ |
 | 57×7 | (42,3), (26,4) | Padhi, Aug 2026 |  |
 | 143×7 | (111,5), (110,6) | Kitajima, Dec 2026 † |  |
-| 10×8 | (9,4), (6,5) | Thompson, 1970s | ✓ |
+| 10×8 | (9,4), (6,5) | Thompson and Beeler, 1970s | ✓ |
 | 22×8 | (9,2), (7,3) | Padhi, Aug 2026 | ✓ |
 | 23×8 | (18,7), (16,8) | Padhi, Aug 2026 | ✓ |
 | 73×8 | (66,6), (57,7) | Kitajima, Dec 2026 † |  |
@@ -56,6 +56,7 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 | 23×22 | (17,13), (16,16) | **This project, Dec 2026** | ✓ |
 
 † Also found independently in this project.<br>
+‡ [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that 13×6 has two winning first bites, without giving them or naming who found them.<br>
 ✓ Recomputed with this solver, with the same answer.
 
 "First published" means the earliest public source we could find. If we have missed one, please email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
@@ -70,7 +71,7 @@ It was confirmed on a second computer with a different processor and build, solv
 
 ## Thanks
 
-- **Ken Thompson** found 10×8, the first sign that the winning bite is not always unique.
+- **Ken Thompson and M. Beeler** found 10×8, the first sign that the winning bite is not always unique.
 - **Shalosh B. Ekhad and Doron Zeilberger** [solved every board up to 14×14](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) and asked for a rectangle with three winning bites.
 - **Jaideep Sai Padhi** answered them with [42×10](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), the only known triple, and a wide census ([paper](https://arxiv.org/abs/2608.11290)).
 - **Taichi Kitajima** (Kitatai) solved [every board up to 20×20](https://github.com/Kitatai/chomp-memoized-search) in 2025, then went much further in the [widest survey so far](https://github.com/Kitatai/chomp-forward-sieve). 36×13, 24×19 and 54×11 joined our list from there.

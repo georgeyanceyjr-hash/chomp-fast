@@ -96,7 +96,7 @@ g.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=[dist(e.touche
 g.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();const r=g.getBoundingClientRect(),t=e.touches;zoom(pinch[1]*dist(t)/pinch[0],(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);}},{passive:false});
 g.addEventListener('touchend',()=>{pinch=null});
 const R='https://github.com/',SRC={
-  'Schuh (1952)':'https://aeb.win.tue.nl/games/chomp.html','Gale (1974)':'https://doi.org/10.2307/2319446','Winning Ways (1982)':'https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays','Thompson (1970s)':'https://aeb.win.tue.nl/games/chomp.html',
+  'Schuh (1952)':'https://aeb.win.tue.nl/games/chomp.html','Gale (1974)':'https://doi.org/10.2307/2319446','Winning Ways (1982)':'https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays','Thompson and Beeler (1970s)':'https://aeb.win.tue.nl/games/chomp.html',
   'Zeilberger (2001)':'https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html','Brouwer and others (2005)':'https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf','Ekhad and Zeilberger (2018)':'https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html','Kitajima (2025)':R+'Kitatai/chomp-memoized-search',
   'Kitajima (Dec 2026)':R+'Kitatai/chomp-forward-sieve','Garg (2026)':'https://arxiv.org/abs/2604.25952','Padhi (Aug 2026)':'https://arxiv.org/abs/2608.11290','This project (Dec 2026)':R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/openings.md'},
   cite=x=>SRC[x]?`<a href="${SRC[x]}" target="_blank" rel="noopener">${x}</a>`:x;
