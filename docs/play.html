@@ -26,7 +26,8 @@ input[type=range]{accent-color:var(--two);width:100%;margin:0;height:28px}
 button,.btn{font:inherit;text-decoration:none;font-weight:600;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
 button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;border-color:var(--line)}button.go,.btn.go{background:var(--two);color:var(--twoi);border-color:var(--two)}
 :focus-visible{outline:3px solid var(--two);outline-offset:2px}
-.rules{margin:auto 0 0;font-size:14px;color:var(--soft)}
+#rules{margin-top:-10px}
+dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog h2{margin:0 0 14px;font-size:26px;letter-spacing:-.03em;line-height:1.1}dialog ol{margin:16px 0 20px;padding-left:1.3em}dialog li{margin:6px 0}dialog svg{display:block;width:100%;height:auto}dialog button{width:100%}
 #play{background:var(--head);display:flex;flex-direction:column;padding:22px 28px 26px;min-width:0;min-height:560px}
 #say{font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:0}
 #sub{margin:6px 0 0;color:var(--soft);min-height:1.5em}
@@ -45,7 +46,7 @@ button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;
   <fieldset id="ff"><legend>Who starts?</legend><div class="seg"><label><input type="radio" name="st" value="me" checked><span>You</span></label><label><input type="radio" name="st" value="bot"><span>The bot</span></label></div></fieldset>
   <div role="group" aria-labelledby="ls"><p class="lab" id="ls">Board</p><div class="size"><label for="w">Columns</label><input type="range" id="w" min="1" max="16" value="7"><output id="wo" for="w">7</output><label for="h">Rows</label><input type="range" id="h" min="1" max="16" value="5"><output id="ho" for="h">5</output></div></div>
   <button class="go" id="new" type="button">New game</button>
-  <p class="rules">Pick a square. It goes, along with everything above it and to its right. Whoever eats the violet square loses.</p>
+  <button type="button" id="rules">Rules</button>
 </aside>
 <section id="play" aria-label="Game">
   <div aria-live="polite"><p id="say"></p><p id="sub"></p></div>
@@ -54,6 +55,10 @@ button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;
   <div class="row" id="row"><button type="button" id="undo">Undo</button><button type="button" id="hint">Show winning bites</button><button type="button" id="link" hidden>Copy link for your friend</button></div>
 </section>
 </main>
+<dialog id="how" aria-labelledby="ht"><h2 id="ht">How to play</h2>
+<svg viewBox="0 0 350 200" role="img" aria-label="Biting one square also takes everything above it and to its right"><rect x="3" y="153" width="44" height="44" rx="6" fill="var(--two)"/><rect x="53" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="153" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="203" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="253" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="303" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="3" y="103" width="44" height="44" rx="6" fill="var(--board)"/><rect x="53" y="103" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="103" width="44" height="44" rx="6" fill="var(--board)"/><rect x="153" y="103" width="44" height="44" rx="6" fill="var(--board)"/><rect x="203" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="253" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="303" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="3" y="53" width="44" height="44" rx="6" fill="var(--board)"/><rect x="53" y="53" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="53" width="44" height="44" rx="6" fill="var(--board)"/><rect x="153" y="53" width="44" height="44" rx="6" fill="var(--board)"/><rect x="203" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="253" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="303" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="3" y="3" width="44" height="44" rx="6" fill="var(--board)"/><rect x="53" y="3" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="3" width="44" height="44" rx="6" fill="var(--board)"/><rect x="153" y="3" width="44" height="44" rx="6" fill="var(--board)"/><rect x="203" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="253" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="303" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".3"/><rect x="205" y="105" width="40" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="4"/></svg>
+<ol><li>Take turns. Pick any square that's left.</li><li>It goes, along with everything above it and to its right.</li><li>Whoever has to eat the violet square loses.</li></ol>
+<form method="dialog"><button class="go">Got it</button></form></dialog>
 <script>
 const $=i=>document.getElementById(i),css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim(),val=n=>document.querySelector(`[name=${n}]:checked`).value,pick=(n,v)=>{const e=document.querySelector(`[name=${n}][value="${v}"]`);if(e)e.checked=true};
 
@@ -165,6 +170,7 @@ $('get').onclick=async()=>{const n=G.need,b=$('get');if(!n||b.disabled)return;b.
 async function take(f){if(!f||!G.need)return;const n=G.need;try{const b=await openBig(disk(f));if(b.n<n)throw `That file covers boards up to ${b.n} × ${b.n}.`;big[b.n]=b;start({log:[]})}catch(x){$('sub').textContent=typeof x==='string'?x:/\.gz/.test(f.name)?'That file is still compressed. Unpack it first.':'That file could not be read.'}}
 $('open').onclick=()=>$('file').click();$('file').onchange=e=>{take(e.target.files[0]);e.target.value=''};
 $('play').addEventListener('dragover',e=>{if(G.need)e.preventDefault()});$('play').addEventListener('drop',e=>{if(G.need){e.preventDefault();take(e.dataTransfer.files[0])}});
+$('rules').onclick=()=>$('how').showModal();$('how').onclick=e=>{if(e.target===$('how')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 $('new').onclick=()=>{start();if(innerWidth<=820)$('play').scrollIntoView({block:'start'})};
 $('undo').onclick=()=>{clearTimeout(timer);busy++;const l=G.log.slice();l.pop();if(G.vs==='bot')while(l.length&&(l.length%2===0)!==(G.st==='me'))l.pop();start({...G,log:l})};
 $('hint').onclick=()=>{if(marks.length){marks=[];text();paint();return}const id=busy;wins(G.r).then(w=>{if(id!==busy||!can())return;marks=w.map(o=>o.m);text();paint();
