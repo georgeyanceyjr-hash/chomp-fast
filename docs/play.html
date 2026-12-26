@@ -148,7 +148,7 @@ const turn=()=>G.log.length%2,mine=()=>!G.need&&(G.vs==='friend'||(turn()===0)==
 function start(o){clearTimeout(timer);G={vs:val('vs'),lv:val('lv'),st:val('st'),w:+$('w').value,h:+$('h').value,log:[],...o};G.r=Array(G.h).fill(G.w);G.over=false;
   const l=G.log;G.log=[];for(const m of l){if(!(m[0]<(G.r[m[1]]||0)))break;apply(m)}
   G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;if(G.vs==='bot'&&!G.need)ready(Math.max(G.w,G.h)).catch(()=>{});next();ask()}
-function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;else G.r=bite(G.r,...m)}
+function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;G.r=bite(G.r,...m)}
 function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}try{history.replaceState(null,'','#'+p)}catch(e){}}
 function text(){
   const last=G.log[G.log.length-1],t=turn(),at=m=>`(${m[0]+1},${m[1]+1})`,by=last&&name(1-t);
@@ -161,7 +161,7 @@ $('hint').disabled=G.over||!mine()||!have(Math.max(G.r[0],G.r.length));$('hint')
   $('c').className=mine()&&!G.over?'on':'';$('c').setAttribute('aria-label',`Chomp board, ${G.w} columns by ${G.h} rows. Rows from the bottom: ${G.r.join(', ')}. Arrow keys move, Enter bites.`)}
 function next(){save();text();paint();if(G.over||G.need||mine())return;
   const id=++busy,go=Date.now();choose(G.r,G.lv).then(m=>{timer=setTimeout(()=>{if(id===busy)play(m)},Math.max(0,650-(Date.now()-go)))}).catch(()=>{if(id===busy){$('say').textContent='The bot could not load';$('sub').textContent='Check your connection, then press New game.'}})}
-function play(m){if(G.over||!(m[0]<(G.r[m[1]]||0)))return;const was=G.r,bot=!mine();apply(m);chomp(G.over?1:area(was)-area(G.r),bot);if(G.over)tune(G.vs==='friend'||bot);marks=[];hover=null;fade={was,m,s:performance.now(),q:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};next();
+function play(m){if(G.over||!(m[0]<(G.r[m[1]]||0)))return;const was=G.r,bot=!mine();apply(m);chomp(area(was)-area(G.r),bot);if(G.over)tune(G.vs==='friend'||bot);marks=[];hover=null;fade={was,m,s:performance.now(),q:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};next();
   cancelAnimationFrame(raf);const f=n=>{if(!fade)return;fade.q=Math.min(1,Math.max(fade.q,(n-fade.s)/380));paint();if(fade.q<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 function geo(){const B=$('box'),z=Math.floor(Math.min(B.clientWidth/G.w,B.clientHeight/G.h,84));return Math.max(z,8)}
 function paint(){
@@ -171,7 +171,7 @@ function paint(){
   const P={b:css('--board'),v:css('--two'),h:css('--hit')},sq=(x,y,f,a,g=1)=>{const s=(z-2*e)*g,o=(z-s)/2;t.globalAlpha=a;t.fillStyle=f;t.beginPath();if(t.roundRect)t.roundRect(x*z+o,(G.h-1-y)*z+o,s,s,rad*g);else t.rect(x*z+o,(G.h-1-y)*z+o,s,s);t.fill()};
   const aim=mine()&&!G.over?(hover||cur):null,q=fade?1-(1-fade.q)**3:1;
   for(let y=0;y<G.h;y++)for(let x=0;x<G.w;x++){const v=!x&&!y,f=v?P.v:P.b;
-    if(x<(G.r[y]||0)&&!(G.over&&v)){const gone=aim&&x>=aim[0]&&y>=aim[1],hit=marks.some(m=>m[0]===x&&m[1]===y);sq(x,y,hit?P.h:f,gone&&!hit?.38:1)}
+    if(x<(G.r[y]||0)){const gone=aim&&x>=aim[0]&&y>=aim[1],hit=marks.some(m=>m[0]===x&&m[1]===y);sq(x,y,hit?P.h:f,gone&&!hit?.38:1)}
     else{sq(x,y,P.b,.1);if(fade&&q<1&&x<(fade.was[y]||0)&&x>=fade.m[0]&&y>=fade.m[1])sq(x,y,f,1-q,1-.45*q)}}
   if(aim){const [x,y]=aim;t.globalAlpha=1;t.strokeStyle=css('--ink');t.lineWidth=Math.max(2,z*.05);t.beginPath();const i=e+t.lineWidth/2;if(t.roundRect)t.roundRect(x*z+i,(G.h-1-y)*z+i,z-2*i,z-2*i,rad*.8);else t.rect(x*z+i,(G.h-1-y)*z+i,z-2*i,z-2*i);t.stroke()}
   t.globalAlpha=1}
