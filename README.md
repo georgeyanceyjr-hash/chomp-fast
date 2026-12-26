@@ -56,11 +56,11 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 - [All 43 doubles and the only triple, as text](docs/openings.md), with credits
 - [Winning position counts, 1×1 to 23×23](docs/counts.md)
-- [The complete 20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20), 451 million positions to download
+- [Download all 451 million winning positions for 20×20](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20). The solver goes up to 23×23, but the lists for bigger boards are too large to post: make your own with `./chomp 21 21 12 out.bin` (14.6 GB)
 - [Every version so far](docs/history.md)
 - [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
-The sorted 20×20 output is byte-for-byte identical to that catalog, and small boards are checked against a separate slow solver.
+The solver's sorted 20×20 output is byte-for-byte identical to that download, and small boards are checked against a separate slow solver.
 
 ## Get in touch
 
