@@ -15,6 +15,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 a{color:inherit;text-underline-offset:3px}
 header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px}
 header img{height:46px;display:block}h1{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0}nav{margin-left:auto;display:flex;gap:18px}
+#facts{margin:0;border-top:1px solid var(--line);padding:16px max(24px,calc((100vw - 1180px)/2)) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;min-height:91px}
+#facts div{display:flex;flex-direction:column-reverse}#facts dt{font-size:14px;color:var(--soft)}#facts dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#facts button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--two)}
 #stage{position:sticky;top:0;z-index:3;height:var(--stage);background:var(--head);border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(190px,270px) 1fr;gap:28px;align-items:center;padding:0 max(24px,calc((100vw - 1180px)/2))}
 #size{font-size:clamp(34px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
 #say{margin:10px 0 0;color:var(--soft)}#say b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -30,11 +33,12 @@ i.new{background:var(--hit);color:#111}
 :focus-visible{outline:3px solid var(--two);outline-offset:-3px}tr.on:focus-visible{outline-color:var(--ink)}
 @media(max-width:760px){:root{--stage:246px}header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px}
 #stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:12px 16px 14px}#size{font-size:28px;display:inline}#say{display:inline;margin-left:10px;font-size:15px}
-main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}}
+#facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 12px;padding:12px 16px 14px;min-height:0}#facts dd{font-size:19px}#facts dt{font-size:12px}#facts button{text-underline-offset:4px}main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}}
 </style>
 </head>
 <body>
 <header><a href="https://github.com/georgeyanceyjr-hash/chomp-fast"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast on GitHub"></picture></a><h1>Rectangles with more than one winning first bite</h1><nav><a href="./">The Grid</a><a href="play.html">Play Chomp</a></nav></header>
+<dl id="facts"></dl>
 <section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p></div><div id="box"><canvas role="img"></canvas></div></section>
 <main>
 <table><thead><tr><th scope="col">Columns × rows</th><th scope="col">Winning first bites</th><th scope="col">First published</th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
@@ -68,11 +72,15 @@ const row=e=>e.target.closest('tbody tr');
 $('b').addEventListener('pointermove',e=>{const r=row(e);if(r&&e.pointerType==='mouse')show(r)});
 $('b').addEventListener('click',e=>{const r=row(e);if(r&&!e.target.closest('a'))show(r)});
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
+$('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const [w,h]=q.dataset.go.split(','),r=$('b').querySelector(`[data-w="${w}"][data-h="${h}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 addEventListener('resize',again);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);
-fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='';
-  for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(m.length<2)continue;
+fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=0;const D=[];
+  for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2)solved++;if(m.length<2)continue;D.push({w:+w,h:+h,n:m.length,by});
     o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('This project')?'<i class="new">new</i>':''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
-  $('b').innerHTML=o;show($('b').querySelector('[data-w="42"][data-h="10"]')||$('b').firstChild);
+  $('b').innerHTML=o;
+  const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('This project')),count=n=>D.filter(d=>d.n===n).length;
+  $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(best(d=>-d.w*d.h)),'smallest'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+show($('b').querySelector('[data-w="42"][data-h="10"]')||$('b').firstChild);
 }).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
