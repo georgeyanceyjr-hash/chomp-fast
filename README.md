@@ -60,4 +60,4 @@ The sorted 20×20 output is byte-for-byte identical to that catalog, and small b
 
 ## Get in touch
 
-Working on Chomp too? Found a new double, a mistake, or an earlier source? [Open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new). New results are welcome, and you'll be credited.
+Working on Chomp too? Found a new double, a mistake, or an earlier source? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new). New results are welcome, and you'll be credited.

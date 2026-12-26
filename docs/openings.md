@@ -57,7 +57,7 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 † Also found independently in this project.<br>
 ✓ Recomputed with this solver, with the same answer.
 
-"First published" means the earliest public source we could find. If we have missed one, please [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
+"First published" means the earliest public source we could find. If we have missed one, please email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
 
 ## New: 23×22
 
