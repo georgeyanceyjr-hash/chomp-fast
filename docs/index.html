@@ -20,22 +20,15 @@ form{display:flex;gap:6px;align-items:center;margin-left:auto}
 input{width:64px;font:inherit;padding:7px 8px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
 button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
 :focus-visible{outline:3px solid var(--three);outline-offset:2px}
-#key{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 18px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
+#key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 18px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
 #key button{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 #key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
 #wrap{flex:1;min-height:0;position:relative}
 #g{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
 #s{position:relative}
-.c,.h{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;white-space:nowrap}
-.c{width:76px;height:44px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:var(--one);color:var(--ink);font-size:14px;font-weight:400;line-height:1.2;padding:0}
-.c.k2{background:var(--two);color:#fff;font-weight:600}.c.k3{background:var(--three);color:#1c1830;font-weight:600;font-size:12px;line-height:1.1}
-.c.sel{box-shadow:inset 0 0 0 3px var(--dot)}
-.c.ez{color:var(--soft)}
-.c.no{background:var(--none)}
-#top,#left,#corner{position:absolute;overflow:hidden;background:var(--head);z-index:2}
-#top{left:52px;top:0;right:0;height:32px}#left{left:0;top:32px;bottom:0;width:52px}#corner{left:0;top:0;width:52px;height:32px;z-index:3;font-size:11px;color:var(--soft);display:flex;align-items:center;justify-content:center}
-.h{font-weight:600;font-size:13px;color:var(--soft)}
-#top .h{width:76px;height:32px}#left .h{width:52px;height:44px}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#g{cursor:pointer;touch-action:pan-x pan-y}
+#z{display:flex;gap:6px;margin-left:auto}#key #z button{background:var(--head);border:1px solid var(--line);text-decoration:none;padding:4px 11px;font-weight:600}
 #d{position:absolute;right:16px;bottom:16px;width:310px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 30px #0003}
 #d h2{margin:0 26px 4px 0;font-size:18px}#d p{margin:4px 0}#d small{color:var(--soft);font-size:13px}#d canvas{width:100%;display:block;margin:10px 0 6px}
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
@@ -50,35 +43,58 @@ a{color:inherit}
   <div><h1>Every known winning first bite</h1><p>Pick a rectangle. The numbers are the square to bite first, as (column, row) from the poison at (1,1). Play it and you can always win.</p></div>
   <form id="f"><label for="w">Go to</label><input id="w" type="number" min="1" max="1000" value="23" aria-label="Columns"> × <input id="r" type="number" min="1" max="1000" value="22" aria-label="Rows"><button>Show</button></form>
 </header>
-<div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--one);color:var(--soft);font-size:10px;line-height:11px;text-align:center;font-style:normal">2</i>easy shape</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="nx" type="button">Next with more than one</button><button id="hf" type="button">How far does it go?</button><span id="n"></span></div>
-<div id="wrap"><div id="g" tabindex="0" aria-label="Grid of winning first bites"><div id="s"></div></div><div id="top"><div></div></div><div id="left"><div></div></div><div id="corner">rows</div><div id="d" hidden></div></div>
+<div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--one);color:var(--soft);font-size:10px;line-height:11px;text-align:center;font-style:normal">2</i>easy shape</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="nx" type="button">Next with more than one</button><button id="hf" type="button">How far does it go?</button><span id="n"></span><span id="z"><button type="button" id="pat">See the pattern</button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
+<div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
 <script>
-const CW=76,CH=44,HX=52,HY=32,N=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),M=new Map();let sel=null,multi=[],at=-1;
-s.style.width=HX+N*CW+'px';s.style.height=HY+N*CH+'px';
-const key=(w,h)=>w*2000+h,easy=(w,h)=>w<3||h<3||w===h;
+const HX=44,HY=26,N=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MIN=3,MAX=88;let Z=60,sel=null,multi=[],at=-1,cells=[];
+const key=(w,h)=>w*2000+h,easy=(w,h)=>w<3||h<3||w===h,css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
+const size=()=>{s.style.width=HX+N*Z+'px';s.style.height=HY+N*Z+'px'};size();
 function draw(){
-  const x0=Math.max(0,Math.floor(g.scrollLeft/CW)-2),x1=Math.min(N,Math.ceil((g.scrollLeft+g.clientWidth)/CW)+2),y0=Math.max(0,Math.floor(g.scrollTop/CH)-3),y1=Math.min(N,Math.ceil((g.scrollTop+g.clientHeight)/CH)+3);
-  let o='',t='',l='';
-  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const w=x+1,h=y+1,b=M.get(key(w,h)),p=`style="left:${HX+x*CW}px;top:${HY+y*CH}px"`;
-    o+=b?`<button tabindex="-1" class="c k${b.m.length}${easy(w,h)?' ez':''}${sel===key(w,h)?' sel':''}" data-w="${w}" data-h="${h}" aria-label="${w} columns by ${h} rows" ${p}>${b.m.map(m=>`<span>${m[0]},${m[1]}</span>`).join('')||'–'}</button>`:`<div class="c no" ${p}></div>`;}
-  for(let x=x0;x<x1;x++)t+=`<div class="h" style="left:${x*CW}px">${x+1}</div>`;
-  for(let y=y0;y<y1;y++)l+=`<div class="h" style="top:${y*CH}px">${y+1}</div>`;
-  s.innerHTML=o;$('top').firstChild.innerHTML=t;$('left').firstChild.innerHTML=l;
-  $('top').firstChild.style.transform=`translateX(${-g.scrollLeft}px)`;$('left').firstChild.style.transform=`translateY(${-g.scrollTop}px)`;
+  const k=devicePixelRatio||1,W=g.clientWidth,H=g.clientHeight,sx=g.scrollLeft,sy=g.scrollTop,t=cv.getContext('2d');
+  if(cv.width!==Math.round($('wrap').clientWidth*k)||cv.height!==Math.round($('wrap').clientHeight*k)){cv.width=Math.round($('wrap').clientWidth*k);cv.height=Math.round($('wrap').clientHeight*k);}
+  t.setTransform(k,0,0,k,0,0);const C={};for(const c of ['bg','none','one','two','three','line','ink','soft','head','dot'])C[c]=css('--'+c);
+  t.fillStyle=C.none;t.fillRect(0,0,cv.width,cv.height);
+  const x0=Math.floor(sx/Z),x1=Math.min(N,Math.ceil((sx+W)/Z)),y0=Math.floor(sy/Z),y1=Math.min(N,Math.ceil((sy+H)/Z)),gap=Z>=14?1:Z>=7?.5:0,txt=Z>=34,f=Math.min(16,Z*.25);
+  t.textAlign='center';t.textBaseline='middle';const many=[];
+  for(const [w,h,b] of cells){if(w<=x0||w>x1||h<=y0||h>y1)continue;const x=HX+(w-1)*Z-sx,y=HY+(h-1)*Z-sy;
+    if(b.length>1){many.push([x,y,b]);continue;}
+    t.fillStyle=Z<34&&!easy(w,h)?C.line:C.one;t.fillRect(x,y,Z-gap,Z-gap);
+    if(txt){t.fillStyle=easy(w,h)?C.soft:C.ink;t.font=`${f}px system-ui,sans-serif`;t.fillText(b.length?b[0].join(','):'–',x+Z/2,y+Z/2);}}
+  // Far out, cells with more than one bite are drawn a little larger so the pattern shows.
+  for(const [x,y,b] of many){const e=Z<7?(7-Z)/2:0;t.fillStyle=b.length>2?C.three:C.two;t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);
+    if(txt){t.fillStyle=b.length>2?'#1c1830':'#fff';const q=b.length>2?f*.92:f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
+  if(sel){const w=Math.floor(sel/2000),h=sel%2000,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.dot;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
+  t.fillStyle=C.head;t.fillRect(0,0,cv.width,HY);t.fillRect(0,0,HX,cv.height);t.fillStyle=C.soft;t.font='600 12px system-ui,sans-serif';
+  const st=[1,2,5,10,20,50,100].find(v=>v*Z>=30)||100;
+  t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if((x+1)%st===0||st===1)t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
+  t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();for(let y=y0;y<y1;y++)if((y+1)%st===0||st===1)t.fillText(y+1,HX/2,HY+(y+.5)*Z-sy);t.restore();
+  t.fillStyle=C.head;t.fillRect(0,0,HX,HY);
 }
-let q=0;g.addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}});addEventListener('resize',draw);
+let q=0;const soon=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}};
+g.addEventListener('scroll',soon);addEventListener('resize',soon);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',soon);
+function zoom(z,px=g.clientWidth/2,py=g.clientHeight/2){z=Math.max(MIN,Math.min(MAX,z));const cx=(g.scrollLeft+px-HX)/Z,cy=(g.scrollTop+py-HY)/Z;Z=z;size();g.scrollLeft=cx*Z-px+HX;g.scrollTop=cy*Z-py+HY;soon();}
+$('zi').onclick=()=>zoom(Z*1.4);$('zo').onclick=()=>zoom(Z/1.4);
+$('pat').onclick=()=>{$('d').hidden=true;sel=null;Z=Math.max(MIN,Math.min(16,Math.max((g.clientWidth-HX)/150,(g.clientHeight-HY)/150)));size();g.scrollLeft=g.scrollTop=0;soon();};
+g.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=g.getBoundingClientRect();zoom(Z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),e.clientX-r.left,e.clientY-r.top);}},{passive:false});
+let pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+g.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=[dist(e.touches),Z]},{passive:true});
+g.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();const r=g.getBoundingClientRect(),t=e.touches;zoom(pinch[1]*dist(t)/pinch[0],(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);}},{passive:false});
+g.addEventListener('touchend',()=>{pinch=null});
 function show(w,h,go){
   sel=key(w,h);const b=M.get(sel),d=$('d');
-  if(go){g.scrollLeft=(w-1)*CW-(g.clientWidth-HX-CW)/2;g.scrollTop=(h-1)*CH-(g.clientHeight-HY-CH)/3;}
+  if(go){if(Z<34){Z=60;size()}g.scrollLeft=(w-1)*Z-(g.clientWidth-HX-Z)/2;g.scrollTop=(h-1)*Z-(g.clientHeight-HY-Z)/3;}
   draw();d.hidden=false;
   if(!b){d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>Not solved yet.</p>`;}
   else{const n=b.m.length;
     d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${w*h>1&&easy(w,h)?`<small>${w===h?'Every square':'Every board one or two squares wide'} follows this simple pattern.</small>`:''}`;
-    const c=d.querySelector('canvas');if(c){const k=devicePixelRatio||1,W=278,z=Math.min(W/w,150/h),H=Math.max(6,h*z);c.width=W*k;c.height=H*k;c.style.height=H+'px';const t=c.getContext('2d'),v=x=>getComputedStyle(document.documentElement).getPropertyValue(x);t.scale(k,k);const e=z>4?Math.max(.5,z*.08):0,sq=(x,y,f)=>{t.fillStyle=f;t.fillRect(x*z+e,(h-1-y)*z+e,z-2*e,z-2*e)};
+    const c=d.querySelector('canvas');if(c){const k=devicePixelRatio||1,W=278,z=Math.min(W/w,150/h),H=Math.max(6,h*z);c.width=W*k;c.height=H*k;c.style.height=H+'px';const t=c.getContext('2d'),v=css;t.scale(k,k);const e=z>4?Math.max(.5,z*.08):0,sq=(x,y,f)=>{t.fillStyle=f;t.fillRect(x*z+e,(h-1-y)*z+e,z-2*e,z-2*e)};
       const f=b.m[0];for(let y=0;y<h;y++)for(let x=0;x<w;x++){let gone=0;for(const m of b.m)if(x>=m[0]-1&&y>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;sq(x,y,v('--two'));}t.globalAlpha=1;sq(0,0,v('--dot'));for(const m of b.m){const y=m[1]-1,x=m[0]-1;sq(x,y,v('--three'))}}}
   $('x').onclick=()=>{d.hidden=true;sel=null;draw()};
 }
-s.addEventListener('click',e=>{const c=e.target.closest('.c');if(c&&c.dataset.w)show(+c.dataset.w,+c.dataset.h)});
+g.addEventListener('click',e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<HX||y<HY)return;let w=Math.floor((x-HX+g.scrollLeft)/Z)+1,h=Math.floor((y-HY+g.scrollTop)/Z)+1;
+  if(Z<12){let best=9;for(const [a,b,m] of cells)if(m.length>1){const d=Math.hypot(a-w,b-h)*Z;if(d<best){best=d;[w,h]=[a,b]}}}   // snap to a nearby double when zoomed out
+  if(w<=N&&h<=N)show(w,h)});
+g.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();zoom(Z*1.4)}else if(e.key==='-'){e.preventDefault();zoom(Z/1.4)}else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();let w=Math.floor(sel/2000),h=sel%2000;if(e.key==='ArrowLeft')w--;if(e.key==='ArrowRight')w++;if(e.key==='ArrowUp')h--;if(e.key==='ArrowDown')h++;if(w>0&&h>0&&w<=N&&h<=N)show(w,h,Z>=34)}});
 $('f').addEventListener('submit',e=>{e.preventDefault();const w=Math.min(N,Math.max(1,+$('w').value||1)),h=Math.min(N,Math.max(1,+$('r').value||1));show(w,h,1)});
 let reach='';
 function far(){const o=[];let h=3;for(;h<N;h++){let w=h;while(w<N&&M.has(key(w+1,h)))w++;if(w===h&&!M.has(key(h+1,h)))break;o.push([h,w]);}
@@ -89,7 +105,7 @@ $('hf').onclick=()=>{const d=$('d');sel=null;draw();d.hidden=false;d.innerHTML=`
 $('nx').onclick=()=>{at=(at+1)%multi.length;show(...multi[at],1)};
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b});if(!easy(+w,+h))n++;if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]])});if(b.length>1)multi.push([+w,+h]);}
-  $('n').textContent=`${n.toLocaleString()} rectangles beyond the easy ones, ${multi.length} with more than one`;far();draw();
+  $('n').textContent=`${n.toLocaleString()} solved beyond the easy ones`;for(const [k,b] of M)cells.push([Math.floor(k/2000),k%2000,b.m]);far();draw();
 }).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
