@@ -52,7 +52,7 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
   <div aria-live="polite"><p id="say"></p><p id="sub"></p></div>
   <div id="box"><canvas id="c" tabindex="0" role="application"></canvas></div>
   <div class="row" id="need" hidden><button type="button" class="go" id="get"></button><a class="btn go" id="far"></a><button type="button" id="open">Open the file</button><input type="file" id="file" hidden></div>
-  <div class="row" id="row"><button type="button" id="undo">Undo</button><button type="button" id="hint">Show winning bites</button><button type="button" id="link" hidden>Copy link for your friend</button></div>
+  <div class="row" id="row"><button type="button" id="undo">Undo</button><button type="button" id="hint">Show winning bites</button></div>
 </section>
 </main>
 <dialog id="how" aria-labelledby="ht"><h2 id="ht">How to play</h2>
@@ -132,13 +132,13 @@ function start(o){clearTimeout(timer);G={vs:val('vs'),lv:val('lv'),st:val('st'),
   const l=G.log;G.log=[];for(const m of l){if(!(m[0]<(G.r[m[1]]||0)))break;apply(m)}
   G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;next();ask()}
 function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;else G.r=bite(G.r,...m)}
-function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}if(G.vs==='friend'&&G.log.length)p.set('moves',G.log.map(m=>`${m[0]+1}.${m[1]+1}`).join('-'));try{history.replaceState(null,'','#'+p)}catch(e){}}
+function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}try{history.replaceState(null,'','#'+p)}catch(e){}}
 function text(){
   const last=G.log[G.log.length-1],t=turn(),at=m=>`(${m[0]+1},${m[1]+1})`,by=last&&name(1-t);
   if(G.over){const you=G.vs==='bot',win=name(t);$('say').textContent=you?(win==='You'?'You win!':'The bot wins'):`${win} wins!`;$('sub').textContent=`${by} had to eat the violet square.`}
   else{$('say').textContent=G.vs==='friend'?`${name(t)}'s turn`:mine()?'Your turn':'The bot is thinking';$('sub').textContent=last?`${by} bit ${at(last)}.`:mine()?matchMedia('(hover:none)').matches?'Hold a square to see what goes. Lift to bite.':'Point at a square to see what goes, then click it.':''}
   if(G.need){$('say').textContent=`${G.w} × ${G.h} needs an extra file`;$('sub').textContent=EXTRA[G.need].here?`Boards up to 16 × 16 are built in. This one is a ${amount(EXTRA[G.need].mb)} download.`:'Download it once, then open it here each time you come back. It stays on your computer.'}
-  $('undo').disabled=!G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('hint').disabled=G.over||!mine()||!have(Math.max(G.r[0],G.r.length));$('hint').textContent=marks.length?'Hide winning bites':'Show winning bites';$('link').hidden=G.vs!=='friend'||G.over;
+  $('undo').disabled=!G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('hint').disabled=G.over||!mine()||!have(Math.max(G.r[0],G.r.length));$('hint').textContent=marks.length?'Hide winning bites':'Show winning bites';
   $('c').className=mine()&&!G.over?'on':'';$('c').setAttribute('aria-label',`Chomp board, ${G.w} columns by ${G.h} rows. Rows from the bottom: ${G.r.join(', ')}. Arrow keys move, Enter bites.`)}
 function next(){save();text();paint();if(G.over||G.need||mine())return;
   const id=++busy,go=Date.now();choose(G.r,G.lv).then(m=>{timer=setTimeout(()=>{if(id===busy)play(m)},Math.max(0,650-(Date.now()-go)))}).catch(()=>{if(id===busy){$('say').textContent='The bot could not load';$('sub').textContent='Check your connection, then press New game.'}})}
@@ -175,14 +175,13 @@ $('new').onclick=()=>{start();if(innerWidth<=820)$('play').scrollIntoView({block
 $('undo').onclick=()=>{clearTimeout(timer);busy++;const l=G.log.slice();l.pop();if(G.vs==='bot')while(l.length&&(l.length%2===0)!==(G.st==='me'))l.pop();start({...G,log:l})};
 $('hint').onclick=()=>{if(marks.length){marks=[];text();paint();return}const id=busy;wins(G.r).then(w=>{if(id!==busy||!can())return;marks=w.map(o=>o.m);text();paint();
   $('sub').textContent=marks.length?(marks.length>1?`${marks.length} bites win from here.`:'One bite wins from here.'):key(G.r)===2?'Only the violet square is left.':'No bite wins from here, if the other side plays perfectly.'}).catch(()=>{$('sub').textContent='The answers could not load. Check your connection.'})};
-$('link').onclick=async()=>{save();try{await navigator.clipboard.writeText(location.href);$('sub').textContent="Copied. Your friend opens it, takes a turn, and sends theirs back."}catch(e){prompt('Copy this link:',location.href)}};
 for(const i of['w','h']){$(i).oninput=()=>{$(i+'o').textContent=$(i).value};$(i).onchange=()=>start()}
 function sync(){$('fl').hidden=$('ff').hidden=val('vs')==='friend'}
 for(const e of document.querySelectorAll('[type=radio]'))e.onchange=()=>{sync();if(e.name==='lv'&&G.log.length){G.lv=val('lv');save()}else start()};
 for(const i of['w','h'])$(i).max=MAX;
-function open_(){const p=new URLSearchParams(location.hash.slice(1)),b=/^(\d+)x(\d+)$/.exec(p.get('board')||''),lim=n=>Math.min(MAX,Math.max(1,+n));let log=[];
+function open_(){const p=new URLSearchParams(location.hash.slice(1)),b=/^(\d+)x(\d+)$/.exec(p.get('board')||''),lim=n=>Math.min(MAX,Math.max(1,+n));
   if(b){$('w').value=lim(b[1]);$('h').value=lim(b[2])}pick('vs',p.get('vs'));pick('lv',p.get('level'));pick('st',p.get('first'));for(const i of['w','h'])$(i+'o').textContent=$(i).value;sync();
-  if(p.get('moves')&&val('vs')==='friend')log=p.get('moves').split('-').map(m=>m.split('.').map(n=>n-1)).filter(m=>m.length===2&&m.every(n=>Number.isInteger(n)&&n>=0));start({log})}
+  start()}
 addEventListener('hashchange',open_);new ResizeObserver(()=>G&&paint()).observe($('box'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>paint());
 open_();
 </script>
