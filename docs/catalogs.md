@@ -107,6 +107,14 @@ The board with rows of 5, 3 and 2 is `11010110`:
 
 So 5-3-2 is stored as the number 214. The poisoned square alone is `10`, or 2. The empty board is left out.
 
+## Files for the game
+
+[Play Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/play.html) uses a smaller format: it keeps only one of each mirror pair, and stores the gaps between positions instead of the positions.
+The files for 19×19 (133 MB), 20×20 (408 MB) and 21×21 (1.7 GB) are on [the release page](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13).
+Download one, pick a big board in the game, and press **Open the file**. It is read straight from your disk and never uploaded. The full catalogs above work there too, once unpacked.
+
+`tools/game-file.cpp` turns a sorted catalog into a game file.
+
 ## How we checked it
 
 - Flipping every position over its diagonal gives back exactly the same set. The solver doesn't use this fact.
