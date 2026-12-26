@@ -77,8 +77,8 @@ It was confirmed on a second computer with a different processor and build, solv
 
 ## How far has this solver looked?
 
-Every rectangle that fits in 300×4, 51×5, 50×6, 49×7, 48×8, 47×9, 46×10, 45×11, 44×12, 43×13, 39×14, 33×16, 26×19, 24×24, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
-These 23 sizes we could not find published before: 41–43 columns by 13 rows; 37–39, 41–42 columns by 14 rows; 33 columns by 15 rows; 30–33 columns by 16 rows; 26 columns by 18 rows; 25–26 columns by 19 rows; 23–24 columns by 20 rows; 23–24 columns by 21 rows; 23–24 columns by 22 rows; 24 columns by 23 rows.
+Every rectangle that fits in 300×4, 51×5, 50×6, 49×7, 48×8, 47×9, 46×10, 45×11, 44×12, 43×13, 39×14, 33×17, 27×18, 26×20, 24×24, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
+These 33 sizes we could not find published before: 41–43 columns by 13 rows; 37–39, 41–42 columns by 14 rows; 33 columns by 15 rows; 30–33 columns by 16 rows; 28–33 columns by 17 rows; 26–27 columns by 18 rows; 25–26 columns by 19 rows; 23–27 columns by 20 rows; 23–24 columns by 21 rows; 23–24 columns by 22 rows; 24 columns by 23 rows.
 
 Squares always have exactly one, (2,2). That is a theorem, not a search result.
 
