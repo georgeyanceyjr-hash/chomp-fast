@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Play Chomp</title>
-<meta name="description" content="Play Chomp against a bot that never makes a mistake, or against a friend, on any board up to 16×16.">
+<meta name="description" content="Play Chomp against a bot that never makes a mistake, or against a friend, on any board up to 17×17.">
 <link rel="icon" href="assets/icon.svg">
 <style>
 :root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--two:#6a35e8;--twoi:#ffffff;--hit:#ffd23f;--board:#3a3a3a;--btn:#ffffff}
@@ -23,8 +23,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend,.lab{font-size:14px;font
 .seg input:checked+span{background:var(--two);color:var(--twoi)}.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-3px}
 .size{display:grid;grid-template-columns:auto 1fr 2.2ch;gap:6px 12px;align-items:center;font-variant-numeric:tabular-nums}.size output{font-weight:700;text-align:right}
 input[type=range]{accent-color:var(--two);width:100%;margin:0;height:28px}
-button{font:inherit;font-weight:600;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
-button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;border-color:var(--line)}button.go{background:var(--two);color:var(--twoi);border-color:var(--two)}
+button,.btn{font:inherit;text-decoration:none;font-weight:600;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;border-color:var(--line)}button.go,.btn.go{background:var(--two);color:var(--twoi);border-color:var(--two)}
 :focus-visible{outline:3px solid var(--two);outline-offset:2px}
 .rules{margin:auto 0 0;font-size:14px;color:var(--soft)}
 #play{background:var(--head);display:flex;flex-direction:column;padding:22px 28px 26px;min-width:0;min-height:560px}
@@ -50,7 +50,8 @@ button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;
 <section id="play" aria-label="Game">
   <div aria-live="polite"><p id="say"></p><p id="sub"></p></div>
   <div id="box"><canvas id="c" tabindex="0" role="application"></canvas></div>
-  <div class="row"><button type="button" id="undo">Undo</button><button type="button" id="hint">Show winning bites</button><button type="button" id="link" hidden>Copy link for your friend</button></div>
+  <div class="row" id="need" hidden><button type="button" class="go" id="get"></button><a class="btn go" id="far"></a><button type="button" id="open">Open the file</button><input type="file" id="file" hidden></div>
+  <div class="row" id="row"><button type="button" id="undo">Undo</button><button type="button" id="hint">Show winning bites</button><button type="button" id="link" hidden>Copy link for your friend</button></div>
 </section>
 </main>
 <script>
@@ -66,38 +67,76 @@ function book(w,h){const n=Math.max(w,h),t=n<=12?12:n<=14?14:16;
 // A board is its row lengths from the bottom up. Its key traces the edge from the top row down: 1 = right, 0 = down.
 function key(r){let k=0,c=0;for(let i=r.length;i--;){for(;c<r[i];c++)k=k*2+1;k*=2}return k}
 const flip=r=>Array.from({length:r[0]},(_,x)=>r.filter(n=>n>x).length);
-function look(b,r){const a=Math.min(key(r),key(flip(r)));let l=0,h=b.k.length;while(l<h){const m=l+h>>1;if(b.k[m]<a)l=m+1;else h=m}return b.k[l]===a?b.d[l]*2:-1}
-const bite=(r,x,y)=>r.map((n,i)=>i<y?n:Math.min(n,x)).filter(n=>n);
+function small(b,k){let l=0,h=b.k.length;while(l<h){const m=l+h>>1;if(b.k[m]<k)l=m+1;else h=m}return b.k[l]===k?b.d[l]*2:-1}
+
+// ---- boards past 16 x 16: one extra file each, fetched or opened only when asked for ----
+const MAX=17,EXTRA={17:{mb:11,here:1},18:{mb:40,here:1},19:{mb:130},20:{mb:400},21:{mb:1600}},big={};
+const amount=m=>m<1000?m+' MB':(m/1000).toFixed(1)+' GB',far=n=>`https://github.com/georgeyanceyjr-hash/chomp-fast/releases/download/v13/chomp_game_${n}x${n}.bin`;
+const have=n=>n<=16?n:+Object.keys(big).find(k=>k>=n)||0;
+// Any random-access source will do: bytes in memory, or a file on disk that is read a few KB at a time.
+async function openBig(read){
+  const h=await read(0,32),t=new TextDecoder().decode(h.slice(0,8)),v=new DataView(h),u=o=>Number(v.getBigUint64(o,true));
+  if(t==='CHOMPP02'){const n=v.getUint32(24,true),c=u(8);if(n!==v.getUint32(28,true))throw 'That catalog is not for a square board.';
+    const seen=new Map(),at=m=>{let p=seen.get(m);if(!p)seen.set(m,p=read(32+8*m,8).then(b=>Number(new DataView(b).getBigUint64(0,true))));return p};
+    return{n,few:1,find:ks=>Promise.all(ks.map(async k=>{let l=0,h=c;while(h-l>512){const m=Math.floor((l+h)/2);if(await at(m)>k)h=m;else l=m}return new BigUint64Array(await read(32+8*l,8*(h-l))).includes(BigInt(k))?0:-1}))}}
+  if(t!=='CHOMPG01')throw 'That is not a Chomp game file.';
+  const ix=u(8),count=u(16),n=v.getUint32(24,true),deep=v.getUint32(28,true)&1,m=Math.ceil(count/1024),I=await read(ix,16*m+8),A=Float64Array.from(new BigUint64Array(I),Number),first=A.subarray(0,m),off=A.subarray(m);
+  return{n,deep,find:async ks=>{
+    const by=new Map(),out=new Array(ks.length).fill(-1);
+    ks.forEach((k,i)=>{let l=0,h=m;while(l<h){const x=l+h>>1;if(first[x]<=k)l=x+1;else h=x}if(l--){if(!by.has(l))by.set(l,new Map());const q=by.get(l);if(!q.has(k))q.set(k,[]);q.get(k).push(i)}});
+    await Promise.all([...by].map(async([b,q])=>{const u=new Uint8Array(await read(off[b],off[b+1]-off[b])),c=Math.min(1024,count-b*1024);let p=0,v=first[b];
+      for(let i=0;i<c;i++){if(i){let m=1,x;do{x=u[p++];v+=(x&127)*m;m*=128}while(x>127)}const w=q.get(v);if(w){const d=deep?u[u.length-c+i]*2:0;for(const j of w)out[j]=d}}}));return out}}}
+const bytes=u=>async(o,l)=>u.buffer.slice(u.byteOffset+o,u.byteOffset+o+l),disk=f=>(o,l)=>f.slice(o,o+l).arrayBuffer();
+async function fetchBig(n,tell){const r=await fetch(`play/${n}.bin`);if(!r.ok)throw 0;const total=+r.headers.get('content-length')||EXTRA[n].mb*1e6;let got=0;
+  const seen=r.body.pipeThrough(new TransformStream({transform(c,t){got+=c.length;tell(Math.min(1,got/total));t.enqueue(c)}}));
+  big[n]=await openBig(bytes(new Uint8Array(await new Response(seen.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())))}
+
+// For each board: -1 if it is not a winning position, else how long the loser can last (0 when the file doesn't say).
+async function lookAll(rs){const n=Math.max(1,...rs.map(r=>Math.max(r[0],r.length))),ks=rs.map(r=>Math.min(key(r),key(flip(r))));
+  if(n<=16){const b=await book(n,n);return ks.map(k=>small(b,k))}return big[have(n)].find(ks)}
+const deep=r=>{const n=Math.max(r[0],r.length);return n<=16||big[have(n)].deep};
+const bite=(r,x,y)=>r.map((n,i)=>i<y?n:Math.min(n,x)).filter(n=>n),area=r=>r.reduce((a,c)=>a+c,0);
 function bites(r){const o=[];r.forEach((n,y)=>{for(let x=0;x<n;x++)if(x||y)o.push([x,y])});return o}
 // Bites that leave a winning position, quickest win first.
-const wins=(b,r)=>bites(r).map(m=>({m,d:look(b,bite(r,...m))})).filter(o=>o.d>=0).sort((p,q)=>p.d-q.d);
+async function wins(r){const ms=bites(r);if(!ms.length)return[];const rs=ms.map(m=>bite(r,...m)),d=await lookAll(rs),t=deep(r);
+  return ms.map((m,i)=>({m,d:d[i]<0?-1:t?d[i]:area(rs[i])})).filter(o=>o.d>=0).sort((p,q)=>p.d-q.d)}
 const any=a=>a[Math.random()*a.length|0];
-function perfect(b,r){const w=wins(b,r);if(w.length)return any(w.filter(o=>o.d===w[0].d)).m;
-  let best=-1,ms=[];for(const m of bites(r)){const d=wins(b,bite(r,...m))[0].d;if(d>best){best=d;ms=[m]}else if(d===best)ms.push(m)}
-  return ms.length?any(ms):[0,0]}
-function choose(b,r,level){
-  const all=bites(r),n=r.reduce((a,c)=>a+c,0);if(!all.length)return[0,0];
+async function perfect(r){const w=await wins(r);if(w.length)return any(w.filter(o=>o.d===w[0].d)).m;
+  let ms=bites(r);if(!ms.length)return[0,0];
+  if(!deep(r)){                                             // no lengths in this file: take little, and leave as few good answers as possible
+    const c=ms.map(m=>({m,a:area(r)-area(bite(r,...m))})).sort((p,q)=>p.a-q.a).slice(0,big[have(Math.max(r[0],r.length))].few?5:14);for(const o of c)o.n=(await wins(bite(r,...o.m))).length;
+    const n=Math.min(...c.map(o=>o.n));return c.find(o=>o.n===n).m}
+  const kids=ms.map(m=>bite(r,...m)),all=[],at=[];kids.forEach((k,i)=>{for(const m of bites(k)){all.push(bite(k,...m));at.push(i)}});
+  const d=await lookAll(all),q=new Array(kids.length).fill(1e9);d.forEach((v,i)=>{if(v>=0&&v<q[at[i]])q[at[i]]=v});
+  const top=Math.max(...q);return any(ms.filter((_,i)=>q[i]===top))}
+async function choose(r,level){
+  const all=bites(r),n=area(r);if(!all.length)return[0,0];
   const sharp=level==='perfect'?1:level==='medium'?(n<=12?1:.5):(n<=4?1:.1);
-  if(Math.random()<sharp)return perfect(b,r);
+  if(Math.random()<sharp)return perfect(r);
   // otherwise a careless bite, usually a small one
-  const cost=m=>n-bite(r,...m).reduce((a,c)=>a+c,0),lim=Math.max(2,n*(level==='easy'?.5:.3)),some=all.filter(m=>cost(m)<=lim);return any(some.length?some:all)}
+  const cost=m=>n-area(bite(r,...m)),lim=Math.max(2,n*(level==='easy'?.5:.3)),some=all.filter(m=>cost(m)<=lim);return any(some.length?some:all)}
+
+// ---- asking for an extra file ----
+function ask(){const n=G.need,e=EXTRA[n];$('need').hidden=!n;$('row').hidden=!!n;if(!n)return;$('get').hidden=!e.here;$('far').hidden=$('open').hidden=!!e.here;$('get').disabled=false;$('get').textContent=`Download ${amount(e.mb)}`;$('far').textContent=`Download ${amount(e.mb)}`;$('far').href=far(n);
+  let ok=0;try{ok=localStorage.getItem('chomp-extra-'+n)}catch(x){}if(e.here&&ok)$('get').click()}
 
 // ---- the game ----
 let G=null,hover=null,cur=null,marks=[],busy=0,fade=null,raf=0,timer=0;
-const turn=()=>G.log.length%2,mine=()=>G.vs==='friend'||(turn()===0)===(G.st==='me'),name=t=>G.vs==='friend'?`Player ${t+1}`:(t===0)===(G.st==='me')?'You':'The bot';
+const turn=()=>G.log.length%2,mine=()=>!G.need&&(G.vs==='friend'||(turn()===0)===(G.st==='me')),name=t=>G.vs==='friend'?`Player ${t+1}`:(t===0)===(G.st==='me')?'You':'The bot';
 function start(o){clearTimeout(timer);G={vs:val('vs'),lv:val('lv'),st:val('st'),w:+$('w').value,h:+$('h').value,log:[],...o};G.r=Array(G.h).fill(G.w);G.over=false;
   const l=G.log;G.log=[];for(const m of l){if(!(m[0]<(G.r[m[1]]||0)))break;apply(m)}
-  marks=[];hover=cur=fade=null;busy++;next()}
+  G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;next();ask()}
 function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;else G.r=bite(G.r,...m)}
 function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}if(G.vs==='friend'&&G.log.length)p.set('moves',G.log.map(m=>`${m[0]+1}.${m[1]+1}`).join('-'));try{history.replaceState(null,'','#'+p)}catch(e){}}
 function text(){
   const last=G.log[G.log.length-1],t=turn(),at=m=>`(${m[0]+1},${m[1]+1})`,by=last&&name(1-t);
   if(G.over){const you=G.vs==='bot',win=name(t);$('say').textContent=you?(win==='You'?'You win!':'The bot wins'):`${win} wins!`;$('sub').textContent=`${by} had to eat the violet square.`}
   else{$('say').textContent=G.vs==='friend'?`${name(t)}'s turn`:mine()?'Your turn':'The bot is thinking';$('sub').textContent=last?`${by} bit ${at(last)}.`:mine()?matchMedia('(hover:none)').matches?'Hold a square to see what goes. Lift to bite.':'Point at a square to see what goes, then click it.':''}
-  $('undo').disabled=!G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('hint').disabled=G.over||!mine();$('hint').textContent=marks.length?'Hide winning bites':'Show winning bites';$('link').hidden=G.vs!=='friend'||G.over;
+  if(G.need){$('say').textContent=`${G.w} × ${G.h} needs an extra file`;$('sub').textContent=EXTRA[G.need].here?`Boards up to 16 × 16 are built in. This one is a ${amount(EXTRA[G.need].mb)} download.`:'Download it once, then open it here each time you come back. It stays on your computer.'}
+  $('undo').disabled=!G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('hint').disabled=G.over||!mine()||!have(Math.max(G.r[0],G.r.length));$('hint').textContent=marks.length?'Hide winning bites':'Show winning bites';$('link').hidden=G.vs!=='friend'||G.over;
   $('c').className=mine()&&!G.over?'on':'';$('c').setAttribute('aria-label',`Chomp board, ${G.w} columns by ${G.h} rows. Rows from the bottom: ${G.r.join(', ')}. Arrow keys move, Enter bites.`)}
-function next(){save();text();paint();if(G.over||mine())return;
-  const id=++busy,go=Date.now();book(G.w,G.h).then(b=>{const m=choose(b,G.r,G.lv);timer=setTimeout(()=>{if(id===busy)play(m)},Math.max(0,650-(Date.now()-go)))}).catch(()=>{if(id===busy){$('say').textContent='The bot could not load';$('sub').textContent='Check your connection, then press New game.'}})}
+function next(){save();text();paint();if(G.over||G.need||mine())return;
+  const id=++busy,go=Date.now();choose(G.r,G.lv).then(m=>{timer=setTimeout(()=>{if(id===busy)play(m)},Math.max(0,650-(Date.now()-go)))}).catch(()=>{if(id===busy){$('say').textContent='The bot could not load';$('sub').textContent='Check your connection, then press New game.'}})}
 function play(m){if(G.over||!(m[0]<(G.r[m[1]]||0)))return;const was=G.r;apply(m);marks=[];hover=null;fade={was,m,s:performance.now(),q:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0};next();
   cancelAnimationFrame(raf);const f=n=>{if(!fade)return;fade.q=Math.min(1,Math.max(fade.q,(n-fade.s)/380));paint();if(fade.q<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 function geo(){const B=$('box'),z=Math.floor(Math.min(B.clientWidth/G.w,B.clientHeight/G.h,84));return Math.max(z,8)}
@@ -122,15 +161,20 @@ c.addEventListener('blur',()=>{cur=null;paint()});
 c.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!can())return;
   if(d){e.preventDefault();hover=null;const a=cur||[0,0],b=cur?[a[0]+d[0],a[1]+d[1]]:a;if(b[0]>=0&&b[1]>=0&&b[0]<(G.r[b[1]]||0))cur=b;paint();if(cur)$('sub').textContent=`Column ${cur[0]+1}, row ${cur[1]+1}`}
   else if((e.key==='Enter'||e.key===' ')&&cur){e.preventDefault();const m=cur;cur=null;play(m)}});
+$('get').onclick=async()=>{const n=G.need,b=$('get');if(!n||b.disabled)return;b.disabled=true;try{await fetchBig(n,q=>{b.textContent=`Downloading ${Math.round(q*100)}%`});try{localStorage.setItem('chomp-extra-'+n,1)}catch(x){}if(G.need&&have(G.need))start({log:[]})}catch(x){b.disabled=false;b.textContent='Try again';$('sub').textContent='The download did not finish. Check your connection.'}};
+async function take(f){if(!f||!G.need)return;const n=G.need;try{const b=await openBig(disk(f));if(b.n<n)throw `That file covers boards up to ${b.n} × ${b.n}.`;big[b.n]=b;start({log:[]})}catch(x){$('sub').textContent=typeof x==='string'?x:/\.gz/.test(f.name)?'That file is still compressed. Unpack it first.':'That file could not be read.'}}
+$('open').onclick=()=>$('file').click();$('file').onchange=e=>{take(e.target.files[0]);e.target.value=''};
+$('play').addEventListener('dragover',e=>{if(G.need)e.preventDefault()});$('play').addEventListener('drop',e=>{if(G.need){e.preventDefault();take(e.dataTransfer.files[0])}});
 $('new').onclick=()=>{start();if(innerWidth<=820)$('play').scrollIntoView({block:'start'})};
 $('undo').onclick=()=>{clearTimeout(timer);busy++;const l=G.log.slice();l.pop();if(G.vs==='bot')while(l.length&&(l.length%2===0)!==(G.st==='me'))l.pop();start({...G,log:l})};
-$('hint').onclick=()=>{if(marks.length){marks=[];text();paint();return}const id=busy;book(G.w,G.h).then(b=>{if(id!==busy||!can())return;marks=wins(b,G.r).map(o=>o.m);text();paint();
+$('hint').onclick=()=>{if(marks.length){marks=[];text();paint();return}const id=busy;wins(G.r).then(w=>{if(id!==busy||!can())return;marks=w.map(o=>o.m);text();paint();
   $('sub').textContent=marks.length?(marks.length>1?`${marks.length} bites win from here.`:'One bite wins from here.'):key(G.r)===2?'Only the violet square is left.':'No bite wins from here, if the other side plays perfectly.'}).catch(()=>{$('sub').textContent='The answers could not load. Check your connection.'})};
 $('link').onclick=async()=>{save();try{await navigator.clipboard.writeText(location.href);$('sub').textContent="Copied. Your friend opens it, takes a turn, and sends theirs back."}catch(e){prompt('Copy this link:',location.href)}};
 for(const i of['w','h']){$(i).oninput=()=>{$(i+'o').textContent=$(i).value};$(i).onchange=()=>start()}
 function sync(){$('fl').hidden=$('ff').hidden=val('vs')==='friend'}
 for(const e of document.querySelectorAll('[type=radio]'))e.onchange=()=>{sync();if(e.name==='lv'&&G.log.length){G.lv=val('lv');save()}else start()};
-function open_(){const p=new URLSearchParams(location.hash.slice(1)),b=/^(\d+)x(\d+)$/.exec(p.get('board')||''),lim=n=>Math.min(16,Math.max(1,+n));let log=[];
+for(const i of['w','h'])$(i).max=MAX;
+function open_(){const p=new URLSearchParams(location.hash.slice(1)),b=/^(\d+)x(\d+)$/.exec(p.get('board')||''),lim=n=>Math.min(MAX,Math.max(1,+n));let log=[];
   if(b){$('w').value=lim(b[1]);$('h').value=lim(b[2])}pick('vs',p.get('vs'));pick('lv',p.get('level'));pick('st',p.get('first'));for(const i of['w','h'])$(i+'o').textContent=$(i).value;sync();
   if(p.get('moves')&&val('vs')==='friend')log=p.get('moves').split('-').map(m=>m.split('.').map(n=>n-1)).filter(m=>m.length===2&&m.every(n=>Number.isInteger(n)&&n>=0));start({log})}
 addEventListener('hashchange',open_);new ResizeObserver(()=>G&&paint()).observe($('box'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>paint());
