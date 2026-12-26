@@ -32,6 +32,7 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
 #play{background:var(--head);display:flex;flex-direction:column;padding:22px 28px 26px;min-width:0;min-height:560px}
 #say{font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:0}
 #sub{margin:6px 0 0;color:var(--soft);min-height:1.5em}
+#sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 #box{flex:1;min-height:0;position:relative;margin:18px 0}#box canvas{position:absolute;inset:0;margin:auto;touch-action:none;border-radius:4px}#box canvas.on{cursor:pointer}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:820px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{display:flex;flex-direction:column}
@@ -50,7 +51,7 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
   <button type="button" id="rules">Rules</button>
 </aside>
 <section id="play" aria-label="Game">
-  <div aria-live="polite"><p id="say"></p><p id="sub"></p></div>
+  <div aria-live="polite"><p id="say"></p><p id="sub"></p><p id="sr"></p></div>
   <div id="box"><canvas id="c" tabindex="0" role="application"></canvas></div>
   <div class="row" id="need" hidden><button type="button" class="go" id="get"></button><a class="btn go" id="far"></a><button type="button" id="open">Open the file</button><input type="file" id="file" hidden></div>
   <div class="row" id="row"><button type="button" id="undo">Undo</button><button type="button" id="hint">Show winning bites</button><button type="button" id="snd" aria-label="Sound"></button></div>
@@ -151,8 +152,8 @@ function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;else G.r=bite(G.r,..
 function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}try{history.replaceState(null,'','#'+p)}catch(e){}}
 function text(){
   const last=G.log[G.log.length-1],t=turn(),at=m=>`(${m[0]+1},${m[1]+1})`,by=last&&name(1-t);
-  if(G.over){const you=G.vs==='bot',win=name(t);$('say').textContent=you?(win==='You'?'You win!':'The bot wins'):`${win} wins!`;$('sub').textContent=`${by} had to eat the violet square.`}
-  else{$('say').textContent=G.vs==='friend'?`${name(t)}'s turn`:mine()?'Your turn':'The bot is thinking';$('sub').textContent=last?`${by} bit ${at(last)}.`:mine()?matchMedia('(hover:none)').matches?'Hold a square to see what goes. Lift to bite.':'Point at a square to see what goes, then click it.':''}
+  if(G.over){const you=G.vs==='bot',win=name(t);$('say').textContent=you?(win==='You'?'You win!':'The bot wins'):`${win} wins!`;$('sub').textContent='';$('sr').textContent=`${by} had to eat the violet square.`}
+  else{$('say').textContent=G.vs==='friend'?`${name(t)}'s turn`:mine()?'Your turn':'The bot is thinking';$('sub').textContent='';$('sr').textContent=last?`${by} bit ${at(last)}.`:''}
   if(G.need){$('say').textContent=`${G.w} × ${G.h} needs an extra file`;$('sub').textContent=EXTRA[G.need].here?`Boards up to 17 × 17 are built in. This one is a ${amount(EXTRA[G.need].mb)} download.`:'Download it once, then open it here each time you come back. It stays on your computer.'}
   // Once you have taken a bite, the setup is fixed until the game ends or you press New game.
   const mid=G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('undo').disabled=!mid;for(const f of document.querySelectorAll('aside fieldset'))f.disabled=mid&&!G.over;
@@ -182,7 +183,7 @@ c.addEventListener('pointerup',e=>{const m=hit(e);if(e.pointerType!=='mouse')hov
 c.addEventListener('pointerleave',()=>{hover=null;paint()});c.addEventListener('pointercancel',()=>{hover=null;paint()});
 c.addEventListener('blur',()=>{cur=null;paint()});
 c.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!can())return;
-  if(d){e.preventDefault();hover=null;const a=cur||[0,0],b=cur?[a[0]+d[0],a[1]+d[1]]:a;if(b[0]>=0&&b[1]>=0&&b[0]<(G.r[b[1]]||0))cur=b;paint();if(cur)$('sub').textContent=`Column ${cur[0]+1}, row ${cur[1]+1}`}
+  if(d){e.preventDefault();hover=null;const a=cur||[0,0],b=cur?[a[0]+d[0],a[1]+d[1]]:a;if(b[0]>=0&&b[1]>=0&&b[0]<(G.r[b[1]]||0))cur=b;paint();if(cur)$('sr').textContent=`Column ${cur[0]+1}, row ${cur[1]+1}`}
   else if((e.key==='Enter'||e.key===' ')&&cur){e.preventDefault();const m=cur;cur=null;play(m)}});
 $('get').onclick=async()=>{const n=G.need,b=$('get');if(!n||b.disabled)return;b.disabled=true;try{await fetchBig(n,q=>{b.textContent=`Downloading ${Math.round(q*100)}%`});try{localStorage.setItem('chomp-extra-'+n,1)}catch(x){}if(G.need&&have(G.need))start({log:[]})}catch(x){b.disabled=false;b.textContent='Try again';$('sub').textContent='The download did not finish. Check your connection.'}};
 async function take(f){if(!f||!G.need)return;const n=G.need;try{const b=await openBig(disk(f));if(b.n<n)throw `That file covers boards up to ${b.n} × ${b.n}.`;big[b.n]=b;start({log:[]})}catch(x){$('sub').textContent=typeof x==='string'?x:/\.gz/.test(f.name)?'That file is still compressed. Unpack it first.':'That file could not be read.'}}
@@ -192,7 +193,7 @@ $('rules').onclick=()=>$('how').showModal();$('how').onclick=e=>{if(e.target===$
 $('new').onclick=()=>{start();if(innerWidth<=820)$('play').scrollIntoView({block:'start'})};
 $('undo').onclick=()=>{clearTimeout(timer);busy++;const l=G.log.slice();l.pop();if(G.vs==='bot')while(l.length&&(l.length%2===0)!==(G.st==='me'))l.pop();start({...G,log:l})};
 $('hint').onclick=()=>{if(marks.length){marks=[];text();paint();return}const id=busy;wins(G.r).then(w=>{if(id!==busy||!can())return;marks=w.map(o=>o.m);text();paint();
-  $('sub').textContent=marks.length?(marks.length>1?`${marks.length} bites win from here.`:'One bite wins from here.'):'No winning bites'}).catch(()=>{$('sub').textContent='The answers could not load. Check your connection.'})};
+  $('sub').textContent=marks.length?'':'No winning bites'}).catch(()=>{$('sub').textContent='The answers could not load. Check your connection.'})};
 for(const i of['w','h']){$(i).oninput=()=>{$(i+'o').textContent=$(i).value};$(i).onchange=()=>start()}
 function sync(){$('fl').hidden=$('ff').hidden=val('vs')==='friend'}
 for(const e of document.querySelectorAll('[type=radio]'))e.onchange=()=>{sync();if(e.name==='lv'&&G.log.length){G.lv=val('lv');save()}else start()};
