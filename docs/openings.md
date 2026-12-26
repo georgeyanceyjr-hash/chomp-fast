@@ -63,12 +63,12 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 
 ### How credit works
 
-A rectangle is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough. That goes for us too: we solved 21×21 in September 2026 but did not list the bites, so 21×11 to 21×20 are credited to Kitajima, who listed them first.
+A rectangle is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, and Thompson and Beeler. The rule goes for us too: we solved 21×21 in September 2026 but did not list the bites, so 21×11 to 21×20 are credited to Kitajima, who listed them first.
 
 - **Brouwer.** The 2005 paper by Brouwer, Horváth, Molnár-Sáska and Szabó says the three-row boards were solved, but does not list the bites. The credit is for the full lists on [Andries Brouwer's Chomp page](https://aeb.win.tue.nl/games/chomp.html), in files dated December 2004.
 - **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). He announced results up to 3000 columns in May 2026 and published that data on 17 December. Kitajima had listed the bites up to 1000 columns on 3 December.
-- **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is now offline, so we could not check them. If you have a copy, please tell us.
-- **Gale** and ***Winning Ways*.** We have not seen the originals. These credits rest on what later papers say about them.
+- **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
+- **The historical sources.** We have not seen all of the originals. These credits rest on what later papers say about them.
 
 ## New: 33×16 and 23×22
 
