@@ -74,10 +74,11 @@ function key(r){let k=0,c=0;for(let i=r.length;i--;){for(;c<r[i];c++)k=k*2+1;k*=
 const flip=r=>Array.from({length:r[0]},(_,x)=>r.filter(n=>n>x).length);
 function small(b,k){let l=0,h=b.k.length;while(l<h){const m=l+h>>1;if(b.k[m]<k)l=m+1;else h=m}return b.k[l]===k?b.d[l]*2:-1}
 
-// ---- boards past 16 x 16: one extra file each, fetched or opened only when asked for ----
-const MAX=17,EXTRA={17:{mb:11,here:1},18:{mb:40,here:1},19:{mb:130},20:{mb:400},21:{mb:1600}},big={};
+// ---- boards past 16 x 16: one file each. 17 x 17 loads by itself; bigger ones are fetched or opened only when asked for ----
+const MAX=17,EXTRA={17:{mb:11},18:{mb:40,here:1},19:{mb:130},20:{mb:400},21:{mb:1600}},big={};
 const amount=m=>m<1000?m+' MB':(m/1000).toFixed(1)+' GB',far=n=>`https://github.com/georgeyanceyjr-hash/chomp-fast/releases/download/v13/chomp_game_${n}x${n}.bin`;
-const have=n=>n<=16?n:+Object.keys(big).find(k=>k>=n)||0;
+const from=n=>big[Object.keys(big).find(k=>k>=n)],have=n=>n<=17||!!from(n);
+let load17=null;const ready=async n=>{if(n<=16)await book(n,n);else if(n===17&&!big[17])await(load17||(load17=fetchBig(17,()=>{}).catch(e=>{load17=null;throw e})))};
 // Any random-access source will do: bytes in memory, or a file on disk that is read a few KB at a time.
 async function openBig(read){
   const h=await read(0,32),t=new TextDecoder().decode(h.slice(0,8)),v=new DataView(h),u=o=>Number(v.getBigUint64(o,true));
@@ -98,8 +99,8 @@ async function fetchBig(n,tell){const r=await fetch(`play/${n}.bin`);if(!r.ok)th
 
 // For each board: -1 if it is not a winning position, else how long the loser can last (0 when the file doesn't say).
 async function lookAll(rs){const n=Math.max(1,...rs.map(r=>Math.max(r[0],r.length))),ks=rs.map(r=>Math.min(key(r),key(flip(r))));
-  if(n<=16){const b=await book(n,n);return ks.map(k=>small(b,k))}return big[have(n)].find(ks)}
-const deep=r=>{const n=Math.max(r[0],r.length);return n<=16||big[have(n)].deep};
+  await ready(n);if(n<=16){const b=await book(n,n);return ks.map(k=>small(b,k))}return from(n).find(ks)}
+const deep=r=>{const n=Math.max(r[0],r.length);return n<=16||from(n).deep};
 const bite=(r,x,y)=>r.map((n,i)=>i<y?n:Math.min(n,x)).filter(n=>n),area=r=>r.reduce((a,c)=>a+c,0);
 function bites(r){const o=[];r.forEach((n,y)=>{for(let x=0;x<n;x++)if(x||y)o.push([x,y])});return o}
 // Bites that leave a winning position, quickest win first.
@@ -109,7 +110,7 @@ const any=a=>a[Math.random()*a.length|0];
 async function perfect(r){const w=await wins(r);if(w.length)return any(w.filter(o=>o.d===w[0].d)).m;
   let ms=bites(r);if(!ms.length)return[0,0];
   if(!deep(r)){                                             // no lengths in this file: take little, and leave as few good answers as possible
-    const c=ms.map(m=>({m,a:area(r)-area(bite(r,...m))})).sort((p,q)=>p.a-q.a).slice(0,big[have(Math.max(r[0],r.length))].few?5:14);for(const o of c)o.n=(await wins(bite(r,...o.m))).length;
+    const c=ms.map(m=>({m,a:area(r)-area(bite(r,...m))})).sort((p,q)=>p.a-q.a).slice(0,from(Math.max(r[0],r.length)).few?5:14);for(const o of c)o.n=(await wins(bite(r,...o.m))).length;
     const n=Math.min(...c.map(o=>o.n));return c.find(o=>o.n===n).m}
   const kids=ms.map(m=>bite(r,...m)),all=[],at=[];kids.forEach((k,i)=>{for(const m of bites(k)){all.push(bite(k,...m));at.push(i)}});
   const d=await lookAll(all),q=new Array(kids.length).fill(1e9);d.forEach((v,i)=>{if(v>=0&&v<q[at[i]])q[at[i]]=v});
@@ -130,14 +131,14 @@ let G=null,hover=null,cur=null,marks=[],busy=0,fade=null,raf=0,timer=0;
 const turn=()=>G.log.length%2,mine=()=>!G.need&&(G.vs==='friend'||(turn()===0)===(G.st==='me')),name=t=>G.vs==='friend'?`Player ${t+1}`:(t===0)===(G.st==='me')?'You':'The bot';
 function start(o){clearTimeout(timer);G={vs:val('vs'),lv:val('lv'),st:val('st'),w:+$('w').value,h:+$('h').value,log:[],...o};G.r=Array(G.h).fill(G.w);G.over=false;
   const l=G.log;G.log=[];for(const m of l){if(!(m[0]<(G.r[m[1]]||0)))break;apply(m)}
-  G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;next();ask()}
+  G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;if(G.vs==='bot'&&!G.need)ready(Math.max(G.w,G.h)).catch(()=>{});next();ask()}
 function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;else G.r=bite(G.r,...m)}
 function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}try{history.replaceState(null,'','#'+p)}catch(e){}}
 function text(){
   const last=G.log[G.log.length-1],t=turn(),at=m=>`(${m[0]+1},${m[1]+1})`,by=last&&name(1-t);
   if(G.over){const you=G.vs==='bot',win=name(t);$('say').textContent=you?(win==='You'?'You win!':'The bot wins'):`${win} wins!`;$('sub').textContent=`${by} had to eat the violet square.`}
   else{$('say').textContent=G.vs==='friend'?`${name(t)}'s turn`:mine()?'Your turn':'The bot is thinking';$('sub').textContent=last?`${by} bit ${at(last)}.`:mine()?matchMedia('(hover:none)').matches?'Hold a square to see what goes. Lift to bite.':'Point at a square to see what goes, then click it.':''}
-  if(G.need){$('say').textContent=`${G.w} × ${G.h} needs an extra file`;$('sub').textContent=EXTRA[G.need].here?`Boards up to 16 × 16 are built in. This one is a ${amount(EXTRA[G.need].mb)} download.`:'Download it once, then open it here each time you come back. It stays on your computer.'}
+  if(G.need){$('say').textContent=`${G.w} × ${G.h} needs an extra file`;$('sub').textContent=EXTRA[G.need].here?`Boards up to 17 × 17 are built in. This one is a ${amount(EXTRA[G.need].mb)} download.`:'Download it once, then open it here each time you come back. It stays on your computer.'}
   $('undo').disabled=!G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('hint').disabled=G.over||!mine()||!have(Math.max(G.r[0],G.r.length));$('hint').textContent=marks.length?'Hide winning bites':'Show winning bites';
   $('c').className=mine()&&!G.over?'on':'';$('c').setAttribute('aria-label',`Chomp board, ${G.w} columns by ${G.h} rows. Rows from the bottom: ${G.r.join(', ')}. Arrow keys move, Enter bites.`)}
 function next(){save();text();paint();if(G.over||G.need||mine())return;
