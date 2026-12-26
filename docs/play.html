@@ -16,7 +16,7 @@ header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 
 header img{height:46px;display:block}h1{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0}nav{margin-left:auto;display:flex;gap:18px}
 main{flex:1;display:grid;grid-template-columns:300px 1fr}
 aside{padding:24px;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--line)}
-fieldset{border:0;margin:0;padding:0;min-width:0}legend,.lab{font-size:14px;font-weight:600;color:var(--soft);padding:0;margin:0 0 7px}
+fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.35}fieldset:disabled *{cursor:not-allowed}legend{font-size:14px;font-weight:600;color:var(--soft);padding:0;margin:0 0 7px}
 .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg label{flex:1;position:relative;cursor:pointer}.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
 .seg span{display:block;text-align:center;padding:9px 4px;font-weight:600;font-size:15px}.seg label+label span{border-left:1px solid var(--line)}
@@ -45,7 +45,7 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
   <fieldset><legend>Play against</legend><div class="seg"><label><input type="radio" name="vs" value="bot" checked><span>The bot</span></label><label><input type="radio" name="vs" value="friend"><span>A friend</span></label></div></fieldset>
   <fieldset id="fl"><legend>Level</legend><div class="seg"><label><input type="radio" name="lv" value="easy"><span>Easy</span></label><label><input type="radio" name="lv" value="medium" checked><span>Medium</span></label><label><input type="radio" name="lv" value="perfect"><span>Perfect</span></label></div></fieldset>
   <fieldset id="ff"><legend>Who starts?</legend><div class="seg"><label><input type="radio" name="st" value="me" checked><span>You</span></label><label><input type="radio" name="st" value="bot"><span>The bot</span></label></div></fieldset>
-  <div role="group" aria-labelledby="ls"><p class="lab" id="ls">Board</p><div class="size"><label for="w">Columns</label><input type="range" id="w" min="1" max="16" value="7"><output id="wo" for="w">7</output><label for="h">Rows</label><input type="range" id="h" min="1" max="16" value="5"><output id="ho" for="h">5</output></div></div>
+  <fieldset><legend>Board</legend><div class="size"><label for="w">Columns</label><input type="range" id="w" min="1" max="16" value="7"><output id="wo" for="w">7</output><label for="h">Rows</label><input type="range" id="h" min="1" max="16" value="5"><output id="ho" for="h">5</output></div></fieldset>
   <button class="go" id="new" type="button">New game</button>
   <button type="button" id="rules">Rules</button>
 </aside>
@@ -154,7 +154,9 @@ function text(){
   if(G.over){const you=G.vs==='bot',win=name(t);$('say').textContent=you?(win==='You'?'You win!':'The bot wins'):`${win} wins!`;$('sub').textContent=`${by} had to eat the violet square.`}
   else{$('say').textContent=G.vs==='friend'?`${name(t)}'s turn`:mine()?'Your turn':'The bot is thinking';$('sub').textContent=last?`${by} bit ${at(last)}.`:mine()?matchMedia('(hover:none)').matches?'Hold a square to see what goes. Lift to bite.':'Point at a square to see what goes, then click it.':''}
   if(G.need){$('say').textContent=`${G.w} × ${G.h} needs an extra file`;$('sub').textContent=EXTRA[G.need].here?`Boards up to 17 × 17 are built in. This one is a ${amount(EXTRA[G.need].mb)} download.`:'Download it once, then open it here each time you come back. It stays on your computer.'}
-  $('undo').disabled=!G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('hint').disabled=G.over||!mine()||!have(Math.max(G.r[0],G.r.length));$('hint').textContent=marks.length?'Hide winning bites':'Show winning bites';
+  // Once you have taken a bite, the setup is fixed until the game ends or you press New game.
+  const mid=G.log.some((_,i)=>G.vs==='friend'||(i%2===0)===(G.st==='me'));$('undo').disabled=!mid;for(const f of document.querySelectorAll('aside fieldset'))f.disabled=mid&&!G.over;
+$('hint').disabled=G.over||!mine()||!have(Math.max(G.r[0],G.r.length));$('hint').textContent=marks.length?'Hide winning bites':'Show winning bites';
   $('c').className=mine()&&!G.over?'on':'';$('c').setAttribute('aria-label',`Chomp board, ${G.w} columns by ${G.h} rows. Rows from the bottom: ${G.r.join(', ')}. Arrow keys move, Enter bites.`)}
 function next(){save();text();paint();if(G.over||G.need||mine())return;
   const id=++busy,go=Date.now();choose(G.r,G.lv).then(m=>{timer=setTimeout(()=>{if(id===busy)play(m)},Math.max(0,650-(Date.now()-go)))}).catch(()=>{if(id===busy){$('say').textContent='The bot could not load';$('sub').textContent='Check your connection, then press New game.'}})}
