@@ -34,15 +34,19 @@ i.new{background:var(--hit);color:#111}
 @media(max-width:760px){:root{--stage:246px}header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px}
 #stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:12px 16px 14px}#size{font-size:28px;display:inline}#say{display:inline;margin-left:10px;font-size:15px}
 #facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 12px;padding:12px 16px 14px;min-height:0}#facts dd{font-size:19px}#facts dt{font-size:12px}#facts button{text-underline-offset:4px}main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}}
+/* The top stays put and only the list scrolls, unless the screen is too short for that. */
+@media(min-width:761px) and (max-height:760px){:root{--stage:240px}}
+@media(min-height:700px),(min-width:761px) and (min-height:560px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header,#facts,#stage{flex:none}#stage{position:static}
+#list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}th{top:0}}
 </style>
 </head>
 <body>
 <header><a href="https://github.com/georgeyanceyjr-hash/chomp-fast"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast on GitHub"></picture></a><h1>Rectangles with more than one winning first bite</h1><nav><a href="./">The Grid</a><a href="play.html">Play Chomp</a></nav></header>
 <dl id="facts"></dl>
 <section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p></div><div id="box"><canvas role="img"></canvas></div></section>
-<main>
+<div id="list" tabindex="-1"><main>
 <table><thead><tr><th scope="col">Columns × rows</th><th scope="col">Winning first bites</th><th scope="col">First published</th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
-</main>
+</main></div>
 <script>
 const $=i=>document.getElementById(i),css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
 const R='https://github.com/',SRC={
