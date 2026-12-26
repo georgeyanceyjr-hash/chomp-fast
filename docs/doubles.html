@@ -10,32 +10,35 @@
 :root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#e2e2e2;--sqi:#111111;--hit:#ffd23f;--board:#3a3a3a;--panel:#ffffff}
 @media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--one:#141414;--none:#0a0a0a;--two:#9b78ff;--twoi:#0f0526;--three:#ffffff;--threei:#111111;--dot:#8a8a8a;--sq:#343434;--sqi:#ffffff;--hit:#ffd23f;--board:#8a8a8a;--panel:#181818}}
 *{box-sizing:border-box}
+:root{--stage:330px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-header img{height:46px;display:block}nav{margin-left:auto;display:flex;gap:18px}
-main{max-width:860px;margin:0 auto;padding:30px 18px 80px}
-h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
-main>p{margin:0 0 22px;color:var(--soft);max-width:62ch}
 a{color:inherit;text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px}
+header img{height:46px;display:block}h1{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0}nav{margin-left:auto;display:flex;gap:18px}
+#stage{position:sticky;top:0;z-index:3;height:var(--stage);background:var(--head);border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(190px,270px) 1fr;gap:28px;align-items:center;padding:0 max(24px,calc((100vw - 1180px)/2))}
+#size{font-size:clamp(34px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#say{margin:10px 0 0;color:var(--soft)}#say b{color:var(--ink);font-variant-numeric:tabular-nums}
+#box{min-width:0;display:flex;justify-content:center;align-items:center;height:100%}#box canvas{display:block}
+main{max-width:1180px;margin:0 auto;padding:0 24px 90px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);padding:8px 10px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
-td{padding:9px 10px;border-bottom:1px solid var(--line)}td:first-child{font-weight:700;white-space:nowrap}
-tbody tr{cursor:default}tbody tr.on td{background:var(--two);color:var(--twoi)}
-tr.t td:first-child::after{content:"three";margin-left:8px;font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--three);color:var(--threei)}
-:focus-visible{outline:3px solid var(--two);outline-offset:-3px}
-#p{position:fixed;z-index:5;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 36px #0004}
-#p canvas{display:block}
-@media(max-width:640px){header img{height:34px}nav{margin-left:0}h1{font-size:24px}td,th{padding:8px 6px;font-size:14px}}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);padding:16px 12px 10px;position:sticky;top:var(--stage);z-index:2;background:var(--bg);box-shadow:inset 0 -1px var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line)}
+td:first-child{font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr.on td{background:var(--two);color:var(--twoi);border-color:var(--two)}
+i{font-style:normal;font-size:12px;font-weight:600;letter-spacing:0;margin-left:10px;padding:3px 8px;border-radius:5px;vertical-align:3px;background:var(--three);color:var(--threei)}
+i.new{background:var(--hit);color:#111}
+:focus-visible{outline:3px solid var(--two);outline-offset:-3px}tr.on:focus-visible{outline-color:var(--ink)}
+@media(max-width:760px){:root{--stage:246px}header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px}
+#stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:12px 16px 14px}#size{font-size:28px;display:inline}#say{display:inline;margin-left:10px;font-size:15px}
+main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}}
 </style>
 </head>
 <body>
-<header><a href="https://github.com/georgeyanceyjr-hash/chomp-fast"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast on GitHub"></picture></a><nav><a href="./">The grid</a><a href="https://github.com/georgeyanceyjr-hash/chomp-fast#get-in-touch">Get in touch</a></nav></header>
+<header><a href="https://github.com/georgeyanceyjr-hash/chomp-fast"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast on GitHub"></picture></a><h1>Rectangles with more than one winning first bite</h1><nav><a href="./">The grid</a><a href="https://github.com/georgeyanceyjr-hash/chomp-fast#get-in-touch">Get in touch</a></nav></header>
+<section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p></div><div id="box"><canvas role="img"></canvas></div></section>
 <main>
-<h1>Rectangles with more than one winning first bite</h1>
-<p id="sum">Sizes are columns × rows. Bites are column, row, counted from the poison in the corner.</p>
-<table><thead><tr><th scope="col">Rectangle</th><th scope="col">Winning first bites</th><th scope="col">First published</th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
+<table><thead><tr><th scope="col">Columns × rows</th><th scope="col">Winning first bites</th><th scope="col">First published</th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
 </main>
-<div id="p" hidden><canvas></canvas></div>
 <script>
 const $=i=>document.getElementById(i),css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
 const R='https://github.com/',SRC={
@@ -44,30 +47,33 @@ const R='https://github.com/',SRC={
   'Kitajima (Dec 2026)':R+'Kitatai/chomp-forward-sieve','Garg (2026)':'https://arxiv.org/abs/2604.25952','Padhi (Aug 2026)':'https://arxiv.org/abs/2608.11290','This project (Dec 2026)':R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/openings.md'},
   cite=x=>SRC[x]?`<a href="${SRC[x]}" target="_blank" rel="noopener">${x}</a>`:x;
 
-function paint(w,h,m){                                   // the board, faded where a winning bite would remove it
-  const W=Math.min(440,innerWidth-70),z=Math.min(W/w,230/h),k=devicePixelRatio||1,c=$('p').firstChild,t=c.getContext('2d');
-  c.width=w*z*k;c.height=h*z*k;c.style.width=w*z+'px';c.style.height=h*z+'px';t.scale(k,k);
-  const e=z>4?Math.max(.5,z*.07):0,sq=(x,y,f)=>{t.fillStyle=f;t.fillRect(x*z+e,(h-1-y)*z+e,z-2*e,z-2*e)};
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const n=m.filter(b=>x>=b[0]-1&&y>=b[1]-1).length;t.globalAlpha=n?Math.max(.18,.6-.2*n):1;sq(x,y,css('--board'))}
-  t.globalAlpha=1;sq(0,0,css('--two'));for(const b of m){const g=Math.max(z,6),x=(b[0]-.5)*z,y=(h-b[1]+.5)*z;t.fillStyle=css('--hit');t.fillRect(x-g/2+(z>6?e:0),y-g/2+(z>6?e:0),g-(z>6?2*e:0),g-(z>6?2*e:0))}
+let on=null,raf=0;
+function paint(w,h,m,q){                                 // q runs 0 to 1 while the bitten squares fade
+  const B=$('box'),W=B.clientWidth,H=Math.min(B.clientHeight-(innerWidth>760?56:0),innerWidth>760?270:400),z=Math.min(W/w,H/h,30),k=devicePixelRatio||1,c=B.firstChild,t=c.getContext('2d');
+  c.width=Math.round(w*z*k);c.height=Math.round(h*z*k);c.style.width=w*z+'px';c.style.height=h*z+'px';t.scale(k,k);
+  const e=z>4?Math.max(.5,z*.06):0,r=z>9?z*.12:0,sq=(x,y,f,g=z)=>{const a=(x+.5)*z-g/2+e,b=(h-y-.5)*z-g/2+e,s=g-2*e;t.fillStyle=f;if(r&&t.roundRect){t.beginPath();t.roundRect(a,b,s,s,r);t.fill()}else t.fillRect(a,b,s,s)};
+  const bo=css('--board');for(let y=0;y<h;y++)for(let x=0;x<w;x++){const n=m.filter(b=>x>=b[0]-1&&y>=b[1]-1).length;t.globalAlpha=n?1-q*(1-Math.max(.14,.52-.18*n)):1;sq(x,y,bo)}
+  t.globalAlpha=1;sq(0,0,css('--two'),Math.max(z,5));for(const b of m)sq(b[0]-1,b[1]-1,css('--hit'),Math.max(z,7));
 }
-let on=null;
-function show(tr,x,y){
-  if(on!==tr){if(on)on.classList.remove('on');on=tr;tr.classList.add('on');paint(+tr.dataset.w,+tr.dataset.h,JSON.parse(tr.dataset.m));$('p').hidden=false}
-  const p=$('p'),r=p.getBoundingClientRect();let l=x+22,t=y+22;if(l+r.width>innerWidth-10)l=Math.max(10,Math.min(x-r.width-22,innerWidth-r.width-10));if(l<10)l=10;if(t+r.height>innerHeight-10)t=Math.max(10,y-r.height-22);p.style.left=l+'px';p.style.top=t+'px';
+function show(tr){
+  if(on===tr)return;if(on)on.classList.remove('on');on=tr;tr.classList.add('on');
+  const w=+tr.dataset.w,h=+tr.dataset.h,m=JSON.parse(tr.dataset.m);$('size').textContent=`${w} × ${h}`;
+  $('say').innerHTML=`Bite <b>${m.map(b=>`(${b[0]},${b[1]})`).join(m.length>2?', ':' or ')}</b>`.replace(/, (?=[^,]*,[^,]*$)/,' or ');
+  $('box').firstChild.setAttribute('aria-label',`${w} by ${h} board with its winning first bites marked`);
+  cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return paint(w,h,m,1);
+  const s=performance.now(),f=n=>{const q=Math.min(1,Math.max(0,(n-s)/260));paint(w,h,m,1-(1-q)**3);if(q<1)raf=requestAnimationFrame(f)};paint(w,h,m,0);raf=requestAnimationFrame(f);
 }
-function hide(){if(on)on.classList.remove('on');on=null;$('p').hidden=true}
+const again=()=>{if(on){cancelAnimationFrame(raf);paint(+on.dataset.w,+on.dataset.h,JSON.parse(on.dataset.m),1)}};
 const row=e=>e.target.closest('tbody tr');
-$('b').addEventListener('pointermove',e=>{const r=row(e);if(r&&e.pointerType==='mouse')show(r,e.clientX,e.clientY)});
-$('b').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
-$('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))return;if(on===r&&matchMedia('(hover:none)').matches)hide();else show(r,e.clientX,e.clientY)});
-$('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible')){const b=r.getBoundingClientRect();show(r,b.left+b.width/3,b.bottom-16)}});
-$('b').addEventListener('focusout',hide);addEventListener('scroll',()=>{if(matchMedia('(hover:none)').matches)hide()},{passive:true});
-fetch('first-moves.csv').then(r=>r.text()).then(t=>{let two=0,three=0,o='';
-  for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(m.length<2)continue;m.length>2?three++:two++;
-    o+=`<tr tabindex="0" class="${m.length>2?'t':''}" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by)}</td><td>${{yes:'Yes',earlier:'Yes, in an earlier search',no:'Not yet'}[ok]}</td></tr>`;}
-  $('b').innerHTML=o;$('sum').textContent=`${two} rectangles with two and ${three} with three: every one we know of. `+$('sum').textContent;
-}).catch(()=>{$('sum').textContent='The list could not be loaded. Try reloading the page.'});
+$('b').addEventListener('pointermove',e=>{const r=row(e);if(r&&e.pointerType==='mouse')show(r)});
+$('b').addEventListener('click',e=>{const r=row(e);if(r&&!e.target.closest('a'))show(r)});
+$('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
+addEventListener('resize',again);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);
+fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='';
+  for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(m.length<2)continue;
+    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('This project')?'<i class="new">new</i>':''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by)}</td><td>${{yes:'Yes',earlier:'Yes, in an earlier search',no:'Not yet'}[ok]}</td></tr>`;}
+  $('b').innerHTML=o;show($('b').querySelector('[data-w="42"][data-h="10"]')||$('b').firstChild);
+}).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
 </html>

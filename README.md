@@ -9,6 +9,11 @@
 Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 23×23.</p>
 
 <p align="center">
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open the doubles: every rectangle with more than one winning first bite"></picture></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml"><img src="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml/badge.svg" alt="check"></a>
 </p>
 
@@ -47,10 +52,9 @@ Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. [All the 
 the winning positions found so far. Forward Sieve worked like Eratosthenes: take each winning position and cross out every board that leads to it.
 This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](docs/how-it-works.md)
 
-## Results
+## More results
 
-- **[The grid](https://georgeyanceyjr-hash.github.io/chomp-fast/)**: scroll through the winning first bites of every rectangle solved so far, by us or anyone else
-- **[Rectangles with more than one winning first bite](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html)**: all 43 known doubles, including our new one, 23×22, and the only known triple, with credits
+- [All 43 doubles and the only triple, as text](docs/openings.md), with credits
 - [Winning position counts, 1×1 to 23×23](docs/counts.md)
 - [The complete 20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20), 451 million positions to download
 - [Every version so far](docs/history.md)
