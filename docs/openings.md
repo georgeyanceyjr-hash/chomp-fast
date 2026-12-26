@@ -1,69 +1,75 @@
 # Rectangles with more than one winning first bite
 
-Almost every rectangle has exactly one winning first bite. These 43 are the known exceptions, including everything we found published.
+A full rectangle almost always has exactly one winning first bite. These are all the exceptions we know of:
+**42 doubles and one triple, 42×10.**
+
 Sizes are columns × rows. Bites are (column,row), counted from the poison at (1,1). Flipped copies are listed once.
+The same list is in [openings.csv](openings.csv).
 
-| Rectangle | All winning first bites | Checked |
-|---|---|:---:|
-| 13×6 | (12,4), (9,5) | ✓ |
-| 93×6 | (52,2), (39,3) |  |
-| 29×7 | (25,6), (20,7) | ✓ |
-| 30×7 | (21,4), (20,5) | ✓ |
-| 57×7 | (42,3), (26,4) |  |
-| 143×7 | (111,5), (110,6) |  |
-| 10×8 | (9,4), (6,5) | ✓ |
-| 22×8 | (9,2), (7,3) | ✓ |
-| 23×8 | (18,7), (16,8) | ✓ |
-| 73×8 | (66,6), (57,7) |  |
-| 83×8 | (55,6), (48,7) |  |
-| 89×8 | (40,4), (35,5) |  |
-| 101×8 | (56,4), (54,5) |  |
-| 10×9 | (8,7), (5,9) | ✓ |
-| 26×9 | (11,2), (10,4) | ✓ |
-| 14×10 | (13,5), (9,7) | ✓ |
-| 29×10 | (16,6), (12,8) | ✓ |
-| 33×10 | (23,7), (18,9) | ✓ |
-| 35×10 | (24,7), (21,8) | ✓ |
-| **42×10** | (36,5), (30,7), (26,8) | ✓ |
-| 18×11 | (17,9), (16,10) | ✓ |
-| 20×11 | (5,3), (3,5) | ✓ |
-| 25×11 | (19,4), (7,6) | ✓ |
-| 33×11 | (18,4), (15,5) | ✓ |
-| 37×11 | (21,2), (9,3) | ✓ |
-| 54×11 | (36,6), (31,10) |  |
-| 13×12 | (11,10), (9,11) | ✓ |
-| 20×12 | (11,6), (4,11) | ✓ |
-| 24×12 | (20,8), (17,9) | ✓ |
-| 45×12 | (23,6), (18,8) |  |
-| 16×13 | (6,5), (5,11) | ✓ |
-| 20×13 | (19,10), (16,11) | ✓ |
-| 22×13 | (12,7), (9,8) | ✓ |
-| 26×13 | (23,10), (19,11) | ✓ |
-| 31×13 | (14,2), (9,4) | ✓ |
-| 36×13 | (24,8), (23,12) | ✓ |
-| 16×14 | (12,3), (10,9) | ✓ |
-| 23×14 | (14,6), (12,7) | ✓ |
-| 29×15 | (25,10), (17,14) | ✓ |
-| 30×15 | (10,5), (9,6) | ✓ |
-| 23×17 | (21,10), (14,11) | ✓ |
-| 22×19 | (14,7), (10,8) | ✓ |
-| 24×19 | (21,15), (14,17) | ✓ |
+| Rectangle | All winning first bites | First published by | Checked here |
+|---|---|---|:---:|
+| 13×6 | (12,4), (9,5) | Ekhad and Zeilberger, 2018 | ✓ |
+| 93×6 | (52,2), (39,3) | Padhi, Aug 2026 |  |
+| 29×7 | (25,6), (20,7) | Padhi, Aug 2026 | ✓ |
+| 30×7 | (21,4), (20,5) | Padhi, Aug 2026 | ✓ |
+| 57×7 | (42,3), (26,4) | Padhi, Aug 2026 |  |
+| 143×7 | (111,5), (110,6) | Kitajima, Dec 2026 † |  |
+| 10×8 | (9,4), (6,5) | Thompson, 1970s | ✓ |
+| 22×8 | (9,2), (7,3) | Padhi, Aug 2026 | ✓ |
+| 23×8 | (18,7), (16,8) | Padhi, Aug 2026 | ✓ |
+| 73×8 | (66,6), (57,7) | Kitajima, Dec 2026 † |  |
+| 83×8 | (55,6), (48,7) | Kitajima, Dec 2026 † |  |
+| 89×8 | (40,4), (35,5) | Kitajima, Dec 2026 † |  |
+| 101×8 | (56,4), (54,5) | Kitajima, Dec 2026 † |  |
+| 10×9 | (8,7), (5,9) | Ekhad and Zeilberger, 2018 | ✓ |
+| 26×9 | (11,2), (10,4) | Padhi, Aug 2026 | ✓ |
+| 14×10 | (13,5), (9,7) | Ekhad and Zeilberger, 2018 | ✓ |
+| 29×10 | (16,6), (12,8) | Padhi, Aug 2026 | ✓ |
+| 33×10 | (23,7), (18,9) | Padhi, Aug 2026 | ✓ |
+| 35×10 | (24,7), (21,8) | Padhi, Aug 2026 | ✓ |
+| **42×10** | **(36,5), (30,7), (26,8)** | Padhi, Aug 2026 | ✓ |
+| 18×11 | (17,9), (16,10) | Kitajima, 2025 | ✓ |
+| 20×11 | (5,3), (3,5) | Kitajima, 2025 | ✓ |
+| 25×11 | (19,4), (7,6) | Kitajima, Dec 2026 † | ✓ |
+| 33×11 | (18,4), (15,5) | Kitajima, Dec 2026 † | ✓ |
+| 37×11 | (21,2), (9,3) | Kitajima, Dec 2026 † | ✓ |
+| 54×11 | (36,6), (31,10) | Kitajima, Dec 2026 |  |
+| 13×12 | (11,10), (9,11) | Ekhad and Zeilberger, 2018 | ✓ |
+| 20×12 | (11,6), (4,11) | Kitajima, 2025 | ✓ |
+| 24×12 | (20,8), (17,9) | Kitajima, Dec 2026 † | ✓ |
+| 45×12 | (23,6), (18,8) | Kitajima, Dec 2026 † |  |
+| 16×13 | (6,5), (5,11) | Kitajima, 2025 | ✓ |
+| 20×13 | (19,10), (16,11) | Kitajima, 2025 | ✓ |
+| 22×13 | (12,7), (9,8) | Kitajima, Dec 2026 † | ✓ |
+| 26×13 | (23,10), (19,11) | Kitajima, Dec 2026 † | ✓ |
+| 31×13 | (14,2), (9,4) | Kitajima, Dec 2026 † | ✓ |
+| 36×13 | (24,8), (23,12) | Kitajima, Dec 2026 | ✓ |
+| 16×14 | (12,3), (10,9) | Kitajima, 2025 | ✓ |
+| 23×14 | (14,6), (12,7) | Kitajima, Dec 2026 † | ✓ |
+| 29×15 | (25,10), (17,14) | Kitajima, Dec 2026 † | ✓ |
+| 30×15 | (10,5), (9,6) | Kitajima, Dec 2026 † | ✓ |
+| 23×17 | (21,10), (14,11) | Kitajima, Dec 2026 † | ✓ |
+| 22×19 | (14,7), (10,8) | Kitajima, Dec 2026 † | ✓ |
+| 24×19 | (21,15), (14,17) | Kitajima, Dec 2026 | ✓ |
 
-✓ means this solver recomputed that rectangle and got the same answer.
-It has checked every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 22×22, either way up.
+† Also found independently by George Yancey in this project.<br>
+✓ Recomputed with this solver, with the same answer.
 
-Sizes solved here that we could not find published anywhere: 26×18, 25×19, 26×19.
+"First published" means the earliest public source we could find. If we have missed one, please open an issue.
 
-Squares always have exactly one winning first bite, (2,2). That is a theorem, not a search result.
+## Thanks
 
-## Who found what
+- **Ken Thompson** found 10×8, the first sign that the winning bite is not always unique.
+- **Shalosh B. Ekhad and Doron Zeilberger** [solved every board up to 14×14](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) and asked for a rectangle with three winning bites.
+- **Jaideep Sai Padhi** answered them with [42×10](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), the only known triple, and a wide census ([paper](https://arxiv.org/abs/2608.11290)).
+- **Taichi Kitajima** (Kitatai) solved [every board up to 20×20](https://github.com/Kitatai/chomp-memoized-search) in 2025, then went much further in the [widest survey so far](https://github.com/Kitatai/chomp-forward-sieve). 36×13, 24×19 and 54×11 joined our list from there.
 
-- 10×8 was found by Ken Thompson in the 1970s. It showed that the winning first bite is not always unique.
-- 13×6 and 14×10 come from [Ekhad and Zeilberger's 2018 table](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html), which also asked for a rectangle with three.
-- 42×10, the only known triple, was found by [Jaideep Sai Padhi](https://github.com/jaideepsaipadhi/chomp-three-winning-moves) in August 2026 ([paper](https://arxiv.org/abs/2608.11290)), along with a census of 18 doubles. This project reproduced it independently.
-- [Kitatai](https://github.com/Kitatai/chomp-forward-sieve) has the widest published survey, 42 doubles. 36×13, 24×19 and 54×11 were added to this list from there.
+## How far has this solver looked?
 
-## List them yourself
+Every rectangle that fits in 45×11, 36×13, 30×15, 26×19, 22×22, either way up. Where it overlaps with Kitajima's survey, every answer agrees.
+26×18, 25×19, 26×19 have one winning first bite each, and we could not find those three sizes published before.
+
+Squares always have exactly one, (2,2). That is a theorem, not a search result.
 
 ```sh
 ./chomp 42 10 12 openings 30 | awk 'NF>2'
