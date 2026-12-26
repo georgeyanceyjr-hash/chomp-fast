@@ -83,7 +83,7 @@ fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=0;const D=[]
     o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('This project')?'<i class="new">new</i>':''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
   $('b').innerHTML=o;
   const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('This project')),count=n=>D.filter(d=>d.n===n).length;
-  $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(best(d=>-d.w*d.h)),'smallest'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+  $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
 show($('b').querySelector('[data-w="42"][data-h="10"]')||$('b').firstChild);
 }).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
