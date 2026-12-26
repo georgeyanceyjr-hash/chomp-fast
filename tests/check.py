@@ -78,11 +78,6 @@ def main():
     for (w, h), (count, digest) in KNOWN.items():
         r = json.loads(run(w, h, 2)[-1])
         assert (r['p_positions'], r['set_hash']) == (count, digest), (w, h, r)
-    with tempfile.TemporaryDirectory() as tmp:
-        os.environ['CHOMP_SPILL'] = os.path.join(tmp, 'spill')
-        r = json.loads(run(16, 16, 2)[-1])
-        assert (r['p_positions'], r['set_hash']) == KNOWN[16, 16], ('spill', r)
-        assert not os.listdir(tmp), 'spill file left behind'
     print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals')
 
 

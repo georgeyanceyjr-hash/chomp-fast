@@ -5,6 +5,7 @@ A full rectangle almost always has exactly one winning first bite. These are all
 
 Sizes are columns × rows. Bites are (column,row), counted from the poison at (1,1). Flipped copies are listed once.
 The same list is in [openings.csv](openings.csv). To see the winning bites of every solved rectangle, open the **[scrollable grid](https://georgeyanceyjr-hash.github.io/chomp-fast/)**.
+For a picture of each board below, see the **[illustrated list](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html)**.
 
 | Rectangle | All winning first bites | First published by | Checked here |
 |---|---|---|:---:|
@@ -56,7 +57,7 @@ The same list is in [openings.csv](openings.csv). To see the winning bites of ev
 † Also found independently in this project.<br>
 ✓ Recomputed with this solver, with the same answer.
 
-"First published" means the earliest public source we could find. If we have missed one, please open an issue.
+"First published" means the earliest public source we could find. If we have missed one, please [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
 
 ## New: 23×22
 
