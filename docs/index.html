@@ -126,7 +126,7 @@ function far(){const o=[];let h=3;for(;h<N;h++){let w=h;while(w<N&&M.has(key(w+1
 $('hf').onclick=()=>{const d=$('d');pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(!easy(+w,+h))n++;if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
-  total=`${n.toLocaleString()} solved beyond the easy ones`;for(const [k,b] of M)cells.push([Math.floor(k/2000),k%2000,b.m]);far();light();
+  total=`${n.toLocaleString()} solved beyond the easy ones`;for(const [k,b] of M)cells.push([Math.floor(k/2000),k%2000,b.m]);far();light();$('pat').onclick();
 }).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
