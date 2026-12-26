@@ -39,7 +39,8 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
 #x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
 a{color:inherit}
-@media(max-width:1080px){nav{order:0;margin-left:auto}form{margin-left:0}}
+@media(max-width:1340px){header{column-gap:16px}#w{width:150px}}
+@media(max-width:1180px){nav{order:0;margin-left:auto}form{margin-left:0}}
 @media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}form{margin-left:0}#w{width:186px}}
 </style>
 </head>
@@ -82,7 +83,7 @@ function draw(){
   t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();for(let y=y0;y<y1;y++)if((y+1)%st===0||st===1)t.fillText(y+1,HX/2,HY+(y+.5)*Z-sy);t.restore();
   t.fillStyle=C.head;t.fillRect(0,0,HX,HY);
 }
-let view='';const VIEWS={all:()=>(g.clientWidth-HX)/N,pat:()=>Math.min(16,Math.max(3,(g.clientWidth-HX)/150,(g.clientHeight-HY)/150)),box:()=>Math.min(MAX,(g.clientWidth-HX-3)/24,(g.clientHeight-HY-3)/24)};
+let view='';const VIEWS={all:()=>(g.clientWidth-HX)/N,pat:()=>Math.min(16,Math.max(3,(g.clientWidth-HX)/150,(g.clientHeight-HY)/150)),box:()=>{const x=(g.clientWidth-HX-3)/24,z=Math.min(MAX,x,(g.clientHeight-HY-3)/24);return x>=26?Math.max(26,z):z}};
 const mark=v=>{view=v;for(const i in VIEWS)$(i).setAttribute('aria-pressed',i===v)};
 let q=0;const soon=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}};
 g.addEventListener('scroll',soon);addEventListener('resize',()=>view&&$('d').hidden?fit(view):soon());matchMedia('(prefers-color-scheme:dark)').addEventListener('change',soon);
