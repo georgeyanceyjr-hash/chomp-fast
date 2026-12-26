@@ -55,6 +55,17 @@ For 21×21 that peaks at 789 MB, for 1.8 billion positions.
 [20×20 download](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20):
 8-byte magic, 64-bit count, 64-bit largest key, 32-bit width, 32-bit height, then the sorted keys.
 
+## Boards bigger than memory
+
+Set `CHOMP_SPILL` to a new file on a fast drive, and finished blocks go there instead of memory:
+
+```sh
+CHOMP_SPILL=/Volumes/SSD/chomp.tmp ./chomp 24 24 12 - 26
+```
+
+The file is deleted automatically, even if the run is stopped. Allow 2 bytes per winning position over the whole run:
+about 12 GB for 22×22, and roughly 50 GB for 23×23 and 200 GB for 24×24 if growth continues as it has. Spilling has been tested up to 20×20.
+
 ## Limits
 
 - Width + height can be at most 56.
