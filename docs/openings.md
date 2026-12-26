@@ -53,7 +53,7 @@ The same list is in [openings.csv](openings.csv). To see the winning bites of ev
 | 24×19 | (21,15), (14,17) | Kitajima, Dec 2026 | ✓ |
 | 23×22 | (17,13), (16,16) | **This project, Dec 2026** | ✓ |
 
-† Also found independently by George Yancey in this project.<br>
+† Also found independently in this project.<br>
 ✓ Recomputed with this solver, with the same answer.
 
 "First published" means the earliest public source we could find. If we have missed one, please open an issue.

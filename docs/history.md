@@ -13,7 +13,7 @@
 | [V6](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v6-19x19) | 19×19 | 14m 43s |
 | [V5](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19) | first complete 19×19 catalog | |
 
-ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from George's Mac (an M4 Pro for Forward Sieve and Block Sieve).
+ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from the same Mac (an M4 Pro for Forward Sieve and Block Sieve).
 
 V5 to V12 looked up each board's bites among the known P-positions. Forward Sieve started from each P-position and marked the boards that reach it.
 Block Sieve marks them hundreds at a time. [Why that matters](how-it-works.md)
