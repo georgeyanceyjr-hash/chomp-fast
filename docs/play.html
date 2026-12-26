@@ -192,7 +192,7 @@ $('rules').onclick=()=>$('how').showModal();$('how').onclick=e=>{if(e.target===$
 $('new').onclick=()=>{start();if(innerWidth<=820)$('play').scrollIntoView({block:'start'})};
 $('undo').onclick=()=>{clearTimeout(timer);busy++;const l=G.log.slice();l.pop();if(G.vs==='bot')while(l.length&&(l.length%2===0)!==(G.st==='me'))l.pop();start({...G,log:l})};
 $('hint').onclick=()=>{if(marks.length){marks=[];text();paint();return}const id=busy;wins(G.r).then(w=>{if(id!==busy||!can())return;marks=w.map(o=>o.m);text();paint();
-  $('sub').textContent=marks.length?(marks.length>1?`${marks.length} bites win from here.`:'One bite wins from here.'):key(G.r)===2?'Only the violet square is left.':'No bite wins from here, if the other side plays perfectly.'}).catch(()=>{$('sub').textContent='The answers could not load. Check your connection.'})};
+  $('sub').textContent=marks.length?(marks.length>1?`${marks.length} bites win from here.`:'One bite wins from here.'):'No winning bites'}).catch(()=>{$('sub').textContent='The answers could not load. Check your connection.'})};
 for(const i of['w','h']){$(i).oninput=()=>{$(i+'o').textContent=$(i).value};$(i).onchange=()=>start()}
 function sync(){$('fl').hidden=$('ff').hidden=val('vs')==='friend'}
 for(const e of document.querySelectorAll('[type=radio]'))e.onchange=()=>{sync();if(e.name==='lv'&&G.log.length){G.lv=val('lv');save()}else start()};
