@@ -1,3 +1,14 @@
+# Chomp — Block Sieve V1
+
+Block Sieve V1 has enumerated all P-positions through **22×22** (5,943,237,416). Measured on a 2-core cloud machine, counting only: **20×20 in 35s**, **21×21 in 2m 39s**, **22×22 in 16m 11s**. At 18×18 it took 2.7s, against 97.4s for Forward Sieve V1 on the same machine. Its sorted 20×20 output is byte-identical to our published catalog.
+
+- [Block Sieve V1 source](block_sieve_v1.cpp)
+- [Method, build, timings, validation and limits](README_BLOCK_V1.md)
+
+Not yet timed on Apple silicon. There is no resume support.
+
+---
+
 # Chomp — Forward Sieve V1
 
 Forward Sieve V1 has enumerated all P-positions through **21×21**. Fresh measured times on an Apple M4 Pro with 24 GiB RAM: **20×20 in 11m 36s**, **21×21 in 1h 00m 33s**, using 12 workers and a 512 MiB bitmap. Both complete catalogs match our saved validated references.
