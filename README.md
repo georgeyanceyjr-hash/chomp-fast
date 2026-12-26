@@ -46,7 +46,7 @@ The trick: write a board's edge as 0s and 1s, and every bite becomes a *sort*. T
 
 ## Results
 
-- [Rectangles with two or more winning first bites](docs/openings.md)
+- **[Rectangles with more than one winning first bite](docs/openings.md)**: all 42 known doubles and the only known triple, with credits
 - [Winning position counts, 1×1 to 22×22](docs/counts.md)
 - [The complete 20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20), 451 million positions to download
 - [Every version so far](docs/history.md)
