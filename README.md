@@ -1,41 +1,56 @@
-# Chomp — Block Sieve V1
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" width="560" alt="chomp-fast">
+  </picture>
+</p>
 
-Block Sieve V1 has enumerated all P-positions through **22×22** (5,943,237,416). Measured on a 2-core cloud machine, counting only: **20×20 in 35s**, **21×21 in 2m 39s**, **22×22 in 16m 11s**. At 18×18 it took 2.7s, against 97.4s for Forward Sieve V1 on the same machine. Its sorted 20×20 output is byte-identical to our published catalog.
+<p align="center"><b>The winning position finder.</b><br>
+Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 22×22.</p>
 
-- [Block Sieve V1 source](block_sieve_v1.cpp)
-- [Method, build, timings, validation and limits](README_BLOCK_V1.md)
+<p align="center">
+  <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml"><img src="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml/badge.svg" alt="check"></a>
+</p>
 
-Not yet timed on Apple silicon. There is no resume support.
+In Chomp, two players take turns biting a chocolate bar. Pick a square, and it goes along with everything above it and to its right.
+Whoever eats the poisoned corner loses.
 
----
+A **winning position** here is one you want to leave your opponent: whatever they bite, you can win. (Mathematicians call these P-positions.)
+The bar in the logo is one of them.
 
-# Chomp — Forward Sieve V1
+## Run it
 
-Forward Sieve V1 has enumerated all P-positions through **21×21**. Fresh measured times on an Apple M4 Pro with 24 GiB RAM: **20×20 in 11m 36s**, **21×21 in 1h 00m 33s**, using 12 workers and a 512 MiB bitmap. Both complete catalogs match our saved validated references.
+```sh
+make
+./chomp 20 20 12              # width, height, workers: count them
+./chomp 20 20 12 out.bin      # write them all to a file
+./chomp 13 13 12 openings     # every winning first bite, for every rectangle
+```
 
-- [Forward Sieve V1 source](forward_sieve_v1.cpp)
-- [Build, usage and validation instructions](README_FORWARD_V1.md)
-- [Timings, hardware and comparison caveats](timing-forward-v1.md)
-- [Code-only release](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/forward-v1)
-- [Existing complete 20×20 data](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20)
+You need a C++17 compiler. `make check` tests your build.
 
-No additional result catalogs are uploaded with V1. The 21×21 catalog remains local because of its size. V1 is the forward-marking solver; earlier V12 remains available for its own traversal and restart features. **The fastest V1 build does not support resume.**
+## How fast?
 
----
+| Board | Time | Winning positions |
+|---|---:|---:|
+| 18×18 | 2.7 s | 37,993,832 |
+| 19×19 | 9.6 s | 146,561,777 |
+| 20×20 | 35 s | 451,253,296 |
+| 21×21 | 2 min 39 s | 1,825,627,339 |
+| 22×22 | 16 min 11 s | 5,943,237,416 |
 
-# Fast Chomp sieve — V12
+Counting only, on two cloud CPU cores (2.3 GHz Xeon). The previous version took 97 s for 18×18 on the same machine.
 
-V12 supports both square and rectangular computations, preserving V11's move logic and adding rectangular traversal bounds.
+The trick: write a board's edge as 0s and 1s, and every bite becomes a *sort*. That lets one instruction handle hundreds of boards.
+[How it works →](docs/how-it-works.md)
 
-The **fresh 10×42 run took 12m 16s with 9 workers**, using no previous computed positions. Its **107,342,199 nonempty P-positions** and winning bites **(5,36), (7,30), (8,26)** agree with Padhi's published results. The source and reproduction instructions are published. The complete catalog and restart data are preserved locally; uploading them is deferred until a faster connection is available.
+## Results
 
-- [V12 source release (data upload pending)](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42)
-- [V12 build, validation, square/rectangle usage and restart instructions](README_V12.md)
-- [Fresh timing report](timing-report-v12-10x42.md)
-- [V12 manifest](10x42_V12_MANIFEST.json)
-- [V11 release and complete 20×20 data: 451,253,296 P-positions](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20)
-- [V11 documentation](README_V11.md)
+- [Rectangles with two or more winning first bites](docs/openings.md)
+- [Winning position counts, 1×1 to 22×22](docs/counts.md)
+- [The complete 20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20), 451 million positions to download
+- [Every version so far](docs/history.md)
 
-Padhi's published 10×42 solve took 35m 41s. Our reported time is 2.91 times shorter, but hardware, worker configurations and timing scopes differ. This is an independent reproduction of his result, not a claim to discovering the triple.
+The sorted 20×20 output is byte-for-byte identical to that catalog, and small boards are checked against a separate slow solver.
 
-V12's square traversal and core logic match V11's; equal square speed is expected but has not been benchmarked head-to-head. Prior releases remain available. 
+By George Yancey.
