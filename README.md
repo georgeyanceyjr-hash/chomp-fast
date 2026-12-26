@@ -50,6 +50,7 @@ The trick: write a board's edge as 0s and 1s, and every bite becomes a *sort*. T
 - [Winning position counts, 1×1 to 22×22](docs/counts.md)
 - [The complete 20×20 catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20), 451 million positions to download
 - [Every version so far](docs/history.md)
+- [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
 The sorted 20×20 output is byte-for-byte identical to that catalog, and small boards are checked against a separate slow solver.
 

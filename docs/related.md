@@ -1,0 +1,18 @@
+# Chomp elsewhere
+
+**Start here**
+- [Andries Brouwer's Chomp page](https://aeb.win.tue.nl/games/chomp.html): the best overview, with three-row tables and history.
+- [Ekhad and Zeilberger: all the winning bites up to 14×14](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html), with two challenges. The second was solved in 2026. The first, a 1001×1003 bar, is open.
+
+**Solvers**
+- [Kitatai/chomp-forward-sieve](https://github.com/Kitatai/chomp-forward-sieve): a separate C++ solver whose sieve is based on this project's Forward Sieve. It has the widest survey of first bites. All the rectangles we have both solved agree.
+- [jaideepsaipadhi/chomp-three-winning-moves](https://github.com/jaideepsaipadhi/chomp-three-winning-moves): the search that found 42×10.
+- [gargarnav/chomp-4xn](https://github.com/gargarnav/chomp-4xn): four rows, very long boards.
+
+**Papers**
+- Brouwer, Horváth, Molnár-Sáska and Szabó, [On three-rowed Chomp](https://www.emis.de/journals/INTEGERS/papers/fg7/fg7.pdf) (2005).
+- Byrnes, [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf) (2003).
+- Friedman and Landsberg, [Renormalizing Chomp](https://core.ac.uk/download/70970358.pdf) (2007).
+- Garg, [Structural results for 4×n Chomp](https://arxiv.org/abs/2604.25952) (2026).
+- Sheiner, [Unique winning opening move in three-row Chomp](https://arxiv.org/abs/2605.23837) (2026).
+- Padhi, [Solutions to five challenge problems](https://arxiv.org/abs/2608.11290) (2026).
