@@ -7,8 +7,8 @@
 <meta name="description" content="A scrollable grid of the winning first bites for every Chomp rectangle solved so far.">
 <link rel="icon" href="assets/icon.svg">
 <style>
-:root{--bg:#fff;--ink:#1c1830;--soft:#6a6388;--line:#e6e2f2;--head:#f4f2fc;--one:#fff;--two:#d81b60;--three:#ffb020;--dot:#5fa80f;--hit:#0bb5d6;--sq:#dff3c2;--sqi:#33600a;--none:#f7f6fb;--panel:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#12101f;--ink:#f4f1ff;--soft:#a79fc9;--line:#2a2540;--head:#1c1830;--one:#171427;--two:#e0337a;--three:#ffb020;--dot:#84d61e;--hit:#22d3ee;--sq:#2f4a14;--sqi:#c9f58a;--none:#100e1b;--panel:#1c1830}}
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#e2e2e2;--sqi:#111111;--hit:#ffd23f;--board:#3a3a3a;--panel:#ffffff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--one:#141414;--none:#0a0a0a;--two:#9b78ff;--twoi:#0f0526;--three:#ffffff;--threei:#111111;--dot:#8a8a8a;--sq:#343434;--sqi:#ffffff;--hit:#ffd23f;--board:#8a8a8a;--panel:#181818}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -20,7 +20,7 @@ form{display:flex;gap:6px;align-items:center;margin-left:auto}
 input{width:210px;font:inherit;padding:7px 8px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
 button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
 #hb{display:flex;gap:6px;align-items:center;color:var(--soft);margin-left:-8px}#hl{width:74px}
-:focus-visible{outline:3px solid var(--three);outline-offset:2px}
+:focus-visible{outline:3px solid var(--two);outline-offset:2px}
 #key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 18px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
 #key button{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 #key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
@@ -43,7 +43,7 @@ a{color:inherit}
 <header>
   <a href="https://github.com/georgeyanceyjr-hash/chomp-fast"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast on GitHub"></picture></a>
   <div><h1>Every known winning first bite</h1></div>
-  <form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Find a size, like 42×10" aria-label="Find a size, columns by rows"></form><div id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="1000" placeholder="any"></div>
+  <form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><div id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="1000" placeholder="any"></div>
 </header>
 <div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--sq);border-color:var(--dot)"></i>squares, always 2,2</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><span id="n" role="status"></span><span id="z"><button type="button" id="all">Show all</button><button type="button" id="pat">See the pattern</button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
@@ -54,7 +54,7 @@ const size=()=>{s.style.width=HX+N*Z+'px';s.style.height=HY+N*Z+'px'};size();
 function draw(){
   const k=devicePixelRatio||1,W=g.clientWidth,H=g.clientHeight,sx=g.scrollLeft,sy=g.scrollTop,t=cv.getContext('2d');
   if(cv.width!==Math.round($('wrap').clientWidth*k)||cv.height!==Math.round($('wrap').clientHeight*k)){cv.width=Math.round($('wrap').clientWidth*k);cv.height=Math.round($('wrap').clientHeight*k);}
-  t.setTransform(k,0,0,k,0,0);const C={};for(const c of ['bg','none','one','two','three','line','ink','soft','head','dot','sq','sqi','hit'])C[c]=css('--'+c);
+  t.setTransform(k,0,0,k,0,0);const C={};for(const c of ['bg','none','one','two','three','line','ink','soft','head','dot','sq','sqi','hit','twoi','threei'])C[c]=css('--'+c);
   t.fillStyle=C.none;t.fillRect(0,0,cv.width,cv.height);
   const x0=Math.floor(sx/Z),x1=Math.min(N,Math.ceil((sx+W)/Z)),y0=Math.floor(sy/Z),y1=Math.min(N,Math.ceil((sy+H)/Z)),gap=Z>=14?1:Z>=7?.5:0,txt=Z>=34,f=Math.min(16,Z*.25);
   t.textAlign='center';t.textBaseline='middle';const many=[],hits=[];
@@ -65,11 +65,11 @@ function draw(){
     if(txt){t.fillStyle=d?C.sqi:easy(w,h)?C.soft:C.ink;t.font=`${d?'600 ':''}${f}px system-ui,sans-serif`;t.fillText(b.length?b[0].join(','):'–',x+Z/2,y+Z/2);}}
   // Far out, cells with more than one bite are drawn a little larger so the pattern shows.
   for(const [x,y,b] of many){const o=Math.min(7,3+Z*1.34),e=Z<7?(o-Z)/2:0;t.fillStyle=b.length>2?C.three:C.two;t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);
-    if(txt){t.fillStyle=b.length>2?'#1c1830':'#fff';const q=b.length>2?f*.92:f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
+    if(txt){t.fillStyle=b.length>2?C.threei:C.twoi;const q=b.length>2?f*.92:f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
   t.globalAlpha=1;
   for(const [x,y,b] of hits){const o=Math.min(7,3+Z*1.34),e=Z<7?(o-Z)/2:0;t.fillStyle=C.hit;t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);
-    if(txt){t.fillStyle='#062a33';const q=b.length>2?f*.92:f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
-  if(sel){const w=Math.floor(sel/2000),h=sel%2000,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.dot;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
+    if(txt){t.fillStyle='#111';const q=b.length>2?f*.92:f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
+  if(sel){const w=Math.floor(sel/2000),h=sel%2000,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.ink;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
   t.fillStyle=C.head;t.fillRect(0,0,cv.width,HY);t.fillRect(0,0,HX,cv.height);t.fillStyle=C.soft;t.font='600 12px system-ui,sans-serif';
   const st=[1,2,5,10,20,50,100,200].find(v=>v*Z>=32)||200;
   t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if((x+1)%st===0||st===1)t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
@@ -101,7 +101,7 @@ function show(w,h,go){
   else{const n=b.m.length;
     d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${n?`<dl><dt>First published</dt><dd>${cite(b.by)}</dd><dt>Verified by us</dt><dd>${{yes:'Yes',earlier:'Yes, in an earlier search',no:'Not yet',proved:'Proved for every size like it'}[b.ok]}</dd></dl>`:''}`;
     const c=d.querySelector('canvas');if(c){const k=devicePixelRatio||1,W=278,z=Math.min(W/w,150/h),H=Math.max(6,h*z);c.width=W*k;c.height=H*k;c.style.height=H+'px';const t=c.getContext('2d'),v=css;t.scale(k,k);const e=z>4?Math.max(.5,z*.08):0,sq=(x,y,f)=>{t.fillStyle=f;t.fillRect(x*z+e,(h-1-y)*z+e,z-2*e,z-2*e)};
-      const f=b.m[0];for(let y=0;y<h;y++)for(let x=0;x<w;x++){let gone=0;for(const m of b.m)if(x>=m[0]-1&&y>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;sq(x,y,v('--two'));}t.globalAlpha=1;sq(0,0,v('--dot'));for(const m of b.m){const y=m[1]-1,x=m[0]-1;sq(x,y,v('--three'))}}}
+      const f=b.m[0];for(let y=0;y<h;y++)for(let x=0;x<w;x++){let gone=0;for(const m of b.m)if(x>=m[0]-1&&y>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;sq(x,y,v('--board'));}t.globalAlpha=1;sq(0,0,v('--two'));for(const m of b.m){const y=m[1]-1,x=m[0]-1;sq(x,y,v('--hit'))}}}
   $('x').onclick=()=>{d.hidden=true;sel=null;pinned=false;draw()};
 }
 const pick=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<HX||y<HY||x>g.clientWidth||y>g.clientHeight)return null;let w=Math.floor((x-HX+g.scrollLeft)/Z)+1,h=Math.floor((y-HY+g.scrollTop)/Z)+1;

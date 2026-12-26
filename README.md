@@ -16,7 +16,7 @@ In Chomp, two players take turns biting a chocolate bar. Pick a square, and it g
 Whoever eats the poisoned corner loses.
 
 A **winning position** here is one you want to leave your opponent: whatever they bite, you can win. (Mathematicians call these P-positions.)
-The bar in the logo is one of them.
+The L in the logo is one of them: on any square board, bite the violet block and you can always win.
 
 ## Run it
 
