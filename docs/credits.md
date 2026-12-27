@@ -38,8 +38,8 @@ A rectangle or block is credited to whoever first **published its winning bites*
 - **13×6.** [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that it has two winning first bites, without giving them or naming who found them.
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
 - **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). His [data up to 3000 columns](https://doi.org/10.5281/zenodo.25305142) came out on 17 December 2026, so 1001 to 3000 are his too. Kitajima had listed the bites for 501 to 1000 on 3 December 2026.
-- **2×2×2.** [Gale and Neyman](https://doi.org/10.1007/BF01771243) solved a game about naming sets, for up to [five letters](https://aeb.win.tue.nl/games/chomp.html). With three letters it is the same game as 2×2×2.
-- **2×2×3 and taller.** [Huddleston and Shurman](https://library.slmath.org/books/Book42/files/huddleston.pdf) listed the P-positions of 2×2 blocks of every height in 2002, in section 11.
+- **2×2×2.** [Gale and Neyman](https://doi.org/10.1007/BF01771243) solved a game about naming sets in 1982, for up to [five letters](https://aeb.win.tue.nl/games/chomp.html). With three letters it is the same game as 2×2×2.
+- **2×2×3 and taller.** [Huddleston and Shurman](https://library.slmath.org/books/Book42/files/huddleston.pdf) listed the P-positions of 2×2 blocks of every height in 2002 (section 11).
 - **3×3×3.** A [1996 newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html) says the far corner wins and the middle cube loses. It's the other way around, so the credit goes to [calr3](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools), who published the right bite in November 2026.
 - **Size limit.** We don't keep 2D results past 100,000 columns, or 3D results past 100 cubes on any side.
 
