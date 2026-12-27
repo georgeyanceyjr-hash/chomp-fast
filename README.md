@@ -10,9 +10,10 @@ Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on 
 
 <p align="center">
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite"></picture></a>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open the doubles: every rectangle with more than one winning first bite"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid3-dark.svg"><img src="docs/assets/card-grid3-light.svg" width="49%" alt="Open the 3D grid: every known winning first bite for blocks of cubes"></picture></a>
   <br>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="98.5%" alt="Play Chomp against the bot or a friend"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open the doubles: every rectangle with more than one winning first bite"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="49%" alt="Play Chomp in 2D or 3D, against the bot or a friend"></picture></a>
 </p>
 
 <p align="center">
@@ -47,7 +48,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 - [The best of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best pages, data and papers
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
-- [3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html): every block up to 5×5×5, and a game to play
+- [3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html): every block up to 6×6×6, and a game to play
 - [How to win at Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/how-to-win.html): simple tricks, and why the first player can always win
 - [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, 3D, endless boards, graphs and sets
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked

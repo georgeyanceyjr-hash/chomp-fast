@@ -1,8 +1,8 @@
 // 3D Chomp, shared by the 3D page and the game: drawing a block, and looking positions up.
-// A position is 25 heights: h[x*5+y] is how many cubes are stacked at (x,y). The violet cube is at (0,0,0).
+// A position is 25 heights (36 if the block is up to 6 wide): h[x*5+y] is how many cubes are stacked at (x,y). The violet cube is at (0,0,0).
 const Chomp3D=(()=>{
 const css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
-const full=(a,b,c)=>Uint8Array.from({length:25},(_,i)=>(i/5|0)<a&&i%5<b?c:0),count=h=>h.reduce((p,q)=>p+q,0);
+const full=(a,b,c,w=5)=>Uint8Array.from({length:w*w},(_,i)=>(i/w|0)<a&&i%w<b?c:0),count=h=>h.reduce((p,q)=>p+q,0);
 const bite=(h,[x,y,z])=>h.map((n,i)=>(i/5|0)>=x&&i%5>=y?Math.min(n,z):n);
 const bites=h=>{const o=[];for(let i=0;i<25;i++)for(let z=0;z<h[i];z++)if(i||z)o.push([i/5|0,i%5,z]);return o};
 
@@ -30,9 +30,9 @@ const shade=(h,k)=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).map(v=>Mat
 // s: {h, dims:[a,b,c], aim: the bite to show, marks: bites to show in yellow, plain: outline the aim instead of coloring it, ghost: how solid the bitten part is}
 function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(!W||!H)return [];
   if(c.width!==Math.round(W*k)||c.height!==Math.round(H*k)){c.width=Math.round(W*k);c.height=Math.round(H*k)}t.setTransform(k,0,0,k,0,0);t.clearRect(0,0,W,H);
-  const [A,B,D]=s.dims,{a,e}=view,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),g=Math.hypot(A,B),z=Math.min(W/(g+.3),H/(D*.94+g*.62+.3),s.max||90);
+  const [A,B,D]=s.dims,R=Math.sqrt(s.h.length),{a,e}=view,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),g=Math.hypot(A,B),z=Math.min(W/(g+.3),H/(D*.94+g*.62+.3),s.max||90);
   const at=(x,y,h)=>{x-=A/2;y-=B/2;h-=D/2;const X=x*ca-y*sa,Y=x*sa+y*ca;return [W/2+X*z,H/2-(h*ce-Y*se)*z]};
-  const C={g:css('--board'),p:css('--two'),b:css('--hit'),l:css(s.back||'--bg'),s:css('--soft')},is=(x,y,h)=>x>=0&&y>=0&&h>=0&&x<A&&y<B&&h<(s.h[x*5+y]||0);
+  const C={g:css('--board'),p:css('--two'),b:css('--hit'),l:css(s.back||'--bg'),s:css('--soft')},is=(x,y,h)=>x>=0&&y>=0&&h>=0&&x<A&&y<B&&h<(s.h[x*R+y]||0);
   const m=s.aim,go=(x,y,h)=>m&&x>=m[0]&&y>=m[1]&&h>=m[2],own=(x,y,h)=>m&&x===m[0]&&y===m[1]&&h===m[2],yel=(x,y,h)=>(m&&!s.plain&&x===m[0]&&y===m[1]&&h===m[2])||(s.marks||[]).some(q=>q[0]===x&&q[1]===y&&q[2]===h),solid=(x,y,h)=>is(x,y,h)&&(!go(x,y,h)||own(x,y,h)&&s.ghost===undefined);
   const run=(n,v)=>Array.from({length:n},(_,i)=>v>0?i:n-1-i),P=[],mine=[];t.lineJoin='round';
   for(const h of run(D,se))for(const y of run(B,ca))for(const x of run(A,sa)){if(!is(x,y,h))continue;const so=solid(x,y,h),f=yel(x,y,h)?C.b:x+y+h?C.g:C.p;

@@ -46,13 +46,13 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 .side{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px 72px;align-items:start;margin-top:32px}
 .cmp table{min-width:620px}.cmp td:first-child{white-space:nowrap}
 @media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding:32px 0}.sec h2{position:static}.in{font-size:18px}.side{grid-template-columns:minmax(0,1fr)}.t td,.t th{padding-right:16px}.t.who th{white-space:normal;padding-right:12px}.who th+th{width:72px}.who td{padding-right:12px}.who td+td.w{font-size:13px}.who td:first-child{font-size:16px}.who td+td{font-size:17px}pre{font-size:13px;padding:14px 16px}}
-.nb{white-space:nowrap}</style>
+.nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}</style>
 </head>
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">Credits</h1>
-<div class="t who"><table>
+<div class="dim2" id="2d-chomp"><h2>2D Chomp</h2><p>Who first published the winning first bites of each rectangle.</p></div><div class="t who"><table>
 <thead>
 <tr>
 <th>Who</th>
@@ -123,8 +123,33 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tr>
 </tbody>
 </table></div>
-<p>See the boards on <a href="grid.html">the grid</a> and <a href="doubles.html">the doubles page</a>.</p>
-<section class="sec" id="how-credit-works"><h2>How credit works</h2><div class="b rows q"><p>A rectangle is credited to whoever first <strong>published its winning bites</strong>, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, <em>Winning Ways</em>, and Thompson and Beeler. If older results turn up again and can be checked, we'll update the credit.</p>
+<p>See the boards on <a href="grid.html">the grid</a> and <a href="doubles.html">the doubles page</a>.</p><div class="dim2" id="3d-chomp"><h2>3D Chomp</h2><p>The same for blocks of cubes, from <a href="grid-3d.html">the 3D grid</a>.</p></div><div class="t who d3"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th style="text-align:right">Blocks on the grid</th>
+<th style="text-align:right">Doubles and triples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf">Andries Brouwer, Gábor Horváth, Ildikó Molnár-Sáska and Csaba Szabó<span class="yr">2005</span></a></td>
+<td class="w" style="text-align:right"><a href="grid-3d.html#by=brouwer-horvath-molnar-saska-and-szabo-2005">2×2, any height</a></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td><a href="https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools">calr3<span class="yr">November 2026</span></a></td>
+<td style="text-align:right"><a href="grid-3d.html#by=calr3-nov-2026">2</a></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast">The <span class="nb">chomp-fast</span> project<span class="yr">December 2026</span></a></td>
+<td style="text-align:right"><a href="grid-3d.html#by=the-chomp-fast-project-dec-2026">55</a></td>
+<td style="text-align:right"><a href="doubles-3d.html">23</a></td>
+</tr>
+</tbody>
+</table></div>
+<section class="sec" id="how-credit-works"><h2>How credit works</h2><div class="b rows q"><p>A rectangle or block is credited to whoever first <strong>published its winning bites</strong>, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, <em>Winning Ways</em>, and Thompson and Beeler. If older results turn up again and can be checked, we'll update the credit.</p>
 <ul>
 <li><strong>The historical sources (1982 and earlier).</strong> We have not seen all of the originals. These credits rest on what later papers say about them.</li>
 <li><strong>Sun.</strong> Xinyu Sun's <a href="https://doi.org/10.5281/zenodo.7590149">2002 results</a> were on a website that is no longer online, so they cannot be checked.</li>

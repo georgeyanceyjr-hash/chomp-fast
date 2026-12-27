@@ -120,6 +120,7 @@ def main():
     for shape, count in known.items():
         r = json.loads(subprocess.run(['./chomp3d', *map(str, shape), '2'], check=True, capture_output=True, text=True).stdout)
         assert r['p_positions'] == count, shape
+        assert r['without_turned_copies'] == {19675: 3477, 10946601: 1829771}[count], shape
     print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals, {spill} runs with a scratch file, {len(blocks)} 3D blocks')
 
 

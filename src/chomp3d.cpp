@@ -12,6 +12,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <map>
 #include <mutex>
 #include <stdexcept>
 #include <string>
@@ -86,7 +87,7 @@ static void tables(int D){
 // ---- worker: solves one block ----
 struct Worker{
   u16 at[64];                                                // the bottom layers of the block it is solving
-  std::vector<u64> S,P,X,Y[MAXD+1];std::vector<const u64*> yp[MAXD+1];std::vector<u8> pack,run,text;std::vector<u64> hist;u64 found=0,ns[3]={};
+  std::vector<u64> S,P,X,Y[MAXD+1];std::vector<const u64*> yp[MAXD+1];std::vector<u8> pack,run,text;std::vector<u64> hist;u64 found=0,mirrored=0,ns[3]={};
   // n more layers inside p. S: endings already ruled out. X[m]: endings, of p cut at m, that are P-positions after some bite at m lower down.
   template<int n>u32 solve(u32 p,u64*S,const u64*const*X,u64*P){
     const u64 cp=cellsOf[p];const u32*o=offs(n,p);const u64*xb[64];const u32*xo[64];
@@ -132,7 +133,8 @@ struct Sieve{
   int D,T0;unsigned T;bool mirror;std::vector<Worker> ws;
   std::vector<std::vector<u32>> cnt,pre;        // numbering of the blocks
   struct Block{u8*data=nullptr;u32 bytes=0,next=~0u;};std::vector<Block> bl;std::vector<u32> order;std::vector<u64> levelAt;
-  struct Bite{u32 at;int bit,no;};std::unordered_map<u32,std::vector<Bite>> watch;std::vector<std::string> biteName;std::vector<u8> biteHit;std::vector<int> biteBox;std::vector<std::string> boxName;
+  struct Bite{u32 at;int bit,no;};std::unordered_map<u32,std::vector<Bite>> watch;std::vector<std::string> biteName;std::vector<u8> biteHit;std::vector<int> biteBox;std::vector<std::vector<u16>> turned;std::vector<u8> turnedHit; // bites to look up, and cubes that look the same turned
+  std::vector<std::string> boxName;
   std::atomic<u64> live{0};u64 peak=0,blocks=0;FILE*out=nullptr;std::mutex outLock;
   Sieve(int a,int b,int c,unsigned t,int d):T(t){A=a;B=b;C=c;if(a<1||b<1||c<1||t<1||t>1024)throw std::runtime_error("sizes and workers must be positive");if(b*c>64)throw std::runtime_error("a layer can have at most 64 cells");
     D=std::max(2,std::min(d,A));if(D>MAXD)throw std::runtime_error("DEPTH must be 2 to 4");T0=std::max(0,A-D);mirror=B==C;double n=1;for(int i=1;i<=B;++i)n=n*(C+i)/i;if(n>4000)throw std::runtime_error("layer too big: put the longest side first");tables(D);
@@ -148,11 +150,21 @@ struct Sieve{
     auto rect=[&](int y,int x){u64 m=0;for(int j=0;j<y;++j)for(int k=0;k<x;++k)m|=1ull<<(j*C+k);for(int p=0;p<N;++p)if(cellsOf[p]==m)return p;return 0;};
     for(int a1=1;a1<=A;++a1)for(int b1=1;b1<=B;++b1)for(int c1=1;c1<=C;++c1){const int f=rect(b1,c1);boxName.push_back(std::to_string(a1)+"x"+std::to_string(b1)+"x"+std::to_string(c1));
       for(int i=0;i<a1;++i)for(u64 c=cellsOf[f];c;c&=c-1){int m=__builtin_ctzll(c);if(!i&&!m)continue;std::vector<u16> z(std::max(A,D),0);for(int l=0;l<a1;++l)z[l]=l<i?f:cut(f,m);
-        if(mirror)for(int j=0;j<T0;++j)if(flipT[z[j]]!=z[j]){if(z[j]>flipT[z[j]])for(auto&x:z)x=flipT[x];break;}
-        u32 k=number(z.data()),o=0;u32 p=T0?z[T0-1]:N-1;for(int n=D;n>1;--n){u32 q=z[T0+D-n];o+=offs(n,p)[q];p=q;}int y=z[T0+D-1];
-        watch[k].push_back({o+(u32)(y>>6),y&63,(int)biteName.size()});biteBox.push_back(boxName.size()-1);biteName.push_back("("+std::to_string(i+1)+","+std::to_string(m/C+1)+","+std::to_string(m%C+1)+")");}}
+        lookFor(z,biteName.size());biteBox.push_back(boxName.size()-1);biteName.push_back("("+std::to_string(i+1)+","+std::to_string(m/C+1)+","+std::to_string(m%C+1)+")");}}
     biteHit.assign(biteName.size(),0);
+    if(A==B&&B==C){                                            // every position that is the same after a third of a turn: grow them from nothing
+      std::map<std::vector<u16>,int> seen;std::vector<std::vector<u16>> list{std::vector<u16>(std::max(A,D),0)};seen[list[0]]=1;
+      std::unordered_map<u64,u16> id;for(int p=0;p<N;++p)id[cellsOf[p]]=p;
+      for(size_t t=0;t<list.size();++t)for(int x=0;x<A;++x)for(int y=0;y<A;++y)for(int h=0;h<A;++h){const int c[3][3]={{h,y,x},{x,h,y},{y,x,h}};std::vector<u64> m(A);for(int l=0;l<A;++l)m[l]=cellsOf[list[t][l]];
+          if(m[h]>>(y*C+x)&1)continue;
+          for(auto&q:c)m[q[0]]|=1ull<<(q[1]*C+q[2]);
+          bool ok=true;std::vector<u16> z(std::max(A,D),0);for(int l=0;l<A&&ok;++l){auto i=id.find(m[l]);ok=i!=id.end()&&(!l||!(m[l]&~m[l-1]));if(ok)z[l]=i->second;}
+          if(ok&&!seen[z]){seen[z]=1;list.push_back(z);}}
+      turnedHit.assign(list.size(),0);turned=list;for(size_t t=1;t<list.size();++t)lookFor(list[t],-(int)t);}
   }
+  // When this position's block is solved, note whether it is a P-position: in biteHit[no], or turnedHit[-no].
+  void lookFor(std::vector<u16> z,int no){if(mirror)for(int j=0;j<T0;++j)if(flipT[z[j]]!=z[j]){if(z[j]>flipT[z[j]])for(auto&x:z)x=flipT[x];break;}
+    u32 o=0,p=T0?z[T0-1]:N-1;for(int n=D;n>1;--n){const u32 q=z[T0+D-n];o+=offs(n,p)[q];p=q;}const int y=z[T0+D-1];watch[number(z.data())].push_back({o+(u32)(y>>6),y&63,no});}
   u32 number(const u16*r)const{u32 k=0,p=N-1;for(int i=0;i<T0;++i){k+=pre[T0-i][(size_t)p*N+r[i]];p=r[i];}return k;}
   void layers(u32 k,u16*r)const{u32 p=N-1;for(int i=0;i<T0;++i){const u32*o=&pre[T0-i][(size_t)p*N];auto&s=subs[p];auto it=std::upper_bound(s.begin(),s.end(),k,[&](u32 v,u16 q){return v<o[q];});p=*--it;r[i]=p;k-=o[p];}}
   // A finished block: the layers down to the last two, how many P-positions follow, then the gaps between their numbers.
@@ -166,14 +178,18 @@ struct Sieve{
   // OUTPUT.bin: ROWS bytes for each layer from the bottom up, saying how long each row is.
   void write(Worker&w,const u16*key,u32 q,u32 y,u32 mult){for(u32 f=0;f<mult;++f){int l=0;auto layer=[&](u32 p){if(l++<A)for(int x:rowsOf[f?flipT[p]:p])w.text.push_back(x);};
       for(int i=0;i<T0;++i)layer(w.at[i]);
-      for(int i=0;i<D-2;++i)layer(key[i]);layer(q);layer(y);}
+      for(int i=0;i<D-2;++i)layer(key[i]);
+      layer(q);layer(y);}
     if(w.text.size()>1<<20)flush(w);}
   void flush(Worker&w){std::lock_guard<std::mutex> g(outLock);if(fwrite(w.text.data(),1,w.text.size(),out)!=w.text.size())fail("write failed");w.text.clear();}
   template<int n>void store(Worker&w,u32 p,const u64*P,u32 size,u16*key,u32 mult){
     if constexpr(n==2){const u32*o=offs(2,p);u32 last=0,c=0,base=0;w.run.clear();
       for(u16 q:subs[p]){const u64*x=P+o[q];const u32 e=sp[1][q];u32 no=0;
         for(u32 i=0;i<e;++i){const u64 in=subMask[(size_t)q*W+i];
-          for(u64 f=x[i];f;f&=f-1){const int b=__builtin_ctzll(f);const u32 id=base+no+__builtin_popcountll(in&((1ull<<b)-1));w.hist[size+sizeOf[q]+sizeOf[i*64+b]]+=mult;if(out)write(w,key,q,i*64+b,mult);put(w.run,id-last);last=id;++c;}
+          for(u64 f=x[i];f;f&=f-1){const int b=__builtin_ctzll(f);const u32 id=base+no+__builtin_popcountll(in&((1ull<<b)-1));w.hist[size+sizeOf[q]+sizeOf[i*64+b]]+=mult;
+            if(mult==1&&flipT[q]==q&&flipT[i*64+b]==i*64+b){bool same=true;for(int j=0;j<D-2;++j)same&=flipT[key[j]]==key[j];w.mirrored+=same;}
+            if(out)write(w,key,q,i*64+b,mult);
+            put(w.run,id-last);last=id;++c;}
           no+=__builtin_popcountll(in);}
         base+=no;}
       if(c){for(int i=0;i<D-2;++i){w.pack.push_back(key[i]);w.pack.push_back(key[i]>>8);}put(w.pack,c);w.pack.insert(w.pack.end(),w.run.begin(),w.run.end());}
@@ -203,7 +219,7 @@ struct Sieve{
     u32 mult=1;if(mirror)for(int j=0;j<T0;++j)if(flipT[r[j]]!=r[j])mult=2;
     w.found+=(u64)found*mult;int size=0;for(int i=0;i<T0;++i)size+=sizeOf[r[i]];
     w.pack.clear();u16 key[4];if(D==2)store<2>(w,R,w.P.data(),size,key,mult);else if(D==3)store<3>(w,R,w.P.data(),size,key,mult);else store<4>(w,R,w.P.data(),size,key,mult);
-    auto it=watch.find(id);if(it!=watch.end())for(auto&b:it->second)biteHit[b.no]=w.P[b.at]>>b.bit&1;
+    auto it=watch.find(id);if(it!=watch.end())for(auto&b:it->second)(b.no<0?turnedHit[-b.no]:biteHit[b.no])=w.P[b.at]>>b.bit&1;
     const int last=T0?lastUse(r):0;Block&b=bl[id];
     if(last>size&&w.pack.size()){b.bytes=w.pack.size();b.data=(u8*)malloc(b.bytes);if(!b.data)fail("out of memory");memcpy(b.data,w.pack.data(),b.bytes);live+=b.bytes;}
     w.ns[2]+=now()-t0;return last;
@@ -227,7 +243,11 @@ int main(int c,char**v){try{
   const double sec=(now()-t0)/1e9;
   if(list){int box=-1;for(size_t i=0;i<s.biteName.size();++i)if(s.biteHit[i]){if(s.biteBox[i]!=box){printf("%s%s",box<0?"":"\n",s.boxName[s.biteBox[i]].c_str());box=s.biteBox[i];}printf(" %s",s.biteName[i].c_str());}if(box>=0)puts("");}
   u64 n=0,h=0,ns[3]={};std::vector<u64> hist(A*CELLS+4*CELLS+1);for(auto&w:s.ws){n+=w.found;for(size_t i=0;i<w.hist.size();++i)hist[i]+=w.hist[i];for(int i=0;i<3;++i)ns[i]+=w.ns[i];}
+  u64 kinds=0;
+  if(A==B&&B==C){u64 m=0,t=0;for(auto&w:s.ws)m+=w.mirrored;for(size_t i=0;i<s.turned.size();++i)if(s.turnedHit[i]){++t;auto&z=s.turned[i];bool all=true;for(int l=0;l<A;++l)all&=flipT[z[l]]==z[l];
+      if(all&&list){printf("symmetric ");for(int l=0;l<A;++l)for(int x:rowsOf[z[l]])printf("%d",x);puts("");}}
+    kinds=(n+3*m+2*t)/6;}
   for(size_t i=0;i<hist.size();++i)h+=mix(hist[i]*1000003+i)*(hist[i]>0);
   if(getenv("CHOMP_SIZES")){for(size_t i=0;i<hist.size();++i)if(hist[i])printf("%zu:%llu ",i,(unsigned long long)hist[i]);puts("");}
-  printf("{\"block\":\"%dx%dx%d\",\"workers\":%u,\"depth\":%d,\"p_positions\":%llu,\"sizes_hash\":\"%016llx\",\"peak_store_bytes\":%llu,\"cpu_seconds\":{\"gather\":%.2f,\"solve\":%.2f,\"store\":%.2f},\"seconds\":%.3f}\n",A,B,C,s.T,s.D,(unsigned long long)n,(unsigned long long)h,(unsigned long long)s.peak,ns[0]/1e9,ns[1]/1e9,ns[2]/1e9,sec);
+  printf("{\"block\":\"%dx%dx%d\",\"workers\":%u,\"depth\":%d,\"p_positions\":%llu,%s\"sizes_hash\":\"%016llx\",\"peak_store_bytes\":%llu,\"cpu_seconds\":{\"gather\":%.2f,\"solve\":%.2f,\"store\":%.2f},\"seconds\":%.3f}\n",A,B,C,s.T,s.D,(unsigned long long)n,(kinds?"\"without_turned_copies\":"+std::to_string(kinds)+",":"").c_str(),(unsigned long long)h,(unsigned long long)s.peak,ns[0]/1e9,ns[1]/1e9,ns[2]/1e9,sec);
 }catch(const std::exception&e){fprintf(stderr,"%s\n",e.what());return 1;}}

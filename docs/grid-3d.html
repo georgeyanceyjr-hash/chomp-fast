@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Chomp winning first moves: every known winning bite in one grid</title>
+<meta name="description" content="Every known winning first move in 3D Chomp, for every block solved so far, with who published each one first. Search, turn and play.">
+<link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Every known winning first bite in 3D Chomp"><meta property="og:description" content="Every known winning first move in 3D Chomp, for every block solved so far, with who published each one first. Search, turn and play."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#b9b9b9;--sqi:#111111;--hit:#ffd23f;--hit2:#ff8b1f;--hit3:#ff3fa4;--board:#3a3a3a;--panel:#ffffff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--one:#141414;--none:#0a0a0a;--two:#9b78ff;--twoi:#0f0526;--three:#ffffff;--threei:#111111;--dot:#8a8a8a;--sq:#5c5c5c;--sqi:#ffffff;--hit:#ffd23f;--hit2:#ff8b1f;--hit3:#ff3fa4;--board:#8a8a8a;--panel:#181818}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-bottom:1px solid var(--line)}
+header img{height:46px;display:block}
+h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--soft);max-width:62ch}
+nav{display:flex;gap:18px;font-size:16px;margin-left:auto}nav a{text-underline-offset:3px}
+#t{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-left:auto}form{display:flex}
+input{width:142px;font:inherit;padding:4px 9px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
+#hb{display:flex;gap:6px;align-items:center;color:var(--soft)}#hl{width:70px}#n:not(:empty){margin-left:2px;white-space:nowrap}
+:focus-visible{outline:3px solid var(--two);outline-offset:2px}
+#key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 24px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
+#key button{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+#key a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+#key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
+#wrap{flex:1;min-height:0;position:relative}
+#g{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+#z{display:flex;gap:6px}#key #z button{background:var(--head);border:1px solid var(--line);text-decoration:none;padding:4px 11px;font-weight:600}
+#v{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#key #v button{border:0;border-radius:0;padding:4px 14px}#key #v button+button{border-left:1px solid var(--line)}#key #v button[aria-pressed=true]{background:var(--two);color:var(--twoi)}#key #v button:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+#d{position:absolute;right:16px;bottom:16px;width:310px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 30px #0003}
+#d h2{margin:0 26px 4px 0;font-size:18px}#d p{margin:4px 0}#d small{color:var(--soft);font-size:13px}#d canvas{width:100%;display:block;margin:10px 0 6px}
+#d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}@media(max-width:700px){#d.low{max-height:46%;overflow:auto}}#d .go{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:right;text-decoration:underline;text-underline-offset:3px}#d tr.on td{background:var(--hit);color:#111}#d tr.on a{color:#111}#d dd a:hover{background:var(--hit);color:#111}#z button:disabled{opacity:.35;cursor:default}#d .cr .pl{float:right;font-weight:600;color:var(--two)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
+#d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
+#x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
+a{color:inherit}
+@media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}#t{margin-left:0}input{font-size:16px}#w{width:158px}#n span{display:none}#t{column-gap:6px}#hl{width:62px}}
+.dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+@media(max-width:640px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
+
+#g{padding:18px 24px 40px}#s{display:grid;grid-template-columns:repeat(auto-fill,calc(var(--hx) + var(--n)*var(--z)));gap:26px 34px;justify-content:start;--hx:34px}
+.sl h2{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}.sl.off{display:none}
+.b{display:grid;grid-template-columns:var(--hx) repeat(var(--n),var(--z));grid-auto-rows:var(--z);background:var(--none);color:var(--soft)}
+.b span{display:flex;align-items:center;justify-content:center;background:var(--head);font:600 12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.b .r{height:26px}.b{grid-template-rows:26px}.b span.on{background:var(--ink);color:var(--bg);font-weight:700}
+.b button{margin:0 1px 1px 0;padding:0;border-radius:0;background:var(--one);color:var(--ink);font:400 var(--f)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:pre-line;overflow:hidden;font-variant-numeric:tabular-nums;min-width:0}
+.b .e{color:var(--soft)}.b .no{background:var(--none);color:var(--soft)}.b .q{background:var(--sq);color:var(--sqi);font-weight:600}.b .t2{background:var(--two);color:var(--twoi);font-weight:600}.b .t3{background:var(--three);color:var(--threei);font-weight:600}
+.lit .b button{opacity:.22}.lit .b button.hit{opacity:1;background:var(--hit);color:#111;font-weight:600}.lit.by .b button.hit.t2{background:var(--hit2)}.lit.by .b button.hit.t3{background:var(--hit3);color:#fff;box-shadow:0 0 14px var(--hit3);position:relative;z-index:1;overflow:visible}
+.b button.sel{outline:3px solid var(--ink);outline-offset:-3px;opacity:1}
+#d canvas{height:220px;cursor:grab;touch-action:pan-y}#d canvas:active{cursor:grabbing}
+.dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+@media(max-width:640px){#g{padding:14px 12px 60px}#s{gap:22px}#d canvas{height:170px}.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}nav{font-size:14px;gap:11px}}
+</style>
+</head>
+<body>
+<noscript><p>This grid lists every known winning first move in 3D Chomp. It needs JavaScript.</p></noscript>
+<header>
+  <a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a>
+  <h1>Every known winning first bite</h1>
+  <div class="dim" role="group" aria-label="2D or 3D"><a href="grid.html">2D</a><a href="grid-3d.html" aria-current="page">3D</a></div>
+  <nav><a href="./">Main</a><a href="doubles-3d.html">The Doubles</a><a href="3d.html">3D Chomp</a><a href="play-3d.html">Play Chomp</a></nav>
+</header>
+<div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span id="k3" hidden><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>cube</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 5×4×3" aria-label="Find a block, columns by rows by layers"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" inputmode="numeric" aria-label="Highlight blocks whose winning bite has this number"><b id="n" role="status"></b></span><span id="z"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zi" type="button" aria-label="Zoom in">+</button></span></span></div>
+<div id="wrap"><div id="g" tabindex="-1"><div id="s"></div></div><div id="d" hidden></div></div>
+<script src="assets/block.js"></script>
+<script>
+const $=i=>document.getElementById(i),C=Chomp3D,g=$('g'),s=$('s'),d=$('d'),US='The chomp-fast project (Dec 2026)',at=k=>'('+[...k].join(',')+')',slug=k=>k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let B={},WHO=[],N=8,L=8,sel='',pinned=false,who='',held='',hl=0,Z=0;
+// turning a block onto itself can turn one bite into another, so those count once
+const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],real=(k,w)=>{const S=P.filter(p=>p.every((v,i)=>k[v]===k[i]));return [...new Set(w.map(b=>S.map(p=>p.map(v=>b[v]).join('')).sort()[0]))]};
+const cell=k=>s.querySelector(`[data-k="${k}"]`),mark=()=>{for(const e of s.querySelectorAll('.sel,.on'))e.classList.remove('sel','on');const c=sel&&cell(sel);if(c){c.classList.add('sel');const b=c.parentNode;b.querySelector(`[data-x="${sel[0]}"]`).classList.add('on');b.querySelector(`[data-y="${sel[1]}"]`).classList.add('on')}};
+const lit=()=>{s.classList.toggle('lit',!!(who||hl));s.classList.toggle('by',!!who);let n=0;for(const e of s.querySelectorAll('button')){const b=B[e.dataset.k],h=!!b&&(who?b.by===who:hl>0&&b.r.some(m=>m.includes(String(hl))));e.classList.toggle('hit',h);if(h&&[...e.dataset.k].sort().join('')===e.dataset.k)n++}$('n').innerHTML=hl&&!who?`${n}<span> ${n===1?'block':'blocks'}</span>`:''};
+// the picture in the panel is one canvas that moves from block to block, so it keeps the way you turned it
+const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','The block, with its winning bites in yellow. Drag or use the arrow keys to turn it.');let pic={h:C.full(1,1,1),dims:[1,1,1]};const V=C.view(cv,()=>pic);
+const addr=()=>{const h=pinned&&sel?'#'+[...sel].join('x'):held?'#by='+slug(held):'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+const leave=()=>{who=held='';d.classList.remove('low')},shut=()=>{d.hidden=true;sel='';pinned=false;leave();mark();lit();addr()};
+const open=h=>{d.innerHTML='<button id="x" aria-label="Close">✕</button>'+h;d.hidden=false;$('x').onclick=shut};
+function show(k,go){
+  if(who)leave();sel=k;const b=B[k],D=[...k].map(Number),name=D.join(' × ');mark();if(s.classList.contains('lit'))lit();
+  if(!b)open(`<h2>${name}</h2><p>Not solved yet.</p>`);
+  else{const n=b.r.length,more=b.m.length-n;
+    open(`<h2>${name}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.r.map(at).join(', ')}</b>${more?`, and ${more===1?'one more':more+' more'} just like ${n>1?'them':'it'} when you turn the block`:''}`:'Only the violet cube is left, so whoever moves loses.'}</p>${k==='111'?'':'<div id="pic"></div>'}${n?`<dl><dt>First published</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${b.by}</a></dd>${b.ok?'<dt>Verified by us</dt><dd>Yes</dd>':''}</dl><p class="cr"><a href="credits.html#how-credit-works">How credit works</a>${Math.max(...D)<=5?`<a class="pl" href="play-3d.html#board=${D.join('x')}&vs=bot&first=me">Play this block</a>`:''}</p>`:''}`);
+    if($('pic')){const w=Math.max(5,D[0],D[1]);pic={h:C.full(...D,w),dims:D,back:'--panel',aim:n>1?null:[...b.m[b.m.length-1]].map(v=>v-1),marks:n>1?b.r.map(m=>[...m].map(v=>v-1)):[]};if(n>1)pic.aim=[...b.r].map(m=>[...m].map(v=>v-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2])[0];   // show the biggest bite taken, so the others can be seen
+    $('pic').replaceWith(cv);V.draw()}
+    const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;lit()}};a.onfocus=()=>{who=b.by;lit()};a.onpointerleave=a.onblur=()=>{who='';lit()}}}
+  if(go){const c=cell(k);if(c)c.scrollIntoView({block:'center',inline:'nearest'})}
+  addr()}
+const people=k=>{if(!k&&!d.hidden&&d.querySelector('tr[data-by]'))return;leave();pinned=true;sel='';mark();const n={};for(const q in B)if(q!=='111'&&[...q].sort().join('')===q)n[B[q].by]=(n[B[q].by]||0)+1;
+  open(`<h2>Credits</h2><p>How many blocks each person published first. Point at a name to light up their blocks.</p><table>${WHO.map(([w,u])=>`<tr data-by="${w}"><td><a href="${u}" target="_blank" rel="noopener">${w}</a></td><td><button type="button" class="go" title="Show them all">${n[w]}</button></td></tr>`).join('')}</table><p class="cr"><a href="credits.html#3d-chomp">How credit works</a></p>`);d.classList.add('low');
+  const on=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);lit()};
+  for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')on(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')on('')};e.onfocusin=()=>on(k);e.onfocusout=()=>on('');e.querySelector('.go').onclick=()=>{held=k;on(k);addr()}}
+  addr();if(k){const r=d.querySelector(`tr[data-by="${k}"]`);if(r)r.querySelector('.go').click()}};
+$('cb').onclick=()=>people();
+$('hf').onclick=()=>{leave();pinned=true;sel='';mark();lit();addr();const K=Object.keys(B).filter(k=>[...k].sort().join('')===k&&k[0]>1),top=K.filter(k=>!K.some(q=>q!==k&&[0,1,2].every(i=>q[i]>=k[i]))).sort((p,q)=>+q-+p);
+  open(`<h2>How far does it go?</h2><p><b>${K.length}</b> blocks solved, counting each one once however you turn it. That’s every block that fits inside one of these:</p><table>${top.map(k=>`<tr><td>${[...k].join(' × ')}</td></tr>`).join('')}</table>`)};
+const STEPS=[26,32,38,44,52,62,74,88],size=z=>{Z=z;s.style.setProperty('--z',z+'px');s.style.setProperty('--f',Math.min(16,Math.max(9,z*.25))+'px');$('zi').disabled=z>=88;$('zo').disabled=z<=26};
+$('zi').onclick=()=>size(STEPS.find(v=>v>Z+1)||88);$('zo').onclick=()=>size([...STEPS].reverse().find(v=>v<Z-1)||26);
+// the biggest squares that put a whole number of layers side by side
+const fit=()=>{const W=g.clientWidth-2*parseFloat(getComputedStyle(g).paddingLeft),n=W>1500?4:W>1000?3:W>640?2:1;size(Math.max(26,Math.min(74,Math.floor(((W-34*(n-1))/n-34)/N))))};
+s.addEventListener('click',e=>{const c=e.target.closest('button');if(c){pinned=true;show(c.dataset.k)}});
+s.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=e.target.closest('button');if(c&&B[c.dataset.k]){if(sel!==c.dataset.k)show(c.dataset.k)}else if(!d.hidden)shut()});
+g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!d.matches(':hover')&&!d.hidden)shut()});
+s.addEventListener('keydown',e=>{const c=e.target.closest('button'),m={ArrowLeft:[-1,0,0],ArrowRight:[1,0,0],ArrowUp:[0,-1,0],ArrowDown:[0,1,0]}[e.key];if(!c||!m)return;e.preventDefault();const t=cell([...c.dataset.k].map((v,i)=>+v+m[i]).join(''));if(t){t.focus();pinned=true;show(t.dataset.k)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)shut()});
+$('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)\D+(\d+)/),v=m&&m.slice(1).map(Number);if(v&&v.every(x=>x>0&&x<=N)){i.setCustomValidity('');pinned=true;show(v.join(''),1)}else{i.setCustomValidity(`Type three sizes up to ${N}, like 5×4×3`);i.reportValidity()}});
+$('w').addEventListener('input',()=>$('w').setCustomValidity(''));$('hl').addEventListener('input',()=>{hl=Math.max(0,Math.min(9,Math.floor(+$('hl').value||0)));lit()});
+function here(){const m=/^#(\d)x(\d)x(\d)$/i.exec(location.hash);if(m&&cell(m.slice(1).join(''))){pinned=true;show(m.slice(1).join(''),1);return}const k=/^#by=(.+)$/.exec(location.hash),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p)people(p[0])}
+addEventListener('hashchange',here);
+fetch('play/grid-3d.json').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);N=L=J.size;
+  for(const [k,[m,w,ok]] of Object.entries(J.blocks))for(const p of P){const q=p.map(i=>k[i]).join('');if(!B[q]){const M=m.map(b=>p.map(i=>b[i]).join(''));B[q]={m:M,r:real(q,M),by:J.who[w][0],url:J.who[w][2]?J.links[k]||J.who[w][1]:J.who[w][1],ok}}}
+  s.style.setProperty('--n',N);let h='';for(let c=1;c<=L;c++){h+=`<section class="sl"><h2>${c} ${c===1?'layer':'layers'}</h2><div class="b"><span class="r"></span>`;for(let x=1;x<=N;x++)h+=`<span class="r" data-x="${x}">${x}</span>`;
+    for(let y=1;y<=N;y++){h+=`<span data-y="${y}">${y}</span>`;for(let x=1;x<=N;x++){const k=`${x}${y}${c}`,b=B[k],n=b?b.r.length:0,v=[...k].sort().join(''),cl=!b?'no':n>2?'t3':n>1?'t2':x===y&&y===c&&c>1?'q':v[0]==='1'||v.startsWith('22')?'e':'';if(n>2)$('k3').hidden=false;
+      h+=`<button type="button" data-k="${k}" class="${cl}" aria-label="${x} by ${y} by ${c}: ${b?b.r.map(m=>[...m].join(',')).join(' or ')||'one cube':'not solved'}">${b?b.r.map(m=>[...m].join(',')).join('\n')||'–':''}</button>`}}h+='</div></section>'}
+  s.innerHTML=h;fit();addEventListener('resize',fit);here()}).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
+</script>
+</body>
+</html>

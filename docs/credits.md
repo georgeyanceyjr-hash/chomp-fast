@@ -1,5 +1,7 @@
 # Credits
 
+## 2D Chomp
+
 | Who | Boards on the grid | Doubles and triple |
 |---|---:|---:|
 | [Frederik Schuh, 1952](https://aeb.win.tue.nl/games/chomp.html#:~:text=These%20cases%20were%20already%20given%20in%20Schuh) | 1 or 2 rows, squares |  |
@@ -17,9 +19,17 @@
 
 See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html) and [the doubles page](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html).
 
+## 3D Chomp
+
+| Who | Blocks on the grid | Doubles and triples |
+|---|---:|---:|
+| [Andries Brouwer, Gábor Horváth, Ildikó Molnár-Sáska and Csaba Szabó, 2005](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf) | [2×2, any height](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=brouwer-horvath-molnar-saska-and-szabo-2005) |  |
+| [calr3, November 2026](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=calr3-nov-2026) |  |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [55](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [23](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
+
 ## How credit works
 
-A rectangle is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, and Thompson and Beeler. If older results turn up again and can be checked, we'll update the credit.
+A rectangle or block is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, and Thompson and Beeler. If older results turn up again and can be checked, we'll update the credit.
 
 - **The historical sources (1982 and earlier).** We have not seen all of the originals. These credits rest on what later papers say about them.
 - **Sun.** Xinyu Sun's [2002 results](https://doi.org/10.5281/zenodo.7590149) were on a website that is no longer online, so they cannot be checked.
