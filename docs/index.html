@@ -163,14 +163,13 @@ g.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault()
 $('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)/);const w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){i.setCustomValidity('');pinned=true;show(w,h,1)}else{i.setCustomValidity('Type columns and rows up to 89,999, like 42×10');i.reportValidity()}});
 $('w').addEventListener('input',()=>$('w').setCustomValidity(''));
 let reach='';
-let total='';
+let total='',count=0;
 function light(){hl=Math.max(0,Math.floor(+$('hl').value||0));let k=0;if(hl){for(const [w,h,b] of cells)if(w>h&&!easy(w,h)&&b.some(m=>m[0]===hl||m[1]===hl))k++;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl)k++}
   $('n').textContent=hl?`${k.toLocaleString('en-US')} ${k===1?'board has':'boards have'} a ${hl}`:total;soon();}
 $('hl').addEventListener('input',light);
 function far(){const o=[];for(let h=3;h<N;h++){let w=h;while(w<N&&get(w+1,h))w++;if(w===h)break;o.push([h,w]);}
   const g=[];for(const [r,w] of o){const l=g[g.length-1];if(l&&l[2]===w)l[1]=r;else g.push([r,r,w]);}
-  const top=o[o.length-1][0]+1;
-  reach=`<p>Numbers are the square to bite, as column, row, counted from the poison in the corner. Easy shapes have a known pattern for every size: one or two rows, and all squares. Beyond those, every board is solved up to <b>${top} × ${top}</b>, and longer ones up to:</p><table>${g.map(([a,b,w])=>`<tr><td>${a===b?a:a+' to '+b} rows</td><td>${w.toLocaleString('en-US')} columns</td></tr>`).join('')}</table><p>We don't keep results past 100,000 columns.</p>`;}
+  reach=`<p><b>${count.toLocaleString('en-US')}</b> boards solved</p><table>${g.map(([a,b,w])=>`<tr><td>${a===b?a:a+' to '+b} rows</td><td>${w.toLocaleString('en-US')} columns</td></tr>`).join('')}</table><p>We don't keep results past 100,000 columns.</p>`;}
 // everyone credited, oldest first, with a page about their work
 const WHO=[['Schuh (1952)','https://aeb.win.tue.nl/games/chomp.html'],['Thompson and Beeler (1970s)','https://aeb.win.tue.nl/games/chomp.html'],['Gale (1974)','https://doi.org/10.2307/2319446'],['Winning Ways (1982)','https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays'],['Zeilberger (2001)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html'],['Brouwer (2004)','https://aeb.win.tue.nl/games/chomp.html'],['Ekhad and Zeilberger (2018)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html'],['Kitajima (2025)','https://github.com/Kitatai/chomp-memoized-search'],['Garg (2026)','https://doi.org/10.5281/zenodo.19543928'],['Padhi (Aug 2026)','https://arxiv.org/abs/2608.11290'],['Kitajima (Dec 2026)','https://github.com/Kitatai/chomp-forward-sieve'],['The chomp-fast project (Dec 2026)','https://github.com/georgeyanceyjr-hash/chomp-fast']],
   credits=n=>`<table>${WHO.filter(w=>n[w[0]]).map(([k,u])=>`<tr data-by="${k}"><td><a href="${u}" target="_blank" rel="noopener">${k}</a></td><td><button type="button" class="go" title="Go to the smallest one">${typeof n[k]==='number'?n[k].toLocaleString('en-US'):n[k]}</button></td></tr>`).join('')}</table><p class="cr"><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/credits.md#how-credit-works" target="_blank" rel="noopener">How credit works</a></p>`;
@@ -189,9 +188,9 @@ $('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
   for(const [k,b] of M){const w=Math.floor(k/1e5),h=k%1e5;cells.push([w,h,b.m,b.by]);}
-  far();light();fit('box',1);here();
+  count=n;far();light();fit('box',1);here();
   return fetch('three-rows.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let i=t.indexOf('\n')+1,k=0;while(i<t.length){let e=t.indexOf('\n',i);if(e<0)e=t.length;const a=t.indexOf(',',i),c=t.indexOf(':',a),w=+t.slice(i,a);col3[w]=+t.slice(a+1,c);row3[w]=+t.slice(c+1,e);end3=w;k++;i=e+1}
-    n+=k;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k;wait='';total=`${n.toLocaleString('en-US')} solved`;far();light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)});
+    n+=k;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k;wait='';count=n;far();light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)});
 }).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
