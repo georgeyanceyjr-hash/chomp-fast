@@ -51,6 +51,7 @@ a{color:inherit}
 .b .e{color:var(--soft)}.b .no{background:var(--none);color:var(--soft)}.b .q{background:var(--sq);color:var(--sqi);font-weight:600}.b .t2{background:var(--two);color:var(--twoi);font-weight:600}.b .t3{background:var(--three);color:var(--threei);font-weight:600}
 .lit .b button{opacity:.22}.lit .b button.hit{opacity:1;background:var(--hit);color:#111;font-weight:600}.lit.by .b button.hit.t2{background:var(--hit2)}.lit.by .b button.hit.t3{background:var(--hit3);color:#fff;box-shadow:0 0 14px var(--hit3);position:relative;z-index:1;overflow:visible}
 .b button.sel{outline:3px solid var(--ink);outline-offset:-3px;opacity:1}
+#wrap:has(#d:not([hidden])) #g{padding-bottom:min(560px,75vh)}#d.left{right:auto;left:16px}
 #d canvas{height:220px;cursor:grab;touch-action:pan-y}#d canvas:active{cursor:grabbing}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 @media(max-width:640px){#g{padding:14px 12px 60px}#s{gap:22px}#d canvas{height:170px}.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}nav{font-size:14px;gap:11px}}
@@ -87,8 +88,11 @@ function show(k,go){
     if($('pic')){const w=Math.max(5,D[0],D[1]);pic={h:C.full(...D,w),dims:D,back:'--panel',aim:n>1?null:[...b.m[b.m.length-1]].map(v=>v-1),marks:n>1?b.r.map(m=>[...m].map(v=>v-1)):[]};if(n>1)pic.aim=[...b.r].map(m=>[...m].map(v=>v-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2])[0];   // show the biggest bite taken, so the others can be seen
     $('pic').replaceWith(cv);V.draw()}
     const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;lit()}};a.onfocus=()=>{who=b.by;lit()};a.onpointerleave=a.onblur=()=>{who='';lit()}}}
-  if(go){const c=cell(k);if(c)c.scrollIntoView({block:'center',inline:'nearest'})}
-  addr()}
+  const c=cell(k);if(go&&c)c.scrollIntoView({block:'center',inline:'nearest'});
+  if(c)clear(c);addr()}
+// keep the panel off the square it is about: move it to the other side, or, where there is no room beside it, scroll the square up
+const clear=c=>{const near=m=>{const a=c.getBoundingClientRect(),b=d.getBoundingClientRect();return a.right+m>b.left&&a.left-m<b.right&&a.bottom+m>b.top&&a.top-m<b.bottom};
+  if(near(Z*1.5)&&g.clientWidth>2*d.offsetWidth+4*Z)d.classList.toggle('left');if(near(4)&&pinned)g.scrollTop+=c.getBoundingClientRect().bottom+12-d.getBoundingClientRect().top};
 const people=k=>{if(!k&&!d.hidden&&d.querySelector('tr[data-by]'))return;leave();pinned=true;sel='';mark();const n={};for(const q in B)if(q!=='111'&&[...q].sort().join('')===q)n[B[q].by]=(n[B[q].by]||0)+1;
   open(`<h2>Credits</h2><p>How many blocks each person published first. Point at a name to light up their blocks.</p><table>${WHO.map(([w,u])=>`<tr data-by="${w}"><td><a href="${u}" target="_blank" rel="noopener">${w}</a></td><td><button type="button" class="go" title="Show them all">${n[w]}</button></td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`);d.classList.add('low');
   const on=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);lit()};
