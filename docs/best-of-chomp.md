@@ -12,21 +12,14 @@
 - David Gale, [A curious Nim-type game](https://doi.org/10.2307/2319446), American Mathematical Monthly 81 (1974), 876–879. He reinvented it as a chocolate bar and showed that the first player can always win.
 - Berlekamp, Conway and Guy, *Winning Ways* (1982), with an early table of winning bites.
 
-**Results and data**
+**2D results and data**
 - [Ekhad and Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html): all the winning bites up to 14×14, with two challenges. The second was solved in 2026. The first, a 1001×1003 board, is still open.
 - [Kitajima's survey](https://github.com/Kitatai/chomp-forward-sieve): the widest survey of first bites, from a solver based on our Forward Sieve. His [2025 solver](https://github.com/Kitatai/chomp-memoized-search) covered every board up to 20×20.
 - [Padhi's search](https://github.com/jaideepsaipadhi/chomp-three-winning-moves): the one that found 42×10.
 - [Garg's four-row data](https://doi.org/10.5281/zenodo.19543928), up to 3,000 columns, and [his solver](https://github.com/gargarnav/chomp-4xn).
 - Number sequences for three rows in the OEIS: [A029900](https://oeis.org/A029900) and [A029901](https://oeis.org/A029901).
 
-**3D Chomp**
-- Huddleston and Shurman, [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf) (2002): blocks that go on forever, and the P-positions of every 2×2 block.
-- Gale and Neyman, [Nim-type games](https://doi.org/10.1007/BF01771243) (1982): a game about naming sets. With three letters it is 2×2×2 Chomp.
-- calr3, [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw) (2026): new results on the block that goes on forever all three ways, with code.
-- [Unsolved problems in combinatorial games, D1](https://library.slmath.org/books/Book71/files/GONC6-04.pdf): David Gale offered a prize for the answer to one question. Who wins 3D Chomp on a block that goes on forever in all three directions?
-- [A 1996 newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html), saved by David Eppstein: early talk about 3D. Its answer for 3×3×3 is wrong.
-
-**Papers**
+**2D papers**
 - Zeilberger, [Three-rowed Chomp](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) (2001), with a [table of P-positions](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115).
 - Sun, [Improvements on Chomp](https://doi.org/10.5281/zenodo.7590149) (2002): more than three rows.
 - Byrnes, [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf) (2003).
@@ -37,5 +30,12 @@
 - Garg, [Structural results for 4×n Chomp](https://arxiv.org/abs/2604.25952) (2026).
 - Sheiner, [Unique winning opening move in three-row Chomp](https://arxiv.org/abs/2605.23837) (2026).
 - Padhi, [Solutions to five challenge problems](https://arxiv.org/abs/2608.11290) (2026).
+
+**3D Chomp**
+- Huddleston and Shurman, [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf) (2002): blocks that go on forever, and the P-positions of every 2×2 block.
+- Gale and Neyman, [Nim-type games](https://doi.org/10.1007/BF01771243) (1982): a game about naming sets. With three letters it is 2×2×2 Chomp.
+- calr3, [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw) (2026): new results on the block that goes on forever all three ways, with code.
+- [Unsolved problems in combinatorial games, D1](https://library.slmath.org/books/Book71/files/GONC6-04.pdf): David Gale offered a prize for the answer to one question. Who wins 3D Chomp on a block that goes on forever in all three directions?
+- [A 1996 newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html), saved by David Eppstein: early talk about 3D. Its answer for 3×3×3 is wrong.
 
 Know a good page we've missed? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
