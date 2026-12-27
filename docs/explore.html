@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chomp P-positions to explore, on every board up to 20×20</title>
-<meta name="description" content="Look through the P-positions of Chomp: random ones of any size up to 20×20, and all 48 up to 6×6.">
+<meta name="description" content="Look through the P-positions of Chomp: random ones of any size up to 20×20, all 48 up to 6×6, and the perfect staircases.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/explore.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Chomp P-positions to explore, on every board up to 20\u00d720", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/explore.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Explore P-positions"><meta property="og:description" content="Look through the P-positions of Chomp: random ones of any size up to 20×20, and all 48 up to 6×6."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/explore.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Explore P-positions"><meta property="og:description" content="Look through the P-positions of Chomp: random ones of any size up to 20×20, all 48 up to 6×6, and the perfect staircases."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/explore.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -46,10 +46,11 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <main>
 <div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="340" value="42" aria-label="Number of squares"><p><button class="btn" id="fa" type="button">Show another</button><a class="btn b2" href="play.html">Play Chomp</a></p></div></div>
 <div class="pt"><h2>All 48 up to 6×6</h2><p>Click one to see it in the viewer above.</p><div class="sym" id="small"></div></div>
+<div class="pt"><h2>Perfect staircases</h2><p>Every step is the same size. Of all 451,253,296 P-positions up to 20×20, only these 14 are like that.</p><div class="sym" id="stairs"></div></div>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US'),smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const near=(l,n)=>l.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a),pickFrom=(l,cur)=>{let s=l[Math.random()*l.length|0];return s===cur&&l.length>1?l[(l.indexOf(s)+1)%l.length]:s};
-const D=await fetch('play/2d-pages.json?v=cbdcb6ed').then(r=>r.json());
+const D=await fetch('play/2d-pages.json?v=bbf223e3').then(r=>r.json());
 // a position is a number: its edge, 1 = one column right, 0 = one row down
 const rows=k=>{let c=0;const r=[];for(const b of k.toString(2))b==='1'?c++:r.push(c);return r.reverse()},area=r=>r.reduce((a,b)=>a+b,0);
 const draw=(r,W,H,most,ghost)=>{const w=r[0],h=r.length,z=Math.min(W/w,H/h,most),x0=(W-w*z)/2,y0=(H-h*z)/2,g=Math.max(.6,z*.045),q=(z-2*g).toFixed(2);let o='';
@@ -57,7 +58,7 @@ const draw=(r,W,H,most,ghost)=>{const w=r[0],h=r.length,z=Math.min(W/w,H/h,most)
 let cur=0;const thumbs=[],put=k=>{cur=k;const r=rows(k),n=area(r),c=D.count[n],s=n===1?'':'s';$('fn').textContent=`${n} square${s}`;$('fb').innerHTML=`Smallest rectangle it fits in: <b>${r[0]}×${r.length}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} square${s}, on boards up to 20×20.`;
   $('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="A P-position. Row lengths from the bottom: ${r.join(', ')}">${`<g transform="translate(30 30)">${draw(r,380,380,46,1)}</g>`}</svg>`;for(const b of thumbs)b.classList.toggle('on',b.k===k)};
 const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));$('fs').oninput=another;$('fa').onclick=another;another();
-for(const k of D.small){const b=document.createElement('button'),r=rows(k);b.type='button';b.k=k;b.setAttribute('aria-label',`${r[0]} by ${r.length}, ${area(r)} squares`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(16 16)">${draw(r,68,68,14)}</g></svg>`;b.onclick=()=>{put(k);$('fs').value=area(r);$('any').scrollIntoView({block:'center',behavior:smooth()})};thumbs.push(b);$('small').append(b)}
+for(const [i,l] of [['small',D.small],['stairs',D.stairs]])for(const k of l){const b=document.createElement('button'),r=rows(k);b.type='button';b.k=k;b.setAttribute('aria-label',`${r[0]} by ${r.length}, ${area(r)} squares`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(16 16)">${draw(r,68,68,14)}</g></svg>`;b.onclick=()=>{put(k);$('fs').value=area(r);$('any').scrollIntoView({block:'center',behavior:smooth()})};thumbs.push(b);$(i).append(b)}
 put(cur)})();
 </script>
 </main>
