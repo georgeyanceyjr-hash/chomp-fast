@@ -88,11 +88,6 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 40 | 3 |
 
-## What we have solved ourselves
-
-Every rectangle that fits in 300×4, 51×5, 50×6, 49×7, 48×8, 47×9, 46×10, 45×11, 44×12, 43×13, 39×14, 33×17, 31×18, 29×19, 27×20, 24×24, either way up. That includes 40 rectangles we could not find published before.
-Our answers agree with Kitajima's on every rectangle we have both solved.
-
 ## Make this list yourself
 
 ```sh
