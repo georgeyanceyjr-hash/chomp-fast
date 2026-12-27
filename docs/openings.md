@@ -73,9 +73,9 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 
 ## Who is credited
 
-| Who | Boards on the grid | In the table above |
+| Who | Boards on the grid | Doubles and triple |
 |---|---:|---:|
-| [Frederik Schuh, 1952](https://aeb.win.tue.nl/games/chomp.html) | every board with one or two rows, and every square |  |
+| [Frederik Schuh, 1952](https://aeb.win.tue.nl/games/chomp.html) | 1 or 2 rows, squares |  |
 | [Ken Thompson and M. Beeler, 1970s](https://aeb.win.tue.nl/games/chomp.html) | 1 | 1 |
 | [David Gale, 1974](https://doi.org/10.2307/2319446) | 99 |  |
 | [Elwyn Berlekamp, John Conway and Richard Guy, *Winning Ways*, 1982](https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays) | 11 |  |
@@ -84,6 +84,6 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 | [Shalosh B. Ekhad and Doron Zeilberger, 2018](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) | 43 | 4 |
 | [Taichi Kitajima, 2025](https://github.com/Kitatai/chomp-memoized-search) | 79 | 6 |
 | [Arnav Garg, April 2026](https://doi.org/10.5281/zenodo.19543929) | 480 |  |
-| [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11, with the triple |
+| [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11 |
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 40 | 3 |
