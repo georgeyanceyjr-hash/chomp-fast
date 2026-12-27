@@ -21,7 +21,7 @@ Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a
 
 Take turns biting a chocolate bar. Each bite takes a square and everything above it and to its right. Eat the poisoned corner and you lose.
 
-A **winning position** is one you want to leave your opponent.
+Leave your opponent a **winning position** and you can always win, whatever they bite.
 
 ## How fast?
 
