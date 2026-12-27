@@ -99,7 +99,7 @@ fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=LONG,wide5=0
   $('b').innerHTML=o;const owed={};for(const d of D)owed[d.by]=(owed[d.by]||0)+1;$('wl').innerHTML=credits(owed);
   const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('The chomp-fast project')),count=n=>D.filter(d=>d.n===n).length;
   $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(wide5/D.length),'has two or more, from 5 rows up'],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours.find(d=>d.w+'x'+d.h===NEWEST)||ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
-show($('b').querySelector('[data-w="42"][data-h="10"]')||$('b').firstChild);
+show($('b').firstChild);
 }).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
