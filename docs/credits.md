@@ -34,7 +34,6 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 - [Andries Brouwer's Chomp page](https://aeb.win.tue.nl/games/chomp.html): the best overview, with three-row tables and history.
 - [Mathematical mysteries: Chomp](https://plus.maths.org/content/mathematical-mysteries-chomp), Helen Joyce, 2001: a friendly introduction.
 - [Chaotic Chomp](https://www.sciencenews.org/article/chaotic-chomp), Science News, 2006: the story of the research, for everyone.
-- [First bites](http://bit-player.org/2006/first-bites/), bit-player, 2006: a short essay on three-row boards.
 - [Wikipedia](https://en.wikipedia.org/wiki/Chomp) and [MathWorld](https://mathworld.wolfram.com/Chomp.html).
 
 **Where it began**
