@@ -45,7 +45,6 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 ## More results
 
-- [Credits](docs/credits.md): who first published each board, and how credit works
 - [The best of Chomp](docs/best-of-chomp.md): the best pages, data and papers
 - [Winning position counts, 1×1 to 24×24](docs/counts.md)
 - Every winning position, to download:
@@ -53,6 +52,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
   - [How to use them](docs/catalogs.md): unpack one, look up a board, or make your own
 - [Every version so far](docs/history.md)
+- [Credits](docs/credits.md): who first published each board, and how credit works
 
 ## Run it yourself
 
