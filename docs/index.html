@@ -37,7 +37,7 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #v{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#key #v button{border:0;border-radius:0;padding:4px 14px}#key #v button+button{border-left:1px solid var(--line)}#key #v button[aria-pressed=true]{background:var(--two);color:var(--twoi)}#key #v button:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 #d{position:absolute;right:16px;bottom:16px;width:310px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 30px #0003}
 #d h2{margin:0 26px 4px 0;font-size:18px}#d p{margin:4px 0}#d small{color:var(--soft);font-size:13px}#d canvas{width:100%;display:block;margin:10px 0 6px}
-#d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}#d .cr .pl{float:right;font-weight:600;color:var(--two)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
+#d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}#z button:disabled{opacity:.35;cursor:default}#d .cr .pl{float:right;font-weight:600;color:var(--two)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
 #x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
 a{color:inherit}
@@ -56,7 +56,7 @@ a{color:inherit}
 <div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--sq);border-color:var(--dot)"></i>squares, always 2,2</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
 <script>
-const HX=44,HY=26,N=90000,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MIN=.1,MAX=88;let Z=60,hl=0,sel=null,multi=[],cells=[];
+const HX=44,HY=26,N=90000,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,sel=null,multi=[],cells=[];
 const key=(w,h)=>w*1e5+h,easy=(w,h)=>w<3||h<3||w===h,css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
 // Boards with 3 rows go far past the rest, so past DATA columns they come from their own file into two plain arrays: the column and the row to bite.
 let end3=0;const col3=new Uint32Array(N+1),row3=new Uint8Array(N+1);
@@ -97,9 +97,16 @@ const VIEWS={all:()=>(g.clientWidth-HX)/wide,pat:()=>Math.min(16,Math.max(3,(g.c
 const mark=v=>{view=v;for(const i in VIEWS)$(i).setAttribute('aria-pressed',i===v)};
 let q=0;const soon=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}};
 g.addEventListener('scroll',soon);addEventListener('resize',()=>view&&$('d').hidden?fit(view):soon());matchMedia('(prefers-color-scheme:dark)').addEventListener('change',soon);
-function zoom(z,px=g.clientWidth/2,py=g.clientHeight/2){mark('');z=Math.max(MIN,Math.min(MAX,z));const cx=(g.scrollLeft+px-HX)/Z,cy=(g.scrollTop+py-HY)/Z;Z=z;size();g.scrollLeft=cx*Z-px+HX;g.scrollTop=cy*Z-py+HY;soon();}
-$('zi').onclick=()=>zoom(Z*1.4);$('zo').onclick=()=>zoom(Z/1.4);
-const fit=(v,first)=>{$('d').hidden=true;pinned=false;sel=null;mark(v);Z=Math.max(MIN,VIEWS[v]());size();g.scrollLeft=g.scrollTop=0;if(!first)soon();};
+function zoom(z,px=g.clientWidth/2,py=g.clientHeight/2){mark('');z=Math.max(MIN,Math.min(MAX,z));const cx=(g.scrollLeft+px-HX)/Z,cy=(g.scrollTop+py-HY)/Z;Z=z;size();g.scrollLeft=cx*Z-px+HX;g.scrollTop=cy*Z-py+HY;lim();soon();}
+const lim=()=>{$('zi').disabled=Z>=MAX;$('zo').disabled=Z<=MIN};
+// + and - go through set sizes: doubling while the squares are tiny, smaller steps once they are big enough to read (numbers show from 26).
+const STEPS=[.25,.5,1,2,4,8,14,20,26,34,46,64,MAX];
+function step(up){const a=VIEWS.all();MIN=Math.min(a,.5);const z=up?STEPS.find(v=>v>Z*1.15)||MAX:[...STEPS].reverse().find(v=>v<Z/1.15&&v>=MIN*1.15)||MIN;
+  let x,y;if(sel&&pinned){x=HX+(Math.floor(sel/1e5)-.5)*Z-g.scrollLeft;y=HY+(sel%1e5-.5)*Z-g.scrollTop}   // keep the open board in place, or else the edge or corner you are looking at
+  if(!(x>=HX&&x<=g.clientWidth&&y>=HY&&y<=g.clientHeight)){x=g.scrollLeft<1?HX:undefined;y=g.scrollTop<1?HY:undefined}
+  zoom(z,x,y)}
+$('zi').onclick=()=>step(1);$('zo').onclick=()=>step(0);
+const fit=(v,first)=>{$('d').hidden=true;pinned=false;sel=null;mark(v);MIN=Math.min(VIEWS.all(),.5);Z=Math.max(MIN,VIEWS[v]());size();lim();g.scrollLeft=g.scrollTop=0;if(!first)soon();};
 for(const v in VIEWS)$(v).onclick=()=>fit(v);
 g.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=g.getBoundingClientRect();zoom(Z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),e.clientX-r.left,e.clientY-r.top);}},{passive:false});
 let pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
@@ -138,7 +145,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidde
 g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
 g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=pick(e);if(!c||!get(...c)){if(!$('d').hidden){$('d').hidden=true;sel=null;soon()}return}if(sel!==key(...c))show(...c)});
 g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!$('d').matches(':hover')){$('d').hidden=true;sel=null;soon()}});
-g.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();zoom(Z*1.4)}else if(e.key==='-'){e.preventDefault();zoom(Z/1.4)}else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();let w=Math.floor(sel/1e5),h=sel%1e5;if(e.key==='ArrowLeft')w--;if(e.key==='ArrowRight')w++;if(e.key==='ArrowUp')h--;if(e.key==='ArrowDown')h++;if(w>0&&h>0&&w<=N&&h<=N)show(w,h,Z>=34)}});
+g.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();step(1)}else if(e.key==='-'){e.preventDefault();step(0)}else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();let w=Math.floor(sel/1e5),h=sel%1e5;if(e.key==='ArrowLeft')w--;if(e.key==='ArrowRight')w++;if(e.key==='ArrowUp')h--;if(e.key==='ArrowDown')h++;if(w>0&&h>0&&w<=N&&h<=N)show(w,h,Z>=34)}});
 $('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)/);const w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){i.setCustomValidity('');pinned=true;show(w,h,1)}else{i.setCustomValidity('Type columns and rows up to 90,000, like 42×10');i.reportValidity()}});
 $('w').addEventListener('input',()=>$('w').setCustomValidity(''));
 let reach='';
