@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How many P-positions are there in Chomp?</title>
-<meta name="description" content="The number of P-positions in Chomp for every square box from 1×1 to 24×24.">
+<meta name="description" content="The number of P-positions in Chomp for every square board up to 24×24 and every cube up to 6×6×6.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How many P-positions are there in Chomp?", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="How many P-positions?"><meta property="og:description" content="The number of P-positions in Chomp for every square box from 1×1 to 24×24."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="How many P-positions?"><meta property="og:description" content="The number of P-positions in Chomp for every square board up to 24×24 and every cube up to 6×6×6."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -160,7 +160,43 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tbody>
 </table></div><div class="b"><p>18×18 through 21×21 match earlier solvers in the <span class="nb">chomp-fast</span> project. 22×22, 23×23 and 24×24 come from Block Sieve alone, and we could not find a complete solve of any of them published.
 All three pass the solver's <a href="how-it-works.html#checking-a-run-against-itself">self-checks</a>: each set equals its own mirror image, and contains exactly the set for the next smaller square.
-22×22 was also run on two different kinds of computer (Intel and Apple), and 23×23 three times, with identical results. 24×24 has been run once.</p></div></div>
+22×22 was also run on two different kinds of computer (Intel and Apple), and 23×23 three times, with identical results. 24×24 has been run once.</p>
+<p style="margin-top:36px"><strong>In 3D: <span class="nb">P-positions</span> that fit in an n×n×n cube</strong></p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Cube</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1×1×1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>2×2×2</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>3×3×3</td>
+<td style="text-align:right">150</td>
+</tr>
+<tr>
+<td>4×4×4</td>
+<td style="text-align:right">19,675</td>
+</tr>
+<tr>
+<td>5×5×5</td>
+<td style="text-align:right">10,946,601</td>
+</tr>
+<tr>
+<td>6×6×6</td>
+<td style="text-align:right">34,634,920,805</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="3d.html">More about 3D Chomp</a></p></div></div>
 
 </main>
 </body>

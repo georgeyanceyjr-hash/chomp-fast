@@ -32,3 +32,16 @@ P-positions that fit in an n×n box.
 18×18 through 21×21 match earlier solvers in the chomp-fast project. 22×22, 23×23 and 24×24 come from Block Sieve alone, and we could not find a complete solve of any of them published.
 All three pass the solver's [self-checks](how-it-works.md#checking-a-run-against-itself): each set equals its own mirror image, and contains exactly the set for the next smaller square.
 22×22 was also run on two different kinds of computer (Intel and Apple), and 23×23 three times, with identical results. 24×24 has been run once.
+
+**In 3D: P-positions that fit in an n×n×n cube**
+
+| Cube | P-positions |
+|---|---:|
+| 1×1×1 | 1 |
+| 2×2×2 | 5 |
+| 3×3×3 | 150 |
+| 4×4×4 | 19,675 |
+| 5×5×5 | 10,946,601 |
+| 6×6×6 | 34,634,920,805 |
+
+[More about 3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html)
