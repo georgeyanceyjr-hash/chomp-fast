@@ -22,7 +22,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.35}f
 .seg span{display:block;text-align:center;padding:9px 4px;font-weight:600;font-size:15px}.seg label+label span{border-left:1px solid var(--line)}
 .seg input:checked+span{background:var(--two);color:var(--twoi)}.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-3px}
 .size{display:grid;grid-template-columns:auto 1fr 2.2ch;gap:6px 12px;align-items:center;font-variant-numeric:tabular-nums}.size output{font-weight:700;text-align:right}
-input[type=range]{accent-color:var(--two);width:100%;margin:0;height:28px}
+input[type=range]{accent-color:var(--two);width:100%;margin:0;height:28px;display:block}
+/* --at is how far along the sliders the downloaded sizes reach */
+.rg{position:relative;display:block;isolation:isolate}.ln{position:absolute;left:8px;right:8px;top:2px;height:24px;z-index:-1}.ln b{position:absolute;left:calc(var(--at)*100%);top:0;width:3px;height:24px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+#got{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:14px;color:var(--soft)}#got i{width:3px;height:18px;border-radius:2px;background:var(--ink)}#got b{color:var(--ink)}.friend .ln,.friend #got{display:none}
 button,.btn{font:inherit;text-decoration:none;font-weight:600;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
 #snd{margin-left:auto;display:inline-flex;align-items:center;gap:8px}#snd svg{width:20px;height:20px;display:block}
 button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;border-color:var(--line)}button.go,.btn.go{background:var(--two);color:var(--twoi);border-color:var(--two)}
@@ -46,7 +49,7 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
   <fieldset><legend>Play against</legend><div class="seg"><label><input type="radio" name="vs" value="bot" checked><span>The bot</span></label><label><input type="radio" name="vs" value="friend"><span>A friend</span></label></div></fieldset>
   <fieldset id="fl"><legend>Level</legend><div class="seg"><label><input type="radio" name="lv" value="easy"><span>Easy</span></label><label><input type="radio" name="lv" value="medium" checked><span>Medium</span></label><label><input type="radio" name="lv" value="perfect"><span>Perfect</span></label></div></fieldset>
   <fieldset id="ff"><legend>Who starts?</legend><div class="seg"><label><input type="radio" name="st" value="me" checked><span>You</span></label><label><input type="radio" name="st" value="bot"><span>The bot</span></label></div></fieldset>
-  <fieldset><legend>Board</legend><div class="size"><label for="w">Columns</label><input type="range" id="w" min="1" max="16" value="7"><output id="wo" for="w">7</output><label for="h">Rows</label><input type="range" id="h" min="1" max="16" value="5"><output id="ho" for="h">5</output></div></fieldset>
+  <fieldset><legend>Board</legend><div class="size"><label for="w">Columns</label><span class="rg"><input type="range" id="w" min="1" max="16" value="7"><i class="ln" aria-hidden="true"><b></b></i></span><output id="wo" for="w">7</output><label for="h">Rows</label><span class="rg"><input type="range" id="h" min="1" max="16" value="5"><i class="ln" aria-hidden="true"><b></b></i></span><output id="ho" for="h">5</output></div><p id="got"><i aria-hidden="true"></i><span></span></p></fieldset>
   <button class="go" id="new" type="button">New game</button>
   <button type="button" id="rules">Rules</button>
 </aside>
@@ -147,7 +150,7 @@ let G=null,hover=null,cur=null,marks=[],busy=0,fade=null,raf=0,timer=0;
 const turn=()=>G.log.length%2,mine=()=>!G.need&&(G.vs==='friend'||(turn()===0)===(G.st==='me')),name=t=>G.vs==='friend'?`Player ${t+1}`:(t===0)===(G.st==='me')?'You':'The bot';
 function start(o){clearTimeout(timer);G={vs:val('vs'),lv:val('lv'),st:val('st'),w:+$('w').value,h:+$('h').value,log:[],...o};G.r=Array(G.h).fill(G.w);G.over=false;
   const l=G.log;G.log=[];for(const m of l){if(!(m[0]<(G.r[m[1]]||0)))break;apply(m)}
-  G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;if(G.vs==='bot'&&!G.need)ready(Math.max(G.w,G.h)).catch(()=>{});next();ask()}
+  G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;if(G.vs==='bot'&&!G.need)ready(Math.max(G.w,G.h)).catch(()=>{});next();ask();mark()}
 function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;G.r=bite(G.r,...m)}
 function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}try{history.replaceState(null,'','#'+p)}catch(e){}}
 function text(){
@@ -195,7 +198,9 @@ $('undo').onclick=()=>{clearTimeout(timer);busy++;const l=G.log.slice();l.pop();
 $('hint').onclick=()=>{if(marks.length){marks=[];text();paint();return}const id=busy;wins(G.r).then(w=>{if(id!==busy||!can())return;marks=w.map(o=>o.m);text();paint();
   $('sub').textContent=marks.length?'':'No winning bites'}).catch(()=>{$('sub').textContent='The answers could not load. Check your connection.'})};
 for(const i of['w','h']){$(i).oninput=()=>{$(i+'o').textContent=$(i).value};$(i).onchange=()=>start()}
-function sync(){$('fl').hidden=$('ff').hidden=val('vs')==='friend'}
+function mark(){let n=17;for(let i=18;i<=MAX;i++){let kept=0;try{kept=EXTRA[i].here&&localStorage.getItem('chomp-extra-'+i)}catch(x){}if(have(i)||kept)n=i}
+  const f=document.querySelector('.size').parentElement;f.style.setProperty('--at',(n-1)/(MAX-1));$('got').lastElementChild.innerHTML=`Downloaded up to <b>${n}</b>`}
+function sync(){document.querySelector('.size').parentElement.classList.toggle('friend',val('vs')==='friend');$('fl').hidden=$('ff').hidden=val('vs')==='friend'}
 for(const e of document.querySelectorAll('[type=radio]'))e.onchange=()=>{sync();if(e.name==='lv'&&G.log.length){G.lv=val('lv');save()}else start()};
 for(const i of['w','h'])$(i).max=MAX;
 function open_(){const p=new URLSearchParams(location.hash.slice(1)),b=/^(\d+)x(\d+)$/.exec(p.get('board')||''),lim=n=>Math.min(MAX,Math.max(1,+n));

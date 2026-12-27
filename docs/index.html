@@ -102,7 +102,7 @@ const R='https://github.com/',K=R+'Kitatai/chomp-forward-sieve/blob/main/',SRC={
   'Kitajima (2025)':R+'Kitatai/chomp-memoized-search/blob/main/images/chomp_winning_moves_color.png','Kitajima (Dec 2026)':(w,h,n)=>K+(n>1?'README.md#chomp-boards-with-2-winning-first-moves-42-sizes-up-to-transposition':h===4?'results/research/four-row-opening-check-1000.json':'results/atlas/results.json'),
   'Garg (2026)':'https://doi.org/10.5281/zenodo.19543929','Padhi (Aug 2026)':(w,h,n)=>n>1?'https://arxiv.org/abs/2608.11290':R+'jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_'+{5:'5x150',6:'7x110',7:'7x110',8:'8x60',9:'9x55',10:'10x45'}[h]+'.out',
   'The chomp-fast project (Dec 2026)':(w,h,n)=>R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/'+(n>1?'openings.md':'first-moves.csv')},
-  cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(w,h,n)}" target="_blank" rel="noopener">${x}</a>`:x};
+  cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(Math.max(w,h),Math.min(w,h),n)}" target="_blank" rel="noopener">${x}</a>`:x};
 function show(w,h,go){
   sel=key(w,h);const b=M.get(sel),d=$('d');
   if(go){mark('');if(Z<34){Z=60;size()}g.scrollLeft=(w-1)*Z-(g.clientWidth-HX-Z)/2;g.scrollTop=(h-1)*Z-(g.clientHeight-HY-Z)/3;}
@@ -118,6 +118,7 @@ const pick=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-
   if(Z<12){let best=9;for(const [a,b,m] of cells)if(m.length>1){const d=Math.hypot(a-w,b-h)*Z;if(d<best){best=d;[w,h]=[a,b]}}}   // snap to a nearby double when zoomed out
   return w<=N&&h<=N?[w,h]:null};
 let pinned=false;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidden=true;pinned=false;sel=null;soon()}});
 g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
 g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=pick(e);if(!c||!M.has(key(...c))){if(!$('d').hidden){$('d').hidden=true;sel=null;soon()}return}if(sel!==key(...c))show(...c)});
 g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!$('d').matches(':hover')){$('d').hidden=true;sel=null;soon()}});
