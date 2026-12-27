@@ -50,7 +50,6 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - [The best of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best pages, data and papers
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html): every block up to 6×6×6, and a game to play
-- [How to win at Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/how-to-win.html): simple tricks, and why the first player can always win
 - [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, 3D, endless boards, graphs and sets
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
 - [P-position counts up to 24×24](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): how many there are on each square board
