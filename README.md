@@ -54,8 +54,6 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
   - [How to use them](docs/catalogs.md): unpack one, look up a board, or make your own
 - [Every version so far](docs/history.md)
 
-The solver's sorted 20×20 output is byte-for-byte identical to the one our older solver made, and small boards are checked against a separate slow solver.
-
 ## Run it yourself
 
 ```sh
