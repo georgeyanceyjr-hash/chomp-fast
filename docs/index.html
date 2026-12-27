@@ -167,7 +167,7 @@ let total='',count=0;
 function light(){hl=Math.max(0,Math.floor(+$('hl').value||0));let k=0;if(hl){for(const [w,h,b] of cells)if(w>h&&!easy(w,h)&&b.some(m=>m[0]===hl||m[1]===hl))k++;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl)k++}
   $('n').textContent=hl?`${k.toLocaleString('en-US')} ${k===1?'board has':'boards have'} a ${hl}`:total;soon();}
 $('hl').addEventListener('input',light);
-function far(){const o=[];for(let h=3;h<N;h++){let w=h;while(w<N&&get(w+1,h))w++;if(w===h)break;o.push([h,w]);}
+function far(){const o=[];for(let h=3;h<N;h++){let w=h;while(w<N&&get(w+1,h))w++;if(w===h&&!get(h,h-1))break;o.push([h,w]);if(w===h)break;}   // the last one may be a square, like 24 x 24
   const g=[];for(const [r,w] of o){const l=g[g.length-1];if(l&&l[2]===w)l[1]=r;else g.push([r,r,w]);}
   reach=`<p><b>${count.toLocaleString('en-US')}</b> boards solved. The longest for each number of rows:</p><table>${g.map(([a,b,w])=>`<tr><td>${a===b?a:a+' to '+b} rows</td><td>${w.toLocaleString('en-US')} columns</td></tr>`).join('')}</table><p>We don't keep results past 100,000 columns.</p>`;}
 // everyone credited, oldest first, with a page about their work
