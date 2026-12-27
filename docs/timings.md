@@ -7,6 +7,7 @@ Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march
 | Board | Block size | Time | Most memory used for positions |
 |---|---:|---:|---:|
 | 18×18 | 24 | 0.38 s | 26 MB |
+| 19×19 | 26 | 1.5 s | 92 MB |
 | 20×20 | 26 | 5.5 s | 0.26 GB |
 | 21×21 | 26 | 22.8 s | 0.87 GB |
 | 22×22 | 26 | 85.3 s | 2.7 GB |
@@ -39,10 +40,13 @@ These list the winning first bites of every rectangle inside them.
 | 43×13 | 32 | 5 min 4 s | 7,670,836,944 |
 | 33×16 | 26 | 3 min 54 s | 13,605,458,036 |
 | 42×14 | 32 | 14 min 33 s | 24,153,979,416 |
+| 39×15 | 30 | 17 min 39 s | 34,125,683,461 |
 | 27×20 | 26 | 9 min 54 s | 36,528,452,428 |
 | 33×17 | 26 | 15 min 10 s | 36,714,497,498 |
 | 29×19 | 26 | 11 min 8 s | 37,086,206,166 |
+| 36×16 | 28 | 17 min 7 s | 40,072,563,726 |
 | 31×18 | 26 | 17 min 27 s | 44,277,133,503 |
+| 26×21 | 26 | 15 min 22 s | 51,610,759,424 |
 
 Boards at the width + height limit of 56 need blocks of 32, which are slower.
 

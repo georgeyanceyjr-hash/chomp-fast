@@ -1,7 +1,7 @@
 # Rectangles with more than one winning first bite
 
 A full rectangle almost always has exactly one winning first bite. These are all the exceptions we know of:
-**45 doubles and one triple, 42×10.**
+**46 doubles and one triple, 42×10.**
 
 Sizes are columns × rows. Bites are (column,row), counted from the poison at (1,1). A board and its flipped copy count as one.
 The same list is in [openings.csv](openings.csv). To see the winning bites of every solved rectangle, open the **[scrollable grid](https://georgeyanceyjr-hash.github.io/chomp-fast/)**.
@@ -47,6 +47,7 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 | 36×13 | (24,8), (23,12) | Kitajima, Dec 2026 | ✓ |
 | 16×14 | (12,3), (10,9) | Kitajima, 2025 | ✓ |
 | 23×14 | (14,6), (12,7) | Kitajima, Dec 2026 † | ✓ |
+| 40×14 | (30,6), (18,7) | **The chomp-fast project, Dec 2026** | ✓ |
 | 29×15 | (25,10), (17,14) | Kitajima, Dec 2026 † | ✓ |
 | 30×15 | (10,5), (9,6) | Kitajima, Dec 2026 † | ✓ |
 | 33×16 | (8,4), (7,9) | **The chomp-fast project, Dec 2026** | ✓ |
@@ -86,4 +87,4 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 | [Arnav Garg, 2026](https://doi.org/10.5281/zenodo.19543928) | 2,480 |  |
 | [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11 |
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
-| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 40 | 3 |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 52 | 4 |
