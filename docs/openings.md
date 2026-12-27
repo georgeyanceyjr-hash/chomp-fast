@@ -82,14 +82,22 @@ Two more runs gave the same answer, one with a different block size and one solv
 23×22 has two winning first bites, (17,13) and (16,16). We found it the same day while solving 23×23, and could not find it published anywhere.
 It was confirmed on a second computer with a different processor and build, solving the board the other way round (22×23).
 
-## Who is credited in the table
+## Who is credited
 
-- [Ken Thompson and M. Beeler, 1970s](https://aeb.win.tue.nl/games/chomp.html): 1
-- [Shalosh B. Ekhad and Doron Zeilberger, 2018](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html): 4
-- [Taichi Kitajima, 2025](https://github.com/Kitatai/chomp-memoized-search): 6
-- [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290): 11, including the triple
-- [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve): 21
-- [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast): 3
+| Who | Boards on the grid | In the table above |
+|---|---:|---:|
+| [Frederik Schuh, 1952](https://aeb.win.tue.nl/games/chomp.html) | every board with one or two rows, and every square |  |
+| [Ken Thompson and M. Beeler, 1970s](https://aeb.win.tue.nl/games/chomp.html) | 1 | 1 |
+| [David Gale, 1974](https://doi.org/10.2307/2319446) | 99 |  |
+| [Elwyn Berlekamp, John Conway and Richard Guy, *Winning Ways*, 1982](https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays) | 11 |  |
+| [Doron Zeilberger, 2001](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) | 83 |  |
+| [Andries Brouwer, 2004](https://aeb.win.tue.nl/games/chomp.html) | 817 |  |
+| [Shalosh B. Ekhad and Doron Zeilberger, 2018](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) | 43 | 4 |
+| [Taichi Kitajima, 2025](https://github.com/Kitatai/chomp-memoized-search) | 79 | 6 |
+| [Arnav Garg, April 2026](https://doi.org/10.5281/zenodo.19543929) | 480 |  |
+| [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11, with the triple |
+| [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 40 | 3 |
 
 ## How far has this solver looked?
 
