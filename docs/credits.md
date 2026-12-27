@@ -26,6 +26,6 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 - **13×6.** [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that it has two winning first bites, without giving them or naming who found them.
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
 - **Size limit.** We don't keep results past 100,000 columns.
-- **The historical sources.** We have not seen all of the originals. These credits rest on what later papers say about them.
+- **The historical sources (1982 and earlier).** We have not seen all of the originals. These credits rest on what later papers say about them.
 
 Know of an earlier source? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
