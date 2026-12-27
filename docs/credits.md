@@ -21,12 +21,12 @@ See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/) 
 
 A rectangle is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, and Thompson and Beeler. If older results turn up again and can be checked, we'll update the credit.
 
+- **The historical sources (1982 and earlier).** We have not seen all of the originals. These credits rest on what later papers say about them.
+- **Sun.** Xinyu Sun's [2002 results](https://doi.org/10.5281/zenodo.7590149) were on a website that is no longer online, so they cannot be checked.
 - **Brouwer.** The 2005 paper by Brouwer, Horváth, Molnár-Sáska and Szabó says the three-row boards were solved, but does not list the bites. The credit is for the full lists on [Andries Brouwer's Chomp page](https://aeb.win.tue.nl/games/chomp.html), in files dated December 2004. They have every board up to 89,999 columns, and only some of the boards past that, so the grid stops there.
-- **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). His [data up to 3000 columns](https://doi.org/10.5281/zenodo.25305142) came out on 17 December, so 1001 to 3000 are his too. Kitajima had listed the bites for 501 to 1000 on 3 December.
 - **13×6.** [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that it has two winning first bites, without giving them or naming who found them.
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
-- **Sun.** Xinyu Sun's [2002 results](https://doi.org/10.5281/zenodo.7590149) were on a website that is no longer online, so they cannot be checked.
+- **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). His [data up to 3000 columns](https://doi.org/10.5281/zenodo.25305142) came out on 17 December, so 1001 to 3000 are his too. Kitajima had listed the bites for 501 to 1000 on 3 December.
 - **Size limit.** We don't keep results past 100,000 columns.
-- **The historical sources (1982 and earlier).** We have not seen all of the originals. These credits rest on what later papers say about them.
 
 Know of an earlier source? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
