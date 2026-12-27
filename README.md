@@ -7,12 +7,13 @@
 
 <p align="center"><b>The P-position finder.</b><br>
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, on every board up to 24×24.<br>
-Every P-position in <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html">3D Chomp</a>, on every block up to 6×6×6.</p>
+Every P-position in <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/explore-3d.html">3D Chomp</a>, on every block up to 6×6×6.</p>
 
 <p align="center">
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="99%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
-  <br>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open Two or More: every board and block with two or more winning first bites"></picture></a>
+  <br>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/explore.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-explore-dark.svg"><img src="docs/assets/card-explore-light.svg" width="49%" alt="Explore P-positions, in 2D and 3D"></picture></a>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="49%" alt="Play Chomp in 2D or 3D, against the bot or a friend"></picture></a>
 </p>
 
@@ -54,14 +55,13 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 - [The best of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best pages, data and papers
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
-- [3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html): P-positions you can turn and look through
 - [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, 3D, endless boards, graphs and sets
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
 - [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): up to 24×24 and 6×6×6
 - Every P-position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
-  - [**5×5×5**](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html#download): 10,946,601 positions in 3D, 39 MB in one file
+  - [**5×5×5**](https://georgeyanceyjr-hash.github.io/chomp-fast/play/chomp_5x5x5.bin.gz): 10,946,601 positions in 3D, 39 MB in one file
   - [How to use them](https://georgeyanceyjr-hash.github.io/chomp-fast/catalogs.html): unpack one, look up a board, or make your own
 - [Every version so far](https://georgeyanceyjr-hash.github.io/chomp-fast/history.html): what each one solved, and how long it took
 - [Credits](https://georgeyanceyjr-hash.github.io/chomp-fast/credits.html): who first published each board, and how credit works

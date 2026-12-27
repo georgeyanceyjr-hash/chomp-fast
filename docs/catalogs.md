@@ -9,8 +9,6 @@ A catalog is one file with every P-position that fits in a square board, in orde
 
 A catalog also covers every smaller board and rectangle, so one is enough.
 
-The 5×5×5 file for 3D has its own format, explained [next to its download](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html#download).
-
 ## Unpack it
 
 ```sh
@@ -77,3 +75,12 @@ For anyone writing their own program to read one. All numbers are little-endian.
 - **Then one 64-bit number for each position**, from smallest to largest. In binary, it traces the edge of the board from the top row down: `1` is one column to the right, `0` is one row down.
 
 The board with rows of 5, 3 and 2 is `11010110`, or 214. The poisoned square alone is `10`, or 2. The empty board is left out.
+
+## 5×5×5 in 3D
+
+[Every P-position of 5×5×5](https://georgeyanceyjr-hash.github.io/chomp-fast/play/chomp_5x5x5.bin.gz): 10,946,601 of them, 39 MB. Unpacked, it's 274 MB.
+
+It has no header, just 25 bytes for each position: one for each stack of cubes, saying how many cubes tall it is. The first five are the stacks along one side, starting at the violet cube, and so on.
+Every smaller block is in there too, and so are the turned copies.
+
+We checked it three ways. Small blocks match a slow solver that shares none of its code, blocks one cube thick match the flat boards, and every P-position is still one when you turn it on its side.

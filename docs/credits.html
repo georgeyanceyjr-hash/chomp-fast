@@ -28,6 +28,7 @@ svg{display:block;width:100%;height:auto}svg text{font:600 13px system-ui,-apple
 table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}th{text-align:left;font-size:14px;color:var(--soft)}td,th{padding:7px 28px 7px 0;border-bottom:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--two);outline-offset:2px}
 @media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:32px 16px 64px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
+@media(max-width:480px){header nav{font-size:14px;gap:6px 10px}}
 
 .w3 th{white-space:normal!important;vertical-align:bottom}.w3 td,.w3 th{font-size:15px!important;padding-left:10px!important;padding-right:0!important}.w3 th{font-size:13px!important}.w3 td:first-child,.w3 th:first-child{padding-left:0!important}@media(max-width:560px){.w3 td,.w3 th{font-size:12px!important;padding-left:6px!important}}@media(max-width:374px){.w3 td,.w3 th{font-size:10px!important;padding-left:3px!important}}@media(max-width:340px){.w3 td,.w3 th{font-size:9px!important}}@media(max-width:1060px){.side:has(.w3){grid-template-columns:1fr!important}}
 .in{font-size:20px;line-height:1.5;max-width:62ch;margin-bottom:8px}
@@ -50,7 +51,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 .nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}</style>
 </head>
 <body>
-<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="explore.html">Explore</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">Credits</h1>
 <div class="dim2" id="2d-chomp"><h2>2D Chomp</h2><p>Who first published the winning first bites of each rectangle.</p></div><div class="t who"><table>
@@ -166,7 +167,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <li><strong>2×2×2.</strong> <a href="https://doi.org/10.1007/BF01771243">Gale and Neyman</a> solved a game about naming sets in 1982, for up to <a href="https://aeb.win.tue.nl/games/chomp.html">five letters</a>. With three letters it is the same game as 2×2×2.</li>
 <li><strong>2×2×3 and taller.</strong> <a href="https://library.slmath.org/books/Book42/files/huddleston.pdf">Huddleston and Shurman</a> listed the <span class="nb">P-positions</span> of 2×2 blocks of every height in 2002 (section 11).</li>
 <li><strong>3×3×3.</strong> A <a href="https://ics.uci.edu/~eppstein/cgt/chomp.html">1996 newsgroup thread</a> says the far corner wins and the middle cube loses. It's the other way around, so the credit goes to <a href="https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools">calr3</a>, who published the right bite in November 2026.</li>
-<li><strong>Size limit.</strong> We don't keep 2D results past 100,000 columns, or 3D results past 100 cubes on any side.</li>
+<li><strong>Size limit.</strong> We don't keep 2D results past 100,000 columns, or 3D results past 24 cubes on any side.</li>
 </ul></div></section>
 <p class="end">Know of an earlier source? Email <a href="mailto:george.yanceyjr@gmail.com?subject=Chomp">george.yanceyjr@gmail.com</a> or <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new">open an issue</a>.</p>
 </main>

@@ -42,6 +42,7 @@ a{color:inherit}
 @media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}#t{margin-left:0}input{font-size:16px}#w{width:158px}#n span{display:none}#t{column-gap:6px}#hl{width:62px}}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 @media(max-width:640px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
+@media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
 
 #g{padding:18px 24px 40px}#s{display:grid;grid-template-columns:repeat(auto-fill,calc(var(--hx) + var(--n)*var(--z)));gap:26px 34px;justify-content:start;--hx:34px}
 .sl h2{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}.sl.off{display:none}
@@ -63,7 +64,7 @@ a{color:inherit}
   <a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a>
   <h1>Every known winning first bite</h1>
   <div class="dim" role="group" aria-label="2D or 3D"><a href="grid.html">2D</a><a href="grid-3d.html" aria-current="page">3D</a></div>
-  <nav><a href="./">Main</a><a href="doubles-3d.html">Two or More</a><a href="3d.html">3D Chomp</a><a href="play-3d.html">Play Chomp</a></nav>
+  <nav><a href="./">Main</a><a href="doubles-3d.html">Two or More</a><a href="explore-3d.html">Explore</a><a href="play-3d.html">Play Chomp</a></nav>
 </header>
 <div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span id="k3" hidden><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>cube</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 5×4×3" aria-label="Find a block, columns by rows by layers"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" inputmode="numeric" placeholder="any" aria-label="Highlight blocks whose winning bite has this number"><b id="n" role="status"></b></span><span id="z"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zi" type="button" aria-label="Zoom in">+</button></span></span></div>
 <div id="wrap"><div id="g" tabindex="-1"><div id="s"></div></div><div id="d" hidden></div></div>
@@ -100,7 +101,7 @@ const people=k=>{if(!k&&!d.hidden&&d.querySelector('tr[data-by]'))return;leave()
   addr();if(k){const r=d.querySelector(`tr[data-by="${k}"]`);if(r)r.querySelector('.go').click()}};
 $('cb').onclick=()=>people();
 $('hf').onclick=()=>{leave();pinned=true;sel='';mark();lit();addr();const K=Object.keys(B).filter(k=>[...k].sort().join('')===k&&k[0]>1),top=K.filter(k=>!K.some(q=>q!==k&&[0,1,2].every(i=>q[i]>=k[i]))).sort((p,q)=>+q-+p);
-  open(`<h2>How far does it go?</h2><p><b>${K.length}</b> blocks solved, counting each one once however you turn it. That’s every block that fits inside one of these:</p><table>${top.map(k=>`<tr><td>${[...k].join(' × ')}</td></tr>`).join('')}</table><p>We don't keep results past 100 cubes on any side.</p>`)};
+  open(`<h2>How far does it go?</h2><p><b>${K.length}</b> blocks solved, counting each one once however you turn it. That’s every block that fits inside one of these:</p><table>${top.map(k=>`<tr><td>${[...k].join(' × ')}</td></tr>`).join('')}</table><p>We don't keep results past 24 cubes on any side.</p>`)};
 const STEPS=[26,32,38,44,52,62,74,88],size=z=>{Z=z;s.style.setProperty('--z',z+'px');s.style.setProperty('--f',Math.min(16,Math.max(9,z*.25))+'px');$('zi').disabled=z>=88;$('zo').disabled=z<=26};
 $('zi').onclick=()=>size(STEPS.find(v=>v>Z+1)||88);$('zo').onclick=()=>size([...STEPS].reverse().find(v=>v<Z-1)||26);
 // the biggest squares that put a whole number of layers side by side

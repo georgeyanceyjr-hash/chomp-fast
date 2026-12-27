@@ -47,12 +47,13 @@ i.new{background:var(--hit);color:#111}
 #list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}th{top:0}}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 @media(max-width:760px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
+@media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
 #stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#stage{grid-template-rows:auto minmax(0,1fr)}#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
 </style>
 </head>
 <body>
 <noscript><p>This page lists the known blocks in 3D Chomp with two or three winning first moves. The same data is in <a href="first-moves-3d.csv">first-moves-3d.csv</a>. The list needs JavaScript.</p></noscript>
-<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Two or more winning first bites</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="doubles.html">2D</a><a href="doubles-3d.html" aria-current="page">3D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="3d.html">3D Chomp</a><a href="play-3d.html">Play Chomp</a></nav></header>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Two or more winning first bites</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="doubles.html">2D</a><a href="doubles-3d.html" aria-current="page">3D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="explore-3d.html">Explore</a><a href="play-3d.html">Play Chomp</a></nav></header>
 <dl id="facts"></dl>
 <section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p></div><div id="box"><canvas role="img" tabindex="0"></canvas></div></section>
 <div id="list" tabindex="-1"><main>

@@ -79,7 +79,7 @@ Boards at the width + height limit of 56 need blocks of 32, which are slower.
 | 5×6×7 | 7 min 15 s | 15,531,722,827 |
 | 6×6×6 | 7 min 25 s | 34,634,920,805 |
 
-Everything fits in memory. [More about 3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html).
+Everything fits in memory.
 
 ## Block Sieve against Forward Sieve
 
