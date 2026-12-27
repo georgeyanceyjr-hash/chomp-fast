@@ -78,3 +78,7 @@ Both programs wrote the same positions. The new 20×20 file, once sorted, is byt
 
 Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only. Block Sieve: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
 Forward Sieve took 97 s for 18×18 there.
+
+## 3D blocks
+
+The times for 3D Chomp are on [the 3D page](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html).

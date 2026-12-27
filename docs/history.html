@@ -62,6 +62,11 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </thead>
 <tbody>
 <tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/src/chomp3d.cpp">3D solver</a></td>
+<td>5×5×5 / 6×6×6</td>
+<td style="text-align:right">0.1 s / 7m 25s ᵃ</td>
+</tr>
+<tr>
 <td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13">Block Sieve</a></td>
 <td>20×20 / 21×21 / 23×23 / 24×24</td>
 <td style="text-align:right">5.5 s / 23 s / 5m 45s / 32m 47s ᵃ</td>
@@ -113,7 +118,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tr>
 </tbody>
 </table></div>
-<p>ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from the same Mac (an M4 Pro for Forward Sieve and Block Sieve).</p>
+<p>ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from the same Mac (an M4 Pro for Forward Sieve, Block Sieve and the 3D solver).</p>
 <p>V5 to V12 looked up each board's bites among the known <span class="nb">P-positions</span>. Forward Sieve started from each <span class="nb">P-position</span> and marked the boards that reach it.
 Block Sieve marks them hundreds at a time. <a href="how-it-works.html">Why that matters</a></p>
 <p>The source, reports and checksums for each release are kept under its tag. V4 had a bit-counting bug, fixed in V5, so its results should not be used.</p>

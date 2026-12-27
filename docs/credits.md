@@ -25,7 +25,7 @@ See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/gr
 |---|---:|---:|
 | [Andries Brouwer, Gábor Horváth, Ildikó Molnár-Sáska and Csaba Szabó, 2005](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf) | [2×2, any height](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=brouwer-horvath-molnar-saska-and-szabo-2005) |  |
 | [calr3, November 2026](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=calr3-nov-2026) |  |
-| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [55](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [23](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [58](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [24](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
 
 ## How credit works
 
@@ -37,6 +37,6 @@ A rectangle or block is credited to whoever first **published its winning bites*
 - **13×6.** [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that it has two winning first bites, without giving them or naming who found them.
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
 - **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). His [data up to 3000 columns](https://doi.org/10.5281/zenodo.25305142) came out on 17 December 2026, so 1001 to 3000 are his too. Kitajima had listed the bites for 501 to 1000 on 3 December 2026.
-- **Size limit.** We don't keep results past 100,000 columns.
+- **Size limit.** We don't keep 2D results past 100,000 columns, or 3D results past 100 cubes on any side.
 
 Know of an earlier source? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).

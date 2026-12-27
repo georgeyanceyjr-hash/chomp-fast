@@ -17,6 +17,7 @@
 - [Kitajima's survey](https://github.com/Kitatai/chomp-forward-sieve): the widest survey of first bites, from a solver based on our Forward Sieve. His [2025 solver](https://github.com/Kitatai/chomp-memoized-search) covered every board up to 20×20.
 - [Padhi's search](https://github.com/jaideepsaipadhi/chomp-three-winning-moves): the one that found 42×10.
 - [Garg's four-row data](https://doi.org/10.5281/zenodo.19543928), up to 3,000 columns, and [his solver](https://github.com/gargarnav/chomp-4xn).
+- [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw), calr3, 2026: 3D Chomp on a block that goes on forever.
 - Number sequences for three rows in the OEIS: [A029900](https://oeis.org/A029900) and [A029901](https://oeis.org/A029901).
 
 **Papers**
