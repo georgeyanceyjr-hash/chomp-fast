@@ -2,7 +2,7 @@
 
 ## From trial division to a sieve, to a stamp
 
-Finding winning positions is a lot like finding primes. In both, you go through the numbers in order, and whatever nothing earlier rules out is a keeper.
+Finding winning positions is a lot like finding primes. In both, you go through everything in order and keep whatever has not been ruled out by something smaller.
 The chomp-fast project has gone through the same three stages.
 
 | | Finding primes | Finding winning positions |

@@ -4,7 +4,7 @@ Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march
 
 ## Counting only
 
-| Board | Block size | Time | Positions kept at the busiest moment |
+| Board | Block size | Time | Most memory used for positions |
 |---|---:|---:|---:|
 | 18×18 | 24 | 0.38 s | 26 MB |
 | 20×20 | 26 | 5.5 s | 0.26 GB |

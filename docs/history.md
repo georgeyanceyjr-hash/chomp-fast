@@ -4,7 +4,7 @@
 |---|---|---:|
 | [Block Sieve](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13) | 20×20 / 21×21 / 23×23 / 24×24 | 5.5 s / 23 s / 5m 45s / 32m 47s ᵃ |
 | [Forward Sieve](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/forward-v1) | 20×20 / 21×21 | 11m 36s / 1h 0m 33s |
-| [V12](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42) | 42×10, first rectangles | 12m 16s |
+| [V12](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42) | 42×10, our first rectangle | 12m 16s |
 | [V11](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20) | 20×20, continued from 19×19 | 22m 24s |
 | [V10](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v10-18x18) | 18×18 | 1m 5s |
 | [V9](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v9-18x18) | 18×18 | 1m 6s |

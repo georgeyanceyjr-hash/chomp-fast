@@ -119,4 +119,4 @@ Download one, pick a big board in the game, and press **Open the file**. It is r
 
 - Flipping every position over its diagonal gives back exactly the same set. The solver doesn't use this fact.
 - Keeping only the positions that fit in 20×20 gives, byte for byte, the 20×20 catalog above, which an older and quite different solver made.
-- The three parts were joined and unpacked again after compressing, and those are the bytes we tested.
+- We joined and unpacked the three download parts again, and they gave the same file.
