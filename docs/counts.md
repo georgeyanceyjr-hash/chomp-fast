@@ -44,4 +44,4 @@ All three pass the solver's [self-checks](how-it-works.md#checking-a-run-against
 | 5×5×5 | 267,227,532 | 10,946,601 | 1,829,771 |
 | 6×6×6 | 1,478,619,421,136 | 34,634,920,805 | 5,772,899,931 |
 
-It gets out of hand fast. 7×7×7 has 39,405,996,318,420,160 positions, about 27,000 times as many as 6×6×6. [More about 3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html)
+It gets out of hand fast. 7×7×7 has 39,405,996,318,420,160 positions, about 27,000 times as many as 6×6×6.
