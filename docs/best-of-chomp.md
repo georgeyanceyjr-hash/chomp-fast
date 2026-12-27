@@ -15,7 +15,7 @@
 **2D results and data**
 - [Ekhad and Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html), 2018: all the winning bites up to 14×14, with two challenges. The second was solved in 2026. The first, a 1001×1003 board, is still open.
 - [Kitajima's 2025 solver](https://github.com/Kitatai/chomp-memoized-search): every board up to 20×20.
-- [Garg's four-row data](https://doi.org/10.5281/zenodo.19543928), April 2026, up to 3,000 columns, and [his solver](https://github.com/gargarnav/chomp-4xn).
+- [Garg's four-row data](https://doi.org/10.5281/zenodo.19543928), April 2026: up to 500 columns, then [up to 3,000](https://doi.org/10.5281/zenodo.25305142) in December. Also [his solver](https://github.com/gargarnav/chomp-4xn).
 - [Padhi's search](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), August 2026: the one that found 42×10.
 - [Kitajima's survey](https://github.com/Kitatai/chomp-forward-sieve), December 2026: the widest survey of first bites, from a solver based on our Forward Sieve.
 - Number sequences for three rows in the OEIS: [A029900](https://oeis.org/A029900) and [A029901](https://oeis.org/A029901).
