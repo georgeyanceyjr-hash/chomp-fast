@@ -64,7 +64,6 @@ Boards at the width + height limit of 56 need blocks of 32, which are slower.
 
 | Block | Time | P-positions |
 |---|---:|---:|
-| 3×3×3 | under 0.001 s | 150 |
 | 4×4×4 | 0.002 s | 19,675 |
 | 5×5×5 | 0.1 s | 10,946,601 |
 | 4×6×6 | 1.0 s | 48,808,661 |

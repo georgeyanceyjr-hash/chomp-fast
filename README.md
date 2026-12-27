@@ -36,7 +36,6 @@ Take turns biting a chocolate bar. Each bite takes a square and everything above
 
 | Block | Time | P-positions |
 |---|---:|---:|
-| 3×3×3 | under 0.001 s | 150 |
 | 4×4×4 | 0.002 s | 19,675 |
 | 5×5×5 | 0.1 s | 10,946,601 |
 | 6×6×6 | 7 min 25 s | 34,634,920,805 |
