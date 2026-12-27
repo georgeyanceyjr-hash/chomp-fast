@@ -41,6 +41,8 @@ Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is
 the P-positions found so far. Forward Sieve worked like Eratosthenes: take each P-position and cross out every board that leads to it.
 This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](docs/how-it-works.md)
 
+**The code is free to use**, under the [MIT license](LICENSE). [See the code on GitHub →](src/chomp.cpp)
+
 ## More results
 
 - [The best of Chomp](docs/best-of-chomp.md): the best pages, data and papers
