@@ -19,11 +19,9 @@ Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a
   <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml"><img src="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml/badge.svg" alt="check"></a>
 </p>
 
-In Chomp, two players take turns biting a chocolate bar. Pick a square, and it goes along with everything above it and to its right.
-Whoever eats the poisoned corner loses.
+Take turns biting a chocolate bar. Each bite takes a square and everything above it and to its right. Eat the poisoned corner and you lose.
 
-A **winning position** here is one you want to leave your opponent: whatever they bite, you can win. (Mathematicians call these P-positions.)
-The L in the logo is one of them: on any square board, bite the violet block and you can always win.
+A **winning position** is one you want to leave your opponent.
 
 ## How fast?
 
