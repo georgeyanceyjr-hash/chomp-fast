@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Every known winning first bite in Chomp</title>
 <meta name="description" content="A scrollable grid of the winning first bites for every Chomp rectangle solved so far.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Every known winning first bite in Chomp"><meta property="og:description" content="A scrollable grid of the winning first bites for every Chomp rectangle solved so far."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the winning position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
 :root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#e2e2e2;--sqi:#111111;--hit:#ffd23f;--board:#3a3a3a;--panel:#ffffff}
@@ -35,7 +37,7 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #v{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#key #v button{border:0;border-radius:0;padding:4px 14px}#key #v button+button{border-left:1px solid var(--line)}#key #v button[aria-pressed=true]{background:var(--two);color:var(--twoi)}#key #v button:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 #d{position:absolute;right:16px;bottom:16px;width:310px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 30px #0003}
 #d h2{margin:0 26px 4px 0;font-size:18px}#d p{margin:4px 0}#d small{color:var(--soft);font-size:13px}#d canvas{width:100%;display:block;margin:10px 0 6px}
-#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
+#d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
 #x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
 a{color:inherit}
@@ -109,7 +111,7 @@ function show(w,h,go){
   draw();d.hidden=false;
   if(!b){d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>Not solved yet.</p>`;}
   else{const n=b.m.length;
-    d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${n?`<dl><dt>First published</dt><dd>${cite(b.by,w,h,n)}</dd><dt>Verified by us</dt><dd>${{yes:'Yes',earlier:'Yes',no:'Not yet',proved:'Proved for every size like it'}[b.ok]}</dd></dl>`:''}`;
+    d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${n?`<dl><dt>First published</dt><dd>${cite(b.by,w,h,n)}</dd><dt>Verified by us</dt><dd>${{yes:'Yes',earlier:'Yes',no:'Not yet',proved:'Proved for every size like it'}[b.ok]}</dd></dl><p class="cr"><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/openings.md#how-credit-works" target="_blank" rel="noopener">How credit works</a></p>`:''}`;
     const c=d.querySelector('canvas');if(c){const k=devicePixelRatio||1,W=278,z=Math.min(W/w,150/h),H=Math.max(6,h*z);c.width=W*k;c.height=H*k;c.style.height=H+'px';const t=c.getContext('2d'),v=css;t.scale(k,k);const e=z>4?Math.max(.5,z*.08):0,sq=(x,y,f)=>{t.fillStyle=f;t.fillRect(x*z+e,(h-1-y)*z+e,z-2*e,z-2*e)};
       const f=b.m[0];for(let y=0;y<h;y++)for(let x=0;x<w;x++){let gone=0;for(const m of b.m)if(x>=m[0]-1&&y>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;sq(x,y,v('--board'));}t.globalAlpha=1;sq(0,0,v('--two'));for(const m of b.m){const y=m[1]-1,x=m[0]-1;sq(x,y,v('--hit'))}}}
   $('x').onclick=()=>{d.hidden=true;sel=null;pinned=false;draw()};

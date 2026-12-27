@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chomp rectangles with more than one winning first bite</title>
 <meta name="description" content="Every known Chomp rectangle with two or three winning first bites, with a picture of each.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Chomp rectangles with more than one winning first bite"><meta property="og:description" content="Every known Chomp rectangle with two or three winning first bites, with a picture of each."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the winning position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
 :root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#e2e2e2;--sqi:#111111;--hit:#ffd23f;--board:#3a3a3a;--panel:#ffffff}
@@ -29,11 +31,13 @@ td{padding:11px 12px;border-bottom:1px solid var(--line)}
 td:first-child{font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 tbody tr{cursor:pointer}tbody tr.on td{background:var(--two);color:var(--twoi);border-color:var(--two)}
 i{font-style:normal;font-size:12px;font-weight:600;letter-spacing:0;margin-left:10px;padding:3px 8px;border-radius:5px;vertical-align:3px;background:var(--three);color:var(--threei)}
+th a{font-weight:500;margin-left:10px;white-space:nowrap}
+.pl{font-size:13px;font-weight:600;letter-spacing:0;margin-left:10px;padding:3px 10px;border-radius:6px;vertical-align:2px;border:1px solid var(--two);color:var(--two);text-decoration:none}.pl:hover,tr.on .pl{background:var(--twoi);color:var(--two)}
 i.new{background:var(--hit);color:#111}
 :focus-visible{outline:3px solid var(--two);outline-offset:-3px}tr.on:focus-visible{outline-color:var(--ink)}
 @media(max-width:760px){:root{--stage:246px}header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px}
 #stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:12px 16px 14px}#size{font-size:28px;display:inline}#say{display:inline;margin-left:10px;font-size:15px}
-#facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 12px;padding:12px 16px 14px;min-height:0}#facts dd{font-size:19px}#facts dt{font-size:12px}#facts button{text-underline-offset:4px}main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}}
+#facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 12px;padding:12px 16px 14px;min-height:0}#facts dd{font-size:19px}#facts dt{font-size:12px}#facts button{text-underline-offset:4px}main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}th a{display:block;margin:2px 0 0}}
 /* The top stays put and only the list scrolls, unless the screen is too short for that. */
 @media(min-width:761px) and (max-height:760px){:root{--stage:240px}}
 @media(min-height:700px),(min-width:761px) and (min-height:560px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header,#facts,#stage{flex:none}#stage{position:static}
@@ -45,7 +49,7 @@ i.new{background:var(--hit);color:#111}
 <dl id="facts"></dl>
 <section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p></div><div id="box"><canvas role="img"></canvas></div></section>
 <div id="list" tabindex="-1"><main>
-<table><thead><tr><th scope="col">Columns × rows</th><th scope="col">Winning first bites</th><th scope="col">First published</th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
+<table><thead><tr><th scope="col">Columns × rows</th><th scope="col">Winning first bites</th><th scope="col">First published <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/openings.md#how-credit-works" target="_blank" rel="noopener">How credit works</a></th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
 </main></div>
 <script>
 const $=i=>document.getElementById(i),css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
@@ -82,7 +86,7 @@ $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if
 addEventListener('resize',again);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=0;const D=[];
   for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2)solved++;if(m.length<2)continue;D.push({w:+w,h:+h,n:m.length,by});
-    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('The chomp-fast project')?'<i class="new">new</i>':''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
+    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('The chomp-fast project')?'<i class="new">new</i>':''}${Math.max(w,h)<=17?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me" aria-label="Play ${w} by ${h}">Play</a>`:''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
   $('b').innerHTML=o;
   const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('The chomp-fast project')),count=n=>D.filter(d=>d.n===n).length;
   $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours.find(d=>d.w+'x'+d.h===NEWEST)||ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
