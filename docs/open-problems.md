@@ -6,7 +6,7 @@ Questions nobody has answered yet, with links to where they are asked.
 - **What wins on a 1001×1003 board?** Ekhad and Zeilberger promise a $500 donation to the OEIS for the answer. [Their challenge](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html)
 - **Is there another triple?** 42×10 is the only board known with three winning first bites. Nobody knows where the next one is, or whether there are infinitely many. [Padhi, section 4.7](https://arxiv.org/abs/2608.11290)
 - **Do doubles like to sit side by side?** 29×7 and 30×7 are both doubles, and so are 22×8 and 23×8. On our grid it [looks like luck](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html), but nobody has proved it. [Padhi, section 4.7](https://arxiv.org/abs/2608.11290)
-- **Can a board with 4 or 5 rows be a double?** There are none up to 3,000 columns with 4 rows, or 256 columns with 5. This one comes from [our grid](https://georgeyanceyjr-hash.github.io/chomp-fast/).
+- **Can a board with 4 or 5 rows be a double?** There are none up to 3,000 columns with 4 rows, or 256 columns with 5. This one comes from [our grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html).
 
 **Three and four rows**
 - **Is there a fast way to tell who wins with three rows?** Zeilberger calls this the "BIG PROBLEM". [Chomp, recurrences and chaos(?)](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/byrnes.pdf)
@@ -21,6 +21,6 @@ Questions nobody has answered yet, with links to where they are asked.
 - **Is there always just one winning first bite?** No. Ken Thompson and M. Beeler found the first double, 10×8, in the 1970s. [Brouwer's page](https://aeb.win.tue.nl/games/chomp.html)
 - **Is there just one with three rows?** Yes, always. [Sheiner, 2026](https://arxiv.org/abs/2605.23837)
 - **Can three first bites win?** Yes, on 42×10. [Padhi, 2026](https://arxiv.org/abs/2608.11290)
-- **Does biting off only the far corner always lose, with three or more rows and columns?** Gale thought so ([Brouwer and others, section 7.2](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf)). It doesn't: that bite wins on [11×6](https://georgeyanceyjr-hash.github.io/chomp-fast/#11x6), [15×6](https://georgeyanceyjr-hash.github.io/chomp-fast/#15x6) and [27×6](https://georgeyanceyjr-hash.github.io/chomp-fast/#27x6). We know of no others.
+- **Does biting off only the far corner always lose, with three or more rows and columns?** Gale thought so ([Brouwer and others, section 7.2](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf)). It doesn't: that bite wins on [11×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#11x6), [15×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#15x6) and [27×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#27x6). We know of no others.
 
 Know one we've missed, or solved one? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).

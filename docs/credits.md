@@ -15,7 +15,7 @@
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 64 | 8 |
 
-See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/) and [the doubles page](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html).
+See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html) and [the doubles page](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html).
 
 ## How credit works
 

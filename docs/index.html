@@ -2,199 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/^#\d+x\d+$/i.test(location.hash))location.replace("grid.html"+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chomp winning first moves: every known winning bite in one grid</title>
-<meta name="description" content="Every known winning first move in the game of Chomp, for every rectangle solved so far, with who published each one first. Zoom, search and play.">
+<title>chomp-fast: the winning position finder for Chomp</title>
+<meta name="description" content="A very fast solver for the game of Chomp, every known winning first bite in one grid, and a bot to play against.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Chomp: every known winning first move", "description": "The winning first bites of every rectangle solved so far in the game of Chomp (the poisoned chocolate bar game), with who first published each one.", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/", "license": "https://opensource.org/license/mit", "isAccessibleForFree": true, "creator": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}, "keywords": ["Chomp", "combinatorial game theory", "P-positions", "winning strategy", "impartial game"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://georgeyanceyjr-hash.github.io/chomp-fast/first-moves.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://georgeyanceyjr-hash.github.io/chomp-fast/three-rows.csv"}]}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Every known winning first bite in Chomp"><meta property="og:description" content="A scrollable grid of the winning first bites for every Chomp rectangle solved so far."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "chomp-fast: the winning position finder for Chomp", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="chomp-fast"><meta property="og:description" content="A very fast solver for the game of Chomp, every known winning first bite in one grid, and a bot to play against."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the winning position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#b9b9b9;--sqi:#111111;--hit:#ffd23f;--hit2:#ff8b1f;--hit3:#ff3fa4;--board:#3a3a3a;--panel:#ffffff}
-@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--one:#141414;--none:#0a0a0a;--two:#9b78ff;--twoi:#0f0526;--three:#ffffff;--threei:#111111;--dot:#8a8a8a;--sq:#5c5c5c;--sqi:#ffffff;--hit:#ffd23f;--hit2:#ff8b1f;--hit3:#ff3fa4;--board:#8a8a8a;--panel:#181818}}
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--two:#6a35e8;--twoi:#ffffff;--hit:#ffd23f;--board:#3a3a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--two:#9b78ff;--twoi:#0f0526;--board:#8a8a8a}}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-bottom:1px solid var(--line)}
-header img{height:46px;display:block}
-h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
-header p{margin:2px 0 0;color:var(--soft);max-width:62ch}
-nav{order:9;display:flex;gap:18px;font-size:16px;margin-left:8px}nav a{text-underline-offset:3px}
-form{display:flex;gap:6px;align-items:center;margin-left:auto}
-input{width:210px;font:inherit;padding:7px 8px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
-button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
-#hb{display:flex;gap:6px;align-items:center;color:var(--soft);margin-left:-8px}#hl{width:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+header img{height:46px;display:block}h1{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0}nav{margin-left:auto;display:flex;gap:18px}
+main{max-width:860px;margin:0 auto;padding:12px 24px 80px}
+section{display:grid;grid-template-columns:1fr 300px;gap:8px 40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}section:last-of-type{border:0}
+section.w{display:block}h2{font-size:24px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px;max-width:64ch}p:last-child{margin:0}
+.k{font-size:15px;font-weight:600;color:var(--soft);margin:36px 0 0}
+svg{display:block;width:100%;height:auto}svg text{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft);font-weight:400}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}figure{margin:0}figcaption{font-size:15px;font-weight:600;margin:0 0 6px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;color:var(--twoi);background:var(--two);border-radius:9px;padding:9px 14px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}th{text-align:left;font-size:14px;color:var(--soft)}td,th{padding:7px 28px 7px 0;border-bottom:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--two);outline-offset:2px}
-#key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 24px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
-#key button{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
-#key a{color:var(--ink);font-weight:500;text-underline-offset:3px}
-#key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
-#wrap{flex:1;min-height:0;position:relative}
-#g{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
-#s{position:relative}
-#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-#g{cursor:pointer;touch-action:pan-x pan-y}
-#z{display:flex;gap:6px;margin-left:auto}#key #z button{background:var(--head);border:1px solid var(--line);text-decoration:none;padding:4px 11px;font-weight:600}
-#v{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#key #v button{border:0;border-radius:0;padding:4px 14px}#key #v button+button{border-left:1px solid var(--line)}#key #v button[aria-pressed=true]{background:var(--two);color:var(--twoi)}#key #v button:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
-#d{position:absolute;right:16px;bottom:16px;width:310px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 30px #0003}
-#d h2{margin:0 26px 4px 0;font-size:18px}#d p{margin:4px 0}#d small{color:var(--soft);font-size:13px}#d canvas{width:100%;display:block;margin:10px 0 6px}
-#d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}@media(max-width:700px){#d.low{max-height:46%;overflow:auto}}#d .go{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:right;text-decoration:underline;text-underline-offset:3px}#d tr.on td{background:var(--hit);color:#111}#d tr.on a{color:#111}#d dd a:hover{background:var(--hit);color:#111}#z button:disabled{opacity:.35;cursor:default}#d .cr .pl{float:right;font-weight:600;color:var(--two)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
-#d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
-#x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
-a{color:inherit}
-@media(max-width:1340px){header{column-gap:16px}#w{width:150px}}
-@media(max-width:1180px){nav{order:0;margin-left:auto}form{margin-left:0}}
-@media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}form{margin-left:0}#w{width:186px}}
+@media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:4px 16px 60px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
+
+main{max-width:1120px;padding-top:0}header nav{margin-left:auto}
+.hero{display:grid;grid-template-columns:1fr 400px;gap:40px 72px;align-items:center;padding:64px 0 56px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.045em;margin:0 0 18px;text-wrap:balance}
+.hero p{max-width:46ch}.hero .l{font-size:21px;line-height:1.45;margin-bottom:18px}.hero svg{max-width:none!important}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btn{padding:12px 20px;font-size:17px}.btn.b2{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cards a{display:block;border-radius:18px}.cards img{display:block;width:100%;height:auto}.cards .wide{grid-column:1/-1}
+.part{padding:72px 0 0}.part>h2{font-size:34px;letter-spacing:-.035em;margin:0 0 20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;align-items:start}.two p{margin-bottom:16px}
+.t{width:100%;margin:0}.t td,.t th{padding:9px 0;text-align:right}.t td:first-child,.t th:first-child{text-align:left}.t td:nth-child(2){font-weight:700}
+.more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 72px}.more>li{padding:16px 0;border-top:1px solid var(--line)}.more .dl{grid-column:1/-1;order:9}
+.more h3{font-size:18px;letter-spacing:-.01em;margin:0}.more p{color:var(--soft);margin:2px 0 0}.more ul{margin:6px 0 0;padding-left:20px}
+.two>*,.hero>*{min-width:0}
+pre{background:var(--head);border-radius:14px;padding:18px 20px;margin:0 0 14px;overflow-x:auto;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:36px 0 40px;gap:32px}.hero svg{max-width:420px!important}.two,.more{grid-template-columns:1fr}.part{padding-top:52px}pre{font-size:13px}}
+@media(max-width:760px){header nav{margin-left:0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
-<noscript><p>This grid lists every known winning first move in Chomp, the poisoned chocolate bar game. The same data is in <a href="first-moves.csv">first-moves.csv</a> and <a href="three-rows.csv">three-rows.csv</a>. The grid needs JavaScript.</p></noscript>
-<header>
-  <a href="https://github.com/georgeyanceyjr-hash/chomp-fast"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast on GitHub"></picture></a>
-  <h1>Every known winning first bite</h1>
-  <nav><a href="https://github.com/georgeyanceyjr-hash/chomp-fast#readme">Main</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a></nav>
-  <form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><div id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="89999" placeholder="any"></div>
-</header>
-<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
-<div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
-<script>
-const HX=44,HY=26,N=89999,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',sel=null,multi=[],cells=[];
-const key=(w,h)=>w*1e5+h,easy=(w,h)=>w<3||h<3||w===h,css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
-// Boards with 3 rows go far past the rest, so past DATA columns they come from their own file into two plain arrays: the column and the row to bite.
-let end3=0,wait='Loading…';const col3=new Uint32Array(N+1),row3=new Uint8Array(N+1);
-// One or two rows, and squares, follow a rule at every size.
-const rule=(w,h)=>w===h?(w>1?[[2,2]]:[]):h===1?[[2,1]]:w===1?[[1,2]]:h===2?[[w,2]]:w===2?[[2,h]]:null;
-const get=(w,h)=>{const b=M.get(key(w,h));if(b)return b;const m=rule(w,h);if(m)return{m,by:'Schuh (1952)',ok:'proved'};const n=Math.max(w,h);if(Math.min(w,h)===3&&n<=end3&&col3[n])return{m:[w>h?[col3[n],row3[n]]:[row3[n],col3[n]]],by:'Brouwer (2004)',ok:'yes'}};
-const size=()=>{s.style.width=HX+N*Z+'px';s.style.height=HY+N*Z+'px'};size();
-function draw(){
-  const k=devicePixelRatio||1,W=g.clientWidth,H=g.clientHeight,sx=g.scrollLeft,sy=g.scrollTop,t=cv.getContext('2d');
-  if(cv.width!==Math.round($('wrap').clientWidth*k)||cv.height!==Math.round($('wrap').clientHeight*k)){cv.width=Math.round($('wrap').clientWidth*k);cv.height=Math.round($('wrap').clientHeight*k);}
-  t.setTransform(k,0,0,k,0,0);const C={};for(const c of ['bg','none','one','two','three','line','ink','soft','head','dot','sq','sqi','hit','hit2','hit3','twoi','threei'])C[c]=css('--'+c);
-  t.fillStyle=C.none;t.fillRect(0,0,cv.width,cv.height);
-  const x0=Math.floor(sx/Z),x1=Math.min(N,Math.ceil((sx+W)/Z)),y0=Math.floor(sy/Z),y1=Math.min(N,Math.ceil((sy+H)/Z)),gap=Z>=14?1:Z>=7?.5:0,txt=Z>=25,f=Math.min(16,Math.max(9,Z*.25));
-  const C1=Z<1?C.dot:txt?C.one:C.line,C2=C.sq;$('k1').style.background=C1;   // the key always shows the color in use
-  t.textAlign='center';t.textBaseline='middle';const many=[],hits=[];
-  const cell=(w,h,b,by)=>{if(w<=x0||w>x1||h<=y0||h>y1)return;const x=HX+(w-1)*Z-sx,y=HY+(h-1)*Z-sy;
-    if(hl||who){if(who?by===who:b.some(m=>m[0]===hl||m[1]===hl)){hits.push([x,y,b]);return}t.globalAlpha=.22;}
-    if(b.length>1){many.push([x,y,b]);return;}
-    const d=w===h&&w>1;t.fillStyle=d?C2:C1;Z<4?t.fillRect(Math.floor(x),Math.floor(y),Math.ceil(Z),Math.ceil(Z)):t.fillRect(x,y,Z-gap,Z-gap);
-    if(txt){t.fillStyle=d?C.sqi:easy(w,h)?C.soft:C.ink;t.font=`${d?'600 ':''}${f}px system-ui,sans-serif`;t.fillText(b.length?b[0].join(','):'–',x+Z/2,y+Z/2,Z-3);}};
-  for(const [w,h,b,by] of cells)cell(w,h,b,by);
-  if(Z<1){   // far out: the 3-row boards and the squares are drawn as lines, thick enough to see
-    const L=(end3||DATA)*Z,q=Math.max(3,3*Z),X=HX-sx,Y=HY-sy;t.globalAlpha=hl||who?.35:1;t.fillStyle=C.dot;t.fillRect(X,Y,L,q);t.fillRect(X,Y,q,L);
-    if(who?who==='Schuh (1952)':hl===2){t.globalAlpha=1;t.strokeStyle=C.hit;t.lineWidth=2}else{t.strokeStyle=C.sq;t.lineWidth=1.5}t.beginPath();t.moveTo(X,Y);t.lineTo(X+N*Z,Y+N*Z);t.stroke();t.globalAlpha=1;
-    if(who==='Brouwer (2004)'){t.fillStyle=C.hit;t.fillRect(X+DATA*Z,Y,L-DATA*Z,q);t.fillRect(X,Y+DATA*Z,q,L-DATA*Z)}
-    if(hl&&!who){t.fillStyle=C.hit;let u=-9,v=-9;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl){const x=Math.round(X+(i-1)*Z),y=Math.round(Y+(i-1)*Z);if(x!==u)t.fillRect(u=x,Y,2,q);if(y!==v)t.fillRect(X,v=y,q,2)}}
-  }else if(cells.length)for(let i=Math.max(DATA,Math.min(x0,y0))+1;i<=Math.max(x1,y1);i++){for(let j=1;j<4;j++){if(i>x0&&i<=x1&&j<=y1&&j>y0){const b=get(i,j);if(b)cell(i,j,b.m,b.by)}if(i>y0&&i<=y1&&j<=x1&&j>x0){const b=get(j,i);if(b)cell(j,i,b.m,b.by)}}cell(i,i,[[2,2]],'Schuh (1952)')}
-  // Far out, cells with more than one bite are drawn a little larger so the pattern shows.
-  for(const [x,y,b] of many){const o=Math.min(7,3+Z*1.34),e=Z<7?(o-Z)/2:0;t.fillStyle=b.length>2?C.three:C.two;t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);
-    if(txt){t.fillStyle=b.length>2?C.threei:C.twoi;const q=b.length>2?Math.min(f*.92,Z*.27):f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
-  t.globalAlpha=1;
-  if(who)hits.sort((p,q)=>p[2].length-q[2].length);   // in the credits, boards with more than one bite are orange and go on top
-  for(const [x,y,b] of hits){const o=Math.min(7,3+Z*1.34),star=who&&b.length>2,e=star?Math.max(3,Z*.1,(12-Z)/2):Z<7?(o-Z)/2:0;t.fillStyle=star?C.hit3:who&&b.length>1?C.hit2:C.hit;
-    if(star){t.save();t.shadowColor=C.hit3;t.shadowBlur=Math.max(14,Z*.6)*k;for(let i=0;i<3;i++)t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);t.restore();t.strokeStyle='#fff';t.lineWidth=2;t.strokeRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e)}   // the triple glows
-    else t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);
-    if(txt){t.fillStyle='#111';const q=b.length>2?Math.min(f*.92,Z*.27):f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
-  if(view==='box'){t.strokeStyle=C.soft;t.lineWidth=1.5;t.strokeRect(HX-sx-1,HY-sy-1,24*Z+1.5,24*Z+1.5)}
-  addr();if(sel){const w=Math.floor(sel/1e5),h=sel%1e5,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.ink;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
-  t.fillStyle=C.head;t.fillRect(0,0,cv.width,HY);t.fillRect(0,0,HX,cv.height);t.fillStyle=C.soft;t.font='600 12px system-ui,sans-serif';
-  const st=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(v=>v*Z>=(x1>9999?46:32))||1e4;
-  t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if(((x+1)%st===0||st===1)&&!(sel&&Math.abs(x+1-Math.floor(sel/1e5))*Z<10+4*String(x+1).length+3*String(Math.floor(sel/1e5)).length))t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
-  t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();for(let y=y0;y<y1;y++)if(((y+1)%st===0||st===1)&&!(sel&&Math.abs(y+1-sel%1e5)*Z<15))t.fillText(y+1,HX/2,HY+(y+.5)*Z-sy);t.restore();
-  if(sel){   // mark the open board's column and row on the rulers
-    const w=Math.floor(sel/1e5),h=sel%1e5,x=HX+(w-.5)*Z-sx,y=HY+(h-.5)*Z-sy;t.font='700 12px system-ui,sans-serif';const q=Math.max(Z,t.measureText(w).width+10),v=Math.max(Z,18);
-    t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();t.fillStyle=C.ink;t.fillRect(x-q/2,0,q,HY);t.fillStyle=C.bg;t.fillText(w,x,HY/2);t.restore();
-    t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();t.fillStyle=C.ink;t.fillRect(0,y-v/2,HX,v);t.fillStyle=C.bg;t.fillText(h,HX/2,y);t.restore();}
-  t.fillStyle=C.head;t.fillRect(0,0,HX,HY);
-}
-let view='';const VIEWS={all:()=>(g.clientWidth-HX)/N,pat:()=>Math.min(16,Math.max(3,(g.clientWidth-HX)/150,(g.clientHeight-HY)/150)),box:()=>{const x=(g.clientWidth-HX-3)/24,z=Math.min(MAX,x,(g.clientHeight-HY-3)/24);return x>=26?Math.max(26,z):z}};
-const mark=v=>{view=v;for(const i in VIEWS)$(i).setAttribute('aria-pressed',i===v)};
-let q=0;const soon=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}};
-g.addEventListener('scroll',soon);addEventListener('resize',()=>view&&$('d').hidden?fit(view):soon());matchMedia('(prefers-color-scheme:dark)').addEventListener('change',soon);
-function zoom(z,px=g.clientWidth/2,py=g.clientHeight/2){mark('');z=Math.max(MIN,Math.min(MAX,z));const cx=(g.scrollLeft+px-HX)/Z,cy=(g.scrollTop+py-HY)/Z;Z=z;size();g.scrollLeft=cx*Z-px+HX;g.scrollTop=cy*Z-py+HY;lim();soon();}
-const lim=()=>{$('zi').disabled=Z>=MAX;$('zo').disabled=Z<=MIN};
-// + and - go through set sizes: doubling while the squares are tiny, smaller steps once they are big enough to read (numbers show from 26).
-const STEPS=[.03,.1,.3,1,2,4,8,14,20,26,34,46,64,MAX];
-function step(up){const a=VIEWS.all();MIN=a;const z=up?STEPS.find(v=>v>Z*1.15)||MAX:[...STEPS].reverse().find(v=>v<Z/1.15&&v>=MIN*1.15)||MIN;
-  let x,y;if(sel&&pinned){x=HX+(Math.floor(sel/1e5)-.5)*Z-g.scrollLeft;y=HY+(sel%1e5-.5)*Z-g.scrollTop}   // keep the open board in place, or else the edge or corner you are looking at
-  if(!(x>=HX&&x<=g.clientWidth&&y>=HY&&y<=g.clientHeight)){x=g.scrollLeft<1?HX:undefined;y=g.scrollTop<1?HY:undefined}
-  zoom(z,x,y)}
-$('zi').onclick=()=>step(1);$('zo').onclick=()=>step(0);
-const fit=(v,first)=>{if($('d').hidden||!$('d').querySelector('tr[data-by]')){leave();$('d').hidden=true;pinned=false;sel=null}mark(v);MIN=VIEWS.all();Z=Math.max(MIN,VIEWS[v]());size();lim();g.scrollLeft=g.scrollTop=0;if(!first)soon();};
-for(const v in VIEWS)$(v).onclick=()=>fit(v);
-g.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=g.getBoundingClientRect();zoom(Z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),e.clientX-r.left,e.clientY-r.top);}},{passive:false});
-let pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-g.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=[dist(e.touches),Z]},{passive:true});
-g.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();const r=g.getBoundingClientRect(),t=e.touches;zoom(pinch[1]*dist(t)/pinch[0],(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);}},{passive:false});
-g.addEventListener('touchend',()=>{pinch=null});
-const R='https://github.com/',K=R+'Kitatai/chomp-forward-sieve/blob/main/',SRC={   // who first published the bites -> the page or file that lists them, for a board of w columns by h rows with n winning bites
-  'Schuh (1952)':'https://aeb.win.tue.nl/games/chomp.html#:~:text=These%20cases%20were%20already%20given%20in%20Schuh','Gale (1974)':'https://doi.org/10.2307/2319446','Winning Ways (1982)':'https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays','Thompson and Beeler (1970s)':'https://aeb.win.tue.nl/games/chomp.html#:~:text=Ken%20Thompson%20from%20Bell%20Labs%20and%20M.%20Beeler',
-  'Zeilberger (2001)':'https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115','Brouwer (2004)':'https://aeb.win.tue.nl/games/chomp.html','Ekhad and Zeilberger (2018)':'https://sites.math.rutgers.edu/~zeilberg/tokhniot/oCHOMP1a.txt',
-  'Kitajima (2025)':R+'Kitatai/chomp-memoized-search/blob/main/images/chomp_winning_moves_color.png','Kitajima (Dec 2026)':(w,h,n)=>K+(n>1?'README.md#chomp-boards-with-2-winning-first-moves-42-sizes-up-to-transposition':h===4?'results/research/four-row-opening-check-1000.json':'results/atlas/results.json'),
-  'Garg (2026)':w=>'https://doi.org/10.5281/zenodo.'+(w>500?'25305142':'19543929'),'Padhi (Aug 2026)':(w,h,n)=>n>1?'https://arxiv.org/abs/2608.11290':R+'jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_'+{5:'5x150',6:'7x110',7:'7x110',8:'8x60',9:'9x55',10:'10x45'}[h]+'.out',
-  'The chomp-fast project (Dec 2026)':R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/first-moves.csv'},
-  cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(Math.max(w,h),Math.min(w,h),n)}" target="_blank" rel="noopener">${x}</a>`:x};
-function show(w,h,go){
-  leave();  sel=key(w,h);const b=get(w,h),d=$('d');
-  if(go){mark('');if(Z<34){Z=60;size()}g.scrollLeft=(w-1)*Z-(g.clientWidth-HX-Z)/2;g.scrollTop=(h-1)*Z-(g.clientHeight-HY-Z)/3;}
-  draw();d.hidden=false;
-  if(!b){d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${wait&&Math.min(w,h)===3&&Math.max(w,h)>DATA?wait:'Not solved yet.'}</p>`;}
-  else{const n=b.m.length;
-    d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${n?`<dl><dt>First published</dt><dd>${cite(b.by,w,h,n)}</dd>${(v=>v?`<dt>Verified by us</dt><dd>${v}</dd>`:'')({yes:'Yes',earlier:'Yes',proved:'Proved for every size'}[b.ok])}</dl><p class="cr"><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/credits.md#how-credit-works" target="_blank" rel="noopener">How credit works</a>${Math.max(w,h)<=21?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me">Play this board</a>`:''}</p>`:''}`;
-    const c=d.querySelector('canvas');if(c){const k=devicePixelRatio||1,W=278,z=Math.min(W/w,150/h),zx=h>60*w?5:z,zy=w>60*h?5:z,H=h*zy;c.width=W*k;c.height=H*k;c.style.height=H+'px';const t=c.getContext('2d'),v=css;t.scale(k,k);const e=z>4?Math.max(.5,z*.08):0,gx=zx>z?.5:e,gy=zy>z?.5:e,box=(x,y,n,o,f)=>{t.fillStyle=f;t.fillRect(x*zx+gx,(h-o-y)*zy+gy,n*zx-2*gx,o*zy-2*gy)},spot=(x,y,f)=>{const s=Math.max(3,zx),q=Math.max(3,zy);t.fillStyle=f;z>=3?box(x,y,1,1,f):t.fillRect(Math.min(W-s,(x+.5)*zx-s/2),Math.max(0,Math.min(H-q,(h-.5-y)*zy-q/2)),s,q)};
-      const cut=(i,n,all)=>all?Array.from({length:n+1},(_,k)=>k):[0,...b.m.map(m=>m[i]-1).filter(x=>x).sort((p,q)=>p-q),n],xs=cut(0,w,e||h>w),ys=cut(1,h,e||h<=w),bo=v('--board');   // big boards are drawn in runs, small ones square by square
-      for(let j=0;j+1<ys.length;j++)for(let i=0;i+1<xs.length;i++){let gone=0;for(const m of b.m)if(xs[i]>=m[0]-1&&ys[j]>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;box(xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j],bo)}
-      t.globalAlpha=1;spot(0,0,v('--two'));for(const m of b.m)spot(m[0]-1,m[1]-1,v('--hit'))}}
-  const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;soon()}};a.onfocus=()=>{who=b.by;soon()};a.onpointerleave=a.onblur=()=>{who='';soon()}}   // the name lights up that person's boards
-  $('x').onclick=()=>{d.hidden=true;sel=null;pinned=false;leave();draw()};
-}
-const pick=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<HX||y<HY||x>g.clientWidth||y>g.clientHeight)return null;let w=Math.floor((x-HX+g.scrollLeft)/Z)+1,h=Math.floor((y-HY+g.scrollTop)/Z)+1;
-  if(Z<1&&Math.min(x-HX+g.scrollLeft,y-HY+g.scrollTop)<5&&Math.max(w,h)>DATA)return w>h?[Math.min(w,N),3]:[3,Math.min(h,N)];   // the long 3-row lines
-  if(Z<12){let best=9;for(const [a,b,m] of cells)if(m.length>1){const d=Math.hypot(a-w,b-h)*Z;if(d<best){best=d;[w,h]=[a,b]}}}   // snap to a nearby double when zoomed out
-  return w<=N&&h<=N?[w,h]:null};
-let pinned=false;
-// index.html#27x19 opens on that board, and the address follows the board you open
-const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/1e5)}x${sel%1e5}`:'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
-function here(){const m=/^#(\d+)x(\d+)$/i.exec(location.hash),w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){pinned=true;show(w,h,1)}}
-addEventListener('hashchange',here);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidden=true;pinned=false;sel=null;leave();soon()}});
-g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
-g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=pick(e);if(!c||!get(...c)){if(!$('d').hidden){$('d').hidden=true;sel=null;soon()}return}if(sel!==key(...c))show(...c)});
-g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!$('d').matches(':hover')){$('d').hidden=true;sel=null;soon()}});
-g.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();step(1)}else if(e.key==='-'){e.preventDefault();step(0)}else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();let w=Math.floor(sel/1e5),h=sel%1e5;if(e.key==='ArrowLeft')w--;if(e.key==='ArrowRight')w++;if(e.key==='ArrowUp')h--;if(e.key==='ArrowDown')h++;if(w>0&&h>0&&w<=N&&h<=N)show(w,h,Z>=34)}});
-$('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)/);const w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){i.setCustomValidity('');pinned=true;show(w,h,1)}else{i.setCustomValidity('Type columns and rows up to 89,999, like 42×10');i.reportValidity()}});
-$('w').addEventListener('input',()=>$('w').setCustomValidity(''));
-let reach='';
-let total='',count=0;
-function light(){hl=Math.max(0,Math.floor(+$('hl').value||0));let k=0;if(hl){for(const [w,h,b] of cells)if(w>h&&!easy(w,h)&&b.some(m=>m[0]===hl||m[1]===hl))k++;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl)k++}
-  $('n').textContent=hl?`${k.toLocaleString('en-US')} ${k===1?'board has':'boards have'} a ${hl}`:total;soon();}
-$('hl').addEventListener('input',light);
-function far(){const o=[];for(let h=3;h<N;h++){let w=h;while(w<N&&get(w+1,h))w++;if(w===h&&!get(h,h-1))break;o.push([h,w]);if(w===h)break;}   // the last one may be a square, like 24 x 24
-  const g=[];for(const [r,w] of o){const l=g[g.length-1];if(l&&l[2]===w)l[1]=r;else g.push([r,r,w]);}
-  reach=`<p><b>${count.toLocaleString('en-US')}</b> boards solved. The longest for each number of rows:</p><table>${g.map(([a,b,w])=>`<tr><td>${a===b?a:a+' to '+b} rows</td><td>${w.toLocaleString('en-US')} columns</td></tr>`).join('')}</table><p>We don't keep results past 100,000 columns.</p>`;}
-// everyone credited, oldest first, with a page about their work
-const WHO=[['Schuh (1952)','https://aeb.win.tue.nl/games/chomp.html#:~:text=These%20cases%20were%20already%20given%20in%20Schuh'],['Thompson and Beeler (1970s)','https://aeb.win.tue.nl/games/chomp.html#:~:text=Ken%20Thompson%20from%20Bell%20Labs%20and%20M.%20Beeler'],['Gale (1974)','https://doi.org/10.2307/2319446'],['Winning Ways (1982)','https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays'],['Zeilberger (2001)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html'],['Brouwer (2004)','https://aeb.win.tue.nl/games/chomp.html'],['Ekhad and Zeilberger (2018)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html'],['Kitajima (2025)','https://github.com/Kitatai/chomp-memoized-search'],['Garg (2026)','https://doi.org/10.5281/zenodo.19543928'],['Padhi (Aug 2026)','https://arxiv.org/abs/2608.11290'],['Kitajima (Dec 2026)','https://github.com/Kitatai/chomp-forward-sieve'],['The chomp-fast project (Dec 2026)','https://github.com/georgeyanceyjr-hash/chomp-fast']],
-  credits=n=>`<table>${WHO.filter(w=>n[w[0]]).map(([k,u])=>`<tr data-by="${k}"><td><a href="${u}" target="_blank" rel="noopener">${k}</a></td><td><button type="button" class="go" title="Go to the smallest one">${typeof n[k]==='number'?n[k].toLocaleString('en-US'):n[k]}</button></td></tr>`).join('')}</table><p class="cr"><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/credits.md#how-credit-works" target="_blank" rel="noopener">How credit works</a></p>`;
-let owed={};
-// Pointing at a name in the credits lights up that person's boards. The view stays as it is.
-const leave=()=>{who='';$('d').classList.remove('low')};
-// go to someone's board with the fewest squares, clear of the credits panel
-const first=k=>{let f=null;for(const [w,h,b,by] of cells)if(by===k&&w>=h&&(!f||w*h<f[0]*f[1]))f=[w,h];if(!f)return;mark('');if(Z<26){Z=34;size();lim()}sel=key(...f);
-  g.scrollLeft=(f[0]-.5)*Z-(g.clientWidth-HX)/3;g.scrollTop=(f[1]-.5)*Z-(g.clientHeight-HY)/4;soon()};
-$('cb').onclick=()=>{const d=$('d');if(!d.hidden&&d.querySelector('tr[data-by]'))return;pinned=true;sel=null;draw();
-  d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>How many boards each person published first. Point at a name to light up their boards. Click a number to go to them.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
-  let held='';const lit=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);soon()};
-  for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')lit(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')lit('')};e.onfocusin=()=>lit(k);e.onfocusout=()=>lit('');e.querySelector('.go').onclick=()=>{held=k;lit(k);first(k)}}
-  $('x').onclick=()=>{d.hidden=true;pinned=false;sel=null;leave();soon()}};
-$('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
-fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
-  for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
-  for(const [k,b] of M){const w=Math.floor(k/1e5),h=k%1e5;cells.push([w,h,b.m,b.by]);}
-  count=n;far();light();fit('box',1);here();
-  return fetch('three-rows.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let i=t.indexOf('\n')+1,k=0;while(i<t.length){let e=t.indexOf('\n',i);if(e<0)e=t.length;const a=t.indexOf(',',i),c=t.indexOf(':',a),w=+t.slice(i,a);col3[w]=+t.slice(a+1,c);row3[w]=+t.slice(c+1,e);end3=w;k++;i=e+1}
-    n+=k;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k;wait='';count=n;far();light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)});
-}).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
-</script>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="grid.html">The Grid</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a><a href="https://github.com/georgeyanceyjr-hash/chomp-fast">GitHub</a></nav></header>
+<main>
+<div class="hero"><div><h1 class="big">The winning position finder.</h1><p class="l">Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 24×24.</p><p>Take turns biting a chocolate bar. Each bite takes a square and everything above it and to its right. Eat the poisoned corner and you lose.</p><p>Leave your opponent a <b>winning position</b> and you can always win, whatever they bite.</p><div class="go"><a class="btn" href="play.html">Play Chomp</a><a class="btn b2" href="grid.html">Open the grid</a></div></div><svg viewBox="0 0 350 250" role="img" aria-label="A 7 by 5 Chomp board. The yellow square is the winning first bite, and the faded squares go with it" style="max-width:300px"><rect x="3" y="203" width="44" height="44" rx="6" fill="var(--two)"/><rect x="53" y="203" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="203" width="44" height="44" rx="6" fill="var(--board)"/><rect x="153" y="203" width="44" height="44" rx="6" fill="var(--board)"/><rect x="203" y="203" width="44" height="44" rx="6" fill="var(--board)"/><rect x="253" y="203" width="44" height="44" rx="6" fill="var(--board)"/><rect x="303" y="203" width="44" height="44" rx="6" fill="var(--board)"/><rect x="3" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="53" y="153" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="153" width="44" height="44" rx="6" fill="var(--hit)"/><rect x="153" y="153" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="203" y="153" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="253" y="153" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="303" y="153" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="3" y="103" width="44" height="44" rx="6" fill="var(--board)"/><rect x="53" y="103" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="153" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="203" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="253" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="303" y="103" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="3" y="53" width="44" height="44" rx="6" fill="var(--board)"/><rect x="53" y="53" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="153" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="203" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="253" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="303" y="53" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="3" y="3" width="44" height="44" rx="6" fill="var(--board)"/><rect x="53" y="3" width="44" height="44" rx="6" fill="var(--board)"/><rect x="103" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="153" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="203" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="253" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/><rect x="303" y="3" width="44" height="44" rx="6" fill="var(--board)" opacity=".28"/></svg></div>
+<div class="cards"><a class="" href="grid.html"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/card-grid-dark.svg"><img src="assets/card-grid-light.svg" alt="The Grid: every known winning first bite"></picture></a><a class="" href="doubles.html"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/card-doubles-dark.svg"><img src="assets/card-doubles-light.svg" alt="The Doubles: every rectangle with more than one winning first bite"></picture></a><a class="wide" href="play.html"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/card-play-dark.svg"><img src="assets/card-play-light.svg" alt="Play Chomp against the bot or a friend"></picture></a></div>
+<div class="part"><h2>How fast?</h2><div class="two"><div><p><b>About 80 times faster than our last version.</b> With both writing every 20×20 position to disk on the same Mac, Forward Sieve took 11 min 39 s and this took 8.6 s.</p><p><b>From trial division, to the sieve of Eratosthenes, to a stamp.</b> Our first solvers worked like trial division: take each board and test it against the winning positions found so far. Forward Sieve worked like Eratosthenes: take each winning position and cross out every board that leads to it. This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/how-it-works.md">How it works →</a></p></div><div><table class="t"><thead><tr><th scope="col">Board</th><th scope="col">Time</th><th scope="col">Winning positions</th></tr></thead><tbody><tr><td>18×18</td><td>0.38 s</td><td>37,993,832</td></tr><tr><td>19×19</td><td>1.5 s</td><td>146,561,777</td></tr><tr><td>20×20</td><td>5.5 s</td><td>451,253,296</td></tr><tr><td>21×21</td><td>23 s</td><td>1,825,627,339</td></tr><tr><td>22×22</td><td>1 min 25 s</td><td>5,943,237,416</td></tr><tr><td>23×23</td><td>5 min 45 s</td><td>21,852,642,965</td></tr><tr><td>24×24</td><td>32 min 47 s</td><td>71,209,164,430</td></tr></tbody></table><p style="font-size:15px;color:var(--soft);margin-top:14px">Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/timings.md">All the timings</a>.</p></div></div></div>
+<div class="part"><h2>More results</h2><ul class="more"><li><h3><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/best-of-chomp.md">The best of Chomp</a></h3><p>The best pages, data and papers</p></li><li><h3><a href="patterns.html">Patterns in the winning bites</a></h3><p>What's proven, and what we've only seen</p></li><li><h3><a href="how-to-win.html">How to win at Chomp</a></h3></li><li><h3><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/open-problems.md">Open problems</a></h3><p>What nobody knows yet, and where it is asked</p></li><li><h3><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/counts.md">Winning position counts up to 24×24</a></h3></li><li class="dl"><h3>Every winning position, to download</h3><ul><li><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13"><b>21×21</b></a>: 1,825,627,339 positions, 4.4 GB in 3 parts</li><li><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20"><b>20×20</b></a>: 451,253,296 positions, 1.1 GB in one file</li><li><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/catalogs.md">How to use them</a>: unpack one, look up a board, or make your own</li></ul></li><li><h3><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/history.md">Every version so far</a></h3></li><li><h3><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/credits.md">Credits</a></h3><p>Who first published each board, and how credit works</p></li></ul></div>
+<div class="part"><h2>Run it yourself</h2><pre>make
+./chomp 20 20 12              # width, height, workers: count them
+./chomp 20 20 12 out.bin      # write them all to a file
+./chomp 13 13 12 openings     # every winning first bite, for every rectangle</pre><p>You need a C++17 compiler. <code>make check</code> tests your build.</p></div>
+<div class="part"><h2>Get in touch</h2><p>Working on Chomp too? Found a new double, a mistake, or an earlier source? Email <a href="mailto:george.yanceyjr@gmail.com?subject=Chomp">george.yanceyjr@gmail.com</a> or <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new">open an issue</a>. New results are welcome, and you'll be credited.</p></div>
+</main>
 </body>
 </html>
