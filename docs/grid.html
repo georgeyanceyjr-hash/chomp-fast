@@ -20,11 +20,11 @@ header{padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:c
 header img{height:46px;display:block}
 h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
 header p{margin:2px 0 0;color:var(--soft);max-width:62ch}
-nav{order:9;display:flex;gap:18px;font-size:16px;margin-left:8px}nav a{text-underline-offset:3px}
-form{display:flex;gap:6px;align-items:center;margin-left:auto}
-input{width:210px;font:inherit;padding:7px 8px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
+nav{display:flex;gap:18px;font-size:16px;margin-left:auto}nav a{text-underline-offset:3px}
+#t{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-left:auto}form{display:flex}
+input{width:142px;font:inherit;padding:4px 9px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
 button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
-#hb{display:flex;gap:6px;align-items:center;color:var(--soft);margin-left:-8px}#hl{width:74px}
+#hb{display:flex;gap:6px;align-items:center;color:var(--soft)}#hl{width:70px}
 :focus-visible{outline:3px solid var(--two);outline-offset:2px}
 #key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 24px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
 #key button{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
@@ -35,7 +35,7 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #s{position:relative}
 #cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #g{cursor:pointer;touch-action:pan-x pan-y}
-#z{display:flex;gap:6px;margin-left:auto}#key #z button{background:var(--head);border:1px solid var(--line);text-decoration:none;padding:4px 11px;font-weight:600}
+#z{display:flex;gap:6px}#key #z button{background:var(--head);border:1px solid var(--line);text-decoration:none;padding:4px 11px;font-weight:600}
 #v{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#key #v button{border:0;border-radius:0;padding:4px 14px}#key #v button+button{border-left:1px solid var(--line)}#key #v button[aria-pressed=true]{background:var(--two);color:var(--twoi)}#key #v button:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 #d{position:absolute;right:16px;bottom:16px;width:310px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 30px #0003}
 #d h2{margin:0 26px 4px 0;font-size:18px}#d p{margin:4px 0}#d small{color:var(--soft);font-size:13px}#d canvas{width:100%;display:block;margin:10px 0 6px}
@@ -43,9 +43,7 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
 #x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
 a{color:inherit}
-@media(max-width:1340px){header{column-gap:16px}#w{width:150px}}
-@media(max-width:1180px){nav{order:0;margin-left:auto}form{margin-left:0}}
-@media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}form{margin-left:0}#w{width:186px}}
+@media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}#t{margin-left:0}input{font-size:16px}#w{width:164px}}
 </style>
 </head>
 <body>
@@ -54,9 +52,8 @@ a{color:inherit}
   <a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a>
   <h1>Every known winning first bite</h1>
   <nav><a href="./">Main</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a></nav>
-  <form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><div id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="89999" placeholder="any"></div>
 </header>
-<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
+<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="89999" placeholder="any"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
 <script>
 const HX=44,HY=26,N=89999,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',sel=null,multi=[],cells=[];
