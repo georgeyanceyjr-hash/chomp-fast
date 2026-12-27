@@ -7,7 +7,7 @@
 
 <p align="center"><b>The P-position finder.</b><br>
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, on every board up to 24×24.<br>
-Every P-position in <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/explore-3d.html">3D Chomp</a>, on every block up to 6×6×6.</p>
+Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations_of_Chomp">3D Chomp</a>, on every block up to 6×6×6.</p>
 
 <p align="center">
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
