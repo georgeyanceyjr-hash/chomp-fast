@@ -37,7 +37,7 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #v{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#key #v button{border:0;border-radius:0;padding:4px 14px}#key #v button+button{border-left:1px solid var(--line)}#key #v button[aria-pressed=true]{background:var(--two);color:var(--twoi)}#key #v button:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 #d{position:absolute;right:16px;bottom:16px;width:310px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;max-height:calc(100% - 48px);overflow:auto;box-shadow:0 8px 30px #0003}
 #d h2{margin:0 26px 4px 0;font-size:18px}#d p{margin:4px 0}#d small{color:var(--soft);font-size:13px}#d canvas{width:100%;display:block;margin:10px 0 6px}
-#d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}@media(max-width:700px){#d.low{max-height:46%;overflow:auto}}#d .go{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:right;text-decoration:underline;text-underline-offset:3px}#d tr.on td{background:var(--hit);color:#111}#d tr.on a{color:#111}#z button:disabled{opacity:.35;cursor:default}#d .cr .pl{float:right;font-weight:600;color:var(--two)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
+#d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}@media(max-width:700px){#d.low{max-height:46%;overflow:auto}}#d .go{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:right;text-decoration:underline;text-underline-offset:3px}#d tr.on td{background:var(--hit);color:#111}#d tr.on a{color:#111}#d dd a:hover{background:var(--hit);color:#111}#z button:disabled{opacity:.35;cursor:default}#d .cr .pl{float:right;font-weight:600;color:var(--two)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
 #x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
 a{color:inherit}
@@ -135,7 +135,8 @@ function show(w,h,go){
       const cut=(i,n,all)=>all?Array.from({length:n+1},(_,k)=>k):[0,...b.m.map(m=>m[i]-1).filter(x=>x).sort((p,q)=>p-q),n],xs=cut(0,w,e||h>w),ys=cut(1,h,e||h<=w),bo=v('--board');   // big boards are drawn in runs, small ones square by square
       for(let j=0;j+1<ys.length;j++)for(let i=0;i+1<xs.length;i++){let gone=0;for(const m of b.m)if(xs[i]>=m[0]-1&&ys[j]>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;box(xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j],bo)}
       t.globalAlpha=1;spot(0,0,v('--two'));for(const m of b.m)spot(m[0]-1,m[1]-1,v('--hit'))}}
-  $('x').onclick=()=>{d.hidden=true;sel=null;pinned=false;draw()};
+  const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;soon()}};a.onfocus=()=>{who=b.by;soon()};a.onpointerleave=a.onblur=()=>{who='';soon()}}   // the name lights up that person's boards
+  $('x').onclick=()=>{d.hidden=true;sel=null;pinned=false;leave();draw()};
 }
 const pick=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<HX||y<HY||x>g.clientWidth||y>g.clientHeight)return null;let w=Math.floor((x-HX+g.scrollLeft)/Z)+1,h=Math.floor((y-HY+g.scrollTop)/Z)+1;
   if(Z<1&&Math.min(x-HX+g.scrollLeft,y-HY+g.scrollTop)<5&&Math.max(w,h)>DATA)return w>h?[Math.min(w,N),3]:[3,Math.min(h,N)];   // the long 3-row lines
