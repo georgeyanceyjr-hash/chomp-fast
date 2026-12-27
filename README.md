@@ -10,10 +10,9 @@ Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, 
 Every P-position in <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html">3D Chomp</a>, on every block up to 6×6×6.</p>
 
 <p align="center">
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite"></picture></a>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid3-dark.svg"><img src="docs/assets/card-grid3-light.svg" width="49%" alt="Open the 3D grid: every known winning first bite for blocks of cubes"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="99%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
   <br>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open the doubles: every rectangle with more than one winning first bite"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open the doubles: every board and block with more than one winning first bite"></picture></a>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="49%" alt="Play Chomp in 2D or 3D, against the bot or a friend"></picture></a>
 </p>
 
