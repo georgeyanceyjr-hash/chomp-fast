@@ -11,7 +11,7 @@
 | [V8](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v8-18x18) | 18×18 | 1m 14s |
 | [V7](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v7-18x18) | 18×18 | 1m 52s |
 | [V6](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v6-19x19) | 19×19 | 14m 43s |
-| [V5](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19) | first complete 19×19 catalog | |
+| [V5](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19) | first complete 19×19 catalog | 37m 54s |
 
 ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from the same Mac (an M4 Pro for Forward Sieve and Block Sieve).
 

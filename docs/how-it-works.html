@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the chomp-fast solver works</title>
+<meta name="description" content="How the Chomp solver works: from trial division, to a sieve, to a stamp.">
+<link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/how-it-works.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How the chomp-fast solver works", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/how-it-works.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="How it works"><meta property="og:description" content="How the Chomp solver works: from trial division, to a sieve, to a stamp."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/how-it-works.html">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--two:#6a35e8;--twoi:#ffffff;--hit:#ffd23f;--board:#3a3a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--two:#9b78ff;--twoi:#0f0526;--board:#8a8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+header img{height:46px;display:block}nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px}
+main{max-width:1048px;margin:0 auto;padding:56px 24px 96px}.ti{font-size:clamp(36px,5.6vw,60px);line-height:1.04;letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
+section{display:grid;grid-template-columns:1fr 300px;gap:8px 40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}section:last-of-type{border:0}
+section.w{display:block}h2{font-size:24px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px;max-width:64ch}p:last-child{margin:0}
+.k{font-size:15px;font-weight:600;color:var(--soft);margin:36px 0 0}
+svg{display:block;width:100%;height:auto}svg text{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft);font-weight:400}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}figure{margin:0}figcaption{font-size:15px;font-weight:600;margin:0 0 6px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;color:var(--twoi);background:var(--two);border-radius:9px;padding:9px 14px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}th{text-align:left;font-size:14px;color:var(--soft)}td,th{padding:7px 28px 7px 0;border-bottom:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--two);outline-offset:2px}
+@media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:32px 16px 64px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
+
+.in{font-size:20px;line-height:1.5;max-width:62ch;margin-bottom:8px}
+.sec{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px 48px;padding:40px 0;border-top:1px solid var(--line);align-items:start}.sec:first-of-type{margin-top:36px}.sec.one{display:block}
+.sec h2{font-size:22px;letter-spacing:-.025em;line-height:1.2;margin:0;position:sticky;top:24px;text-wrap:balance}
+.sec p,.sec li{max-width:68ch}.sec .b>:last-child{margin-bottom:0}.sec p{margin:0 0 14px}
+.b ul,.b ol{margin:0 0 14px;padding-left:22px}.b li{margin:0 0 8px}
+.rows ul{list-style:none;padding:0}.rows li{padding:15px 0;margin:0;border-top:1px solid var(--line)}.rows ul>li:first-child{border:0;padding-top:0}.rows ul>li:last-child{padding-bottom:0}
+.q li>strong:first-child{display:block;font-size:19px;line-height:1.35;letter-spacing:-.015em;margin-bottom:3px;text-wrap:balance}.q .src{display:block;margin-top:5px;font-size:15px;color:var(--soft)}
+.t{overflow-x:auto;margin:0 0 18px}.t:last-child{margin-bottom:0}.t table{width:100%;margin:0;font-variant-numeric:normal}.t td[style*=right]{font-variant-numeric:tabular-nums}.t th code{background:none!important;padding:0!important}.t td:first-child code{white-space:nowrap}.in+.t{margin-top:28px}.q p+ul{margin-top:26px}.t th{font-weight:600;white-space:nowrap;vertical-align:bottom;padding:0 24px 9px 0}.t td{padding:10px 24px 10px 0;vertical-align:top}.t td:last-child,.t th:last-child{padding-right:0}
+pre{background:var(--head);border-radius:14px;padding:16px 20px;margin:0 0 16px;overflow-x:auto;font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>code{background:var(--head);border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}td code{background:none!important;padding:0!important}pre code{font:inherit}
+.b picture img{display:block;width:100%;max-width:660px;height:auto;margin:4px 0 18px}
+.end{border-top:1px solid var(--line);margin:0;padding-top:28px;max-width:none}
+.who td{padding:16px 24px 16px 0;vertical-align:middle}.who td:first-child{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.35}.who td a{text-decoration-color:var(--soft)}.who .yr{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft)}.who td+td{font-size:20px;font-weight:700}.who td+td.w{font-size:16px;font-weight:400;color:var(--soft)}
+.big td{padding-top:12px;padding-bottom:12px}.big td:first-child{font-weight:700}
+.side{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px 72px;align-items:start;margin-top:32px}
+.cmp table{min-width:620px}.cmp td:first-child{white-space:nowrap}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding:32px 0}.sec h2{position:static}.in{font-size:18px}.side{grid-template-columns:minmax(0,1fr)}.t td,.t th{padding-right:16px}.t.who th{white-space:normal;padding-right:12px}.who th+th{width:72px}.who td{padding-right:12px}.who td+td.w{font-size:13px}.who td:first-child{font-size:16px}.who td+td{font-size:17px}pre{font-size:13px;padding:14px 16px}}
+.nb{white-space:nowrap}</style>
+</head>
+<body>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a></nav></header>
+<main>
+<h1 class="ti">How it works</h1>
+<p class="in">A <strong><span class="nb">P-position</span></strong> is a board you want to leave your opponent: whatever they bite, you can win. The solver finds every one that fits in a rectangle.</p>
+<section class="sec" id="from-trial-division-to-a-sieve-to-a-stamp"><h2>From trial division, to a sieve, to a stamp</h2><div class="b"><p>Finding <span class="nb">P-positions</span> is a lot like finding primes. In both, you go through everything in order and keep whatever has not been ruled out by something smaller.
+Our solvers have gone through the same three stages.</p>
+<div class="t cmp"><table>
+<thead>
+<tr>
+<th></th>
+<th>Finding primes</th>
+<th>Finding <span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trial division</strong><br>V4 to V12</td>
+<td>Take each number. Try dividing it by the primes found so far.</td>
+<td>Take each board. Try its bites, and look for one that lands on a <span class="nb">P-position</span> found so far.</td>
+</tr>
+<tr>
+<td><strong>Sieve of Eratosthenes</strong><br>Forward Sieve</td>
+<td>Take each prime. Cross out its multiples.</td>
+<td>Take each <span class="nb">P-position</span>. Cross out every bigger board that can be bitten down to it.</td>
+</tr>
+<tr>
+<td><strong>Stamping</strong><br>Block Sieve</td>
+<td>Prepare a whole strip of crossed-out multiples, then press it onto the page in one go.</td>
+<td>Combine a whole batch of <span class="nb">P-positions</span> into one pattern of crossed-out boards, then press it on, hundreds of boards at a time.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trial division has to test every board. The sieve only does work for the boards that turn out to be <span class="nb">P-positions</span>, about 1 in 300 on a 20×20 board.
+But it still makes its marks one by one, scattered all over memory, which is slow.</p>
+<p>The stamp fixes that. Many <span class="nb">P-positions</span> cross out overlapping sets of boards, so the solver builds the shared parts once and copies them wherever they are needed.
+Each instruction then marks 128 to 512 boards, depending on the processor. The fastest prime sieves do something similar:
+they work in small segments that fit in the processor's cache, and mark the multiples of the smallest primes with ready-made patterns.</p>
+<p>A stamp for primes is easy to make, because the multiples of a prime are evenly spaced. The boards that lead to a <span class="nb">P-position</span> are not.
+Making a stamp for Chomp took two ideas: a bite is a sort, and boards can be solved in halves.</p></div></section>
+<section class="sec" id="a-bite-is-a-sort"><h2>A bite is a sort</h2><div class="b"><p>Trace the edge of a board from the top row down. Write <code>1</code> for each column you cross and <code>0</code> for each row you go down.
+The board with rows of 5, 3 and 2 becomes the word <code>11010110</code>.</p>
+<p>A bite picks a <code>1</code> and a later <code>0</code>, then <strong>sorts</strong> everything from one to the other: zeros first, then ones.</p>
+<picture><source media="(prefers-color-scheme:dark)" srcset="assets/bite-dark.svg"><img src="assets/bite.svg" width="620" alt="Biting the 5-3-2 board turns 11010110 into 10011110 by sorting 1010 into 0011"></picture>
+<p>To give every board in the rectangle a word of the same length, smaller boards are padded with zeros at the front for missing rows and ones at the end for unused columns.</p>
+<p>Sorting always makes the word a smaller number. So in numerical order, every board comes after all the boards it can be bitten down to.</p></div></section>
+<section class="sec" id="solving-in-halves"><h2>Solving in halves</h2><div class="b"><p>A board is a <span class="nb">P-position</span> if none of its bites leaves a <span class="nb">P-position</span>. A bite never changes how many ones a word has, so take all the words with the same length and the same number of ones:</p>
+<ol>
+<li>Solve the words that start with <code>0</code>.</li>
+<li>Using the <span class="nb">P-positions</span> from step 1, mark every word starting with <code>1</code> that can be bitten down to one of them.</li>
+<li>Solve the words that start with <code>1</code>, skipping everything marked in step 2.</li>
+</ol>
+<p>Steps 1 and 3 are smaller versions of the same problem, so each is split in half again. The splitting stops at 12 symbols. At that size there are at most 924 words, and small lookup tables finish the job.</p>
+<p>Step 2 is where the stamp is made. All its marks go into one bitmap, with one bit for each word, and they can be built together instead of one at a time.
+Every bite in step 2 starts at the leading <code>1</code>. Follow it along the word:</p>
+<ul>
+<li><code>X(a,b)</code>: take the <span class="nb">P-positions</span> from step 1 and drop their first <code>0</code>. Keep those that go on with <code>a</code> zeros and then <code>b</code> ones, and drop those too.</li>
+<li><code>V(a,b)</code>: the bite has passed <code>a</code> zeros and <code>b</code> ones so far. These are the endings that let it stop somewhere further on and land on a <span class="nb">P-position</span>.</li>
+</ul>
+<p>If the next symbol is <code>0</code>, the bite can stop there or carry on. If it is <code>1</code>, it has to carry on:</p>
+<pre><code>V(a,b) = 0·( X(a,b+1) ∪ V(a+1,b) )  ∪  1·V(a,b+1)
+</code></pre>
+<p><code>V(0,0)</code> is the finished bitmap: the stamp. After <code>d</code> symbols there are only <code>d+1</code> of these sets, each about <code>1/2^d</code> the size of the whole.
+So the entire stamp costs about as much as a few passes over the bitmap, using only copies and ORs.</p></div></section>
+<section class="sec" id="blocks-and-threads"><h2>Blocks and threads</h2><div class="b"><p>Boards are grouped into blocks by the first symbols of their words. Give each <code>1</code> among those symbols a score: the further left it is, the higher the score.
+A bite that leads to another block always lowers the total. So blocks with the same total cannot affect each other, and the solver runs them in parallel, from the lowest total to the highest.</p>
+<p>A finished block takes 2 bytes per <span class="nb">P-position</span>, and is thrown away once no later block needs it.
+That is why 21×21, with 1.8 billion <span class="nb">P-positions</span>, never holds more than 0.87 GB of them.</p></div></section>
+<section class="sec" id="options"><h2>Options</h2><div class="b"><pre><code>./chomp WIDTH HEIGHT WORKERS [OUTPUT.bin | openings | -] [BLOCK] [MEMORY_GB SCRATCH_FILE [FIRST_GB SECOND_FILE]]
+</code></pre>
+<ul>
+<li><code>OUTPUT.bin</code> writes every <span class="nb">P-position</span> as a little-endian 64-bit number, unsorted, with the padding removed. The file must not exist yet.</li>
+<li><code>openings</code> lists every winning first bite for every rectangle that fits in the board, as <code>(column,row)</code> from the poison at <code>(1,1)</code>.</li>
+<li><code>-</code> prints only the summary.</li>
+<li><code>BLOCK</code> (12 to 32, default 24) is the number of symbols solved inside each block. We used 26 for 19×19 to 23×23, 28 for 24×24, and 26 to 32 for long boards.</li>
+<li><code>MEMORY_GB SCRATCH_FILE</code> is for boards too big for your memory. Finished blocks use at most this much memory, and the rest wait in the file. See below.</li>
+<li><code>FIRST_GB SECOND_FILE</code> splits the scratch file over two disks: this much on the first, the rest on the second.</li>
+</ul>
+<p><code>./catalog raw.bin sorted.bin WIDTH HEIGHT</code> sorts a raw file into the same format as our downloads. <a href="catalogs.html">The catalog page</a> explains that format and how to look a board up.</p></div></section>
+<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><pre><code class="language-sh">./chomp 24 24 12 - 28 14 scratch.tmp
+</code></pre>
+<p>This solves 24×24 with 14 GB for finished blocks and the rest in <code>scratch.tmp</code>, which grew to 28.5 GB. The file must not exist yet. It won't show up in the folder, and its space is freed when the run ends.
+Allow a few GB of memory on top for the solver itself.</p>
+<p>The order of the work is known from the start, so the solver knows when each block will be needed next. When memory is full, it moves out the blocks that will wait the longest.
+Every block has a checksum that is tested when it is read back, and the run stops if anything has changed.</p></div></section>
+<section class="sec" id="checking-a-run-against-itself"><h2>Checking a run against itself</h2><div class="b"><p>Build with <code>-DCROSSCHECK</code> and a square run prints two more facts. <code>mirror_hash</code> must equal <code>set_hash</code>, because flipping every <span class="nb">P-position</span> over its diagonal gives the same set.
+<code>inner_count</code> and <code>inner_hash</code> must equal the <code>p_positions</code> and <code>set_hash</code> of the next smaller square. The solver uses neither fact, so they catch real errors.</p>
+<pre><code class="language-sh">c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
+</code></pre></div></section>
+<section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
+<li>Width + height can be at most 56.</li>
+<li>There is no pause and resume.</li>
+<li>23×23 needs about 11 GB of memory, or less with a scratch file. 24×24 holds 29 GB of <span class="nb">P-positions</span> at its busiest moment.</li>
+<li>For long boards, put the long side first. 42×10 runs about twice as fast as 10×42.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

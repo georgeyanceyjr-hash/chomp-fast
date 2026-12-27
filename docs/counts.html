@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many P-positions are there in Chomp?</title>
+<meta name="description" content="The number of P-positions in Chomp for every square box from 1×1 to 24×24.">
+<link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How many P-positions are there in Chomp?", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="How many P-positions?"><meta property="og:description" content="The number of P-positions in Chomp for every square box from 1×1 to 24×24."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--two:#6a35e8;--twoi:#ffffff;--hit:#ffd23f;--board:#3a3a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--two:#9b78ff;--twoi:#0f0526;--board:#8a8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+header img{height:46px;display:block}nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px}
+main{max-width:1048px;margin:0 auto;padding:56px 24px 96px}.ti{font-size:clamp(36px,5.6vw,60px);line-height:1.04;letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
+section{display:grid;grid-template-columns:1fr 300px;gap:8px 40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}section:last-of-type{border:0}
+section.w{display:block}h2{font-size:24px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px;max-width:64ch}p:last-child{margin:0}
+.k{font-size:15px;font-weight:600;color:var(--soft);margin:36px 0 0}
+svg{display:block;width:100%;height:auto}svg text{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft);font-weight:400}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}figure{margin:0}figcaption{font-size:15px;font-weight:600;margin:0 0 6px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;color:var(--twoi);background:var(--two);border-radius:9px;padding:9px 14px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}th{text-align:left;font-size:14px;color:var(--soft)}td,th{padding:7px 28px 7px 0;border-bottom:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--two);outline-offset:2px}
+@media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:32px 16px 64px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
+
+.in{font-size:20px;line-height:1.5;max-width:62ch;margin-bottom:8px}
+.sec{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px 48px;padding:40px 0;border-top:1px solid var(--line);align-items:start}.sec:first-of-type{margin-top:36px}.sec.one{display:block}
+.sec h2{font-size:22px;letter-spacing:-.025em;line-height:1.2;margin:0;position:sticky;top:24px;text-wrap:balance}
+.sec p,.sec li{max-width:68ch}.sec .b>:last-child{margin-bottom:0}.sec p{margin:0 0 14px}
+.b ul,.b ol{margin:0 0 14px;padding-left:22px}.b li{margin:0 0 8px}
+.rows ul{list-style:none;padding:0}.rows li{padding:15px 0;margin:0;border-top:1px solid var(--line)}.rows ul>li:first-child{border:0;padding-top:0}.rows ul>li:last-child{padding-bottom:0}
+.q li>strong:first-child{display:block;font-size:19px;line-height:1.35;letter-spacing:-.015em;margin-bottom:3px;text-wrap:balance}.q .src{display:block;margin-top:5px;font-size:15px;color:var(--soft)}
+.t{overflow-x:auto;margin:0 0 18px}.t:last-child{margin-bottom:0}.t table{width:100%;margin:0;font-variant-numeric:normal}.t td[style*=right]{font-variant-numeric:tabular-nums}.t th code{background:none!important;padding:0!important}.t td:first-child code{white-space:nowrap}.in+.t{margin-top:28px}.q p+ul{margin-top:26px}.t th{font-weight:600;white-space:nowrap;vertical-align:bottom;padding:0 24px 9px 0}.t td{padding:10px 24px 10px 0;vertical-align:top}.t td:last-child,.t th:last-child{padding-right:0}
+pre{background:var(--head);border-radius:14px;padding:16px 20px;margin:0 0 16px;overflow-x:auto;font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>code{background:var(--head);border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}td code{background:none!important;padding:0!important}pre code{font:inherit}
+.b picture img{display:block;width:100%;max-width:660px;height:auto;margin:4px 0 18px}
+.end{border-top:1px solid var(--line);margin:0;padding-top:28px;max-width:none}
+.who td{padding:16px 24px 16px 0;vertical-align:middle}.who td:first-child{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.35}.who td a{text-decoration-color:var(--soft)}.who .yr{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft)}.who td+td{font-size:20px;font-weight:700}.who td+td.w{font-size:16px;font-weight:400;color:var(--soft)}
+.big td{padding-top:12px;padding-bottom:12px}.big td:first-child{font-weight:700}
+.side{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px 72px;align-items:start;margin-top:32px}
+.cmp table{min-width:620px}.cmp td:first-child{white-space:nowrap}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding:32px 0}.sec h2{position:static}.in{font-size:18px}.side{grid-template-columns:minmax(0,1fr)}.t td,.t th{padding-right:16px}.t.who th{white-space:normal;padding-right:12px}.who th+th{width:72px}.who td{padding-right:12px}.who td+td.w{font-size:13px}.who td:first-child{font-size:16px}.who td+td{font-size:17px}pre{font-size:13px;padding:14px 16px}}
+.nb{white-space:nowrap}</style>
+</head>
+<body>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a></nav></header>
+<main>
+<h1 class="ti">How many P-positions?</h1>
+<p class="in"><span class="nb">P-positions</span> that fit in an n×n box.</p>
+<div class="side"><div class="t"><table>
+<thead>
+<tr>
+<th>Box</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1×1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>2×2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>3×3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>4×4</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>5×5</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td>6×6</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>7×7</td>
+<td style="text-align:right">129</td>
+</tr>
+<tr>
+<td>8×8</td>
+<td style="text-align:right">322</td>
+</tr>
+<tr>
+<td>9×9</td>
+<td style="text-align:right">867</td>
+</tr>
+<tr>
+<td>10×10</td>
+<td style="text-align:right">2,612</td>
+</tr>
+<tr>
+<td>11×11</td>
+<td style="text-align:right">8,037</td>
+</tr>
+<tr>
+<td>12×12</td>
+<td style="text-align:right">26,838</td>
+</tr>
+<tr>
+<td>13×13</td>
+<td style="text-align:right">85,555</td>
+</tr>
+<tr>
+<td>14×14</td>
+<td style="text-align:right">256,366</td>
+</tr>
+<tr>
+<td>15×15</td>
+<td style="text-align:right">829,383</td>
+</tr>
+<tr>
+<td>16×16</td>
+<td style="text-align:right">3,317,972</td>
+</tr>
+<tr>
+<td>17×17</td>
+<td style="text-align:right">10,862,859</td>
+</tr>
+<tr>
+<td>18×18</td>
+<td style="text-align:right">37,993,832</td>
+</tr>
+<tr>
+<td>19×19</td>
+<td style="text-align:right">146,561,777</td>
+</tr>
+<tr>
+<td>20×20</td>
+<td style="text-align:right">451,253,296</td>
+</tr>
+<tr>
+<td>21×21</td>
+<td style="text-align:right">1,825,627,339</td>
+</tr>
+<tr>
+<td>22×22</td>
+<td style="text-align:right">5,943,237,416</td>
+</tr>
+<tr>
+<td>23×23</td>
+<td style="text-align:right">21,852,642,965</td>
+</tr>
+<tr>
+<td>24×24</td>
+<td style="text-align:right">71,209,164,430</td>
+</tr>
+</tbody>
+</table></div><div class="b"><p>18×18 through 21×21 match earlier solvers in the <span class="nb">chomp-fast</span> project. 22×22, 23×23 and 24×24 come from Block Sieve alone, and we could not find a complete solve of any of them published.
+All three pass the solver's <a href="how-it-works.html#checking-a-run-against-itself">self-checks</a>: each set equals its own mirror image, and contains exactly the set for the next smaller square.
+22×22 was also run on two different kinds of computer (Intel and Apple), and 23×23 three times, with identical results. 24×24 has been run once.</p></div></div>
+
+</main>
+</body>
+</html>

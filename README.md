@@ -33,29 +33,29 @@ Take turns biting a chocolate bar. Each bite takes a square and everything above
 | 23×23 | 5 min 45 s | 21,852,642,965 |
 | 24×24 | 32 min 47 s | 71,209,164,430 |
 
-Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. [All the timings](docs/timings.md).
+Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. [All the timings](https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html).
 
 **About 80 times faster than our last version.** With both writing every 20×20 position to disk on the same Mac, Forward Sieve took 11 min 39 s and this took 8.6 s.
 
 **From trial division, to the sieve of Eratosthenes, to a stamp.** Our first solvers worked like trial division: take each board and test it against
 the P-positions found so far. Forward Sieve worked like Eratosthenes: take each P-position and cross out every board that leads to it.
-This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](docs/how-it-works.md)
+This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](https://georgeyanceyjr-hash.github.io/chomp-fast/how-it-works.html)
 
 **The code is free to use**, under the [MIT license](LICENSE). [See the code on GitHub →](src/chomp.cpp)
 
 ## More results
 
-- [The best of Chomp](docs/best-of-chomp.md): the best pages, data and papers
+- [The best of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best pages, data and papers
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [How to win at Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/how-to-win.html)
-- [Open problems](docs/open-problems.md): what nobody knows yet, and where it is asked
-- [P-position counts up to 24×24](docs/counts.md)
+- [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
+- [P-position counts up to 24×24](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html)
 - Every P-position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
-  - [How to use them](docs/catalogs.md): unpack one, look up a board, or make your own
-- [Every version so far](docs/history.md)
-- [Credits](docs/credits.md): who first published each board, and how credit works
+  - [How to use them](https://georgeyanceyjr-hash.github.io/chomp-fast/catalogs.html): unpack one, look up a board, or make your own
+- [Every version so far](https://georgeyanceyjr-hash.github.io/chomp-fast/history.html)
+- [Credits](https://georgeyanceyjr-hash.github.io/chomp-fast/credits.html): who first published each board, and how credit works
 
 ## Run it yourself
 

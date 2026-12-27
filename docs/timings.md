@@ -2,7 +2,7 @@
 
 Every time here is for **Block Sieve**, the current solver, unless it says Forward Sieve, the older one.
 
-Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march=native`. Single runs, 26 December 2026.
+Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march=native`. Single runs, 26 and 27 December 2026.
 
 ## Block Sieve: counting only
 
