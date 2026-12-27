@@ -2,8 +2,8 @@
 
 | Who | Boards on the grid | Doubles and triple |
 |---|---:|---:|
-| [Frederik Schuh, 1952](https://aeb.win.tue.nl/games/chomp.html) | 1 or 2 rows, squares |  |
-| [Ken Thompson and M. Beeler, 1970s](https://aeb.win.tue.nl/games/chomp.html) | 1 | 1 |
+| [Frederik Schuh, 1952](https://aeb.win.tue.nl/games/chomp.html#:~:text=These%20cases%20were%20already%20given%20in%20Schuh) | 1 or 2 rows, squares |  |
+| [Ken Thompson and M. Beeler, 1970s](https://aeb.win.tue.nl/games/chomp.html#:~:text=Ken%20Thompson%20from%20Bell%20Labs%20and%20M.%20Beeler) | 1 | 1 |
 | [David Gale, 1974](https://doi.org/10.2307/2319446) | 99 |  |
 | [Elwyn Berlekamp, John Conway and Richard Guy, *Winning Ways*, 1982](https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays) | 11 |  |
 | [Doron Zeilberger, 2001](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) | 83 |  |
