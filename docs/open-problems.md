@@ -19,7 +19,7 @@ Questions nobody has answered yet, with links to where they are asked.
 
 **Answered**
 - **Is there always just one winning first bite?** No. Ken Thompson and M. Beeler found the first double, 10×8, in the 1970s. [Brouwer's page](https://aeb.win.tue.nl/games/chomp.html)
-- **Is there just one with three rows?** Yes, always. [Sheiner, 2026](https://arxiv.org/abs/2605.23837)
+- **Can a board with 3 rows be a double?** No. It always has exactly one winning first bite. [Sheiner, 2026](https://arxiv.org/abs/2605.23837)
 - **Can three first bites win?** Yes, on 42×10. [Padhi, 2026](https://arxiv.org/abs/2608.11290)
 - **Does biting off only the far corner always lose, with three or more rows and columns?** Gale thought so ([Brouwer and others, section 7.2](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf)). It doesn't: that bite wins on [11×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#11x6), [15×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#15x6) and [27×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#27x6). We know of no others.
 
