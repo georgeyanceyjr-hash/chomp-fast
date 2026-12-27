@@ -4,7 +4,7 @@ Every time here is for **Block Sieve**, the current solver (version 14), unless 
 
 Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march=native`. Single runs, 26 and 27 December 2026.
 
-## Block Sieve: counting only
+## 2D boards: counting only
 
 | Board | Block size | Time | Most memory used for positions |
 |---|---:|---:|---:|
@@ -19,7 +19,7 @@ Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march
 The 22×22 and 23×23 runs also listed the winning first bites. Total memory for 23×23 was 10.9 GB.
 24×24 also listed them and ran its self-checks.
 
-## Block Sieve: with less memory than the board needs
+## 2D boards: with less memory than the board needs
 
 Blocks that don't fit go to a scratch file on the internal drive.
 
@@ -31,7 +31,7 @@ Blocks that don't fit go to a scratch file on the internal drive.
 
 24×24 wrote 120 GB, read back 967 GB, and never used more than 28.5 GB of disk at once.
 
-## Block Sieve: long boards
+## 2D boards: long ones
 
 These list the winning first bites of every rectangle inside them.
 
@@ -60,6 +60,27 @@ These list the winning first bites of every rectangle inside them.
 
 Boards at the width + height limit of 56 need blocks of 32, which are slower.
 
+## 3D blocks
+
+| Block | Time | P-positions |
+|---|---:|---:|
+| 3×3×3 | under 0.001 s | 150 |
+| 4×4×4 | 0.002 s | 19,675 |
+| 5×5×5 | 0.1 s | 10,946,601 |
+| 4×6×6 | 1.0 s | 48,808,661 |
+| 5×5×6 | 1.1 s | 91,825,068 |
+| 3×7×8 | 4.9 s | 124,706,397 |
+| 5×5×7 | 14 s | 844,370,909 |
+| 3×8×8 | 52 s | 781,853,687 |
+| 5×6×6 | 15 s | 1,343,114,943 |
+| 4×6×8 | 56 s | 2,275,092,142 |
+| 4×7×7 | 1 min 42 s | 3,558,394,320 |
+| 5×5×8 | 1 min 37 s | 4,911,858,158 |
+| 5×6×7 | 7 min 15 s | 15,531,722,827 |
+| 6×6×6 | 7 min 25 s | 34,634,920,805 |
+
+Everything fits in memory. [More about 3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html).
+
 ## Block Sieve against Forward Sieve
 
 One after the other on the same Mac, both writing every P-position to an external SSD.
@@ -78,7 +99,3 @@ Both programs wrote the same positions. The new 20×20 file, once sorted, is byt
 
 Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only. Block Sieve: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
 Forward Sieve took 97 s for 18×18 there.
-
-## 3D blocks
-
-The times for 3D Chomp are on [the 3D page](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html).

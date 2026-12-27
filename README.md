@@ -34,6 +34,13 @@ Take turns biting a chocolate bar. Each bite takes a square and everything above
 | 23×23 | 5 min 45 s | 21,852,642,965 |
 | 24×24 | 32 min 47 s | 71,209,164,430 |
 
+| Block | Time | P-positions |
+|---|---:|---:|
+| 3×3×3 | under 0.001 s | 150 |
+| 4×4×4 | 0.002 s | 19,675 |
+| 5×5×5 | 0.1 s | 10,946,601 |
+| 6×6×6 | 7 min 25 s | 34,634,920,805 |
+
 Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. [All the timings](https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html).
 
 **About 80 times faster than our older solver, Forward Sieve.** With both writing every 20×20 position to disk on the same Mac, it took 11 min 39 s and Block Sieve took 8.6 s.

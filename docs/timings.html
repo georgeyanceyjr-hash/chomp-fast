@@ -54,7 +54,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <h1 class="ti">Timings</h1>
 <p class="in">Every time here is for <strong>Block Sieve</strong>, the current solver (version 14), unless it says Forward Sieve, the older one.</p>
 <p>Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, <code>-O3 -march=native</code>. Single runs, 26 and 27 December 2026.</p>
-<section class="sec" id="block-sieve-counting-only"><h2>Block Sieve: counting only</h2><div class="b"><div class="t"><table>
+<section class="sec" id="2d-boards-counting-only"><h2>2D boards: counting only</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
 <th>Board</th>
@@ -110,7 +110,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </table></div>
 <p>The 22×22 and 23×23 runs also listed the winning first bites. Total memory for 23×23 was 10.9 GB.
 24×24 also listed them and ran its self-checks.</p></div></section>
-<section class="sec" id="block-sieve-with-less-memory-than-the-board-needs"><h2>Block Sieve: with less memory than the board needs</h2><div class="b"><p>Blocks that don't fit go to a scratch file on the internal drive.</p>
+<section class="sec" id="2d-boards-with-less-memory-than-the-board-needs"><h2>2D boards: with less memory than the board needs</h2><div class="b"><p>Blocks that don't fit go to a scratch file on the internal drive.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -142,7 +142,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tbody>
 </table></div>
 <p>24×24 wrote 120 GB, read back 967 GB, and never used more than 28.5 GB of disk at once.</p></div></section>
-<section class="sec" id="block-sieve-long-boards"><h2>Block Sieve: long boards</h2><div class="b"><p>These list the winning first bites of every rectangle inside them.</p>
+<section class="sec" id="2d-boards-long-ones"><h2>2D boards: long ones</h2><div class="b"><p>These list the winning first bites of every rectangle inside them.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -265,6 +265,88 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </table></div>
 <p>ᵃ Too big for memory, so it also used disk.</p>
 <p>Boards at the width + height limit of 56 need blocks of 32, which are slower.</p></div></section>
+<section class="sec" id="3d-blocks"><h2>3D blocks</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th style="text-align:right">Time</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3×3×3</td>
+<td style="text-align:right">under 0.001 s</td>
+<td style="text-align:right">150</td>
+</tr>
+<tr>
+<td>4×4×4</td>
+<td style="text-align:right">0.002 s</td>
+<td style="text-align:right">19,675</td>
+</tr>
+<tr>
+<td>5×5×5</td>
+<td style="text-align:right">0.1 s</td>
+<td style="text-align:right">10,946,601</td>
+</tr>
+<tr>
+<td>4×6×6</td>
+<td style="text-align:right">1.0 s</td>
+<td style="text-align:right">48,808,661</td>
+</tr>
+<tr>
+<td>5×5×6</td>
+<td style="text-align:right">1.1 s</td>
+<td style="text-align:right">91,825,068</td>
+</tr>
+<tr>
+<td>3×7×8</td>
+<td style="text-align:right">4.9 s</td>
+<td style="text-align:right">124,706,397</td>
+</tr>
+<tr>
+<td>5×5×7</td>
+<td style="text-align:right">14 s</td>
+<td style="text-align:right">844,370,909</td>
+</tr>
+<tr>
+<td>3×8×8</td>
+<td style="text-align:right">52 s</td>
+<td style="text-align:right">781,853,687</td>
+</tr>
+<tr>
+<td>5×6×6</td>
+<td style="text-align:right">15 s</td>
+<td style="text-align:right">1,343,114,943</td>
+</tr>
+<tr>
+<td>4×6×8</td>
+<td style="text-align:right">56 s</td>
+<td style="text-align:right">2,275,092,142</td>
+</tr>
+<tr>
+<td>4×7×7</td>
+<td style="text-align:right">1 min 42 s</td>
+<td style="text-align:right">3,558,394,320</td>
+</tr>
+<tr>
+<td>5×5×8</td>
+<td style="text-align:right">1 min 37 s</td>
+<td style="text-align:right">4,911,858,158</td>
+</tr>
+<tr>
+<td>5×6×7</td>
+<td style="text-align:right">7 min 15 s</td>
+<td style="text-align:right">15,531,722,827</td>
+</tr>
+<tr>
+<td>6×6×6</td>
+<td style="text-align:right">7 min 25 s</td>
+<td style="text-align:right">34,634,920,805</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything fits in memory. <a href="3d.html">More about 3D Chomp</a>.</p></div></section>
 <section class="sec" id="block-sieve-against-forward-sieve"><h2>Block Sieve against Forward Sieve</h2><div class="b"><p>One after the other on the same Mac, both writing every <span class="nb">P-position</span> to an external SSD.</p>
 <div class="t"><table>
 <thead>
@@ -295,7 +377,6 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <p>21×21 with all 1.8 billion positions written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.</p></div></section>
 <section class="sec" id="both-on-a-small-cloud-machine"><h2>Both on a small cloud machine</h2><div class="b"><p>Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only. Block Sieve: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
 Forward Sieve took 97 s for 18×18 there.</p></div></section>
-<section class="sec" id="3d-blocks"><h2>3D blocks</h2><div class="b"><p>The times for 3D Chomp are on <a href="3d.html">the 3D page</a>.</p></div></section>
 
 </main>
 </body>
