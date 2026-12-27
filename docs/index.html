@@ -56,7 +56,7 @@ a{color:inherit}
 <div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--sq);border-color:var(--dot)"></i>squares, always 2,2</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
 <script>
-const HX=44,HY=26,N=89999,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',back=null,sel=null,multi=[],cells=[];
+const HX=44,HY=26,N=89999,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',sel=null,multi=[],cells=[];
 const key=(w,h)=>w*1e5+h,easy=(w,h)=>w<3||h<3||w===h,css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
 // Boards with 3 rows go far past the rest, so past DATA columns they come from their own file into two plain arrays: the column and the row to bite.
 let end3=0;const col3=new Uint32Array(N+1),row3=new Uint8Array(N+1);
@@ -101,7 +101,7 @@ let view='';const VIEWS={all:()=>(g.clientWidth-HX)/N,pat:()=>Math.min(16,Math.m
 const mark=v=>{view=v;for(const i in VIEWS)$(i).setAttribute('aria-pressed',i===v)};
 let q=0;const soon=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}};
 g.addEventListener('scroll',soon);addEventListener('resize',()=>view&&$('d').hidden?fit(view):soon());matchMedia('(prefers-color-scheme:dark)').addEventListener('change',soon);
-function zoom(z,px=g.clientWidth/2,py=g.clientHeight/2){back=null;mark('');z=Math.max(MIN,Math.min(MAX,z));const cx=(g.scrollLeft+px-HX)/Z,cy=(g.scrollTop+py-HY)/Z;Z=z;size();g.scrollLeft=cx*Z-px+HX;g.scrollTop=cy*Z-py+HY;lim();soon();}
+function zoom(z,px=g.clientWidth/2,py=g.clientHeight/2){mark('');z=Math.max(MIN,Math.min(MAX,z));const cx=(g.scrollLeft+px-HX)/Z,cy=(g.scrollTop+py-HY)/Z;Z=z;size();g.scrollLeft=cx*Z-px+HX;g.scrollTop=cy*Z-py+HY;lim();soon();}
 const lim=()=>{$('zi').disabled=Z>=MAX;$('zo').disabled=Z<=MIN};
 // + and - go through set sizes: doubling while the squares are tiny, smaller steps once they are big enough to read (numbers show from 26).
 const STEPS=[.03,.1,.3,1,2,4,8,14,20,26,34,46,64,MAX];
@@ -110,7 +110,7 @@ function step(up){const a=VIEWS.all();MIN=a;const z=up?STEPS.find(v=>v>Z*1.15)||
   if(!(x>=HX&&x<=g.clientWidth&&y>=HY&&y<=g.clientHeight)){x=g.scrollLeft<1?HX:undefined;y=g.scrollTop<1?HY:undefined}
   zoom(z,x,y)}
 $('zi').onclick=()=>step(1);$('zo').onclick=()=>step(0);
-const fit=(v,first)=>{leave(0);$('d').hidden=true;pinned=false;sel=null;mark(v);MIN=VIEWS.all();Z=Math.max(MIN,VIEWS[v]());size();lim();g.scrollLeft=g.scrollTop=0;if(!first)soon();};
+const fit=(v,first)=>{if($('d').hidden||!$('d').querySelector('tr[data-by]')){leave();$('d').hidden=true;pinned=false;sel=null}mark(v);MIN=VIEWS.all();Z=Math.max(MIN,VIEWS[v]());size();lim();g.scrollLeft=g.scrollTop=0;if(!first)soon();};
 for(const v in VIEWS)$(v).onclick=()=>fit(v);
 g.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=g.getBoundingClientRect();zoom(Z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),e.clientX-r.left,e.clientY-r.top);}},{passive:false});
 let pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
@@ -125,7 +125,7 @@ const R='https://github.com/',K=R+'Kitatai/chomp-forward-sieve/blob/main/',SRC={
   'The chomp-fast project (Dec 2026)':R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/first-moves.csv'},
   cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(Math.max(w,h),Math.min(w,h),n)}" target="_blank" rel="noopener">${x}</a>`:x};
 function show(w,h,go){
-  leave(0);  sel=key(w,h);const b=get(w,h),d=$('d');
+  leave();  sel=key(w,h);const b=get(w,h),d=$('d');
   if(go){mark('');if(Z<34){Z=60;size()}g.scrollLeft=(w-1)*Z-(g.clientWidth-HX-Z)/2;g.scrollTop=(h-1)*Z-(g.clientHeight-HY-Z)/3;}
   draw();d.hidden=false;
   if(!b){d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>Not solved yet.</p>`;}
@@ -146,7 +146,7 @@ let pinned=false;
 const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/1e5)}x${sel%1e5}`:'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
 function here(){const m=/^#(\d+)x(\d+)$/i.exec(location.hash),w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){pinned=true;show(w,h,1)}}
 addEventListener('hashchange',here);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidden=true;pinned=false;sel=null;leave(1);soon()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidden=true;pinned=false;sel=null;leave();soon()}});
 g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
 g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=pick(e);if(!c||!get(...c)){if(!$('d').hidden){$('d').hidden=true;sel=null;soon()}return}if(sel!==key(...c))show(...c)});
 g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!$('d').matches(':hover')){$('d').hidden=true;sel=null;soon()}});
@@ -166,14 +166,14 @@ function far(){const o=[];for(let h=3;h<N;h++){let w=h;while(w<N&&get(w+1,h))w++
 const WHO=[['Schuh (1952)','https://aeb.win.tue.nl/games/chomp.html'],['Thompson and Beeler (1970s)','https://aeb.win.tue.nl/games/chomp.html'],['Gale (1974)','https://doi.org/10.2307/2319446'],['Winning Ways (1982)','https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays'],['Zeilberger (2001)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html'],['Brouwer (2004)','https://aeb.win.tue.nl/games/chomp.html'],['Ekhad and Zeilberger (2018)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html'],['Kitajima (2025)','https://github.com/Kitatai/chomp-memoized-search'],['Garg (2026)','https://doi.org/10.5281/zenodo.19543928'],['Padhi (Aug 2026)','https://arxiv.org/abs/2608.11290'],['Kitajima (Dec 2026)','https://github.com/Kitatai/chomp-forward-sieve'],['The chomp-fast project (Dec 2026)','https://github.com/georgeyanceyjr-hash/chomp-fast']],
   credits=n=>`<table>${WHO.filter(w=>n[w[0]]).map(([k,u])=>`<tr data-by="${k}"><td><a href="${u}" target="_blank" rel="noopener">${k}</a></td><td>${typeof n[k]==='number'?n[k].toLocaleString('en-US'):n[k]}</td></tr>`).join('')}</table><p class="cr"><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/docs/credits.md#how-credit-works" target="_blank" rel="noopener">How credit works</a></p>`;
 let owed={};
-// Opening the credits zooms to where everyone has boards, and pointing at a name (or tapping its row) lights up their boards. Closing puts the view back.
-const leave=put=>{if(put&&back){const [z,x,y,v]=back;Z=z;size();g.scrollLeft=x;g.scrollTop=y;mark(v);lim()}who='';back=null;$('d').classList.remove('low')};
-$('cb').onclick=()=>{const d=$('d');if(!d.hidden&&d.querySelector('tr[data-by]'))return;const keep=[Z,g.scrollLeft,g.scrollTop,view];pinned=true;sel=null;zoom((g.clientWidth-HX-(g.clientWidth>800?330:0))/230);g.scrollLeft=g.scrollTop=0;back=keep;draw();
+// Pointing at a name in the credits (or tapping its row) lights up that person's boards. The view stays as it is.
+const leave=()=>{who='';$('d').classList.remove('low')};
+$('cb').onclick=()=>{const d=$('d');if(!d.hidden&&d.querySelector('tr[data-by]'))return;pinned=true;sel=null;draw();
   d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>Who first published each board on the grid. Point at a name to light up their boards.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
   let held='';const lit=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);soon()};
   for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')lit(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')lit('')};e.onfocusin=()=>lit(k);e.onfocusout=()=>lit('');e.onclick=v=>{if(v.target.closest('a'))return;held=held===k?'':k;lit('')}}
-  $('x').onclick=()=>{d.hidden=true;pinned=false;leave(1);soon()}};
-$('hf').onclick=()=>{const d=$('d');leave(1);pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
+  $('x').onclick=()=>{d.hidden=true;pinned=false;leave();soon()}};
+$('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
   for(const [k,b] of M){const w=Math.floor(k/1e5),h=k%1e5;cells.push([w,h,b.m,b.by]);}
