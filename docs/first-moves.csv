@@ -7052,6 +7052,8 @@ columns,rows,bites_column_row,first_published,checked_here
 37,15,11:8,The chomp-fast project (Dec 2026),yes
 38,15,7:3,The chomp-fast project (Dec 2026),yes
 39,15,34:14,The chomp-fast project (Dec 2026),yes
+40,15,26:10,The chomp-fast project (Dec 2026),yes
+41,15,5:2,The chomp-fast project (Dec 2026),yes
 16,16,2:2,Schuh (1952),proved
 17,16,6:9,Kitajima (2025),yes
 18,16,10:10,Kitajima (2025),yes
@@ -7073,6 +7075,8 @@ columns,rows,bites_column_row,first_published,checked_here
 34,16,4:2,The chomp-fast project (Dec 2026),yes
 35,16,10:2,The chomp-fast project (Dec 2026),yes
 36,16,13:6,The chomp-fast project (Dec 2026),yes
+37,16,9:4,The chomp-fast project (Dec 2026),yes
+38,16,9:3,The chomp-fast project (Dec 2026),yes
 17,17,2:2,Schuh (1952),proved
 18,17,3:3,Kitajima (2025),yes
 19,17,11:10,Kitajima (2025),yes
@@ -7138,6 +7142,7 @@ columns,rows,bites_column_row,first_published,checked_here
 22,22,2:2,Schuh (1952),proved
 23,22,17:13 16:16,The chomp-fast project (Dec 2026),yes
 24,22,17:15,The chomp-fast project (Dec 2026),yes
+25,22,23:12 15:13,The chomp-fast project (Dec 2026),yes
 26,22,6:5,The chomp-fast project (Dec 2026),yes
 23,23,2:2,Schuh (1952),proved
 24,23,3:3,The chomp-fast project (Dec 2026),yes
