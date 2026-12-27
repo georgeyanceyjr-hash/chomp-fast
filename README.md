@@ -46,6 +46,8 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 ## More results
 
 - [The best of Chomp](docs/best-of-chomp.md): the best pages, data and papers
+- [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
+- [How to win at Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/how-to-win.html)
 - [Open problems](docs/open-problems.md): what nobody knows yet, and where it is asked
 - [Winning position counts up to 24×24](docs/counts.md)
 - Every winning position, to download:
