@@ -96,6 +96,20 @@ Allow a few GB of memory on top for the solver itself.
 The order of the work is known from the start, so the solver knows when each block will be needed next. When memory is full, it moves out the blocks that will wait the longest.
 Every block has a checksum that is tested when it is read back, and the run stops if anything has changed.
 
+## In 3D
+
+`chomp3d` works the same way, one dimension up. A 2D board is a stack of rows, and a 3D position is a stack of flat boards. The bottom layers name a block, and the top layers are solved inside it, many positions at a time.
+A 3D bite can cut several layers at once, so the solver keeps a separate set of marks for each square you can bite.
+
+```
+./chomp3d LAYERS ROWS COLUMNS WORKERS [OUTPUT.bin | openings | -] [DEPTH]
+```
+
+- `openings` lists every winning first bite for every block that fits inside, as `(layer,row,column)` from the poison at `(1,1,1)`.
+- `DEPTH` (default 3) is how many layers are solved inside each block.
+
+Everything has to fit in memory. It's fastest when the layers are square: `5 6 6`, not `6 6 5`.
+
 ## Checking a run against itself
 
 Build with `-DCROSSCHECK` and a square run prints two more facts. `mirror_hash` must equal `set_hash`, because flipping every P-position over its diagonal gives the same set.

@@ -37,13 +37,13 @@ Take turns biting a chocolate bar. Each bite takes a square and everything above
 
 Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. [All the timings](https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html).
 
-**About 80 times faster than our last version.** With both writing every 20×20 position to disk on the same Mac, Forward Sieve took 11 min 39 s and this took 8.6 s.
+**About 80 times faster than our older solver, Forward Sieve.** With both writing every 20×20 position to disk on the same Mac, it took 11 min 39 s and Block Sieve took 8.6 s.
 
 **From trial division, to the sieve of Eratosthenes, to a stamp.** Our first solvers worked like trial division: take each board and test it against
 the P-positions found so far. Forward Sieve worked like Eratosthenes: take each P-position and cross out every board that leads to it.
 This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](https://georgeyanceyjr-hash.github.io/chomp-fast/how-it-works.html)
 
-**The code is free to use**, under the [MIT license](LICENSE). [See the code on GitHub →](src/chomp.cpp)
+**The code is free to use**, under the [MIT license](LICENSE). [Get version 14, for 2D and 3D →](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14)
 
 ## More results
 

@@ -133,6 +133,15 @@ That is why 21×21, with 1.8 billion <span class="nb">P-positions</span>, never 
 Allow a few GB of memory on top for the solver itself.</p>
 <p>The order of the work is known from the start, so the solver knows when each block will be needed next. When memory is full, it moves out the blocks that will wait the longest.
 Every block has a checksum that is tested when it is read back, and the run stops if anything has changed.</p></div></section>
+<section class="sec" id="in-3d"><h2>In 3D</h2><div class="b"><p><code>chomp3d</code> works the same way, one dimension up. A 2D board is a stack of rows, and a 3D position is a stack of flat boards. The bottom layers name a block, and the top layers are solved inside it, many positions at a time.
+A 3D bite can cut several layers at once, so the solver keeps a separate set of marks for each square you can bite.</p>
+<pre><code>./chomp3d LAYERS ROWS COLUMNS WORKERS [OUTPUT.bin | openings | -] [DEPTH]
+</code></pre>
+<ul>
+<li><code>openings</code> lists every winning first bite for every block that fits inside, as <code>(layer,row,column)</code> from the poison at <code>(1,1,1)</code>.</li>
+<li><code>DEPTH</code> (default 3) is how many layers are solved inside each block.</li>
+</ul>
+<p>Everything has to fit in memory. It's fastest when the layers are square: <code>5 6 6</code>, not <code>6 6 5</code>.</p></div></section>
 <section class="sec" id="checking-a-run-against-itself"><h2>Checking a run against itself</h2><div class="b"><p>Build with <code>-DCROSSCHECK</code> and a square run prints two more facts. <code>mirror_hash</code> must equal <code>set_hash</code>, because flipping every <span class="nb">P-position</span> over its diagonal gives the same set.
 <code>inner_count</code> and <code>inner_hash</code> must equal the <code>p_positions</code> and <code>set_hash</code> of the next smaller square. The solver uses neither fact, so they catch real errors.</p>
 <pre><code class="language-sh">c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
