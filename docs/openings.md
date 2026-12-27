@@ -87,12 +87,3 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 | [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11, with the triple |
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 40 | 3 |
-
-## Make this list yourself
-
-```sh
-./chomp 42 10 12 openings 30 | awk 'NF>2'
-```
-
-This solves every rectangle up to 42 columns by 10 rows, using 12 workers. `openings` prints the winning first bites of each one,
-and `30` is a speed setting that suits long thin boards. The `awk` part hides every rectangle with only one winning bite, so only the doubles and the triple are left.
