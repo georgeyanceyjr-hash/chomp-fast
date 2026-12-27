@@ -21,12 +21,12 @@ header img{height:46px;display:block}
 h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
 header p{margin:2px 0 0;color:var(--soft);max-width:62ch}
 nav{display:flex;gap:18px;font-size:16px;margin-left:auto}nav a{text-underline-offset:3px}
-#t{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-left:auto}form{display:flex}
+#t{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-left:auto}form{display:flex}
 input{width:142px;font:inherit;padding:4px 9px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
 button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
-#hb{display:flex;gap:6px;align-items:center;color:var(--soft)}#hl{width:70px}
+#hb{display:flex;gap:6px;align-items:center;color:var(--soft)}#hl{width:70px}#n:not(:empty){margin-left:2px;white-space:nowrap}
 :focus-visible{outline:3px solid var(--two);outline-offset:2px}
-#key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 24px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
+#key{align-items:center;display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 24px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
 #key button{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 #key a{color:var(--ink);font-weight:500;text-underline-offset:3px}
 #key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
@@ -43,7 +43,7 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
 #x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
 a{color:inherit}
-@media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}#t{margin-left:0}input{font-size:16px}#w{width:164px}}
+@media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}#t{margin-left:0}input{font-size:16px}#w{width:158px}#n span{display:none}#t{column-gap:6px}#hl{width:62px}}
 </style>
 </head>
 <body>
@@ -53,7 +53,7 @@ a{color:inherit}
   <h1>Every known winning first bite</h1>
   <nav><a href="./">Main</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a></nav>
 </header>
-<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="89999" placeholder="any"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></span></div>
+<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="89999" placeholder="any"><span id="n" role="status"></span></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
 <script>
 const HX=44,HY=26,N=89999,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',sel=null,multi=[],cells=[];
@@ -165,7 +165,7 @@ $('w').addEventListener('input',()=>$('w').setCustomValidity(''));
 let reach='';
 let total='',count=0;
 function light(){hl=Math.max(0,Math.floor(+$('hl').value||0));let k=0;if(hl){for(const [w,h,b] of cells)if(w>h&&!easy(w,h)&&b.some(m=>m[0]===hl||m[1]===hl))k++;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl)k++}
-  $('n').textContent=hl?`${k.toLocaleString('en-US')} ${k===1?'board has':'boards have'} a ${hl}`:total;soon();}
+  $('n').innerHTML=hl?`${k.toLocaleString('en-US')}<span> ${k===1?'board':'boards'}</span>`:total;soon();}
 $('hl').addEventListener('input',light);
 function far(){const o=[];for(let h=3;h<N;h++){let w=h;while(w<N&&get(w+1,h))w++;if(w===h&&!get(h,h-1))break;o.push([h,w]);if(w===h)break;}   // the last one may be a square, like 24 x 24
   const g=[];for(const [r,w] of o){const l=g[g.length-1];if(l&&l[2]===w)l[1]=r;else g.push([r,r,w]);}
