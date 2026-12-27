@@ -1,8 +1,10 @@
 # Timings
 
+Every time here is for **Block Sieve**, the current solver, unless it says Forward Sieve, the older one.
+
 Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march=native`. Single runs, 26 December 2026.
 
-## Counting only
+## Block Sieve: counting only
 
 | Board | Block size | Time | Most memory used for positions |
 |---|---:|---:|---:|
@@ -17,7 +19,7 @@ Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, `-O3 -march
 The 22×22 and 23×23 runs also listed the winning first bites. Total memory for 23×23 was 10.9 GB.
 24×24 also listed them and ran its self-checks.
 
-## With less memory than the board needs
+## Block Sieve: with less memory than the board needs
 
 Blocks that don't fit go to a scratch file on the internal drive.
 
@@ -29,7 +31,7 @@ Blocks that don't fit go to a scratch file on the internal drive.
 
 24×24 wrote 120 GB, read back 967 GB, and never used more than 28.5 GB of disk at once.
 
-## Long boards
+## Block Sieve: long boards
 
 These list the winning first bites of every rectangle inside them.
 
@@ -50,7 +52,7 @@ These list the winning first bites of every rectangle inside them.
 
 Boards at the width + height limit of 56 need blocks of 32, which are slower.
 
-## Against Forward Sieve
+## Block Sieve against Forward Sieve
 
 One after the other on the same Mac, both writing every winning position to an external SSD.
 
@@ -64,7 +66,7 @@ Both programs wrote the same positions. The new 20×20 file, once sorted, is byt
 
 21×21 with all 1.8 billion positions written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.
 
-## On a small cloud machine
+## Both on a small cloud machine
 
-Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
+Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only. Block Sieve: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
 Forward Sieve took 97 s for 18×18 there.
