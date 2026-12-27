@@ -1,6 +1,6 @@
 # How many winning positions?
 
-Winning positions (P-positions) that fit in an n×n box. The poisoned square alone counts as one; the empty board does not.
+Winning positions (P-positions) that fit in an n×n box.
 
 | Box | Winning positions |
 |---|---:|
