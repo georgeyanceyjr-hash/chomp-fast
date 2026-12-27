@@ -25,7 +25,7 @@ See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/gr
 |---|---:|---:|
 | [Andries Brouwer, Gábor Horváth, Ildikó Molnár-Sáska and Csaba Szabó, 2005](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf) | [2×2, any height](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=brouwer-horvath-molnar-saska-and-szabo-2005) |  |
 | [calr3, November 2026](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=calr3-nov-2026) |  |
-| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [58](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [24](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [60](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [25](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
 
 ## How credit works
 
