@@ -107,13 +107,19 @@ def main():
                 r = json.loads(run(w, h, 2, *extra)[-1])
                 assert (r['p_positions'], r['set_hash']) == (count, digest), (w, h, extra, r)
                 spill += bool(extra)
-    blocks = [(2,2,2),(2,3,3),(3,2,4),(3,3,3),(1,5,6),(2,2,5)]
+    blocks = [(2,2,2),(2,3,3),(3,2,4),(3,3,3),(1,5,6),(2,2,5),(5,2,2),(4,3,2)]
     with tempfile.TemporaryDirectory() as tmp:
         for i, (a, b, c) in enumerate(blocks):
-            path = os.path.join(tmp, f'{i}.bin')
-            subprocess.run(['./chomp3d', str(a), str(b), str(c), path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            raw = open(path, 'rb').read(); n = a * b
-            assert {raw[j:j+n] for j in range(0, len(raw), n)} == slow3d(a, b, c), (a, b, c)
+            want = slow3d(a, b, c); n = a * b
+            for depth in '2', '3', '4':
+                path = os.path.join(tmp, f'{i}-{depth}.bin')
+                subprocess.run(['./chomp3d', str(a), str(b), str(c), '3', path, depth], check=True, stdout=subprocess.DEVNULL)
+                raw = open(path, 'rb').read(); got = [raw[j:j+n] for j in range(0, len(raw), n)]
+                assert len(got) == len(want) and set(got) == want, (a, b, c, depth)
+    known = {(4,4,4): 19675, (5,5,5): 10946601}
+    for shape, count in known.items():
+        r = json.loads(subprocess.run(['./chomp3d', *map(str, shape), '2'], check=True, capture_output=True, text=True).stdout)
+        assert r['p_positions'] == count, shape
     print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals, {spill} runs with a scratch file, {len(blocks)} 3D blocks')
 
 
