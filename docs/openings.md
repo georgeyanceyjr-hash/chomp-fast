@@ -67,7 +67,7 @@ For a picture of each board below, see the **[illustrated list](https://georgeya
 A rectangle is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, and Thompson and Beeler. If older results turn up again and can be checked, we'll update the credit.
 
 - **Brouwer.** The 2005 paper by Brouwer, Horváth, Molnár-Sáska and Szabó says the three-row boards were solved, but does not list the bites. The credit is for the full lists on [Andries Brouwer's Chomp page](https://aeb.win.tue.nl/games/chomp.html), in files dated December 2004.
-- **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). He announced results up to 3000 columns in May 2026 and published that data on 17 December. Kitajima had listed the bites up to 1000 columns on 3 December.
+- **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). His [data up to 3000 columns](https://doi.org/10.5281/zenodo.25305142) came out on 17 December, so 1001 to 3000 are his too. Kitajima had listed the bites for 501 to 1000 on 3 December.
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
 - **The historical sources.** We have not seen all of the originals. These credits rest on what later papers say about them.
 
@@ -80,10 +80,10 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 | [David Gale, 1974](https://doi.org/10.2307/2319446) | 99 |  |
 | [Elwyn Berlekamp, John Conway and Richard Guy, *Winning Ways*, 1982](https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays) | 11 |  |
 | [Doron Zeilberger, 2001](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) | 83 |  |
-| [Andries Brouwer, 2004](https://aeb.win.tue.nl/games/chomp.html) | 817 |  |
+| [Andries Brouwer, 2004](https://aeb.win.tue.nl/games/chomp.html) | 9,817 |  |
 | [Shalosh B. Ekhad and Doron Zeilberger, 2018](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) | 43 | 4 |
 | [Taichi Kitajima, 2025](https://github.com/Kitatai/chomp-memoized-search) | 79 | 6 |
-| [Arnav Garg, April 2026](https://doi.org/10.5281/zenodo.19543929) | 480 |  |
+| [Arnav Garg, 2026](https://doi.org/10.5281/zenodo.19543928) | 2,480 |  |
 | [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11 |
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 40 | 3 |

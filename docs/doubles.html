@@ -18,7 +18,7 @@ a{color:inherit;text-underline-offset:3px}
 header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px}
 header img{height:46px;display:block}h1{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0}nav{margin-left:auto;display:flex;gap:18px}
 #facts{margin:0;border-top:1px solid var(--line);padding:16px max(24px,calc((100vw - 1180px)/2)) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;min-height:91px}
-#facts div{display:flex;flex-direction:column-reverse}#facts dt{font-size:14px;color:var(--soft)}#facts dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}#facts dt{font-size:14px;color:var(--soft)}#facts dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 #facts button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--two)}
 #stage{position:sticky;top:0;z-index:3;height:var(--stage);background:var(--head);border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(190px,270px) 1fr;gap:28px;align-items:center;padding:0 max(24px,calc((100vw - 1180px)/2))}
 #size{font-size:clamp(34px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -91,12 +91,13 @@ $('b').addEventListener('click',e=>{const r=row(e);if(r&&!e.target.closest('a'))
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
 $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const [w,h]=q.dataset.go.split(','),r=$('b').querySelector(`[data-w="${w}"][data-h="${h}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 addEventListener('resize',again);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);
-fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=0;const D=[];
-  for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2)solved++;if(m.length<2)continue;D.push({w:+w,h:+h,n:m.length,by});
-    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('The chomp-fast project')?'<i class="new">new</i>':''}${Math.max(w,h)<=17?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me" aria-label="Play ${w} by ${h}">Play</a>`:''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
+const LONG=9000;   // boards with 3 rows listed in three-rows.csv
+fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=LONG,wide5=0;const D=[];
+  for(const l of t.trim().split('\n').slice(1)){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2){solved++;if(h>4)wide5++}if(m.length<2)continue;D.push({w:+w,h:+h,n:m.length,by});
+    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td>${w} × ${h}${m.length>2?'<i>three</i>':by.startsWith('The chomp-fast project')?'<i class="new">new</i>':''}${Math.max(w,h)<=21?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me" aria-label="Play ${w} by ${h}">Play</a>`:''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{yes:'Yes',earlier:'Yes',no:'Not yet'}[ok]}</td></tr>`;}
   $('b').innerHTML=o;const owed={};for(const d of D)owed[d.by]=(owed[d.by]||0)+1;$('wl').innerHTML=credits(owed);
   const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('The chomp-fast project')),count=n=>D.filter(d=>d.n===n).length;
-  $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours.find(d=>d.w+'x'+d.h===NEWEST)||ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+  $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(wide5/D.length),'has two or more, from 5 rows up'],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w)),'widest'],...(ours.length?[[go(ours.find(d=>d.w+'x'+d.h===NEWEST)||ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
 show($('b').querySelector('[data-w="42"][data-h="10"]')||$('b').firstChild);
 }).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
