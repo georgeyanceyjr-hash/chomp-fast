@@ -95,8 +95,12 @@ function draw(){
   addr();if(sel){const w=Math.floor(sel/1e5),h=sel%1e5,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.ink;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
   t.fillStyle=C.head;t.fillRect(0,0,cv.width,HY);t.fillRect(0,0,HX,cv.height);t.fillStyle=C.soft;t.font='600 12px system-ui,sans-serif';
   const st=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(v=>v*Z>=(x1>9999?46:32))||1e4;
-  t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if((x+1)%st===0||st===1)t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
-  t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();for(let y=y0;y<y1;y++)if((y+1)%st===0||st===1)t.fillText(y+1,HX/2,HY+(y+.5)*Z-sy);t.restore();
+  t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if(((x+1)%st===0||st===1)&&!(sel&&Math.abs(x+1-Math.floor(sel/1e5))*Z<10+4*String(x+1).length+3*String(Math.floor(sel/1e5)).length))t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
+  t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();for(let y=y0;y<y1;y++)if(((y+1)%st===0||st===1)&&!(sel&&Math.abs(y+1-sel%1e5)*Z<15))t.fillText(y+1,HX/2,HY+(y+.5)*Z-sy);t.restore();
+  if(sel){   // mark the open board's column and row on the rulers
+    const w=Math.floor(sel/1e5),h=sel%1e5,x=HX+(w-.5)*Z-sx,y=HY+(h-.5)*Z-sy;t.font='700 12px system-ui,sans-serif';const q=Math.max(Z,t.measureText(w).width+10),v=Math.max(Z,18);
+    t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();t.fillStyle=C.ink;t.fillRect(x-q/2,0,q,HY);t.fillStyle=C.bg;t.fillText(w,x,HY/2);t.restore();
+    t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();t.fillStyle=C.ink;t.fillRect(0,y-v/2,HX,v);t.fillStyle=C.bg;t.fillText(h,HX/2,y);t.restore();}
   t.fillStyle=C.head;t.fillRect(0,0,HX,HY);
 }
 let view='';const VIEWS={all:()=>(g.clientWidth-HX)/N,pat:()=>Math.min(16,Math.max(3,(g.clientWidth-HX)/150,(g.clientHeight-HY)/150)),box:()=>{const x=(g.clientWidth-HX-3)/24,z=Math.min(MAX,x,(g.clientHeight-HY-3)/24);return x>=26?Math.max(26,z):z}};
