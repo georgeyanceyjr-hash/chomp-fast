@@ -27,6 +27,30 @@ def bites(rows):
                 yield rows[:r] + tuple(min(n, c) for n in rows[r:])
 
 
+def slow3d(a, b, c):
+    """Every P-position of an a x b x c block, straight from the rules. A position is its set of cubes."""
+    seen = {}
+    def losing(cubes):                                    # for whoever has to bite
+        if cubes not in seen:
+            seen[cubes] = len(cubes) == 1 or not any(
+                losing(frozenset(q for q in cubes if any(i < j for i, j in zip(q, p)))) for p in cubes if any(p))
+        return seen[cubes]
+    def every(cubes):                                     # all positions, by biting outer corners off
+        todo, found = [cubes], {cubes}
+        while todo:
+            now = todo.pop()
+            for p in now:
+                if any(p) and not any(q != p and all(i >= j for i, j in zip(q, p)) for q in now):
+                    left = now - {p}
+                    if left not in found: found.add(left); todo.append(left)
+        return found
+    block = frozenset((x, y, z) for x in range(a) for y in range(b) for z in range(c))
+    out = set()
+    for cubes in every(block):
+        if losing(cubes): out.add(bytes(sum((x, y, z) in cubes for z in range(c)) for x in range(a) for y in range(b)))
+    return out
+
+
 def slow(width, height):
     p = set()
     for rows in boards(width, height):
@@ -83,7 +107,14 @@ def main():
                 r = json.loads(run(w, h, 2, *extra)[-1])
                 assert (r['p_positions'], r['set_hash']) == (count, digest), (w, h, extra, r)
                 spill += bool(extra)
-    print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals, {spill} runs with a scratch file')
+    blocks = [(2,2,2),(2,3,3),(3,2,4),(3,3,3),(1,5,6),(2,2,5)]
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, (a, b, c) in enumerate(blocks):
+            path = os.path.join(tmp, f'{i}.bin')
+            subprocess.run(['./chomp3d', str(a), str(b), str(c), path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            raw = open(path, 'rb').read(); n = a * b
+            assert {raw[j:j+n] for j in range(0, len(raw), n)} == slow3d(a, b, c), (a, b, c)
+    print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals, {spill} runs with a scratch file, {len(blocks)} 3D blocks')
 
 
 if __name__ == '__main__':

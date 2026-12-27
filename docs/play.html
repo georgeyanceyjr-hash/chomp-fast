@@ -19,6 +19,7 @@ a{color:inherit;text-underline-offset:3px}
 header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
 header img{height:46px;display:block}h1{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0}nav{margin-left:auto;display:flex;gap:18px}
 main{flex:1;display:grid;grid-template-columns:300px 1fr}
+.dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 aside{padding:24px;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--line)}
 fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.35}fieldset:disabled *{cursor:not-allowed}legend{font-size:14px;font-weight:600;color:var(--soft);padding:0;margin:0 0 7px}
 .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
@@ -43,13 +44,14 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
 #sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 #box{flex:1;min-height:0;position:relative;margin:18px 0}#box canvas{position:absolute;inset:0;margin:auto;touch-action:none;border-radius:4px}#box canvas.on{cursor:pointer}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:820px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{display:flex;flex-direction:column}
+@media(max-width:820px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}.dim a{padding:5px 13px}main{display:flex;flex-direction:column}
 #play{order:-1;padding:16px 16px 18px;min-height:0;flex:none}#box{flex:none;height:min(92vw,56dvh);margin:12px 0}#snd span{display:none}.need #who{display:none}#who{margin:0;font-size:12px;max-width:52%}#who a{font-size:14px}aside{border:0;padding:18px 16px 40px}}
+@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}nav{font-size:14px;gap:11px}}
 </style>
 </head>
 <body>
 <noscript><p>Chomp is a two-player game with a chocolate bar. Each bite takes a square and everything above it and to its right. Whoever eats the poisoned corner loses. The game needs JavaScript.</p></noscript>
-<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Play Chomp</h1><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">The Doubles</a><a href="how-to-win.html">How to win</a></nav></header>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Play Chomp</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="play.html" aria-current="page">2D</a><a href="play-3d.html">3D</a></div><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">The Doubles</a><a href="3d.html">3D Chomp</a><a href="how-to-win.html">How to win</a></nav></header>
 <main>
 <aside>
   <fieldset><legend>Play against</legend><div class="seg"><label><input type="radio" name="vs" value="bot" checked><span>The bot</span></label><label><input type="radio" name="vs" value="friend"><span>A friend</span></label></div></fieldset>
@@ -215,6 +217,7 @@ for(const i of['w','h'])$(i).max=MAX;
 function open_(){const p=new URLSearchParams(location.hash.slice(1)),b=/^(\d+)x(\d+)$/.exec(p.get('board')||''),lim=n=>Math.min(MAX,Math.max(1,+n));
   if(b){$('w').value=lim(b[1]);$('h').value=lim(b[2])}pick('vs',p.get('vs'));pick('lv',p.get('level'));pick('st',p.get('first'));for(const i of['w','h'])$(i+'o').textContent=$(i).value;sync();
   start()}
+for(const a of document.querySelectorAll('.dim a'))a.addEventListener('click',e=>{if(a.hasAttribute('aria-current'))return e.preventDefault();a.hash=new URLSearchParams({vs:val('vs'),level:val('lv'),first:val('st')})});
 addEventListener('hashchange',open_);new ResizeObserver(()=>G&&paint()).observe($('box'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>paint());
 open_();
 </script>

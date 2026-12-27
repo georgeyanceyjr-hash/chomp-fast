@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Chomp: every winning first bite and P-position up to 5×5×5</title>
+<meta name="description" content="3D Chomp solved up to 5×5×5: the winning first bites of every block, 10,946,601 P-positions to look through and download, and a game to play.">
+<link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D Chomp: every winning first bite and P-position up to 5\u00d75\u00d75", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="3D Chomp"><meta property="og:description" content="3D Chomp solved up to 5×5×5: the winning first bites of every block, 10,946,601 P-positions to look through and download, and a game to play."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--two:#6a35e8;--twoi:#ffffff;--hit:#ffd23f;--board:#3a3a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--two:#9b78ff;--twoi:#0f0526;--board:#8a8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+header img{height:46px;display:block}nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px}
+main{max-width:1048px;margin:0 auto;padding:56px 24px 96px}.ti{font-size:clamp(36px,5.6vw,60px);line-height:1.04;letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
+section{display:grid;grid-template-columns:1fr 300px;gap:8px 40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}section:last-of-type{border:0}
+section.w{display:block}h2{font-size:24px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px;max-width:64ch}p:last-child{margin:0}
+.k{font-size:15px;font-weight:600;color:var(--soft);margin:36px 0 0}
+svg{display:block;width:100%;height:auto}svg text{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft);font-weight:400}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}figure{margin:0}figcaption{font-size:15px;font-weight:600;margin:0 0 6px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;color:var(--twoi);background:var(--two);border-radius:9px;padding:9px 14px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}th{text-align:left;font-size:14px;color:var(--soft)}td,th{padding:7px 28px 7px 0;border-bottom:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--two);outline-offset:2px}
+@media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:32px 16px 64px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px 64px;align-items:center;padding-bottom:28px}.top canvas{height:420px}
+canvas.v{display:block;width:100%;cursor:grab;touch-action:pan-y;border-radius:12px}canvas.v:active{cursor:grabbing}.cap{text-align:center;font-size:14px;color:var(--soft);margin:4px 0 0}
+.top p{font-size:18px}.btn{margin-top:10px}
+.pt{padding:52px 0 0;margin-top:44px;border-top:1px solid var(--line)}.pt>h2{font-size:34px;letter-spacing:-.035em;margin:0 0 12px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px 56px;align-items:start;margin-top:24px}.show{position:sticky;top:20px}.show canvas{height:320px;background:var(--head)}.show h3{font-size:22px;letter-spacing:-.02em;margin:14px 0 2px}.show p{margin:0 0 8px}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}.sl h3{font-size:15px;margin:0 0 8px}.g5{display:grid;grid-template-columns:18px repeat(5,minmax(0,1fr));gap:3px;font-size:12px;text-align:center;align-items:center;color:var(--soft)}
+.g5 button{font:600 12px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;aspect-ratio:1;border:0;border-radius:6px;background:var(--head);color:var(--ink);cursor:pointer;padding:0;white-space:pre-line}.g5 button.two{background:var(--two);color:var(--twoi)}.g5 button.on{box-shadow:0 0 0 2.5px var(--ink)}.g5 button:hover{box-shadow:0 0 0 2px var(--soft)}.g5 button.on:hover{box-shadow:0 0 0 2.5px var(--ink)}
+.big3{width:100%}.big3 td,.big3 th{text-align:right;padding:11px 0 11px 20px}.big3 td:first-child,.big3 th:first-child{text-align:left;padding-left:0;font-weight:600}.scroll{overflow-x:auto}
+.find{display:grid;grid-template-columns:440px minmax(0,1fr);gap:24px 56px;align-items:center;margin-top:24px}.find canvas{height:400px;background:var(--head)}.find b.n{display:block;font-size:44px;letter-spacing:-.04em;line-height:1.1}.find input{width:100%;accent-color:var(--two);height:30px;margin:14px 0 6px}
+button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-left:8px}
+.sym{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:22px}.sym button{padding:0;border:0;border-radius:10px;background:var(--head);cursor:pointer;aspect-ratio:1}.sym button:hover,.sym button.on{box-shadow:0 0 0 2px var(--two)}.sym canvas{width:100%;height:100%;display:block;pointer-events:none}
+pre{background:var(--head);border-radius:14px;padding:16px 20px;margin:14px 0;overflow-x:auto;font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(max-width:900px){.top,.lay,.find{grid-template-columns:minmax(0,1fr)}.show{position:static;order:-1}.top canvas{height:340px}.sym{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:560px){.sl{grid-template-columns:1fr}.g5 button{font-size:14px}.sym{grid-template-columns:repeat(4,minmax(0,1fr))}.find canvas{height:340px}.pt>h2{font-size:28px}.big3 td,.big3 th{font-size:13px;padding-left:8px;white-space:normal;vertical-align:bottom}}
+</style>
+</head>
+<body>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">The Doubles</a><a href="play-3d.html">Play Chomp</a></nav></header>
+<main>
+<h1 class="ti">3D Chomp</h1>
+
+<div class="top"><div><p>Chomp with a block instead of a bar. Each bite takes a cube and everything beyond it, in all three directions away from the violet cube. Eat the violet cube and you lose.</p><p>We’ve solved every block up to 5×5×5.</p><a class="btn" href="play-3d.html">Play 3D Chomp</a></div><div><canvas class="v" id="hero" tabindex="0" role="img" aria-label="A 3 by 3 by 3 block with its winning bite, the cube in the middle, in yellow. Drag or use the arrow keys to turn it."></canvas><p class="cap">Drag to turn it</p></div></div>
+<div class="pt"><h2>Every winning first bite</h2><p>This is <a href="grid.html">the grid</a>, with a third side. Each square is a block, and the numbers are its winning bite, counted from the violet cube. Violet squares have two different ones. Pick a square to see it.</p>
+<div class="lay"><div class="sl" id="sl"></div><div class="show"><canvas class="v" id="one" tabindex="0" role="img" aria-label="The block you picked, with its winning bites in yellow"></canvas><h3 id="ot"></h3><p id="ob"></p><p><a id="op" href="play-3d.html">Play this one</a></p></div></div></div>
+<div class="pt"><h2>How many P-positions?</h2><p>A P-position is what you want to leave your opponent: whatever they bite, you can win.</p><div class="scroll"><table class="big3"><thead><tr><th scope="col">Block</th><th scope="col">Positions</th><th scope="col">P-positions</th><th scope="col">Without turned copies</th></tr></thead><tbody><tr><td>1×1×1</td><td>2</td><td>1</td><td>1</td></tr><tr><td>2×2×2</td><td>20</td><td>5</td><td>3</td></tr><tr><td>3×3×3</td><td>980</td><td>150</td><td>39</td></tr><tr><td>4×4×4</td><td>232,848</td><td>19,675</td><td>3,477</td></tr><tr><td>5×5×5</td><td>267,227,532</td><td>10,946,601</td><td>1,829,771</td></tr></tbody></table></div><p>It gets out of hand fast. 6×6×6 has 1.5 trillion positions, and 10×10×10 has a 34-digit number of them.</p></div>
+<div class="pt"><h2>Look through them</h2><div class="find"><canvas class="v" id="any" tabindex="0" role="img" aria-label="A P-position in 3D"></canvas><div><b class="n" id="fn"></b><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="121" value="63" aria-label="Number of cubes"><p><button class="btn" id="fa" type="button">Show another</button><a class="btn b2" id="fp" href="play-3d.html">Play 5×5×5</a></p></div></div></div>
+<div class="pt"><h2>The 54 that look the same from every side</h2><p>Turn one of these so another side is on the bottom, and it doesn’t change. Pick one to see it up close.</p><div class="sym" id="sym"></div></div>
+<div class="pt"><h2>Download them</h2><p><a class="btn" href="play/chomp_5x5x5.bin.gz" download>All 10,946,601 P-positions, 39 MB</a></p><p>Unpacked, it’s 274 MB: 25 bytes for each position, one for each stack of cubes, saying how many cubes tall it is. The first five are the stacks along one side, starting at the violet cube, and so on.</p>
+<p>Or make it yourself in about a minute with <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/src/chomp3d.cpp">our 3D solver</a>:</p><pre>make chomp3d
+./chomp3d 5 5 5 chomp_5x5x5.bin</pre><p>We checked it three ways. Small blocks match a slow solver that shares none of its code, blocks one cube thick match the flat boards, and every P-position is still one when you turn it on its side.</p></div>
+<script src="assets/block.js"></script>
+<script>
+(async()=>{const $=i=>document.getElementById(i),C=Chomp3D,H=s=>Uint8Array.from(s,Number),all=[5,5,5],say=n=>n.toLocaleString('en-US');
+C.view($('hero'),()=>({h:C.full(3,3,3),dims:[3,3,3],aim:[1,1,1]}),{spin:1});
+const D=await fetch('play/3d-pages.json').then(r=>r.json());
+// the grid of blocks: turning a block onto itself can turn one bite into another, so those count once
+const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const real=(d,w)=>{const S=P.filter(p=>p.every((v,i)=>d[v]===d[i])),o=new Map();for(const b of w)o.set(S.map(p=>p.map(v=>b[v]).join('')).sort()[0],b);return [...o.keys()]};
+let one={h:C.full(3,3,3),dims:[3,3,3],marks:[]};const V=C.view($('one'),()=>({...one,back:'--head'}));
+const pick=(d,b)=>{const w=D.win[d.join('')]||[],r=real(d,w);one={h:C.full(...d),dims:d,marks:[],aim:w.length?[...r[0]].map(v=>v-1):null};V.draw();for(const e of document.querySelectorAll('.g5 .on'))e.classList.remove('on');b.classList.add('on');
+  $('ot').textContent=d.join(' × ');const at=x=>`(${[...x].join(',')})`;$('ob').textContent=!w.length?'Only the violet cube, so whoever moves loses.':r.length>1?`Bite ${r.map(at).join(' or ')}.`:w.length>1?`Bite ${at(r[0])}. There ${w.length===2?'is another':'are '+(w.length-1)+' more'} just like it when you turn the block.`:`Bite ${at(r[0])}.`;
+  one.aim=w.length?[...(r.length>1?r[0]:w[w.length-1])].map(v=>v-1):null;one.marks=r.length>1?r.map(k=>[...k].map(v=>v-1)):[];V.draw();$('op').href='play-3d.html#board='+d.join('x')+'&vs=bot&first=me'};
+let start;for(let a=2;a<6;a++){const s=document.createElement('div');s.innerHTML=`<h3>${a} layers</h3>`;const g=document.createElement('div');g.className='g5';g.append('');g.innerHTML='<span></span>'+[1,2,3,4,5].map(i=>`<span>${i}</span>`).join('');
+  for(let y=1;y<6;y++){const l=document.createElement('span');l.textContent=y;g.append(l);for(let x=1;x<6;x++){const d=[x,y,a],w=D.win[d.join('')]||[],r=real(d,w),b=document.createElement('button');b.type='button';b.textContent=(r.length?r:['']).map(k=>[...k].join(',')).join('\n');if(r.length>1)b.className='two';b.setAttribute('aria-label',`${x} by ${y} by ${a}: ${r.map(k=>[...k].join(',')).join(' or ')}`);b.onclick=()=>{pick(d,b);const q=$('one').getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)$('one').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};if(x===4&&y===4&&a===3)start=[d,b];g.append(b)}}s.append(g);$('sl').append(s)}
+pick(...start);
+// any P-position, by how many cubes it has
+let cur='';const U=C.view($('any'),()=>({h:cur?H(cur):C.full(1,1,1),dims:all,back:'--head',box:1})),sizes=Object.keys(D.count).map(Number),put=s=>{cur=s;const n=C.count(H(s));$('fn').textContent=n+(n===1?' cube':' cubes');const c=D.count[n];$('fc').textContent=c===1?'The only P-position this size.':`One of ${say(c)} P-positions this size.`;U.draw();for(const e of $('sym').children)e.classList.toggle('on',e.dataset.s===s)};
+const near=n=>sizes.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a),another=()=>{const l=D.some[near(+$('fs').value)];let s=l[Math.random()*l.length|0];if(s===cur&&l.length>1)s=l[(l.indexOf(s)+1)%l.length];put(s)};
+$('fs').oninput=another;$('fa').onclick=another;another();
+// the symmetric ones, drawn once each
+const thumbs=()=>{for(const b of $('sym').children)C.paint(b.firstChild,{h:H(b.dataset.s),dims:b.dims,back:'--head',max:34},{a:Math.PI/4,e:.6155})};
+for(const s of D.symmetric){const b=document.createElement('button');b.type='button';b.dataset.s=s;const n=+s[0];b.dims=[n,n,n];b.setAttribute('aria-label',C.count(H(s))+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>{put(s);$('fs').value=C.count(H(s));$('any').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};$('sym').append(b)}
+new ResizeObserver(thumbs).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thumbs)})();
+</script>
+</main>
+</body>
+</html>

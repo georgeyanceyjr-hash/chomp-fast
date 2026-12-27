@@ -1,5 +1,6 @@
 /chomp
 /catalog
+/chomp3d
 *.bin
 __pycache__/
 .DS_Store
