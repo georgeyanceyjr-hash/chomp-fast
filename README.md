@@ -61,6 +61,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - Every P-position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
+  - [**5×5×5**](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html#download): 10,946,601 positions in 3D, 39 MB in one file
   - [How to use them](https://georgeyanceyjr-hash.github.io/chomp-fast/catalogs.html): unpack one, look up a board, or make your own
 - [Every version so far](https://georgeyanceyjr-hash.github.io/chomp-fast/history.html): what each one solved, and how long it took
 - [Credits](https://georgeyanceyjr-hash.github.io/chomp-fast/credits.html): who first published each board, and how credit works

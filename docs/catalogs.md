@@ -9,6 +9,8 @@ A catalog is one file with every P-position that fits in a square board, in orde
 
 A catalog also covers every smaller board and rectangle, so one is enough.
 
+The 5×5×5 file for 3D has its own format, explained [next to its download](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html#download).
+
 ## Unpack it
 
 ```sh
