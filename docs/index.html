@@ -173,7 +173,7 @@ const leave=()=>{who='';$('d').classList.remove('low')};
 const first=k=>{let f=null;for(const [w,h,b,by] of cells)if(by===k&&w>=h&&(!f||w*h<f[0]*f[1]))f=[w,h];if(!f)return;mark('');if(Z<26){Z=34;size();lim()}sel=key(...f);
   g.scrollLeft=(f[0]-.5)*Z-(g.clientWidth-HX)/3;g.scrollTop=(f[1]-.5)*Z-(g.clientHeight-HY)/4;soon()};
 $('cb').onclick=()=>{const d=$('d');if(!d.hidden&&d.querySelector('tr[data-by]'))return;pinned=true;sel=null;draw();
-  d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>Who published each board first. Point at a name to light up their boards. Click a number to go to them.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
+  d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>How many boards each person published first. Point at a name to light up their boards. Click a number to go to them.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
   let held='';const lit=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);soon()};
   for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')lit(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')lit('')};e.onfocusin=()=>lit(k);e.onfocusout=()=>lit('');e.querySelector('.go').onclick=()=>{held=k;lit(k);first(k)}}
   $('x').onclick=()=>{d.hidden=true;pinned=false;sel=null;leave();soon()}};
