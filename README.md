@@ -57,7 +57,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - [3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html): every block up to 6×6×6, and a game to play
 - [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, 3D, endless boards, graphs and sets
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
-- [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): how many there are, on square boards up to 24×24 and cubes up to 6×6×6
+- [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): up to 24×24 and 6×6×6
 - Every P-position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
