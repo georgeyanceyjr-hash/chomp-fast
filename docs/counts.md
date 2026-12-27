@@ -1,4 +1,4 @@
-# How many P-positions?
+# P-position counts
 
 P-positions that fit in an n×n box.
 
