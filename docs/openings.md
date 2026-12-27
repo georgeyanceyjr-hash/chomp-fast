@@ -71,14 +71,6 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
 - **The historical sources.** We have not seen all of the originals. These credits rest on what later papers say about them.
 
-## New: 27×19, 33×16 and 23×22
-
-We found all three on 26 December 2026 and could not find them published anywhere. Each was solved more than once before we added it.
-
-- **27×19**: (11,8) and (6,13). Two separate runs, on 27×20 and 29×19, gave the same answer.
-- **33×16**: (8,4) and (7,9). Two more runs agreed, one with a different block size and one with the board on its side (16×33).
-- **23×22**: (17,13) and (16,16). A second computer with a different processor agreed, solving the board on its side (22×23).
-
 ## Who is credited
 
 | Who | Boards on the grid | In the table above |
