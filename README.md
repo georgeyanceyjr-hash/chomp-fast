@@ -45,14 +45,13 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 ## More results
 
-- [Credits](docs/credits.md): who first published each board, and how credit works
+- [Credits](docs/credits.md): who first published each board, how credit works, and the best Chomp pages and papers
 - [Winning position counts, 1×1 to 24×24](docs/counts.md)
 - Every winning position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
   - [How to use them](docs/catalogs.md): unpack one, look up a board, or make your own
 - [Every version so far](docs/history.md)
-- [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
 The solver's sorted 20×20 output is byte-for-byte identical to the one our older solver made, and small boards are checked against a separate slow solver.
 
