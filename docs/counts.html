@@ -29,6 +29,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14
 :focus-visible{outline:3px solid var(--two);outline-offset:2px}
 @media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:32px 16px 64px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
 
+.w3 th{white-space:normal!important;vertical-align:bottom}.w3 td,.w3 th{font-size:15px!important;padding-left:10px!important;padding-right:0!important}.w3 th{font-size:13px!important}.w3 td:first-child,.w3 th:first-child{padding-left:0!important}@media(max-width:560px){.w3 td,.w3 th{font-size:12px!important;padding-left:6px!important}}@media(max-width:350px){.w3 td,.w3 th{font-size:9.5px!important;padding-left:3px!important}}@media(max-width:1060px){.side:has(.w3){grid-template-columns:1fr!important}}
 .in{font-size:20px;line-height:1.5;max-width:62ch;margin-bottom:8px}
 .sec{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px 48px;padding:40px 0;border-top:1px solid var(--line);align-items:start}.sec:first-of-type{margin-top:36px}.sec.one{display:block}
 .sec h2{font-size:22px;letter-spacing:-.025em;line-height:1.2;margin:0;position:sticky;top:24px;text-wrap:balance}
@@ -162,41 +163,55 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 All three pass the solver's <a href="how-it-works.html#checking-a-run-against-itself">self-checks</a>: each set equals its own mirror image, and contains exactly the set for the next smaller square.
 22×22 was also run on two different kinds of computer (Intel and Apple), and 23×23 three times, with identical results. 24×24 has been run once.</p>
 <p style="margin-top:36px"><strong>In 3D: <span class="nb">P-positions</span> that fit in an n×n×n cube</strong></p>
-<div class="t"><table>
+<div class="t w3"><table>
 <thead>
 <tr>
 <th>Cube</th>
+<th style="text-align:right">Positions</th>
 <th style="text-align:right"><span class="nb">P-positions</span></th>
+<th style="text-align:right">Without turned copies</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1×1×1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
 <td style="text-align:right">1</td>
 </tr>
 <tr>
 <td>2×2×2</td>
+<td style="text-align:right">20</td>
 <td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
 </tr>
 <tr>
 <td>3×3×3</td>
+<td style="text-align:right">980</td>
 <td style="text-align:right">150</td>
+<td style="text-align:right">39</td>
 </tr>
 <tr>
 <td>4×4×4</td>
+<td style="text-align:right">232,848</td>
 <td style="text-align:right">19,675</td>
+<td style="text-align:right">3,477</td>
 </tr>
 <tr>
 <td>5×5×5</td>
+<td style="text-align:right">267,227,532</td>
 <td style="text-align:right">10,946,601</td>
+<td style="text-align:right">1,829,771</td>
 </tr>
 <tr>
 <td>6×6×6</td>
+<td style="text-align:right">1,478,619,421,136</td>
 <td style="text-align:right">34,634,920,805</td>
+<td style="text-align:right">5,772,899,931</td>
 </tr>
 </tbody>
 </table></div>
-<p><a href="3d.html">More about 3D Chomp</a></p></div></div>
+<p>It gets out of hand fast. 10×10×10 has a 34-digit number of positions. <a href="3d.html">More about 3D Chomp</a></p></div></div>
 
 </main>
 </body>

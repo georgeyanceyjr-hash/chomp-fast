@@ -35,13 +35,13 @@ All three pass the solver's [self-checks](how-it-works.md#checking-a-run-against
 
 **In 3D: P-positions that fit in an n×n×n cube**
 
-| Cube | P-positions |
-|---|---:|
-| 1×1×1 | 1 |
-| 2×2×2 | 5 |
-| 3×3×3 | 150 |
-| 4×4×4 | 19,675 |
-| 5×5×5 | 10,946,601 |
-| 6×6×6 | 34,634,920,805 |
+| Cube | Positions | P-positions | Without turned copies |
+|---|---:|---:|---:|
+| 1×1×1 | 2 | 1 | 1 |
+| 2×2×2 | 20 | 5 | 3 |
+| 3×3×3 | 980 | 150 | 39 |
+| 4×4×4 | 232,848 | 19,675 | 3,477 |
+| 5×5×5 | 267,227,532 | 10,946,601 | 1,829,771 |
+| 6×6×6 | 1,478,619,421,136 | 34,634,920,805 | 5,772,899,931 |
 
-[More about 3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html)
+It gets out of hand fast. 10×10×10 has a 34-digit number of positions. [More about 3D Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/3d.html)
