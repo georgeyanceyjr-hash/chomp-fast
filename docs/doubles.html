@@ -103,7 +103,8 @@ fetch('first-moves.csv').then(r=>r.text()).then(t=>{let o='',solved=LONG;const b
   const low=Math.min(...D.map(d=>d.h));let from=0;for(const h in byRows)if(h>=low)from+=byRows[h];   // counted from the fewest rows that have a double
   const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('The chomp-fast project')),count=n=>D.filter(d=>d.n===n).length;
   $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(from/D.length),`has two or more, from ${low} rows up`],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w*d.h)),'most squares'],...(ours.length?[[go(ours.find(d=>d.w+'x'+d.h===NEWEST)||ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
-show($('b').firstChild);
+const by=/^#by=(.+)$/.exec(location.hash),slug=k=>k.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),f=by&&D.find(d=>slug(d.by)===by[1]);   // links on the credits page end in #by=name
+if(f){const r=$('b').querySelector(`[data-w="${f.w}"][data-h="${f.h}"]`);show(r);r.scrollIntoView({block:'center'})}else show($('b').firstChild);
 }).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>

@@ -153,8 +153,10 @@ const pick=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-
   return w<=N&&h<=N?[w,h]:null};
 let pinned=false;
 // grid.html#27x19 opens on that board, and the address follows the board you open
-const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/1e5)}x${sel%1e5}`:'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
-function here(){const m=/^#(\d+)x(\d+)$/i.exec(location.hash),w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){pinned=true;show(w,h,1)}}
+let held='';const slug=k=>k.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
+const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/1e5)}x${sel%1e5}`:held?'#by='+slug(held):'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+function here(){const m=/^#(\d+)x(\d+)$/i.exec(location.hash),w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){pinned=true;show(w,h,1);return}
+  const k=/^#by=(.+)$/.exec(location.hash),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p)people(p[0])}   // links on the credits page end in #by=name
 addEventListener('hashchange',here);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidden=true;pinned=false;sel=null;leave();soon()}});
 g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
@@ -176,7 +178,7 @@ const WHO=[['Schuh (1952)','https://aeb.win.tue.nl/games/chomp.html#:~:text=Thes
   credits=n=>`<table>${WHO.filter(w=>n[w[0]]).map(([k,u])=>`<tr data-by="${k}"><td><a href="${u}" target="_blank" rel="noopener">${k}</a></td><td><button type="button" class="go" title="Show them all">${typeof n[k]==='number'?n[k].toLocaleString('en-US'):n[k]}</button></td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`;
 let owed={};
 // Pointing at a name in the credits lights up that person's boards. The view stays as it is.
-const leave=()=>{who='';$('d').classList.remove('low')};
+const leave=()=>{who=held='';$('d').classList.remove('low')};
 // zoom to fit everything someone published, clear of the credits panel: either above it or to its left, whichever is bigger
 const whole=k=>{let a=N,b=N,c=0,e=0;for(const [w,h,m,by] of cells)if(by===k&&w>=h){a=Math.min(a,w);b=Math.min(b,h);c=Math.max(c,w);e=Math.max(e,h)}if(!c)return;
   sel=null;MIN=VIEWS.all();if(k==='Schuh (1952)'){mark('all');Z=MIN;size();lim();g.scrollLeft=g.scrollTop=0;soon();return}
@@ -184,18 +186,20 @@ const whole=k=>{let a=N,b=N,c=0,e=0;for(const [w,h,m,by] of cells)if(by===k&&w>=
   const d=$('d'),W=g.clientWidth-HX,H=g.clientHeight-HY;const z=(x,y)=>Math.max(MIN,Math.min(46,x/(c-a+2),y/(e-b+2))),up=[W,Math.max(40,d.offsetTop-HY-8)],lf=[Math.max(40,d.offsetLeft-HX-8),H],both=Math.max(Math.min(...up),Math.min(...lf))/(Math.max(c,e)-Math.min(a,b)+2);if(both>=4){a=b=Math.min(a,b);c=e=Math.max(c,e)}   // both sides of the diagonal, unless the squares would get too small to see
   const [x,y]=z(...up)>=z(...lf)?up:lf;
   mark('');Z=z(x,y);size();lim();g.scrollLeft=(a-1)*Z-(x-(c-a+1)*Z)/2;g.scrollTop=(b-1)*Z-(y-(e-b+1)*Z)/2;soon()};
-$('cb').onclick=()=>{const d=$('d');if(!d.hidden&&d.querySelector('tr[data-by]'))return;pinned=true;sel=null;draw();
+const people=k=>{const d=$('d');if(!k&&!d.hidden&&d.querySelector('tr[data-by]'))return;leave();pinned=true;sel=null;draw();
   d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>How many boards each person published first. Point at a name to light up their boards. Click a number to see them all.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
-  let held='';const lit=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);soon()};
+  const lit=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);soon()};
   for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')lit(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')lit('')};e.onfocusin=()=>lit(k);e.onfocusout=()=>lit('');e.querySelector('.go').onclick=()=>{held=k;lit(k);whole(k)}}
-  $('x').onclick=()=>{d.hidden=true;pinned=false;sel=null;leave();soon()}};
+  $('x').onclick=()=>{d.hidden=true;pinned=false;sel=null;leave();soon()};
+  if(k){const r=d.querySelector(`tr[data-by="${k}"]`);if(r){r.querySelector('.go').click();r.scrollIntoView({block:'nearest'})}}};
+$('cb').onclick=()=>people();
 $('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
   for(const [k,b] of M){const w=Math.floor(k/1e5),h=k%1e5;cells.push([w,h,b.m,b.by]);}
   count=n;far();light();fit('box',1);here();
   return fetch('three-rows.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let i=t.indexOf('\n')+1,k=0;while(i<t.length){let e=t.indexOf('\n',i);if(e<0)e=t.length;const a=t.indexOf(',',i),c=t.indexOf(':',a),w=+t.slice(i,a);col3[w]=+t.slice(a+1,c);row3[w]=+t.slice(c+1,e);end3=w;k++;i=e+1}
-    n+=k;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k;wait='';count=n;far();light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)});
+    n+=k;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k;wait='';count=n;far();light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5);else if(held&&!$('d').hidden){const v=held==='Brouwer (2004)',a=[Z,g.scrollLeft,g.scrollTop],m=view;people(held);if(!v){Z=a[0];size();lim();g.scrollLeft=a[1];g.scrollTop=a[2];mark(m)}}}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)});
 }).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
