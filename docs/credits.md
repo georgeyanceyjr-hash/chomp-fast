@@ -25,6 +25,7 @@ A rectangle is credited to whoever first **published its winning bites**, or a t
 - **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). His [data up to 3000 columns](https://doi.org/10.5281/zenodo.25305142) came out on 17 December, so 1001 to 3000 are his too. Kitajima had listed the bites for 501 to 1000 on 3 December.
 - **13×6.** [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that it has two winning first bites, without giving them or naming who found them.
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
+- **Sun.** Xinyu Sun wrote [a program for any number of rows](https://doi.org/10.5281/zenodo.7590149) in 2002, and put some results on his website. That page is no longer online, so they cannot be checked and are not credited here.
 - **Size limit.** We don't keep results past 100,000 columns.
 - **The historical sources (1982 and earlier).** We have not seen all of the originals. These credits rest on what later papers say about them.
 
