@@ -78,7 +78,7 @@ function draw(){
   for(const [x,y,b] of hits){const o=Math.min(7,3+Z*1.34),e=Z<7?(o-Z)/2:0;t.fillStyle=C.hit;t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);
     if(txt){t.fillStyle='#111';const q=b.length>2?Math.min(f*.92,Z*.27):f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
   if(view==='box'){t.strokeStyle=C.soft;t.lineWidth=1.5;t.strokeRect(HX-sx-1,HY-sy-1,24*Z+1.5,24*Z+1.5)}
-  if(sel){const w=Math.floor(sel/2000),h=sel%2000,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.ink;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
+  addr();if(sel){const w=Math.floor(sel/2000),h=sel%2000,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.ink;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
   t.fillStyle=C.head;t.fillRect(0,0,cv.width,HY);t.fillRect(0,0,HX,cv.height);t.fillStyle=C.soft;t.font='600 12px system-ui,sans-serif';
   const st=[1,2,5,10,20,50,100,200].find(v=>v*Z>=32)||200;
   t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if((x+1)%st===0||st===1)t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
@@ -91,7 +91,7 @@ let q=0;const soon=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}};
 g.addEventListener('scroll',soon);addEventListener('resize',()=>view&&$('d').hidden?fit(view):soon());matchMedia('(prefers-color-scheme:dark)').addEventListener('change',soon);
 function zoom(z,px=g.clientWidth/2,py=g.clientHeight/2){mark('');z=Math.max(MIN,Math.min(MAX,z));const cx=(g.scrollLeft+px-HX)/Z,cy=(g.scrollTop+py-HY)/Z;Z=z;size();g.scrollLeft=cx*Z-px+HX;g.scrollTop=cy*Z-py+HY;soon();}
 $('zi').onclick=()=>zoom(Z*1.4);$('zo').onclick=()=>zoom(Z/1.4);
-const fit=v=>{$('d').hidden=true;pinned=false;sel=null;mark(v);Z=Math.max(MIN,VIEWS[v]());size();g.scrollLeft=g.scrollTop=0;soon();};
+const fit=(v,first)=>{$('d').hidden=true;pinned=false;sel=null;mark(v);Z=Math.max(MIN,VIEWS[v]());size();g.scrollLeft=g.scrollTop=0;if(!first)soon();};
 for(const v in VIEWS)$(v).onclick=()=>fit(v);
 g.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=g.getBoundingClientRect();zoom(Z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),e.clientX-r.left,e.clientY-r.top);}},{passive:false});
 let pinch=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
@@ -120,6 +120,10 @@ const pick=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-
   if(Z<12){let best=9;for(const [a,b,m] of cells)if(m.length>1){const d=Math.hypot(a-w,b-h)*Z;if(d<best){best=d;[w,h]=[a,b]}}}   // snap to a nearby double when zoomed out
   return w<=N&&h<=N?[w,h]:null};
 let pinned=false;
+// index.html#27x19 opens on that board, and the address follows the board you open
+const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/2000)}x${sel%2000}`:'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+function here(){const m=/^#(\d+)x(\d+)$/i.exec(location.hash),w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){pinned=true;show(w,h,1)}}
+addEventListener('hashchange',here);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidden=true;pinned=false;sel=null;soon()}});
 g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
 g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=pick(e);if(!c||!M.has(key(...c))){if(!$('d').hidden){$('d').hidden=true;sel=null;soon()}return}if(sel!==key(...c))show(...c)});
@@ -138,7 +142,7 @@ function far(){const o=[];let h=3;for(;h<N;h++){let w=h;while(w<N&&M.has(key(w+1
 $('hf').onclick=()=>{const d=$('d');pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(!easy(+w,+h))n++;if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
-  total=`${n.toLocaleString()} solved beyond the easy ones`;for(const [k,b] of M)cells.push([Math.floor(k/2000),k%2000,b.m]);far();light();fit('box');
+  total=`${n.toLocaleString()} solved beyond the easy ones`;for(const [k,b] of M)cells.push([Math.floor(k/2000),k%2000,b.m]);far();light();fit('box',1);here();
 }).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
