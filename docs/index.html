@@ -9,8 +9,8 @@
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the winning position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#e2e2e2;--sqi:#111111;--hit:#ffd23f;--board:#3a3a3a;--panel:#ffffff}
-@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--one:#141414;--none:#0a0a0a;--two:#9b78ff;--twoi:#0f0526;--three:#ffffff;--threei:#111111;--dot:#8a8a8a;--sq:#343434;--sqi:#ffffff;--hit:#ffd23f;--board:#8a8a8a;--panel:#181818}}
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#b9b9b9;--sqi:#111111;--hit:#ffd23f;--board:#3a3a3a;--panel:#ffffff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--one:#141414;--none:#0a0a0a;--two:#9b78ff;--twoi:#0f0526;--three:#ffffff;--threei:#111111;--dot:#8a8a8a;--sq:#5c5c5c;--sqi:#ffffff;--hit:#ffd23f;--board:#8a8a8a;--panel:#181818}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -53,7 +53,7 @@ a{color:inherit}
   <nav><a href="https://github.com/georgeyanceyjr-hash/chomp-fast#readme">Main</a><a href="doubles.html">The Doubles</a><a href="play.html">Play Chomp</a></nav>
   <form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><div id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="1000" placeholder="any"></div>
 </header>
-<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i id="k2" style="background:var(--sq);border-color:var(--dot)"></i>square board</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
+<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="n" role="status"></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
 <script>
 const HX=44,HY=26,N=89999,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',sel=null,multi=[],cells=[];
@@ -70,7 +70,7 @@ function draw(){
   t.setTransform(k,0,0,k,0,0);const C={};for(const c of ['bg','none','one','two','three','line','ink','soft','head','dot','sq','sqi','hit','twoi','threei'])C[c]=css('--'+c);
   t.fillStyle=C.none;t.fillRect(0,0,cv.width,cv.height);
   const x0=Math.floor(sx/Z),x1=Math.min(N,Math.ceil((sx+W)/Z)),y0=Math.floor(sy/Z),y1=Math.min(N,Math.ceil((sy+H)/Z)),gap=Z>=14?1:Z>=7?.5:0,txt=Z>=25,f=Math.min(16,Math.max(9,Z*.25));
-  const C1=Z<1?C.dot:txt?C.one:C.line,C2=Z<20?C.dot:C.sq;$('k1').style.background=C1;$('k2').style.background=C2;   // the key always shows the colors in use
+  const C1=Z<1?C.dot:txt?C.one:C.line,C2=C.sq;$('k1').style.background=C1;   // the key always shows the color in use
   t.textAlign='center';t.textBaseline='middle';const many=[],hits=[];
   const cell=(w,h,b,by)=>{if(w<=x0||w>x1||h<=y0||h>y1)return;const x=HX+(w-1)*Z-sx,y=HY+(h-1)*Z-sy;
     if(hl||who){if(who?by===who:b.some(m=>m[0]===hl||m[1]===hl)){hits.push([x,y,b]);return}t.globalAlpha=.22;}
@@ -80,7 +80,7 @@ function draw(){
   for(const [w,h,b,by] of cells)cell(w,h,b,by);
   if(Z<1){   // far out: the 3-row boards and the squares are drawn as lines, thick enough to see
     const L=(end3||DATA)*Z,q=Math.max(3,3*Z),X=HX-sx,Y=HY-sy;t.globalAlpha=hl||who?.35:1;t.fillStyle=C.dot;t.fillRect(X,Y,L,q);t.fillRect(X,Y,q,L);
-    if(who?who==='Schuh (1952)':hl===2){t.globalAlpha=1;t.strokeStyle=C.hit;t.lineWidth=2}else{t.strokeStyle=C.dot;t.lineWidth=1}t.beginPath();t.moveTo(X,Y);t.lineTo(X+N*Z,Y+N*Z);t.stroke();t.globalAlpha=1;
+    if(who?who==='Schuh (1952)':hl===2){t.globalAlpha=1;t.strokeStyle=C.hit;t.lineWidth=2}else{t.strokeStyle=C.sq;t.lineWidth=1.5}t.beginPath();t.moveTo(X,Y);t.lineTo(X+N*Z,Y+N*Z);t.stroke();t.globalAlpha=1;
     if(who==='Brouwer (2004)'){t.fillStyle=C.hit;t.fillRect(X+DATA*Z,Y,L-DATA*Z,q);t.fillRect(X,Y+DATA*Z,q,L-DATA*Z)}
     if(hl&&!who){t.fillStyle=C.hit;let u=-9,v=-9;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl){const x=Math.round(X+(i-1)*Z),y=Math.round(Y+(i-1)*Z);if(x!==u)t.fillRect(u=x,Y,2,q);if(y!==v)t.fillRect(X,v=y,q,2)}}
   }else if(cells.length)for(let i=Math.max(DATA,Math.min(x0,y0))+1;i<=Math.max(x1,y1);i++){for(let j=1;j<4;j++){if(i>x0&&i<=x1&&j<=y1&&j>y0){const b=get(i,j);if(b)cell(i,j,b.m,b.by)}if(i>y0&&i<=y1&&j<=x1&&j>x0){const b=get(j,i);if(b)cell(j,i,b.m,b.by)}}cell(i,i,[[2,2]],'Schuh (1952)')}
