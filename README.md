@@ -25,17 +25,6 @@ Whoever eats the poisoned corner loses.
 A **winning position** here is one you want to leave your opponent: whatever they bite, you can win. (Mathematicians call these P-positions.)
 The L in the logo is one of them: on any square board, bite the violet block and you can always win.
 
-## Run it
-
-```sh
-make
-./chomp 20 20 12              # width, height, workers: count them
-./chomp 20 20 12 out.bin      # write them all to a file
-./chomp 13 13 12 openings     # every winning first bite, for every rectangle
-```
-
-You need a C++17 compiler. `make check` tests your build.
-
 ## How fast?
 
 | Board | Time | Winning positions |
@@ -68,6 +57,17 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
 The solver's sorted 20×20 output is byte-for-byte identical to the one our older solver made, and small boards are checked against a separate slow solver.
+
+## Run it yourself
+
+```sh
+make
+./chomp 20 20 12              # width, height, workers: count them
+./chomp 20 20 12 out.bin      # write them all to a file
+./chomp 13 13 12 openings     # every winning first bite, for every rectangle
+```
+
+You need a C++17 compiler. `make check` tests your build.
 
 ## Get in touch
 
