@@ -81,6 +81,7 @@ function draw(){
   if(Z<1){   // far out: the 3-row boards and the squares are drawn as lines, thick enough to see
     const L=(end3||DATA)*Z,q=Math.max(3,3*Z),X=HX-sx,Y=HY-sy;t.globalAlpha=hl||who?.35:1;t.fillStyle=C.dot;t.fillRect(X,Y,L,q);t.fillRect(X,Y,q,L);
     if(who?who==='Schuh (1952)':hl===2){t.globalAlpha=1;t.strokeStyle=C.hit;t.lineWidth=2}else{t.strokeStyle=C.sq;t.lineWidth=1.5}t.beginPath();t.moveTo(X,Y);t.lineTo(X+N*Z,Y+N*Z);t.stroke();t.globalAlpha=1;
+    if(who==='Schuh (1952)'){t.fillStyle=C.hit;t.fillRect(X,Y,N*Z,q*.6);t.fillRect(X,Y,q*.6,N*Z)}
     if(who==='Brouwer (2004)'){t.fillStyle=C.hit;t.fillRect(X+DATA*Z,Y,L-DATA*Z,q);t.fillRect(X,Y+DATA*Z,q,L-DATA*Z)}
     if(hl&&!who){t.fillStyle=C.hit;let u=-9,v=-9;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl){const x=Math.round(X+(i-1)*Z),y=Math.round(Y+(i-1)*Z);if(x!==u)t.fillRect(u=x,Y,2,q);if(y!==v)t.fillRect(X,v=y,q,2)}}
   }else if(cells.length)for(let i=Math.max(DATA,Math.min(x0,y0))+1;i<=Math.max(x1,y1);i++){for(let j=1;j<4;j++){if(i>x0&&i<=x1&&j<=y1&&j>y0){const b=get(i,j);if(b)cell(i,j,b.m,b.by)}if(i>y0&&i<=y1&&j<=x1&&j>x0){const b=get(j,i);if(b)cell(j,i,b.m,b.by)}}cell(i,i,[[2,2]],'Schuh (1952)')}
@@ -172,17 +173,21 @@ function far(){const o=[];for(let h=3;h<N;h++){let w=h;while(w<N&&get(w+1,h))w++
   reach=`<p><b>${count.toLocaleString('en-US')}</b> boards solved. The longest for each number of rows:</p><table>${g.map(([a,b,w])=>`<tr><td>${a===b?a:a+' to '+b} rows</td><td>${w.toLocaleString('en-US')} columns</td></tr>`).join('')}</table><p>We don't keep results past 100,000 columns.</p>`;}
 // everyone credited, oldest first, with a page about their work
 const WHO=[['Schuh (1952)','https://aeb.win.tue.nl/games/chomp.html#:~:text=These%20cases%20were%20already%20given%20in%20Schuh'],['Thompson and Beeler (1970s)','https://aeb.win.tue.nl/games/chomp.html#:~:text=Ken%20Thompson%20from%20Bell%20Labs%20and%20M.%20Beeler'],['Gale (1974)','https://doi.org/10.2307/2319446'],['Winning Ways (1982)','https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays'],['Zeilberger (2001)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html'],['Brouwer (2004)','https://aeb.win.tue.nl/games/chomp.html'],['Ekhad and Zeilberger (2018)','https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html'],['Kitajima (2025)','https://github.com/Kitatai/chomp-memoized-search'],['Garg (2026)','https://doi.org/10.5281/zenodo.19543928'],['Padhi (Aug 2026)','https://arxiv.org/abs/2608.11290'],['Kitajima (Dec 2026)','https://github.com/Kitatai/chomp-forward-sieve'],['The chomp-fast project (Dec 2026)','https://github.com/georgeyanceyjr-hash/chomp-fast']],
-  credits=n=>`<table>${WHO.filter(w=>n[w[0]]).map(([k,u])=>`<tr data-by="${k}"><td><a href="${u}" target="_blank" rel="noopener">${k}</a></td><td><button type="button" class="go" title="Go to the smallest one">${typeof n[k]==='number'?n[k].toLocaleString('en-US'):n[k]}</button></td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`;
+  credits=n=>`<table>${WHO.filter(w=>n[w[0]]).map(([k,u])=>`<tr data-by="${k}"><td><a href="${u}" target="_blank" rel="noopener">${k}</a></td><td><button type="button" class="go" title="Show them all">${typeof n[k]==='number'?n[k].toLocaleString('en-US'):n[k]}</button></td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`;
 let owed={};
 // Pointing at a name in the credits lights up that person's boards. The view stays as it is.
 const leave=()=>{who='';$('d').classList.remove('low')};
-// go to someone's board with the fewest squares, clear of the credits panel
-const first=k=>{let f=null;for(const [w,h,b,by] of cells)if(by===k&&w>=h&&(!f||w*h<f[0]*f[1]))f=[w,h];if(!f)return;mark('');if(Z<26){Z=34;size();lim()}sel=key(...f);
-  g.scrollLeft=(f[0]-.5)*Z-(g.clientWidth-HX)/3;g.scrollTop=(f[1]-.5)*Z-(g.clientHeight-HY)/4;soon()};
+// zoom to fit everything someone published, clear of the credits panel: either above it or to its left, whichever is bigger
+const whole=k=>{let a=N,b=N,c=0,e=0;for(const [w,h,m,by] of cells)if(by===k&&w>=h){a=Math.min(a,w);b=Math.min(b,h);c=Math.max(c,w);e=Math.max(e,h)}if(!c)return;
+  sel=null;MIN=VIEWS.all();if(k==='Schuh (1952)'){mark('all');Z=MIN;size();lim();g.scrollLeft=g.scrollTop=0;soon();return}
+  if(k==='Brouwer (2004)')c=Math.max(c,end3);
+  const d=$('d'),W=g.clientWidth-HX,H=g.clientHeight-HY;const z=(x,y)=>Math.max(MIN,Math.min(46,x/(c-a+2),y/(e-b+2))),up=[W,Math.max(40,d.offsetTop-HY-8)],lf=[Math.max(40,d.offsetLeft-HX-8),H],both=Math.max(Math.min(...up),Math.min(...lf))/(Math.max(c,e)-Math.min(a,b)+2);if(both>=4){a=b=Math.min(a,b);c=e=Math.max(c,e)}   // both sides of the diagonal, unless the squares would get too small to see
+  const [x,y]=z(...up)>=z(...lf)?up:lf;
+  mark('');Z=z(x,y);size();lim();g.scrollLeft=(a-1)*Z-(x-(c-a+1)*Z)/2;g.scrollTop=(b-1)*Z-(y-(e-b+1)*Z)/2;soon()};
 $('cb').onclick=()=>{const d=$('d');if(!d.hidden&&d.querySelector('tr[data-by]'))return;pinned=true;sel=null;draw();
-  d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>How many boards each person published first. Point at a name to light up their boards. Click a number to go to them.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
+  d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>How many boards each person published first. Point at a name to light up their boards. Click a number to see them all.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
   let held='';const lit=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);soon()};
-  for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')lit(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')lit('')};e.onfocusin=()=>lit(k);e.onfocusout=()=>lit('');e.querySelector('.go').onclick=()=>{held=k;lit(k);first(k)}}
+  for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')lit(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')lit('')};e.onfocusin=()=>lit(k);e.onfocusout=()=>lit('');e.querySelector('.go').onclick=()=>{held=k;lit(k);whole(k)}}
   $('x').onclick=()=>{d.hidden=true;pinned=false;sel=null;leave();soon()}};
 $('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
 fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
