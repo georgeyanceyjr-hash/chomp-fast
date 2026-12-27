@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D Chomp P-positions to explore, on every block up to 6×6×6</title>
-<meta name="description" content="Look through the P-positions of 3D Chomp and turn them: random ones on blocks up to 6×6×6, and all the symmetric ones.">
+<meta name="description" content="Look through the P-positions of 3D Chomp and turn them: random ones on blocks up to 6×6×6, all of them up to 3×3×3, and all the symmetric ones.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/explore-3d.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D Chomp P-positions to explore, on every block up to 6\u00d76\u00d76", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/explore-3d.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Explore P-positions"><meta property="og:description" content="Look through the P-positions of 3D Chomp and turn them: random ones on blocks up to 6×6×6, and all the symmetric ones."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/explore-3d.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Explore P-positions"><meta property="og:description" content="Look through the P-positions of 3D Chomp and turn them: random ones on blocks up to 6×6×6, all of them up to 3×3×3, and all the symmetric ones."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/explore-3d.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -45,20 +45,21 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Explore P-positions</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="explore.html">2D</a><a href="explore-3d.html" aria-current="page">3D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="doubles-3d.html">Two or More</a><a href="play-3d.html">Play Chomp</a></nav></header>
 <main>
 <div class="find"><div class="pic"><canvas class="v" id="any" style="height:100%" tabindex="0" role="img" aria-label="A P-position in 3D. Drag or use the arrow keys to turn it."></canvas></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="210" value="108" aria-label="Number of cubes"><p><button class="btn" id="fa" type="button">Show another</button><a class="btn b2" href="play-3d.html">Play 3D Chomp</a></p></div></div>
+<div class="pt"><h2>All 39 up to 3×3×3</h2><p>Leaving out turned copies. Click one to see it in the viewer above.</p><div class="sym" id="small"></div></div>
 <div class="pt"><h2>The 156 symmetric ones</h2><p>Click one to see it in the viewer above.</p><div class="sym" id="sym"></div></div>
 <script src="assets/block.js?v=4dbafee1"></script>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US'),smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const near=(l,n)=>l.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a),pickFrom=(l,cur)=>{let s=l[Math.random()*l.length|0];return s===cur&&l.length>1?l[(l.indexOf(s)+1)%l.length]:s};
 const C=Chomp3D,H=s=>Uint8Array.from(s,Number),six=s=>s.length===36?s:s.match(/.{5}/g).map(r=>r+'0').join('')+'000000';
-const D=await fetch('play/3d-pages.json?v=8e336382').then(r=>r.json());
+const D=await fetch('play/3d-pages.json?v=9f21515d').then(r=>r.json());
 let cur='';const U=C.view($('any'),()=>({h:cur?H(cur):C.full(1,1,1),dims:[6,6,6],back:'--head',box:1})),put=s=>{s=six(s);cur=s;const h=H(s),n=C.count(h),c=D.count[n],e=n===1?'':'s',box=[0,0,0];h.forEach((t,i)=>{if(t){box[0]=Math.max(box[0],i%6+1);box[1]=Math.max(box[1],(i/6|0)+1);box[2]=Math.max(box[2],t)}});
-  $('fn').textContent=`${n} cube${e}`;$('fb').innerHTML=`Smallest block it fits in: <b>${box.sort((a,b)=>b-a).join('×')}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} cube${e}, on blocks up to 6×6×6.`;U.draw();for(const b of $('sym').children)b.classList.toggle('on',six(b.dataset.s)===s)};
-const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));$('fs').oninput=another;$('fa').onclick=another;another();
-// the symmetric ones, drawn once each
-const thumbs=()=>{for(const b of $('sym').children)C.paint(b.firstChild,{h:H(b.dataset.s),dims:b.dims,back:'--head',max:34},{a:Math.PI/4,e:.6155})};
-for(const s of D.symmetric){const b=document.createElement('button');b.type='button';b.dataset.s=s;const n=+s[0];b.dims=[n,n,n];b.setAttribute('aria-label',C.count(H(s))+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>{put(s);$('fs').value=C.count(H(s));$('any').scrollIntoView({block:'center',behavior:smooth()})};$('sym').append(b)}
-new ResizeObserver(thumbs).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thumbs)})();
+  $('fn').textContent=`${n} cube${e}`;$('fb').innerHTML=`Smallest block it fits in: <b>${box.sort((a,b)=>b-a).join('×')}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} cube${e}, on blocks up to 6×6×6.`;U.draw();for(const b of tiles)b.classList.toggle('on',six(b.dataset.s)===s)};
+const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));$('fs').oninput=another;$('fa').onclick=another;
+// the small ones and the symmetric ones, drawn once each
+const tiles=[],thumbs=()=>{for(const b of tiles)C.paint(b.firstChild,{h:H(b.dataset.s),dims:b.dims,back:'--head',max:b.big?26:34},{a:Math.PI/4,e:.6155})};
+for(const [i,l] of [['small',D.small],['sym',D.symmetric]])for(const s of l){const b=document.createElement('button'),h=H(s),R=Math.sqrt(s.length),n=[0,0,0];h.forEach((t,j)=>{if(t){n[0]=Math.max(n[0],(j/R|0)+1);n[1]=Math.max(n[1],j%R+1);n[2]=Math.max(n[2],t)}});b.type='button';b.dataset.s=s;b.dims=n;b.big=i==='small';b.setAttribute('aria-label',C.count(h)+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>{put(s);$('fs').value=C.count(H(s));$('any').scrollIntoView({block:'center',behavior:smooth()})};tiles.push(b);$(i).append(b)}
+new ResizeObserver(thumbs).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thumbs);another()})();
 </script>
 </main>
 </body>
