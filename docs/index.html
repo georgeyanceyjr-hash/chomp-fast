@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>if(/^#\d+x\d+$/i.test(location.hash))location.replace("grid.html"+location.hash)</script>
+<script>(onhashchange=()=>{if(/^#\d+x\d+$/i.test(location.hash))location.replace("grid.html"+location.hash)})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>chomp-fast: the winning position finder for Chomp</title>
 <meta name="description" content="A very fast solver for the game of Chomp, every known winning first bite in one grid, and a bot to play against.">
