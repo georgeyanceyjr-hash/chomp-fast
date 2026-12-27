@@ -38,12 +38,13 @@ button:hover{border-color:var(--soft)}button:disabled{opacity:.4;cursor:default;
 dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog h2{margin:0 0 14px;font-size:26px;letter-spacing:-.03em;line-height:1.1}dialog ol{margin:16px 0 20px;padding-left:1.3em}dialog li{margin:6px 0}dialog svg{display:block;width:100%;height:auto}dialog button{width:100%}
 #play{background:var(--head);display:flex;flex-direction:column;padding:22px 28px 26px;min-width:0;min-height:560px}
 #say{font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:0}
+#top{display:flex;justify-content:space-between;gap:20px}#who{margin:3px 0 0;text-align:right;font-size:14px;line-height:1.4;flex:none;color:var(--soft)}#who a{display:block;color:var(--ink);font-size:16px;font-weight:600}
 #sub{margin:6px 0 0;color:var(--soft);min-height:1.5em}
 #sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 #box{flex:1;min-height:0;position:relative;margin:18px 0}#box canvas{position:absolute;inset:0;margin:auto;touch-action:none;border-radius:4px}#box canvas.on{cursor:pointer}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:820px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{display:flex;flex-direction:column}
-#play{order:-1;padding:16px 16px 18px;min-height:0;flex:none}#box{flex:none;height:min(92vw,56dvh);margin:12px 0}#snd span{display:none}aside{border:0;padding:18px 16px 40px}}
+#play{order:-1;padding:16px 16px 18px;min-height:0;flex:none}#box{flex:none;height:min(92vw,56dvh);margin:12px 0}#snd span{display:none}.need #who{display:none}#who{margin:0;font-size:12px;max-width:52%}#who a{font-size:14px}aside{border:0;padding:18px 16px 40px}}
 </style>
 </head>
 <body>
@@ -59,7 +60,7 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
   <button type="button" id="rules">Rules</button>
 </aside>
 <section id="play" aria-label="Game">
-  <div aria-live="polite"><p id="say"></p><p id="sub"></p><p id="sr"></p></div>
+  <div id="top"><div aria-live="polite"><p id="say"></p><p id="sub"></p><p id="sr"></p></div><p id="who"></p></div>
   <div id="box"><canvas id="c" tabindex="0" role="application"></canvas></div>
   <div class="row" id="need" hidden><button type="button" class="go" id="get"></button><a class="btn go" id="far"></a><button type="button" id="open">Open the file</button><input type="file" id="file" hidden></div>
   <div class="row" id="row"><button type="button" id="undo">Undo</button><button type="button" id="hint">Show winning bites</button><button type="button" id="snd" aria-label="Sound"></button></div>
@@ -158,7 +159,10 @@ function start(o){clearTimeout(timer);G={vs:val('vs'),lv:val('lv'),st:val('st'),
   G.need=G.vs==='bot'&&!have(Math.max(G.w,G.h))?Math.max(G.w,G.h):0;marks=[];hover=cur=fade=null;busy++;if(G.vs==='bot'&&!G.need)ready(Math.max(G.w,G.h)).catch(()=>{});next();ask();mark()}
 function apply(m){G.log.push(m);if(!m[0]&&!m[1])G.over=true;G.r=bite(G.r,...m)}
 function save(){const p=new URLSearchParams({board:`${G.w}x${G.h}`,vs:G.vs});if(G.vs==='bot'){p.set('level',G.lv);p.set('first',G.st)}try{history.replaceState(null,'','#'+p)}catch(e){}}
+const SCHUH=["Schuh (1952)","https://aeb.win.tue.nl/games/chomp.html#:~:text=These%20cases%20were%20already%20given%20in%20Schuh"],WHO=new Map([["Gale (1974)","https://doi.org/10.2307/2319446","4x3 5x3 6x3 7x3 8x3 9x3 10x3 11x3 12x3 13x3 14x3 15x3 16x3 17x3 18x3 19x3 20x3 21x3 5x4 6x4"],["Winning Ways (1982)","https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays","7x4 8x4 9x4 10x4 11x4 12x4 13x4 14x4 15x4 16x4 6x5"],["Kitajima (2025)","https://github.com/Kitatai/chomp-memoized-search/blob/main/images/chomp_winning_moves_color.png","17x4 18x4 19x4 20x4 15x5 16x5 17x5 18x5 19x5 20x5 15x6 16x6 17x6 18x6 19x6 20x6 15x7 16x7 17x7 18x7 19x7 20x7 15x8 16x8 17x8 18x8 19x8 20x8 15x9 16x9 17x9 18x9 19x9 20x9 15x10 16x10 17x10 18x10 19x10 20x10 15x11 16x11 17x11 18x11 19x11 20x11 15x12 16x12 17x12 18x12 19x12 20x12 15x13 16x13 17x13 18x13 19x13 20x13 15x14 16x14 17x14 18x14 19x14 20x14 16x15 17x15 18x15 19x15 20x15 17x16 18x16 19x16 20x16 18x17 19x17 20x17 19x18 20x18 20x19"],["Garg (2026)","https://doi.org/10.5281/zenodo.19543929","21x4"],["Ekhad and Zeilberger (2018)","https://sites.math.rutgers.edu/~zeilberg/tokhniot/oCHOMP1a.txt","7x5 8x5 9x5 10x5 11x5 12x5 13x5 14x5 7x6 8x6 9x6 10x6 11x6 12x6 13x6 14x6 8x7 9x7 10x7 11x7 12x7 13x7 14x7 9x8 11x8 12x8 13x8 14x8 10x9 11x9 12x9 13x9 14x9 11x10 12x10 13x10 14x10 12x11 13x11 14x11 13x12 14x12 14x13"],["Padhi (Aug 2026)","https://github.com/jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_5x150.out","21x5"],["Padhi (Aug 2026)","https://github.com/jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_7x110.out","21x6 21x7"],["Thompson and Beeler (1970s)","https://aeb.win.tue.nl/games/chomp.html#:~:text=Ken%20Thompson%20from%20Bell%20Labs%20and%20M.%20Beeler","10x8"],["Padhi (Aug 2026)","https://github.com/jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_8x60.out","21x8"],["Padhi (Aug 2026)","https://github.com/jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_9x55.out","21x9"],["Padhi (Aug 2026)","https://github.com/jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_10x45.out","21x10"],["Kitajima (Dec 2026)","https://github.com/Kitatai/chomp-forward-sieve/blob/main/results/atlas/results.json","21x11 21x12 21x13 21x14 21x15 21x16 21x17 21x18 21x19 21x20"]].flatMap(([n,u,b])=>b.split(' ').map(k=>[k,[n,u]])));   // who.mjs keeps this in step with the grid
+function credit(){const [n,u]=G.w<3||G.h<3||G.w===G.h?SCHUH:WHO.get(Math.max(G.w,G.h)+'x'+Math.min(G.w,G.h))||[],e=$('who');e.hidden=!n||G.w*G.h===1;$('top').className=G.need?'need':'';if(!e.hidden)e.innerHTML=`First to publish ${G.w} × ${G.h}<a href="${u}" target="_blank" rel="noopener">${n}</a>`}
 function text(){
+  credit();
   const last=G.log[G.log.length-1],t=turn(),at=m=>`(${m[0]+1},${m[1]+1})`,by=last&&name(1-t);
   if(G.over){const you=G.vs==='bot',win=name(t);$('say').textContent=you?(win==='You'?'You win!':'The bot wins'):`${win} wins!`;$('sub').textContent='';$('sr').textContent=`${by} had to eat the violet square.`}
   else{$('say').textContent=G.vs==='friend'?`${name(t)}'s turn`:mine()?'Your turn':'The bot is thinking';$('sub').textContent='';$('sr').textContent=last?`${by} bit ${at(last)}.`:''}
