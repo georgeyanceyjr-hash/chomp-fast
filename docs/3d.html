@@ -68,6 +68,7 @@ $('fs').oninput=another;$('fa').onclick=another;another();
 // the symmetric ones, drawn once each
 const thumbs=()=>{for(const b of $('sym').children)C.paint(b.firstChild,{h:H(b.dataset.s),dims:b.dims,back:'--head',max:34},{a:Math.PI/4,e:.6155})};
 for(const s of D.symmetric){const b=document.createElement('button');b.type='button';b.dataset.s=s;const n=+s[0];b.dims=[n,n,n];b.setAttribute('aria-label',C.count(H(s))+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>{put(s);$('fs').value=C.count(H(s));$('any').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};$('sym').append(b)}
+if(location.hash==='#download')$('download').scrollIntoView();
 new ResizeObserver(thumbs).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thumbs)})();
 </script>
 </main>
