@@ -2,7 +2,7 @@
 
 ## 2D Chomp
 
-| Who | Boards on the grid | Doubles and triple |
+| Who | Boards on the grid | Two or more |
 |---|---:|---:|
 | [Frederik Schuh, 1952](https://aeb.win.tue.nl/games/chomp.html#:~:text=These%20cases%20were%20already%20given%20in%20Schuh) | 1 or 2 rows, squares |  |
 | [Ken Thompson and M. Beeler, 1970s](https://aeb.win.tue.nl/games/chomp.html#:~:text=Ken%20Thompson%20from%20Bell%20Labs%20and%20M.%20Beeler) | 1 | 1 |
@@ -17,11 +17,11 @@
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 64 | 8 |
 
-See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html) and [the doubles page](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html).
+See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html) and [the Two or More page](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html).
 
 ## 3D Chomp
 
-| Who | Blocks on the grid | Doubles and triples |
+| Who | Blocks on the grid | Two or more |
 |---|---:|---:|
 | [David Gale and Abraham Neyman, 1982](https://doi.org/10.1007/BF01771243) | [1](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=gale-and-neyman-1982) |  |
 | [Scott Huddleston and Jerry Shurman, 2002](https://library.slmath.org/books/Book42/files/huddleston.pdf) | [2×2×3 and taller](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=huddleston-and-shurman-2002) |  |
