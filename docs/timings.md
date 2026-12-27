@@ -49,6 +49,9 @@ These list the winning first bites of every rectangle inside them.
 | 36×16 | 28 | 17 min 7 s | 40,072,563,726 |
 | 31×18 | 26 | 17 min 27 s | 44,277,133,503 |
 | 26×21 | 26 | 15 min 22 s | 51,610,759,424 |
+| 29×20 | 26 | 1 h 7 min ᵃ | 96,361,765,106 |
+| 31×19 | 26 | 2 h 24 min ᵃ | 105,026,276,523 |
+| 26×22 | 26 | 1 h 32 min ᵃ | 110,186,861,265 |
 | 28×21 | 26 | 1 h 48 min ᵃ | 143,212,295,234 |
 
 ᵃ Too big for memory, so it also used disk.
