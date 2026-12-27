@@ -82,12 +82,14 @@ Two more runs gave the same answer, one with a different block size and one solv
 23×22 has two winning first bites, (17,13) and (16,16). We found it the same day while solving 23×23, and could not find it published anywhere.
 It was confirmed on a second computer with a different processor and build, solving the board the other way round (22×23).
 
-## Thanks
+## Who is credited in the table
 
-- **Ken Thompson and M. Beeler** found 10×8, the first sign that the winning bite is not always unique.
-- **Shalosh B. Ekhad and Doron Zeilberger** [solved every board up to 14×14](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) and asked for a rectangle with three winning bites.
-- **Jaideep Sai Padhi** answered them with [42×10](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), the only known triple, and solved hundreds of other rectangles along the way ([paper](https://arxiv.org/abs/2608.11290)).
-- **Taichi Kitajima** (Kitatai) solved [every board up to 20×20](https://github.com/Kitatai/chomp-memoized-search) in 2025, then went much further in the [widest survey so far](https://github.com/Kitatai/chomp-forward-sieve). 36×13, 24×19 and 54×11 joined our list from there.
+- [Ken Thompson and M. Beeler, 1970s](https://aeb.win.tue.nl/games/chomp.html): 1
+- [Shalosh B. Ekhad and Doron Zeilberger, 2018](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html): 4
+- [Taichi Kitajima, 2025](https://github.com/Kitatai/chomp-memoized-search): 6
+- [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290): 11, including the triple
+- [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve): 21
+- [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast): 3
 
 ## How far has this solver looked?
 
