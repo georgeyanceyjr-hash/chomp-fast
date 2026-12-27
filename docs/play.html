@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Play Chomp", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/play.html", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Play Chomp"><meta property="og:description" content="Play Chomp against a bot that never makes a mistake, or against a friend, on any board up to 21×21."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html">
-<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the winning position finder"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
 :root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--two:#6a35e8;--twoi:#ffffff;--hit:#ffd23f;--board:#3a3a3a;--btn:#ffffff}
@@ -72,7 +72,7 @@ dialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-r
 <script>
 const $=i=>document.getElementById(i),css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim(),val=n=>document.querySelector(`[name=${n}]:checked`).value,pick=(n,v)=>{const e=document.querySelector(`[name=${n}][value="${v}"]`);if(e)e.checked=true};
 
-// ---- the solved boards: every winning position, and how many bites a loser can make each one last ----
+// ---- the solved boards: every P-position, and how many bites a loser can make each one last ----
 const books={};
 function book(w,h){const n=Math.max(w,h),t=n<=12?12:n<=14?14:16;
   return books[t]||(books[t]=fetch(`play/${t}.bin`).then(r=>{if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).then(b=>{
@@ -107,13 +107,13 @@ async function fetchBig(n,tell){const r=await fetch(`play/${n}.bin`);if(!r.ok)th
   const seen=r.body.pipeThrough(new TransformStream({transform(c,t){got+=c.length;tell(Math.min(1,got/total));t.enqueue(c)}}));
   big[n]=await openBig(bytes(new Uint8Array(await new Response(seen.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())))}
 
-// For each board: -1 if it is not a winning position, else how long the loser can last (0 when the file doesn't say).
+// For each board: -1 if it is not a P-position, else how long the loser can last (0 when the file doesn't say).
 async function lookAll(rs){const n=Math.max(1,...rs.map(r=>Math.max(r[0],r.length))),ks=rs.map(r=>Math.min(key(r),key(flip(r))));
   await ready(n);if(n<=16){const b=await book(n,n);return ks.map(k=>small(b,k))}return from(n).find(ks)}
 const deep=r=>{const n=Math.max(r[0],r.length);return n<=16||from(n).deep};
 const bite=(r,x,y)=>r.map((n,i)=>i<y?n:Math.min(n,x)).filter(n=>n),area=r=>r.reduce((a,c)=>a+c,0);
 function bites(r){const o=[];r.forEach((n,y)=>{for(let x=0;x<n;x++)if(x||y)o.push([x,y])});return o}
-// Bites that leave a winning position, quickest win first.
+// Bites that leave a P-position, quickest win first.
 async function wins(r){const ms=bites(r);if(!ms.length)return[];const rs=ms.map(m=>bite(r,...m)),d=await lookAll(rs),t=deep(r);
   return ms.map((m,i)=>({m,d:d[i]<0?-1:t?d[i]:area(rs[i])})).filter(o=>o.d>=0).sort((p,q)=>p.d-q.d)}
 const any=a=>a[Math.random()*a.length|0];

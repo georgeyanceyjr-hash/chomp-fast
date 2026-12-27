@@ -35,7 +35,7 @@ Blocks that don't fit go to a scratch file on the internal drive.
 
 These list the winning first bites of every rectangle inside them.
 
-| Board | Block size | Time | Winning positions |
+| Board | Block size | Time | P-positions |
 |---|---:|---:|---:|
 | 45×11 | 32 | 39 s | 753,158,333 |
 | 44×12 | 32 | 1 min 53 s | 2,616,376,803 |
@@ -62,7 +62,7 @@ Boards at the width + height limit of 56 need blocks of 32, which are slower.
 
 ## Block Sieve against Forward Sieve
 
-One after the other on the same Mac, both writing every winning position to an external SSD.
+One after the other on the same Mac, both writing every P-position to an external SSD.
 
 | Board | Forward Sieve | Block Sieve | Speedup |
 |---|---:|---:|---:|

@@ -1,4 +1,4 @@
-"""Look a board up in a sorted catalog: is it a winning position, and if not, which bites win?
+"""Look a board up in a sorted catalog: is it a P-position, and if not, which bites win?
 
 usage: python3 lookup.py CATALOG.bin ROW [ROW ...]
 ROWs are the row lengths from the bottom (poisoned) row up, longest first: 5 3 2
@@ -50,10 +50,10 @@ def main():
     if rows[0] > cat.w or len(rows) > cat.h:
         raise SystemExit(f'this catalog covers boards up to {cat.w}x{cat.h}')
     if key(rows) in cat:
-        print('Winning position: leave this for your opponent.')
+        print('P-position: leave this for your opponent.')
     else:
         wins = [b for b, left in bites(rows) if key(left) in cat]
-        print('Not a winning position. Bite (column,row) to win:', ' '.join('(%d,%d)' % b for b in wins))
+        print('Not a P-position. Bite (column,row) to win:', ' '.join('(%d,%d)' % b for b in wins))
 
 
 if __name__ == '__main__':

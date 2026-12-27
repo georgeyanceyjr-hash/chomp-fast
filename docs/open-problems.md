@@ -11,7 +11,7 @@ Questions nobody has answered yet, with links to where they are asked.
 **Three and four rows**
 - **Is there a fast way to tell who wins with three rows?** Zeilberger calls this the "BIG PROBLEM". [Chomp, recurrences and chaos(?)](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/byrnes.pdf)
 - **Why do three-row winning bites always land in the same two places?** On long boards the bite is about 59% of the way along in row 2, or about 71% in row 3. Nobody has proved that it stays that way. [Brouwer and others, sections 8.4 and 8.6](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf)
-- **What shapes do four-row winning positions take?** They seem to fall into two families, and nobody knows a rule for which one comes next. [Garg, sections 4.7 and 8](https://arxiv.org/abs/2604.25952)
+- **What shapes do four-row P-positions take?** They seem to fall into two families, and nobody knows a rule for which one comes next. [Garg, sections 4.7 and 8](https://arxiv.org/abs/2604.25952)
 
 **Bigger questions**
 - **Who wins 3D Chomp on a block that goes on forever in all three directions?** David Gale asked this one. [Unsolved problems in combinatorial games, D1](https://library.slmath.org/books/Book71/files/GONC6-04.pdf)

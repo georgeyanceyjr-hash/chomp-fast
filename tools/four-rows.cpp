@@ -1,5 +1,5 @@
 // four-rows.cpp: the winning first bite of every board with 4 rows, up to N columns.
-// F(b,c,d) is the top row a that makes (a,b,c,d) a winning position.
+// F(b,c,d) is the top row a that makes (a,b,c,d) a P-position.
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>

@@ -5,8 +5,8 @@
   </picture>
 </p>
 
-<p align="center"><b>The winning position finder.</b><br>
-Every winning position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 24×24.</p>
+<p align="center"><b>The P-position finder.</b><br>
+Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">Chomp</a>, on every board up to 24×24.</p>
 
 <p align="center">
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite"></picture></a>
@@ -23,7 +23,7 @@ Take turns biting a chocolate bar. Each bite takes a square and everything above
 
 ## How fast?
 
-| Board | Time | Winning positions |
+| Board | Time | P-positions |
 |---|---:|---:|
 | 18×18 | 0.38 s | 37,993,832 |
 | 19×19 | 1.5 s | 146,561,777 |
@@ -38,7 +38,7 @@ Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is
 **About 80 times faster than our last version.** With both writing every 20×20 position to disk on the same Mac, Forward Sieve took 11 min 39 s and this took 8.6 s.
 
 **From trial division, to the sieve of Eratosthenes, to a stamp.** Our first solvers worked like trial division: take each board and test it against
-the winning positions found so far. Forward Sieve worked like Eratosthenes: take each winning position and cross out every board that leads to it.
+the P-positions found so far. Forward Sieve worked like Eratosthenes: take each P-position and cross out every board that leads to it.
 This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](docs/how-it-works.md)
 
 ## More results
@@ -47,8 +47,8 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [How to win at Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/how-to-win.html)
 - [Open problems](docs/open-problems.md): what nobody knows yet, and where it is asked
-- [Winning position counts up to 24×24](docs/counts.md)
-- Every winning position, to download:
+- [P-position counts up to 24×24](docs/counts.md)
+- Every P-position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
   - [How to use them](docs/catalogs.md): unpack one, look up a board, or make your own

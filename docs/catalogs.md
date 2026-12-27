@@ -1,8 +1,8 @@
 # Complete catalogs
 
-A catalog is one file with every winning position that fits in a square board, in order.
+A catalog is one file with every P-position that fits in a square board, in order.
 
-| Board | Winning positions | Download | Unpacked |
+| Board | P-positions | Download | Unpacked |
 |---|---:|---:|---:|
 | [21×21](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13) | 1,825,627,339 | 4.4 GB, in 3 parts | 14.6 GB |
 | [20×20](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20) | 451,253,296 | 1.1 GB | 3.6 GB |
@@ -25,10 +25,10 @@ cat chomp_21x21.bin.gz.part-* | gunzip > chomp_21x21.bin
 
 ```sh
 $ python3 lookup.py chomp_21x21.bin 5 3 2
-Winning position: leave this for your opponent.
+P-position: leave this for your opponent.
 
 $ python3 lookup.py chomp_21x21.bin 10 10 10 10 10 10 10 10
-Not a winning position. Bite (column,row) to win: (9,4) (6,5)
+Not a P-position. Bite (column,row) to win: (9,4) (6,5)
 ```
 
 ## Make it yourself
@@ -39,7 +39,7 @@ For 21×21 you need a C++17 compiler, about 3 GB of free memory and 45 GB of fre
 git clone https://github.com/georgeyanceyjr-hash/chomp-fast
 cd chomp-fast
 make
-./chomp 21 21 12 raw.bin                     # find every winning position
+./chomp 21 21 12 raw.bin                     # find every P-position
 ./catalog raw.bin chomp_21x21.bin 21 21      # put them in order
 ```
 

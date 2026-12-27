@@ -1,5 +1,5 @@
 // three-rows.cpp: the winning first bite of every board with 3 rows, up to N columns.
-// f(q,r) is the top row p that makes (p,q,r) a winning position (Brouwer and others, 2005).
+// f(q,r) is the top row p that makes (p,q,r) a P-position (Brouwer and others, 2005).
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>

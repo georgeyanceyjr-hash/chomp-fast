@@ -1,8 +1,8 @@
-# How many winning positions?
+# How many P-positions?
 
-Winning positions (P-positions) that fit in an n×n box.
+P-positions that fit in an n×n box.
 
-| Box | Winning positions |
+| Box | P-positions |
 |---|---:|
 | 1×1 | 1 |
 | 2×2 | 2 |

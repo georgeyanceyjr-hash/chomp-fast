@@ -20,7 +20,7 @@
 - Number sequences for three rows in the OEIS: [A029900](https://oeis.org/A029900) and [A029901](https://oeis.org/A029901).
 
 **Papers**
-- Zeilberger, [Three-rowed Chomp](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) (2001), with a [table of winning positions](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115).
+- Zeilberger, [Three-rowed Chomp](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) (2001), with a [table of P-positions](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115).
 - Sun, [Improvements on Chomp](https://doi.org/10.5281/zenodo.7590149) (2002): more than three rows.
 - Byrnes, [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf) (2003).
 - Zeilberger, [Chomp, recurrences and chaos(?)](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/byrnes.html) (2003).
