@@ -50,7 +50,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - Every winning position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
-  - [Step by step](docs/catalogs.md): unpack one, make your own, check that it matches, look a board up
+  - [How to use them](docs/catalogs.md): unpack one, look up a board, or make your own
 - [Every version so far](docs/history.md)
 - [Chomp elsewhere](docs/related.md): papers, other solvers and open problems
 
