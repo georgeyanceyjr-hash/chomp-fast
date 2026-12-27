@@ -23,13 +23,14 @@ See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/gr
 
 | Who | Blocks on the grid | Doubles and triples |
 |---|---:|---:|
-| [Andries Brouwer, Gábor Horváth, Ildikó Molnár-Sáska and Csaba Szabó, 2005](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf) | [2×2, any height](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=brouwer-horvath-molnar-saska-and-szabo-2005) |  |
+| [David Gale and Abraham Neyman, 1982](https://doi.org/10.1007/BF01771243) | [1](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=gale-and-neyman-1982) |  |
+| [Scott Huddleston and Jerry Shurman, 2002](https://library.slmath.org/books/Book42/files/huddleston.pdf) | [2×2, any height](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=huddleston-and-shurman-2002) |  |
 | [calr3, November 2026](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=calr3-nov-2026) |  |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [60](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [25](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
 
 ## How credit works
 
-A rectangle or block is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, and Thompson and Beeler. If older results turn up again and can be checked, we'll update the credit.
+A rectangle or block is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, Thompson and Beeler, and Gale and Neyman. If older results turn up again and can be checked, we'll update the credit.
 
 - **The historical sources (1982 and earlier).** We have not seen all of the originals. These credits rest on what later papers say about them.
 - **Sun.** Xinyu Sun's [2002 results](https://doi.org/10.5281/zenodo.7590149) were on a website that is no longer online, so they cannot be checked.
@@ -37,6 +38,8 @@ A rectangle or block is credited to whoever first **published its winning bites*
 - **13×6.** [Science News](https://www.sciencenews.org/article/chaotic-chomp) said in 2006 that it has two winning first bites, without giving them or naming who found them.
 - **O'Gorman.** Kevin O'Gorman [solved every board up to 16×16 in 2013](https://doi.org/10.3233/ICG-2013-36104). The article does not list the bites. It says the solutions were on his website, which is no longer online, so they cannot be checked and are not credited here.
 - **Garg.** Four rows up to 500 columns come from his [April 2026 data](https://doi.org/10.5281/zenodo.19543929). His [data up to 3000 columns](https://doi.org/10.5281/zenodo.25305142) came out on 17 December 2026, so 1001 to 3000 are his too. Kitajima had listed the bites for 501 to 1000 on 3 December 2026.
+- **2×2 blocks.** [Gale and Neyman](https://doi.org/10.1007/BF01771243) solved a game about naming sets, for up to [five letters](https://aeb.win.tue.nl/games/chomp.html). With three letters it is the same game as 2×2×2. [Huddleston and Shurman](https://library.slmath.org/books/Book42/files/huddleston.pdf) listed the P-positions of 2×2 blocks of every height in 2002, in section 11.
+- **3×3×3.** A [1996 newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html) says the far corner wins and the middle cube loses. It's the other way around, so the credit goes to [calr3](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools), who published the right bite in November 2026.
 - **Size limit.** We don't keep 2D results past 100,000 columns, or 3D results past 100 cubes on any side.
 
 Know of an earlier source? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).

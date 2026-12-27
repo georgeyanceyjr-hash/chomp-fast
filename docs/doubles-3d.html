@@ -78,7 +78,7 @@ $('b').addEventListener('pointermove',e=>{const r=row(e);if(r&&e.pointerType==='
 $('b').addEventListener('click',e=>{const r=row(e);if(r&&!e.target.closest('a'))show(r)});
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
 $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const r=$('b').querySelector(`[data-k="${q.dataset.go}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-fetch('play/grid-3d.json?v=3f500f96').then(r=>r.json()).then(J=>{let o='',solved=0;const D=[],vol=k=>[...k].reduce((a,b)=>a*b,1),owed={};
+fetch('play/grid-3d.json?v=16f09c60').then(r=>r.json()).then(J=>{let o='',solved=0;const D=[],vol=k=>[...k].reduce((a,b)=>a*b,1),owed={};
   for(const [q,[m,w,ok]] of Object.entries(J.blocks)){if(q[0]==='1')continue;solved++;const k=[...q].reverse().join(''),r=real(k,m.map(b=>[...b].reverse().join('')));if(r.length>1)D.push({k,r,by:J.who[w],ok})}
   D.sort((a,b)=>vol(a.k)-vol(b.k)||a.k-b.k);   // fewest cubes first
   for(const d of D){owed[d.by[0]]=(owed[d.by[0]]||0)+1;o+=`<tr tabindex="0" data-k="${d.k}" data-m="${d.r.join(' ')}"><td><span class="sz">${[...d.k].join(' × ')}</span>${d.r.length>2?'<i>three</i>':''}${d.k[0]<=5?`<a class="pl" href="play-3d.html#board=${[...d.k].join('x')}&vs=bot&first=me" aria-label="Play ${[...d.k].join(' by ')}">Play</a>`:''}</td><td>${d.r.map(at).join(' ')}</td><td><a href="${d.by[1]}" target="_blank" rel="noopener">${d.by[0]}</a></td><td>${d.ok?'Yes':''}</td></tr>`}
