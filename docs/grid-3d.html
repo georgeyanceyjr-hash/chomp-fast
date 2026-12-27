@@ -66,7 +66,7 @@ a{color:inherit}
 </header>
 <div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span id="k3" hidden><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>cube</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 5×4×3" aria-label="Find a block, columns by rows by layers"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" inputmode="numeric" placeholder="any" aria-label="Highlight blocks whose winning bite has this number"><b id="n" role="status"></b></span><span id="z"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zi" type="button" aria-label="Zoom in">+</button></span></span></div>
 <div id="wrap"><div id="g" tabindex="-1"><div id="s"></div></div><div id="d" hidden></div></div>
-<script src="assets/block.js"></script>
+<script src="assets/block.js?v=4dbafee1"></script>
 <script>
 const $=i=>document.getElementById(i),C=Chomp3D,g=$('g'),s=$('s'),d=$('d'),US='The chomp-fast project (Dec 2026)',at=k=>'('+[...k].join(',')+')',slug=k=>k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let B={},WHO=[],N=8,L=8,sel='',pinned=false,who='',held='',hl=0,Z=0;
@@ -110,7 +110,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value
 $('w').addEventListener('input',()=>$('w').setCustomValidity(''));$('hl').addEventListener('input',()=>{hl=Math.max(0,Math.min(9,Math.floor(+$('hl').value||0)));lit()});
 function here(){const m=/^#(\d)x(\d)x(\d)$/i.exec(location.hash);if(m&&cell(m.slice(1).join(''))){pinned=true;show(m.slice(1).join(''),1);return}const k=/^#by=(.+)$/.exec(location.hash),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p)people(p[0])}
 addEventListener('hashchange',here);
-fetch('play/grid-3d.json').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);N=L=J.size;
+fetch('play/grid-3d.json?v=35073fc4').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);N=L=J.size;
   for(const [k,[m,w,ok]] of Object.entries(J.blocks))for(const p of P){const q=p.map(i=>k[i]).join('');if(!B[q]){const M=m.map(b=>p.map(i=>b[i]).join(''));B[q]={m:M,r:real(q,M),by:J.who[w][0],url:J.who[w][2]?J.links[k]||J.who[w][1]:J.who[w][1],ok}}}
   s.style.setProperty('--n',N);let h='';for(let c=1;c<=L;c++){h+=`<section class="sl"><h2>${c} ${c===1?'layer':'layers'}</h2><div class="b"><span class="r"></span>`;for(let x=1;x<=N;x++)h+=`<span class="r" data-x="${x}">${x}</span>`;
     for(let y=1;y<=N;y++){h+=`<span data-y="${y}">${y}</span>`;for(let x=1;x<=N;x++){const k=`${x}${y}${c}`,b=B[k],n=b?b.r.length:0,v=[...k].sort().join(''),cl=!b?'no':n>2?'t3':n>1?'t2':x===y&&y===c&&c>1?'q':v[0]==='1'||v.startsWith('22')?'e':'';if(n>2)$('k3').hidden=false;

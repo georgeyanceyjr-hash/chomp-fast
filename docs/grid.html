@@ -197,11 +197,11 @@ const people=k=>{const d=$('d');if(!k&&!d.hidden&&d.querySelector('tr[data-by]')
   if(k){const r=d.querySelector(`tr[data-by="${k}"]`);if(r){r.querySelector('.go').click();r.scrollIntoView({block:'nearest'})}}};
 $('cb').onclick=()=>people();
 $('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
-fetch('first-moves.csv').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
+fetch('first-moves.csv?v=8ab4d485').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
   for(const [k,b] of M){const w=Math.floor(k/1e5),h=k%1e5;cells.push([w,h,b.m,b.by]);}
   count=n;far();light();fit('box',1);here();
-  return fetch('three-rows.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let i=t.indexOf('\n')+1,k=0;while(i<t.length){let e=t.indexOf('\n',i);if(e<0)e=t.length;const a=t.indexOf(',',i),c=t.indexOf(':',a),w=+t.slice(i,a);col3[w]=+t.slice(a+1,c);row3[w]=+t.slice(c+1,e);end3=w;k++;i=e+1}
+  return fetch('three-rows.csv?v=7ae89f7f').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let i=t.indexOf('\n')+1,k=0;while(i<t.length){let e=t.indexOf('\n',i);if(e<0)e=t.length;const a=t.indexOf(',',i),c=t.indexOf(':',a),w=+t.slice(i,a);col3[w]=+t.slice(a+1,c);row3[w]=+t.slice(c+1,e);end3=w;k++;i=e+1}
     n+=k;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k;wait='';count=n;far();light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5);else if(held&&!$('d').hidden){const v=held==='Brouwer (2004)',a=[Z,g.scrollLeft,g.scrollTop],m=view;people(held);if(!v){Z=a[0];size();lim();g.scrollLeft=a[1];g.scrollTop=a[2];mark(m)}}}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)});
 }).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>

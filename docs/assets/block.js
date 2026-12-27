@@ -17,7 +17,7 @@ function tables(){if(T)return T;const S=[];(function f(r){if(r.length===5){S.pus
 const rank=h=>{const {id,off}=T;let k=0,p=251;for(let i=0;i<25;i+=5){const q=id[(((h[i]*6+h[i+1])*6+h[i+2])*6+h[i+3])*6+h[i+4]];k+=off[5-i/5][p*252+q];p=q}return k};
 const swapXY=h=>{const o=new Uint8Array(25);for(let i=0;i<25;i++)o[i%5*5+(i/5|0)]=h[i];return o},swapYZ=h=>{const o=new Uint8Array(25);for(let i=0;i<25;i++)for(let z=0;z<h[i];z++)o[(i/5|0)*5+z]++;return o};
 function turns(h){const a=swapXY(h),b=swapYZ(h),c=swapYZ(a),d=swapXY(b),e=swapXY(c);return [h,a,b,c,d,e]}
-const load=()=>book||(book=fetch('play/3d.bin').then(r=>{if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).then(b=>{tables();const u=new Uint8Array(b),n=new DataView(b).getUint32(0,true),k=new Uint32Array(n);let p=4,v=0;
+const load=()=>book||(book=fetch('play/3d.bin?v=60b974d9').then(r=>{if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).then(b=>{tables();const u=new Uint8Array(b),n=new DataView(b).getUint32(0,true),k=new Uint32Array(n);let p=4,v=0;
   for(let i=0;i<n;i++){let g=0,m=1,x;do{x=u[p++];g+=(x&127)*m;m*=128}while(x>127);k[i]=v+=g}return k}).catch(e=>{book=null;throw e}));
 const has=(k,h)=>{const r=Math.min(...turns(h).map(rank));let l=0,e=k.length;while(l<e){const m=l+e>>1;if(k[m]<r)l=m+1;else e=m}return k[l]===r};   // is it a P-position?
 // the position at a place in the list
