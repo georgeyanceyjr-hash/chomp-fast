@@ -47,14 +47,14 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 - [The best of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best pages, data and papers
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
-- [How to win at Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/how-to-win.html)
+- [How to win at Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/how-to-win.html): simple tricks, and why the first player can always win
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
-- [P-position counts up to 24×24](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html)
+- [P-position counts up to 24×24](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): how many there are on each square board
 - Every P-position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
   - [How to use them](https://georgeyanceyjr-hash.github.io/chomp-fast/catalogs.html): unpack one, look up a board, or make your own
-- [Every version so far](https://georgeyanceyjr-hash.github.io/chomp-fast/history.html)
+- [Every version so far](https://georgeyanceyjr-hash.github.io/chomp-fast/history.html): what each one solved, and how long it took
 - [Credits](https://georgeyanceyjr-hash.github.io/chomp-fast/credits.html): who first published each board, and how credit works
 
 ## Run it yourself
