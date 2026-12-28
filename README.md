@@ -10,10 +10,9 @@ Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, 
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations_of_Chomp">3D Chomp</a>, on every block up to 6×6×6.</p>
 
 <p align="center">
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-dark.svg"><img src="docs/assets/card-grid-light.svg" width="49%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open Two or More: every board and block with two or more winning first bites"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-wide-dark.svg"><img src="docs/assets/card-grid-wide-light.svg" width="99%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
   <br>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/explore.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-explore-dark.svg"><img src="docs/assets/card-explore-light.svg" width="49%" alt="Explore P-positions, in 2D and 3D"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open Two or More: every board and block with two or more winning first bites"></picture></a>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="49%" alt="Play Chomp in 2D or 3D, against the bot or a friend"></picture></a>
 </p>
 
@@ -53,6 +52,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 ## More about Chomp
 
+- [Position Gallery](https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html): P-positions to look through, in 2D and 3D
 - [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): up to 24×24 and 6×6×6
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked

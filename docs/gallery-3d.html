@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Chomp Position Gallery: P-positions on every block up to 6×6×6</title>
+<meta name="description" content="P-positions of 3D Chomp to look through and turn: random ones on blocks up to 6×6×6, pairs that make a block, the fullest in each cube, and all the symmetric ones.">
+<link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery-3d.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D Chomp Position Gallery: P-positions on every block up to 6\u00d76\u00d76", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/gallery-3d.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Position Gallery"><meta property="og:description" content="P-positions of 3D Chomp to look through and turn: random ones on blocks up to 6×6×6, pairs that make a block, the fullest in each cube, and all the symmetric ones."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery-3d.html">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--two:#6a35e8;--twoi:#ffffff;--hit:#ffd23f;--board:#3a3a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--two:#9b78ff;--twoi:#0f0526;--board:#8a8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+header img{height:46px;display:block}nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px}
+main{max-width:1048px;margin:0 auto;padding:56px 24px 96px}.ti{font-size:clamp(36px,5.6vw,60px);line-height:1.04;letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
+section{display:grid;grid-template-columns:1fr 300px;gap:8px 40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}section:last-of-type{border:0}
+section.w{display:block}h2{font-size:24px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px;max-width:64ch}p:last-child{margin:0}
+.k{font-size:15px;font-weight:600;color:var(--soft);margin:36px 0 0}
+svg{display:block;width:100%;height:auto}svg text{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft);font-weight:400}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}figure{margin:0}figcaption{font-size:15px;font-weight:600;margin:0 0 6px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;color:var(--twoi);background:var(--two);border-radius:9px;padding:9px 14px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14px}th{text-align:left;font-size:14px;color:var(--soft)}td,th{padding:7px 28px 7px 0;border-bottom:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--two);outline-offset:2px}
+@media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:32px 16px 64px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
+@media(max-width:480px){header nav{font-size:14px;gap:6px 10px}}
+
+main{padding-top:32px}canvas.v{display:block;width:100%;cursor:grab;touch-action:pan-y;border-radius:12px}canvas.v:active{cursor:grabbing}
+header h1{font-size:19px;letter-spacing:-.02em;margin:0;line-height:1.3}.dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+.pt{padding:44px 0 0;margin-top:44px;border-top:1px solid var(--line)}.find+.pt{border:0;margin-top:0}.sym small{display:block;font-size:14px;color:var(--soft);text-align:center;margin-top:5px}.pt>h2{font-size:34px;letter-spacing:-.035em;margin:0 0 12px}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:center;padding:16px 0;margin-top:-16px;border-bottom:1px solid var(--line)}.pic{height:min(400px,46vh);aspect-ratio:1;background:var(--head);border-radius:12px}.pic svg{width:100%;height:100%;max-width:none}.find b.n{display:block;font-size:44px;letter-spacing:-.04em;line-height:1.1;margin-bottom:8px}.find p{margin-bottom:2px}.find input{width:100%;accent-color:var(--two);height:30px;margin:12px 0 10px}.find .bt{display:flex;flex-wrap:wrap;gap:8px}.find .btn{margin:0!important}
+button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-left:8px}
+.sym{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:22px}.sym button{padding:0;border:0;border-radius:10px;background:var(--head);cursor:pointer;aspect-ratio:1}.sym button:hover,.sym button.on{box-shadow:0 0 0 2px var(--two)}.sym canvas,.sym svg{width:100%;height:100%;max-width:none;display:block;pointer-events:none}
+@media(max-width:900px){.sym{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:760px){.dim a{padding:5px 13px}main{padding-top:16px}}@media(max-width:560px){.sym{grid-template-columns:repeat(4,minmax(0,1fr))}.find{grid-template-columns:42% minmax(0,1fr);gap:14px;padding:10px 0;min-height:224px}.pic{height:auto;width:100%}.find b.n{font-size:23px;margin-bottom:4px}.find p{font-size:14px;line-height:1.35}.find input{margin:4px 0;height:26px}.find .btn{font-size:14px;padding:7px 12px}.find .b2{display:none}.pt>h2{font-size:28px}}
+@media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
+@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
+</style>
+</head>
+<body>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Position Gallery</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="gallery.html">2D</a><a href="gallery-3d.html" aria-current="page">3D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="doubles-3d.html">Two or More</a><a href="play-3d.html">Play Chomp</a></nav></header>
+<main>
+<div class="find"><div class="pic"><canvas class="v" id="any" style="height:100%" tabindex="0" role="img" aria-label="A P-position in 3D. Drag or use the arrow keys to turn it."></canvas></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="210" value="108" aria-label="Number of cubes"><div class="bt"><button class="btn" id="fa" type="button">Show another</button><a class="btn b2" href="play-3d.html">Play 3D Chomp</a></div></div></div>
+<div class="pt"><h2>All 39 up to 3×3×3</h2><p>Leaving out turned copies. Click any of them to see it above.</p><div class="sym" id="small"></div></div>
+<div class="pt"><h2>Two make a block</h2><p>Turn a copy around and the two fit together perfectly. There are 231 up to 5×5×5, leaving out turned copies and flat ones. These are the 27 smallest.</p><div class="sym" id="two"></div></div>
+<div class="pt"><h2>The fullest</h2><p>The most cubes a P-position can have in each size of cube.</p><div class="sym" id="full"></div></div>
+<div class="pt"><h2>The 156 symmetric ones</h2><div class="sym" id="sym"></div></div>
+<script src="assets/block.js?v=4dbafee1"></script>
+<script>
+(async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
+const near=(l,n)=>l.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a),pickFrom=(l,cur)=>{let s=l[Math.random()*l.length|0];return s===cur&&l.length>1?l[(l.indexOf(s)+1)%l.length]:s};
+const C=Chomp3D,H=s=>Uint8Array.from(s,Number),six=s=>s.length===36?s:s.match(/.{5}/g).map(r=>r+'0').join('')+'000000',size=h=>{const R=Math.sqrt(h.length),n=[0,0,0];h.forEach((t,j)=>{if(t){n[0]=Math.max(n[0],(j/R|0)+1);n[1]=Math.max(n[1],j%R+1);n[2]=Math.max(n[2],t)}});return n};
+const D=await fetch('play/3d-pages.json?v=90716b25').then(r=>r.json());
+let cur='',box=[6,6,6];const tiles=[],U=C.view($('any'),()=>({h:cur?H(cur):C.full(1,1,1),dims:box,back:'--head',box:1})),put=(s,pair,t)=>{s=six(s);cur=s;const h=H(s),n=C.count(h),c=D.count[n],e=n===1?'':'s';box=pair||(t?Array(3).fill(Math.max(...size(h))):[6,6,6]);
+  $('fn').textContent=`${n} cube${e}`;$('fb').innerHTML=pair?`Two copies make <b>${[...pair].sort((a,b)=>b-a).join('×')}</b>`:`Smallest block it fits in: <b>${size(h).sort((a,b)=>b-a).join('×')}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} cube${e}, on blocks up to 6×6×6.`;U.draw();for(const b of tiles)b.classList.toggle('on',b===t)};
+const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));$('fs').oninput=another;$('fa').onclick=another;
+const paint=()=>{for(const b of tiles)C.paint(b.firstChild,{h:H(b.dataset.s),dims:b.dims,back:'--head',max:b.big?26:34},{a:Math.PI/4,e:.6155})};
+const tile=(i,s,pair,cap)=>{const b=document.createElement('button'),h=H(s),d=document.createElement('div');b.type='button';b.dataset.s=s;b.dims=size(h);b.big=i!=='sym';b.setAttribute('aria-label',C.count(h)+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>{put(s,pair,b);$('fs').value=C.count(h)};tiles.push(b);d.append(b);if(cap){const q=document.createElement('small');q.textContent=cap;d.append(q)}$(i).append(d)};
+for(const s of D.small)tile('small',s);for(const [s,...b] of D.two)tile('two',s,b);for(const [s,k,n] of D.full)tile('full',s,null,`${k}×${k}×${k}: ${n}`);for(const s of D.symmetric)tile('sym',s);
+new ResizeObserver(paint).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);another()})();
+</script>
+</main>
+</body>
+</html>
