@@ -34,6 +34,9 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
   const at=(x,y,h)=>{x-=A/2;y-=B/2;h-=D/2;const X=x*ca-y*sa,Y=x*sa+y*ca;return [W/2+X*z,H/2-(h*ce-Y*se)*z]};
   const C={g:css('--board'),p:css('--two'),b:css('--hit'),l:css(s.back||'--bg'),s:css('--soft')},is=(x,y,h)=>x>=0&&y>=0&&h>=0&&x<A&&y<B&&h<(s.h[x*R+y]||0);
   const m=s.aim,go=(x,y,h)=>m&&x>=m[0]&&y>=m[1]&&h>=m[2],own=(x,y,h)=>m&&x===m[0]&&y===m[1]&&h===m[2],yel=(x,y,h)=>(m&&!s.plain&&x===m[0]&&y===m[1]&&h===m[2])||(s.marks||[]).some(q=>q[0]===x&&q[1]===y&&q[2]===h),solid=(x,y,h)=>is(x,y,h)&&(!go(x,y,h)||own(x,y,h)&&s.ghost===undefined);
+  // the outline of the block it fits in, behind the cubes: only the edges where a side you can see meets one you can't
+  if(s.box==='fit'){const M=[A,B,D],look=[sa*ce,ca*ce,se],see=(i,u)=>(u?1:-1)*look[i]>0;t.strokeStyle=C.s;t.globalAlpha=.6;t.lineWidth=1;t.setLineDash([3,4]);
+    for(const [d,i,j] of [[0,1,2],[1,0,2],[2,0,1]])for(const u of [0,1])for(const w of [0,1])if(see(i,u)!==see(j,w)){const p=[0,0,0];p[i]=u*M[i];p[j]=w*M[j];const q=[...p];q[d]=M[d];const [X,Y]=at(...p),[U,V]=at(...q);t.beginPath();t.moveTo(X,Y);t.lineTo(U,V);t.stroke()}t.setLineDash([]);t.globalAlpha=1}
   const run=(n,v)=>Array.from({length:n},(_,i)=>v>0?i:n-1-i),P=[],mine=[];t.lineJoin='round';
   for(const h of run(D,se))for(const y of run(B,ca))for(const x of run(A,sa)){if(!is(x,y,h))continue;const so=solid(x,y,h),f=yel(x,y,h)?C.b:x+y+h?C.g:C.p;
     for(const [n,q] of F){if(n[0]*sa*ce+n[1]*ca*ce+n[2]*se<=1e-6)continue;const o=[x+n[0],y+n[1],h+n[2]];if(so?solid(...o):is(...o))continue;
@@ -47,7 +50,7 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
     for(const m of s.marks||[]){const V=[];for(const [n,q] of F)if(n[0]*sa*ce+n[1]*ca*ce+n[2]*se>1e-6)V.push(q.map(p=>at(m[0]+p[0],m[1]+p[1],m[2]+p[2])));
       if(V.some(v=>[.2,.5,.8].some(i=>[.2,.5,.8].some(j=>{const g=[0,1].map(d=>mid(mid(v[0][d],v[1][d],i),mid(v[3][d],v[2][d],i),j)),o=top(...g);return o&&o.every((c,d)=>c===m[d])}))))continue;
       P.inside++;t.lineWidth=Math.max(1,z*.035);t.setLineDash([z*.13,z*.09]);t.strokeStyle=t.fillStyle=C.b;for(const v of V){t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();t.globalAlpha=.28;t.fill();t.globalAlpha=1;t.stroke()}t.setLineDash([])}}
-  if(s.box){t.strokeStyle=C.s;t.globalAlpha=.6;t.lineWidth=1;t.setLineDash([3,4]);const E=[[0,1,0,A],[1,0,0,B],[2,0,1,D]];for(const u of [0,1])for(const w of [0,1]){for(const [p,q] of [[[0,u*B,w*D],[A,u*B,w*D]],[[u*A,0,w*D],[u*A,B,w*D]],[[u*A,w*B,0],[u*A,w*B,D]]]){
+  if(s.box===1){t.strokeStyle=C.s;t.globalAlpha=.6;t.lineWidth=1;t.setLineDash([3,4]);const E=[[0,1,0,A],[1,0,0,B],[2,0,1,D]];for(const u of [0,1])for(const w of [0,1]){for(const [p,q] of [[[0,u*B,w*D],[A,u*B,w*D]],[[u*A,0,w*D],[u*A,B,w*D]],[[u*A,w*B,0],[u*A,w*B,D]]]){
       const mid=p.map((v,i)=>(v+q[i])/2),hid=mid.map((v,i)=>Math.max(0,Math.min([A,B,D][i]-1,Math.floor(v-1e-3))));if(is(...hid))continue;const [X,Y]=at(...p),[U,V]=at(...q);t.beginPath();t.moveTo(X,Y);t.lineTo(U,V);t.stroke()}}t.setLineDash([]);t.globalAlpha=1}
   return P}
 const inside=(v,x,y)=>{let o=false;for(let i=0,j=v.length-1;i<v.length;j=i++){const [a,b]=v[i],[c,d]=v[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)o=!o}return o};
