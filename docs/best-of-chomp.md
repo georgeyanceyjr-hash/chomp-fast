@@ -1,4 +1,4 @@
-# The best of Chomp
+# Papers and links
 
 **Start here**
 - [Mathematical mysteries: Chomp](https://plus.maths.org/content/mathematical-mysteries-chomp), Helen Joyce, 2001: a friendly introduction.
