@@ -41,6 +41,6 @@ A rectangle or block is credited to whoever first **published its winning bites*
 - **2×2×2.** [Gale and Neyman](https://doi.org/10.1007/BF01771243) solved a game about naming sets in 1982, for up to [five letters](https://aeb.win.tue.nl/games/chomp.html). With three letters it is the same game as 2×2×2.
 - **2×2×3 and taller.** [Huddleston and Shurman](https://library.slmath.org/books/Book42/files/huddleston.pdf) listed the P-positions of 2×2 blocks of every height in 2002 (section 11).
 - **3×3×3.** A [1996 newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html) says the far corner wins and the middle cube loses. It's the other way around, so the credit goes to [calr3](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools), who published the right bite in November 2026.
-- **Size limit.** We don't keep 2D results past 100,000 columns, or 3D results past 24 cubes on any side.
+- **Size limit.** We don't keep 2D results past 100,000 columns, or 3D results past 12 cubes on any side.
 
 Know of an earlier source? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
