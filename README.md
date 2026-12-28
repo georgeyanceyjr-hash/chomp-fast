@@ -51,7 +51,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 **The code is free to use**, under the [MIT license](LICENSE). [Get version 14, for 2D and 3D →](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14)
 
-## More results
+## More about Chomp
 
 - [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): up to 24×24 and 6×6×6
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
