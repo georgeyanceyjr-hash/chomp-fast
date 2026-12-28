@@ -42,13 +42,18 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
       else if(s.ghost!==undefined){t.globalAlpha=s.ghost;t.fillStyle=shade(f,n[2]?1.16:.6+.38*Math.abs(n[0]*sa+n[1]*ca));t.fill();t.globalAlpha=1}
       else{t.globalAlpha=.13;t.fillStyle=C.g;t.fill();t.globalAlpha=.55;t.strokeStyle=C.s;t.lineWidth=1;t.stroke();t.globalAlpha=1}}}
   t.strokeStyle=css('--ink');t.lineWidth=Math.max(2,z*.05);for(const v of mine){t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();t.stroke()}
+  // marks that can't be seen from here are drawn through the block, dashed
+  if(s.through){P.inside=0;const mid=(p,q,f)=>p+(q-p)*f,top=(x,y)=>{for(let i=P.length;i--;)if(inside(P[i][0],x,y))return P[i][1];return null};
+    for(const m of s.marks||[]){const V=[];for(const [n,q] of F)if(n[0]*sa*ce+n[1]*ca*ce+n[2]*se>1e-6)V.push(q.map(p=>at(m[0]+p[0],m[1]+p[1],m[2]+p[2])));
+      if(V.some(v=>[.2,.5,.8].some(i=>[.2,.5,.8].some(j=>{const g=[0,1].map(d=>mid(mid(v[0][d],v[1][d],i),mid(v[3][d],v[2][d],i),j)),o=top(...g);return o&&o.every((c,d)=>c===m[d])}))))continue;
+      P.inside++;t.lineWidth=Math.max(1,z*.035);t.setLineDash([z*.13,z*.09]);t.strokeStyle=t.fillStyle=C.b;for(const v of V){t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();t.globalAlpha=.28;t.fill();t.globalAlpha=1;t.stroke()}t.setLineDash([])}}
   if(s.box){t.strokeStyle=C.s;t.globalAlpha=.6;t.lineWidth=1;t.setLineDash([3,4]);const E=[[0,1,0,A],[1,0,0,B],[2,0,1,D]];for(const u of [0,1])for(const w of [0,1]){for(const [p,q] of [[[0,u*B,w*D],[A,u*B,w*D]],[[u*A,0,w*D],[u*A,B,w*D]],[[u*A,w*B,0],[u*A,w*B,D]]]){
       const mid=p.map((v,i)=>(v+q[i])/2),hid=mid.map((v,i)=>Math.max(0,Math.min([A,B,D][i]-1,Math.floor(v-1e-3))));if(is(...hid))continue;const [X,Y]=at(...p),[U,V]=at(...q);t.beginPath();t.moveTo(X,Y);t.lineTo(U,V);t.stroke()}}t.setLineDash([]);t.globalAlpha=1}
   return P}
 const inside=(v,x,y)=>{let o=false;for(let i=0,j=v.length-1;i<v.length;j=i++){const [a,b]=v[i],[c,d]=v[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)o=!o}return o};
 // a canvas you can turn. on.move(cube or null) follows the pointer and on.tap(cube, kind of pointer) is a click that wasn't a drag
 function view(c,get,on={}){const v={a:.72,e:.56};let P=[],held=null,q=0,spin=!!on.spin&&!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,seen=true;
-  const now=()=>{P=paint(c,get(),v)},soon=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;now()})},find=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=P.length;i--;)if(inside(P[i][0],x,y))return P[i][1];return null};
+  const now=()=>{P=paint(c,get(),v);if(on.paint)on.paint(P)},soon=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;now()})},find=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=P.length;i--;)if(inside(P[i][0],x,y))return P[i][1];return null};
   const turn=(da,de)=>{spin=false;v.a+=da;v.e=Math.max(.1,Math.min(1.35,v.e+de));soon()};
   c.addEventListener('pointerdown',e=>{held=[e.clientX,e.clientY,v.a,v.e,false];c.setPointerCapture(e.pointerId)});
   c.addEventListener('pointermove',e=>{if(held){const x=e.clientX-held[0],y=e.clientY-held[1];if(!held[4]&&Math.hypot(x,y)<6)return;held[4]=true;spin=false;v.a=held[2]-x*.01;v.e=Math.max(.1,Math.min(1.35,held[3]+y*.008));if(on.move)on.move(null);soon()}else if(on.move&&e.pointerType==='mouse')on.move(find(e))});

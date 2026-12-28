@@ -68,7 +68,7 @@ a{color:inherit}
 </header>
 <div id="key"><span><i style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span id="k3" hidden><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>cube</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 5×4×3" aria-label="Find a block, columns by rows by layers"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" inputmode="numeric" placeholder="any" aria-label="Highlight blocks whose winning bite has this number"><b id="n" role="status"></b></span><span id="z"><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zi" type="button" aria-label="Zoom in">+</button></span></span></div>
 <div id="wrap"><div id="g" tabindex="-1"><div id="s"></div></div><div id="d" hidden></div></div>
-<script src="assets/block.js?v=4dbafee1"></script>
+<script src="assets/block.js?v=adb18c27"></script>
 <script>
 const $=i=>document.getElementById(i),C=Chomp3D,g=$('g'),s=$('s'),d=$('d'),US='The chomp-fast project (Dec 2026)',U=k=>[...k].map(c=>parseInt(c,36)),E=a=>a.map(v=>(+v).toString(36)).join(''),at=k=>'('+U(k).join(',')+')',slug=k=>k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let B={},WHO=[],N=8,L=8,sel='',pinned=false,who='',held='',hl=0,Z=0;
