@@ -71,7 +71,7 @@ function show(tr){
   if(on===tr)return;if(on)on.classList.remove('on');on=tr;tr.classList.add('on');
   const D=U(tr.dataset.k),m=tr.dataset.m.split(' '),v=m.map(b=>U(b).map(x=>x-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);$('size').textContent=D.join(' × ');
   $('say').innerHTML=`Bite <b>${m.map(at).join(m.length>2?', ':' or ')}</b>`.replace(/, (?=\([^(]*$)/,' or ');
-  pic={h:C.full(...D,Math.max(5,D[0],D[1])),dims:D,back:'--head',aim:v[0],marks:v,max:46};   // the biggest bite is taken, so the others can be seen
+  pic={h:C.full(...D,Math.max(5,D[0],D[1])),dims:D,back:'--head',marks:v,through:true,max:46};   // the whole block, with the winning bites showing through
   cv.setAttribute('aria-label',`${D.join(' by ')} block with its winning first bites in yellow. Drag or use the arrow keys to turn it.`);V.draw();
 }
 const row=e=>e.target.closest('tbody tr');
