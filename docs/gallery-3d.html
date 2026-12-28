@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D Chomp P-position gallery, on every block up to 6×6×6</title>
-<meta name="description" content="P-positions of 3D Chomp to look through and turn: all 39 up to 3×3×3, the fullest in each cube, and all the symmetric ones.">
+<meta name="description" content="P-positions of 3D Chomp to look through and turn: all 39 up to 3×3×3, the fullest in each cube, all the symmetric ones and the twisted ones.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery-3d.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D Chomp P-position gallery, on every block up to 6\u00d76\u00d76", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/gallery-3d.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position gallery"><meta property="og:description" content="P-positions of 3D Chomp to look through and turn: all 39 up to 3×3×3, the fullest in each cube, and all the symmetric ones."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery-3d.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position gallery"><meta property="og:description" content="P-positions of 3D Chomp to look through and turn: all 39 up to 3×3×3, the fullest in each cube, all the symmetric ones and the twisted ones."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery-3d.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -49,18 +49,19 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <div class="pt"><h2>All 39 up to 3×3×3</h2><p>Leaving out turned copies.</p><div class="sym" id="small"></div></div>
 <div class="pt"><h2>The fullest</h2><p>The most cubes a P-position can have in each size of cube.</p><div class="sym" id="full"></div></div>
 <div class="pt"><h2>The 156 symmetric ones</h2><div class="sym" id="sym"></div></div>
+<div class="pt"><h2>The 111 twisted ones up to 5×5×5</h2><p>Spin one around its corner and it looks the same, but its mirror image is different. This shows one from each mirror pair.</p><div class="sym" id="tw"></div></div>
 <script src="assets/block.js?v=540bb295"></script>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 const C=Chomp3D,H=s=>Uint8Array.from(s,Number),six=s=>s.length===36?s:s.match(/.{5}/g).map(r=>r+'0').join('')+'000000',size=h=>{const R=Math.sqrt(h.length),n=[0,0,0];h.forEach((t,j)=>{if(t){n[0]=Math.max(n[0],(j/R|0)+1);n[1]=Math.max(n[1],j%R+1);n[2]=Math.max(n[2],t)}});return n};
-const D=await fetch('play/3d-pages.json?v=40486489').then(r=>r.json());
+const D=await fetch('play/3d-pages.json?v=4a200a0b').then(r=>r.json());
 let cur='',box=[6,6,6];const tiles=[],U=C.view($('any'),()=>({h:cur?H(cur):C.full(1,1,1),dims:box,back:'--head',box:'fit'})),put=(s,t)=>{s=six(s);cur=s;const h=H(s),n=C.count(h),c=D.count[n],e=n===1?'':'s';box=size(h);
   $('fn').textContent=`${n} cube${e}`;$('fb').innerHTML=`Smallest block it fits in: <b>${size(h).sort((a,b)=>b-a).join('×')}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} cube${e}, on blocks up to 6×6×6.`;U.draw();for(const b of tiles)b.classList.toggle('on',b===t)};
 const step=d=>{const b=tiles[(tiles.findIndex(b=>b.classList.contains('on'))+d+tiles.length)%tiles.length],v=document.querySelector('.find').getBoundingClientRect();b.click();if(v.top<1){const q=b.getBoundingClientRect();if(q.top<v.bottom+12||q.bottom>innerHeight-12)scrollBy(0,q.top-v.bottom-24)}};   // through everything listed below, round and round; the page follows once you have scrolled down
 $('fp').onclick=()=>step(-1);$('fa').onclick=()=>step(1);
 const paint=()=>{for(const b of tiles)C.paint(b.firstChild,{h:H(b.dataset.s),dims:b.dims,back:'--head',max:b.big?26:34},{a:Math.PI/4,e:.6155})};
-const tile=(i,s,cap)=>{const b=document.createElement('button'),h=H(s),d=document.createElement('div');b.type='button';b.dataset.s=s;b.dims=size(h);b.big=i!=='sym';b.setAttribute('aria-label',C.count(h)+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>put(s,b);tiles.push(b);d.append(b);if(cap){const q=document.createElement('small');q.textContent=cap;d.append(q)}$(i).append(d)};
-for(const s of D.small)tile('small',s);for(const [s,k,n] of D.full)tile('full',s,`${k}×${k}×${k}: ${n}`);const side=s=>Math.max(...size(H(s))),many=s=>C.count(H(s));for(const s of D.symmetric.sort((p,q)=>side(p)-side(q)||many(p)-many(q)))tile('sym',s);   // by the cube they fit in, then fewest cubes first
+const tile=(i,s,cap)=>{const b=document.createElement('button'),h=H(s),d=document.createElement('div');b.type='button';b.dataset.s=s;b.dims=size(h);b.big=i!=='sym'&&i!=='tw';b.setAttribute('aria-label',C.count(h)+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>put(s,b);tiles.push(b);d.append(b);if(cap){const q=document.createElement('small');q.textContent=cap;d.append(q)}$(i).append(d)};
+for(const s of D.small)tile('small',s);for(const [s,k,n] of D.full)tile('full',s,`${k}×${k}×${k}: ${n}`);const side=s=>Math.max(...size(H(s))),many=s=>C.count(H(s));for(const s of D.symmetric.sort((p,q)=>side(p)-side(q)||many(p)-many(q)))tile('sym',s);for(const s of D.twisted)tile('tw',s);   // by the cube they fit in, then fewest cubes first
 new ResizeObserver(paint).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);tiles[0].click()})();
 </script>
 </main>
