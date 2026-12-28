@@ -56,7 +56,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 - [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): up to 24×24 and 6×6×6
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
-- [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, 3D, endless boards, graphs and sets
+- [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, endless boards, graphs and sets
 - [Papers and links](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best ones about Chomp, from 1952 to now
 - [Credits](https://georgeyanceyjr-hash.github.io/chomp-fast/credits.html): who first published each board, and how credit works
 - Every P-position, to download:
