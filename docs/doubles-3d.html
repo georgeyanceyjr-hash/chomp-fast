@@ -75,8 +75,11 @@ function show(tr){
   cv.setAttribute('aria-label',`${D.join(' by ')} block with its winning first bites in yellow. Drag or use the arrow keys to turn it.`);V.draw();
 }
 const row=e=>e.target.closest('tbody tr');
-$('b').addEventListener('pointermove',e=>{const r=row(e);if(r&&e.pointerType==='mouse')show(r)});
-$('b').addEventListener('click',e=>{const r=row(e);if(r&&!e.target.closest('a'))show(r)});
+// resting on a row shows it, passing over one does not; a click keeps it there until another click
+let held=false,wait=0,next=null;const drop=()=>{clearTimeout(wait);next=null};
+$('b').addEventListener('pointermove',e=>{const r=row(e);if(held||e.pointerType!=='mouse'||r===next)return;drop();if(!r||r===on)return;next=r;wait=setTimeout(()=>show(r),130)});
+$('b').addEventListener('pointerleave',drop);
+$('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))return;drop();held=!(held&&r===on);show(r)});
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
 $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const r=$('b').querySelector(`[data-k="${q.dataset.go}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 fetch('play/grid-3d.json?v=16f09c60').then(r=>r.json()).then(J=>{let o='',solved=0;const D=[],vol=k=>[...k].reduce((a,b)=>a*b,1),owed={};
