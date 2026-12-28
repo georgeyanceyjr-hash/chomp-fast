@@ -38,7 +38,7 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
   for(const h of run(D,se))for(const y of run(B,ca))for(const x of run(A,sa)){if(!is(x,y,h))continue;const so=solid(x,y,h),f=yel(x,y,h)?C.b:x+y+h?C.g:C.p;
     for(const [n,q] of F){if(n[0]*sa*ce+n[1]*ca*ce+n[2]*se<=1e-6)continue;const o=[x+n[0],y+n[1],h+n[2]];if(so?solid(...o):is(...o))continue;
       const v=q.map(p=>at(x+p[0],y+p[1],h+p[2]));t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();P.push([v,[x,y,h]]);
-      if(so){t.fillStyle=shade(f,n[2]?1.16:.6+.38*Math.abs(n[0]*sa+n[1]*ca));t.fill();t.strokeStyle=C.l;t.lineWidth=Math.max(1,z*.045);t.stroke();if(s.plain&&own(x,y,h))mine.push(v)}
+      if(so){t.fillStyle=shade(f,n[2]?1.16:.6+.38*Math.abs(n[0]*sa+n[1]*ca));t.fill();t.strokeStyle=C.l;t.lineWidth=Math.min(Math.max(1,z*.045),z*.1);t.stroke();if(s.plain&&own(x,y,h))mine.push(v)}
       else if(s.ghost!==undefined){t.globalAlpha=s.ghost;t.fillStyle=shade(f,n[2]?1.16:.6+.38*Math.abs(n[0]*sa+n[1]*ca));t.fill();t.globalAlpha=1}
       else{t.globalAlpha=.13;t.fillStyle=C.g;t.fill();t.globalAlpha=.55;t.strokeStyle=C.s;t.lineWidth=1;t.stroke();t.globalAlpha=1}}}
   t.strokeStyle=css('--ink');t.lineWidth=Math.max(2,z*.05);for(const v of mine){t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();t.stroke()}

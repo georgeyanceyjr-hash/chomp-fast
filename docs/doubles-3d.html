@@ -60,13 +60,13 @@ i.new{background:var(--hit);color:#111}
 <dialog id="who" aria-labelledby="wt"><button id="wx" type="button" aria-label="Close">✕</button><h2 id="wt">Credits</h2><p>How many blocks on this list each person published first.</p><div id="wl"></div></dialog>
 <table><thead><tr><th scope="col">Columns × rows × layers</th><th scope="col">Winning first bites</th><th scope="col">First published <button id="cb" type="button">Credits</button></th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
 </main></div>
-<script src="assets/block.js?v=adb18c27"></script>
+<script src="assets/block.js?v=ff678273"></script>
 <script>
 const $=i=>document.getElementById(i),C=Chomp3D,cv=$('box').firstChild;let on=null,pic={h:C.full(1,1,1),dims:[1,1,1]};
 const V=C.view(cv,()=>pic,{spin:1});
 $('cb').onclick=()=>$('who').showModal();$('wx').onclick=()=>$('who').close();$('who').onclick=e=>{if(e.target===$('who')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 // turning a block onto itself can turn one bite into another, so those count once
-const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],real=(k,w)=>{const S=P.filter(p=>p.every((v,i)=>k[v]===k[i]));return [...new Set(w.map(b=>S.map(p=>p.map(v=>b[v]).join('')).sort().pop()))].sort().reverse()},U=k=>[...k].map(c=>parseInt(c,36)),at=m=>`(${U(m).join(',')})`;
+const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],real=(k,w)=>{const S=P.filter(p=>p.every((v,i)=>k[v]===k[i]));return [...new Set(w.map(b=>S.map(p=>p.map(v=>b[v]).join('')).sort().pop()))].sort().reverse()},U=k=>[...k].map(c=>c>'z'?c.charCodeAt(0)-256:parseInt(c,36)),at=m=>`(${U(m).join(',')})`;
 function show(tr){
   if(on===tr)return;if(on)on.classList.remove('on');on=tr;tr.classList.add('on');
   const D=U(tr.dataset.k),m=tr.dataset.m.split(' '),v=m.map(b=>U(b).map(x=>x-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);$('size').textContent=D.join(' × ');
@@ -82,7 +82,7 @@ $('b').addEventListener('pointerleave',drop);
 $('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))return;drop();held=!(held&&r===on);show(r)});
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
 $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const r=$('b').querySelector(`[data-k="${q.dataset.go}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-fetch('play/grid-3d.json?v=35c8845e').then(r=>r.json()).then(J=>{let o='',solved=0;const D=[],vol=k=>U(k).reduce((a,b)=>a*b,1),owed={};
+fetch('play/grid-3d.json?v=1abf12e5').then(r=>r.json()).then(J=>{let o='',solved=0;const D=[],vol=k=>U(k).reduce((a,b)=>a*b,1),owed={};
   for(const [q,[m,w,ok]] of Object.entries(J.blocks)){if(q[0]==='1')continue;solved++;const k=[...q].reverse().join(''),r=real(k,m.map(b=>[...b].reverse().join('')));if(r.length>1)D.push({k,r,by:J.who[w],ok})}
   D.sort((a,b)=>vol(a.k)-vol(b.k)||(a.k<b.k?-1:1));   // fewest cubes first
   for(const d of D){owed[d.by[0]]=(owed[d.by[0]]||0)+1;o+=`<tr tabindex="0" data-k="${d.k}" data-m="${d.r.join(' ')}"><td><span class="sz">${U(d.k).join(' × ')}</span>${d.r.length>2?'<i>three</i>':''}${d.k[0]<=5?`<a class="pl" href="play-3d.html#board=${U(d.k).join('x')}&vs=bot&first=me" aria-label="Play ${U(d.k).join(' by ')}">Play</a>`:''}</td><td>${d.r.map(at).join(' ')}</td><td><a href="${d.by[1]}" target="_blank" rel="noopener">${d.by[0]}</a></td><td>${d.ok?'Yes':''}</td></tr>`}
