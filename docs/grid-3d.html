@@ -49,13 +49,13 @@ a{color:inherit}
 .b{display:grid;grid-template-columns:var(--hx) repeat(var(--n),var(--z));grid-auto-rows:var(--z);background:var(--none);color:var(--soft)}
 .b span{display:flex;align-items:center;justify-content:center;background:var(--head);font:600 12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.b .r{height:26px}.b{grid-template-rows:26px}.b span.on{background:var(--ink);color:var(--bg);font-weight:700}
 .b button{margin:0 1px 1px 0;padding:0;border-radius:0;background:var(--one);color:var(--ink);font:400 var(--f)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:pre-line;overflow:hidden;font-variant-numeric:tabular-nums;min-width:0}
-.b .e{color:var(--soft)}.b .no{background:var(--none);color:var(--soft)}.b .q{background:var(--sq);color:var(--sqi);font-weight:600}.b .t2{background:var(--two);color:var(--twoi);font-weight:600}.b .t3{background:var(--three);color:var(--threei);font-weight:600}
+.b span[data-y]{position:sticky;left:-24px;z-index:2}.b .e{color:var(--soft)}.b .no{background:var(--none);color:var(--soft)}.b .q{background:var(--sq);color:var(--sqi);font-weight:600}.b .t2{background:var(--two);color:var(--twoi);font-weight:600}.b .t3{background:var(--three);color:var(--threei);font-weight:600}
 .lit .b button{opacity:.22}.lit .b button.hit{opacity:1;background:var(--hit);color:#111;font-weight:600}.lit.by .b button.hit.t2{background:var(--hit2)}.lit.by .b button.hit.t3{background:var(--hit3);color:#fff;box-shadow:0 0 14px var(--hit3);position:relative;z-index:1;overflow:visible}
 .b button.sel{outline:3px solid var(--ink);outline-offset:-3px;opacity:1}
 #wrap:has(#d:not([hidden])) #g{padding-bottom:min(560px,75vh)}#d.left{right:auto;left:16px}
 #d canvas{height:220px;cursor:grab;touch-action:pan-y}#d canvas:active{cursor:grabbing}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
-@media(max-width:640px){#g{padding:14px 12px 60px}#s{gap:22px}#d canvas{height:170px}.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}nav{font-size:14px;gap:11px}}
+@media(max-width:640px){#g{padding:14px 12px 60px}.b span[data-y]{left:-12px}#s{gap:22px}#d canvas{height:170px}.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}nav{font-size:14px;gap:11px}}
 </style>
 </head>
 <body>
@@ -70,23 +70,23 @@ a{color:inherit}
 <div id="wrap"><div id="g" tabindex="-1"><div id="s"></div></div><div id="d" hidden></div></div>
 <script src="assets/block.js?v=4dbafee1"></script>
 <script>
-const $=i=>document.getElementById(i),C=Chomp3D,g=$('g'),s=$('s'),d=$('d'),US='The chomp-fast project (Dec 2026)',at=k=>'('+[...k].join(',')+')',slug=k=>k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const $=i=>document.getElementById(i),C=Chomp3D,g=$('g'),s=$('s'),d=$('d'),US='The chomp-fast project (Dec 2026)',U=k=>[...k].map(c=>parseInt(c,36)),E=a=>a.map(v=>(+v).toString(36)).join(''),at=k=>'('+U(k).join(',')+')',slug=k=>k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let B={},WHO=[],N=8,L=8,sel='',pinned=false,who='',held='',hl=0,Z=0;
 // turning a block onto itself can turn one bite into another, so those count once
 const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],real=(k,w)=>{const S=P.filter(p=>p.every((v,i)=>k[v]===k[i]));return [...new Set(w.map(b=>S.map(p=>p.map(v=>b[v]).join('')).sort()[0]))]};
 const cell=k=>s.querySelector(`[data-k="${k}"]`),mark=()=>{for(const e of s.querySelectorAll('.sel,.on'))e.classList.remove('sel','on');const c=sel&&cell(sel);if(c){c.classList.add('sel');const b=c.parentNode;b.querySelector(`[data-x="${sel[0]}"]`).classList.add('on');b.querySelector(`[data-y="${sel[1]}"]`).classList.add('on')}};
-const lit=()=>{s.classList.toggle('lit',!!(who||hl));s.classList.toggle('by',!!who);let n=0;for(const e of s.querySelectorAll('button')){const b=B[e.dataset.k],h=!!b&&(who?b.by===who:hl>0&&b.r.some(m=>m.includes(String(hl))));e.classList.toggle('hit',h);if(h&&[...e.dataset.k].sort().join('')===e.dataset.k)n++}$('n').innerHTML=hl&&!who?`${n}<span> ${n===1?'block':'blocks'}</span>`:''};
+const lit=()=>{s.classList.toggle('lit',!!(who||hl));s.classList.toggle('by',!!who);let n=0;for(const e of s.querySelectorAll('button')){const b=B[e.dataset.k],h=!!b&&(who?b.by===who:hl>0&&b.r.some(m=>m.includes(hl.toString(36))));e.classList.toggle('hit',h);if(h&&[...e.dataset.k].sort().join('')===e.dataset.k)n++}$('n').innerHTML=hl&&!who?`${n}<span> ${n===1?'block':'blocks'}</span>`:''};
 // the picture in the panel is one canvas that moves from block to block, so it keeps the way you turned it
 const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','The block, with its winning bites in yellow. Drag or use the arrow keys to turn it.');let pic={h:C.full(1,1,1),dims:[1,1,1]};const V=C.view(cv,()=>pic);
-const addr=()=>{const h=pinned&&sel?'#'+[...sel].join('x'):held?'#by='+slug(held):'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+const addr=()=>{const h=pinned&&sel?'#'+U(sel).join('x'):held?'#by='+slug(held):'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
 const leave=()=>{who=held='';d.classList.remove('low')},shut=()=>{d.hidden=true;sel='';pinned=false;leave();mark();lit();addr()};
 const open=h=>{d.innerHTML='<button id="x" aria-label="Close">✕</button>'+h;d.hidden=false;$('x').onclick=shut};
 function show(k,go){
-  if(who)leave();sel=k;const b=B[k],D=[...k].map(Number),name=D.join(' × ');mark();if(s.classList.contains('lit'))lit();
+  if(who)leave();sel=k;const b=B[k],D=U(k),name=D.join(' × ');mark();if(s.classList.contains('lit'))lit();
   if(!b)open(`<h2>${name}</h2><p>Not solved yet.</p>`);
   else{const n=b.r.length,more=b.m.length-n;
     open(`<h2>${name}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.r.map(at).join(', ')}</b>${more?`, and ${more===1?'one more':more+' more'} just like ${n>1?'them':'it'} when you turn the block`:''}`:'Only the violet cube is left, so whoever moves loses.'}</p>${k==='111'?'':'<div id="pic"></div>'}${n?`<dl><dt>First published</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${b.by}</a></dd>${b.ok?'<dt>Verified by us</dt><dd>Yes</dd>':''}</dl><p class="cr"><a href="credits.html#how-credit-works">How credit works</a>${Math.max(...D)<=5?`<a class="pl" href="play-3d.html#board=${D.join('x')}&vs=bot&first=me">Play this block</a>`:''}</p>`:''}`);
-    if($('pic')){const w=Math.max(5,D[0],D[1]);pic={h:C.full(...D,w),dims:D,back:'--panel',aim:n>1?null:[...b.m[b.m.length-1]].map(v=>v-1),marks:n>1?b.r.map(m=>[...m].map(v=>v-1)):[]};if(n>1)pic.aim=[...b.r].map(m=>[...m].map(v=>v-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2])[0];   // show the biggest bite taken, so the others can be seen
+    if($('pic')){const w=Math.max(5,D[0],D[1]);pic={h:C.full(...D,w),dims:D,back:'--panel',aim:n>1?null:U(b.m[b.m.length-1]).map(v=>v-1),marks:n>1?b.r.map(m=>U(m).map(v=>v-1)):[]};if(n>1)pic.aim=[...b.r].map(m=>U(m).map(v=>v-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2])[0];   // show the biggest bite taken, so the others can be seen
     $('pic').replaceWith(cv);V.draw()}
     const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;lit()}};a.onfocus=()=>{who=b.by;lit()};a.onpointerleave=a.onblur=()=>{who='';lit()}}}
   const c=cell(k);if(go&&c)c.scrollIntoView({block:'center',inline:'nearest'});
@@ -100,26 +100,26 @@ const people=k=>{if(!k&&!d.hidden&&d.querySelector('tr[data-by]'))return;leave()
   for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')on(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')on('')};e.onfocusin=()=>on(k);e.onfocusout=()=>on('');e.querySelector('.go').onclick=()=>{held=k;on(k);addr()}}
   addr();if(k){const r=d.querySelector(`tr[data-by="${k}"]`);if(r)r.querySelector('.go').click()}};
 $('cb').onclick=()=>people();
-$('hf').onclick=()=>{leave();pinned=true;sel='';mark();lit();addr();const K=Object.keys(B).filter(k=>[...k].sort().join('')===k&&k[0]>1),top=K.filter(k=>!K.some(q=>q!==k&&[0,1,2].every(i=>q[i]>=k[i]))).sort((p,q)=>+q-+p);
-  open(`<h2>How far does it go?</h2><p><b>${K.length}</b> blocks solved, counting each one once however you turn it. That’s every block that fits inside one of these:</p><table>${top.map(k=>`<tr><td>${[...k].join(' × ')}</td></tr>`).join('')}</table><p>We don't keep results past 12 cubes on any side.</p>`)};
+$('hf').onclick=()=>{leave();pinned=true;sel='';mark();lit();addr();const K=Object.keys(B).filter(k=>[...k].sort().join('')===k&&k[0]>1),top=K.filter(k=>!K.some(q=>q!==k&&[0,1,2].every(i=>q[i]>=k[i]))).sort((p,q)=>q<p?-1:1);
+  open(`<h2>How far does it go?</h2><p><b>${K.length}</b> blocks solved, counting each one once however you turn it. That’s every block that fits inside one of these:</p><table>${top.map(k=>`<tr><td>${U(k).join(' × ')}</td></tr>`).join('')}</table><p>We don't keep results past 12 cubes on any side.</p>`)};
 const STEPS=[26,32,38,44,52,62,74,88],size=z=>{Z=z;s.style.setProperty('--z',z+'px');s.style.setProperty('--f',Math.min(16,Math.max(9,z*.25))+'px');$('zi').disabled=z>=88;$('zo').disabled=z<=26};
 $('zi').onclick=()=>size(STEPS.find(v=>v>Z+1)||88);$('zo').onclick=()=>size([...STEPS].reverse().find(v=>v<Z-1)||26);
 // the biggest squares that put a whole number of layers side by side
-const fit=()=>{const W=g.clientWidth-2*parseFloat(getComputedStyle(g).paddingLeft),n=W>1500?4:W>1000?3:W>640?2:1;size(Math.max(26,Math.min(74,Math.floor(((W-34*(n-1))/n-34)/N))))};
+const fit=()=>{const W=g.clientWidth-2*parseFloat(getComputedStyle(g).paddingLeft),z=n=>Math.floor(((W-34*(n-1))/n-34)/N),n=[4,3,2].find(n=>z(n)>=40)||1;size(Math.max(38,Math.min(74,z(n))))};
 s.addEventListener('click',e=>{const c=e.target.closest('button');if(c){pinned=true;show(c.dataset.k)}});
 s.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=e.target.closest('button');if(c&&B[c.dataset.k]){if(sel!==c.dataset.k)show(c.dataset.k)}else if(!d.hidden)shut()});
 g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!d.matches(':hover')&&!d.hidden)shut()});
-s.addEventListener('keydown',e=>{const c=e.target.closest('button'),m={ArrowLeft:[-1,0,0],ArrowRight:[1,0,0],ArrowUp:[0,-1,0],ArrowDown:[0,1,0]}[e.key];if(!c||!m)return;e.preventDefault();const t=cell([...c.dataset.k].map((v,i)=>+v+m[i]).join(''));if(t){t.focus();pinned=true;show(t.dataset.k)}});
+s.addEventListener('keydown',e=>{const c=e.target.closest('button'),m={ArrowLeft:[-1,0,0],ArrowRight:[1,0,0],ArrowUp:[0,-1,0],ArrowDown:[0,1,0]}[e.key];if(!c||!m)return;e.preventDefault();const t=cell(E(U(c.dataset.k).map((v,i)=>v+m[i])));if(t){t.focus();pinned=true;show(t.dataset.k)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)shut()});
-$('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)\D+(\d+)/),v=m&&m.slice(1).map(Number);if(v&&v.every(x=>x>0&&x<=N)){i.setCustomValidity('');pinned=true;show(v.join(''),1)}else{i.setCustomValidity(`Type three sizes up to ${N}, like 5×4×3`);i.reportValidity()}});
-$('w').addEventListener('input',()=>$('w').setCustomValidity(''));$('hl').addEventListener('input',()=>{hl=Math.max(0,Math.min(9,Math.floor(+$('hl').value||0)));lit()});
-function here(){const m=/^#(\d)x(\d)x(\d)$/i.exec(location.hash);if(m&&cell(m.slice(1).join(''))){pinned=true;show(m.slice(1).join(''),1);return}const k=/^#by=(.+)$/.exec(location.hash),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p)people(p[0])}
+$('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)\D+(\d+)/),v=m&&m.slice(1).map(Number);if(v&&v.every(x=>x>0&&x<=N)){i.setCustomValidity('');pinned=true;show(E(v),1)}else{i.setCustomValidity(`Type three sizes up to ${N}, like 5×4×3`);i.reportValidity()}});
+$('w').addEventListener('input',()=>$('w').setCustomValidity(''));$('hl').addEventListener('input',()=>{hl=Math.max(0,Math.min(12,Math.floor(+$('hl').value||0)));lit()});
+function here(){const m=/^#(\d+)x(\d+)x(\d+)$/i.exec(location.hash);if(m&&cell(E(m.slice(1)))){pinned=true;show(E(m.slice(1)),1);return}const k=/^#by=(.+)$/.exec(location.hash),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p)people(p[0])}
 addEventListener('hashchange',here);
-fetch('play/grid-3d.json?v=16f09c60').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);N=L=J.size;
+fetch('play/grid-3d.json?v=26539ca9').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);N=L=J.size;
   for(const [k,[m,w,ok]] of Object.entries(J.blocks))for(const p of P){const q=p.map(i=>k[i]).join('');if(!B[q]){const M=m.map(b=>p.map(i=>b[i]).join(''));B[q]={m:M,r:real(q,M),by:J.who[w][0],url:J.who[w][2]?J.links[k]||J.who[w][1]:J.who[w][1],ok}}}
-  s.style.setProperty('--n',N);let h='';for(let c=1;c<=L;c++){h+=`<section class="sl"><h2>${c} ${c===1?'layer':'layers'}</h2><div class="b"><span class="r"></span>`;for(let x=1;x<=N;x++)h+=`<span class="r" data-x="${x}">${x}</span>`;
-    for(let y=1;y<=N;y++){h+=`<span data-y="${y}">${y}</span>`;for(let x=1;x<=N;x++){const k=`${x}${y}${c}`,b=B[k],n=b?b.r.length:0,v=[...k].sort().join(''),cl=!b?'no':n>2?'t3':n>1?'t2':x===y&&y===c&&c>1?'q':v[0]==='1'||v.startsWith('22')?'e':'';if(n>2)$('k3').hidden=false;
-      h+=`<button type="button" data-k="${k}" class="${cl}" aria-label="${x} by ${y} by ${c}: ${b?b.r.map(m=>[...m].join(',')).join(' or ')||'one cube':'not solved'}">${b?b.r.map(m=>[...m].join(',')).join('\n')||'–':''}</button>`}}h+='</div></section>'}
+  s.style.setProperty('--n',N);let h='';for(let c=1;c<=L;c++){h+=`<section class="sl"><h2>${c} ${c===1?'layer':'layers'}</h2><div class="b"><span class="r"></span>`;for(let x=1;x<=N;x++)h+=`<span class="r" data-x="${E([x])}">${x}</span>`;
+    for(let y=1;y<=N;y++){h+=`<span data-y="${E([y])}">${y}</span>`;for(let x=1;x<=N;x++){const k=E([x,y,c]),b=B[k],n=b?b.r.length:0,v=[...k].sort().join(''),cl=!b?'no':n>2?'t3':n>1?'t2':x===y&&y===c&&c>1?'q':v[0]==='1'||v.startsWith('22')?'e':'';if(n>2)$('k3').hidden=false;
+      h+=`<button type="button" data-k="${k}" class="${cl}" aria-label="${x} by ${y} by ${c}: ${b?b.r.map(m=>U(m).join(',')).join(' or ')||'one cube':'not solved'}">${b?b.r.map(m=>U(m).join(',')).join('\n')||'–':''}</button>`}}h+='</div></section>'}
   s.innerHTML=h;fit();addEventListener('resize',fit);here()}).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
