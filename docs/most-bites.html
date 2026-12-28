@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The most winning bites in Chomp, for every size up to 20×20</title>
-<meta name="description" content="Which half-eaten Chomp board has the most winning bites? The record for every size up to 20×20, with every winning bite shown.">
+<title>The most winning bites in Chomp, up to 20×20</title>
+<meta name="description" content="Which half-eaten Chomp board has the most winning bites? The champion and every record before it, up to 20×20.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The most winning bites in Chomp, for every size up to 20\u00d720", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="The most winning bites"><meta property="og:description" content="Which half-eaten Chomp board has the most winning bites? The record for every size up to 20×20, with every winning bite shown."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The most winning bites in Chomp, up to 20\u00d720", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="The most winning bites"><meta property="og:description" content="Which half-eaten Chomp board has the most winning bites? The champion and every record before it, up to 20×20."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -39,24 +39,25 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 @media(max-width:900px){.sym{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:760px){.dim a{padding:5px 13px}main{padding-top:16px}}@media(max-width:560px){.sym{grid-template-columns:repeat(4,minmax(0,1fr))}.find{grid-template-columns:42% minmax(0,1fr);gap:14px;padding:10px 0;min-height:224px}.pic{height:auto;width:100%}.find b.n{font-size:23px;margin-bottom:4px}.find p{font-size:14px;line-height:1.35}.find input{margin:4px 0;height:26px}.find .btn{font-size:14px;padding:7px 12px}.find .b2{display:none}.pt>h2{font-size:28px}}
 @media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
 @media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
-.btn[hidden]{display:none!important}</style>
+.btn[hidden]{display:none!important}#rec small b{font-size:1.35em;margin-right:4px}</style>
 </head>
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>The most winning bites</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="most-bites.html" aria-current="page">2D</a><a href="most-bites-3d.html">3D</a></div><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><div class="bt" style="margin-top:16px"><button class="btn" id="fa" type="button">Show another</button></div></div></div>
-<div class="pt"><h2>The record for each size</h2><p>Every whole board solved so far has one, two or three winning bites. A partly eaten one can have 12.</p><div class="sym" id="rec"></div></div>
+<div class="pt"><h2>Every record</h2><p>Every whole board solved so far has one, two or three winning bites. A partly eaten one can have 12. Here is each record, with the smallest board that reaches it.</p><div class="sym" id="rec"></div></div>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 const near=(l,n)=>l.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a),pickFrom=(l,cur)=>{let s=l[Math.random()*l.length|0];return s===cur&&l.length>1?l[(l.indexOf(s)+1)%l.length]:s};
-const D=(await fetch('play/most.json?v=8acefbd9').then(r=>r.json())).two;let cur,at,btn;const tiles=[];
+const dim=n=>`${n}×${n}`,D=(await fetch('play/most.json?v=c90d32f5').then(r=>r.json())).two;let cur,at,btn;const tiles=[];
 const draw=([r,b],W)=>{const n=Math.max(r[0],r.length),z=Math.min(W/n,W/5),x0=(W-r[0]*z)/2,y0=(W-r.length*z)/2,g=Math.max(.5,z*.045),q=(z-2*g).toFixed(2),Y=new Set(b.map(m=>m.join()));let o='';
   for(let y=0;y<r.length;y++)for(let x=0;x<r[y];x++)o+=`<rect x="${(x0+x*z+g).toFixed(2)}" y="${(y0+(r.length-1-y)*z+g).toFixed(2)}" width="${q}" height="${q}" rx="${(z*.12).toFixed(2)}" fill="var(--${Y.has(`${x+1},${y+1}`)?'hit':x||y?'board':'two'})"/>`;return o};
-const show=s=>{$('fb').innerHTML=`The record for <b>${cur[0]}×${cur[0]}</b>`;$('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="Row lengths from the bottom: ${s[0].join(', ')}. Winning bites: ${s[1].map(m=>`(${m})`).join(' ')}"><g transform="translate(24 24)">${draw(s,392)}</g></svg>`};
-const pick=(r,b,i=0)=>{cur=r;at=i%r[3].length;$('fn').textContent=`${r[1]} winning bite${r[1]===1?'':'s'}`;$('fc').textContent=r[2]===1?'Only one shape has that many, however you turn it.':`One of ${r[2]} shapes with that many.`;$('fa').hidden=r[3].length<2;for(const t of tiles)t.classList.toggle('on',t===b);btn=b;show(r[3][at])};
+const show=s=>{$('fb').innerHTML=held(cur);$('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="Row lengths from the bottom: ${s[0].join(', ')}. Winning bites: ${s[1].map(m=>`(${m})`).join(' ')}"><g transform="translate(24 24)">${draw(s,392)}</g></svg>`};
+const held=r=>r===D[0]?`The champion: the most on anything up to <b>${dim(r[4])}</b>`:r[4]>r[0]?`The record from <b>${dim(r[0])}</b> to <b>${dim(r[4])}</b>`:`The record for <b>${dim(r[0])}</b>`;
+const pick=(r,b,i=0)=>{cur=r;at=i%r[3].length;$('fn').textContent=`${r[1]} winning bite${r[1]===1?'':'s'}`;$('fc').textContent=r[2]===1?`The only shape in ${dim(r[0])} with that many, however you turn it`:`One of ${say(r[2])} shapes in ${dim(r[0])} with that many`;$('fa').hidden=r[3].length<2;for(const t of tiles)t.classList.toggle('on',t===b);btn=b;show(r[3][at])};
 $('fa').onclick=()=>pick(cur,btn,at+1);
-for(const r of D){const b=document.createElement('button'),d=document.createElement('div'),c=document.createElement('small');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r[0]}: ${r[1]} winning bites`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(10 10)">${draw(r[3][0],80)}</g></svg>`;b.onclick=()=>pick(r,b);c.textContent=`${r[0]}×${r[0]}: ${r[1]}`;d.append(b,c);tiles.push(b);$('rec').append(d)}
-pick(D[D.length-1],tiles[tiles.length-1])})();
+for(const r of D){const b=document.createElement('button'),d=document.createElement('div'),c=document.createElement('small');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r[0]}: ${r[1]} winning bites`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(10 10)">${draw(r[3][0],80)}</g></svg>`;b.onclick=()=>pick(r,b);c.innerHTML=`<b>${r[1]}</b> ${dim(r[0])}`;d.append(b,c);tiles.push(b);$('rec').append(d)}
+pick(D[0],tiles[0])})();
 </script>
 </main>
 </body>
