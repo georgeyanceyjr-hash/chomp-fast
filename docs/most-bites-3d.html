@@ -50,7 +50,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 const near=(l,n)=>l.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a),pickFrom=(l,cur)=>{let s=l[Math.random()*l.length|0];return s===cur&&l.length>1?l[(l.indexOf(s)+1)%l.length]:s};
-const C=Chomp3D,H=s=>Uint8Array.from(s,Number),D=(await fetch('play/most.json?v=e158791d').then(r=>r.json())).three;let cur,at,btn,pic={h:C.full(1,1,1),dims:[1,1,1],back:'--head'};const tiles=[];
+const C=Chomp3D,H=s=>Uint8Array.from(s,Number),D=(await fetch('play/most.json?v=8acefbd9').then(r=>r.json())).three;let cur,at,btn,pic={h:C.full(1,1,1),dims:[1,1,1],back:'--head'};const tiles=[];
 const of=(r,s)=>({h:H(s[0]),dims:[r[0],r[0],r[0]],marks:s[1],back:'--head'}),V=C.view($('any'),()=>pic);
 const show=s=>{$('fb').innerHTML=`The record for <b>${cur[0]}×${cur[0]}×${cur[0]}</b>`;pic={...of(cur,s),max:70};V.draw()};
 const pick=(r,b,i=0)=>{cur=r;at=i%r[3].length;$('fn').textContent=`${r[1]} winning bite${r[1]===1?'':'s'}`;$('fc').textContent=r[2]===1?'Only one shape has that many, however you turn it.':`One of ${r[2]} shapes with that many.`;$('fa').hidden=r[3].length<2;for(const t of tiles)t.classList.toggle('on',t===b);btn=b;show(r[3][at])};
