@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chomp P-position gallery, on every board up to 24×24</title>
-<meta name="description" content="P-positions of Chomp to look through: all 68 up to 7×7, and the fullest on each board.">
+<meta name="description" content="P-positions of Chomp to look through: all 68 up to 7×7, the fullest on each board, and halves that make a full square.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Chomp P-position gallery, on every board up to 24\u00d724", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position gallery"><meta property="og:description" content="P-positions of Chomp to look through: all 68 up to 7×7, and the fullest on each board."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position gallery"><meta property="og:description" content="P-positions of Chomp to look through: all 68 up to 7×7, the fullest on each board, and halves that make a full square."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -48,19 +48,20 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <p class="tip">Click any P-position to see it above.</p>
 <div class="pt"><h2>All 68 up to 7×7</h2><p>Leaving out turned copies.</p><div class="sym" id="small"></div></div>
 <div class="pt"><h2>The fullest</h2><p>The most squares a P-position can have on each square board.</p><div class="sym" id="full"></div></div>
+<div class="pt"><h2>The 80 halves up to 16×16</h2><p>Turn a copy upside down and the two make a full square.</p><div class="sym" id="half"></div></div>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
-const D=await fetch('play/2d-pages.json?v=579abc85').then(r=>r.json());
+const D=await fetch('play/2d-pages.json?v=1c813346').then(r=>r.json());
 // a position is a number: its edge, 1 = one column right, 0 = one row down
 const rows=k=>{let c=0;const r=[];for(const b of k.toString(2))b==='1'?c++:r.push(c);return r.reverse()},area=r=>r.reduce((a,b)=>a+b,0);
-const draw=(r,W,H,most,ghost)=>{const w=r[0],h=r.length,z=Math.min(W/w,H/h,most),x0=(W-w*z)/2,y0=(H-h*z)/2,g=Math.max(.6,z*.045),q=(z-2*g).toFixed(2);let o='';
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const on=x<r[y];if(on||ghost)o+=`<rect x="${(x0+x*z+g).toFixed(2)}" y="${(y0+(h-1-y)*z+g).toFixed(2)}" width="${q}" height="${q}" rx="${(z*.12).toFixed(2)}" fill="var(--${x||y?'board':'two'})"${on?'':' opacity=".14"'}/>`}return o};
-let cur=0;const tiles=[],put=(k,t)=>{cur=k;const r=rows(k),n=area(r),c=D.count[n],s=n===1?'':'s';$('fn').textContent=`${n} square${s}`;$('fb').innerHTML=`Smallest rectangle it fits in: <b>${r[0]}×${r.length}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} square${s}, on boards up to 24×24.`;
-  $('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="A P-position. Row lengths from the bottom: ${r.join(', ')}">${`<g transform="translate(30 30)">${draw(r,380,380,46,1)}</g>`}</svg>`;for(const b of tiles)b.classList.toggle('on',b===t)};
+const draw=(r,W,H,most,ghost,full)=>{const w=full||r[0],h=full||r.length,z=Math.min(W/w,H/h,most),x0=(W-w*z)/2,y0=(H-h*z)/2,g=Math.max(.6,z*.045),q=(z-2*g).toFixed(2);let o='';
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const on=x<r[y];if(on||ghost||full)o+=`<rect x="${(x0+x*z+g).toFixed(2)}" y="${(y0+(h-1-y)*z+g).toFixed(2)}" width="${q}" height="${q}" rx="${(z*.12).toFixed(2)}" fill="var(--${(x||y)&&(on||!full)?'board':'two'})"${on?'':full?' opacity=".38"':' opacity=".14"'}/>`}return o};
+let cur=0;const tiles=[],put=(k,t,full)=>{cur=k;const r=rows(k),n=area(r),c=D.count[n],s=n===1?'':'s';$('fn').textContent=`${n} square${s}`;$('fb').innerHTML=full?`Two of these make the full <b>${full}×${full}</b> square`:`Smallest rectangle it fits in: <b>${r[0]}×${r.length}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} square${s}, on boards up to 24×24.`;
+  $('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="A P-position. Row lengths from the bottom: ${r.join(', ')}">${`<g transform="translate(30 30)">${draw(r,380,380,46,1,full)}</g>`}</svg>`;for(const b of tiles)b.classList.toggle('on',b===t)};
 const step=d=>{const b=tiles[(tiles.findIndex(b=>b.classList.contains('on'))+d+tiles.length)%tiles.length],v=document.querySelector('.find').getBoundingClientRect();b.click();if(v.top<1){const q=b.getBoundingClientRect();if(q.top<v.bottom+12||q.bottom>innerHeight-12)scrollBy(0,q.top-v.bottom-24)}};   // through everything listed below, round and round; the page follows once you have scrolled down
 $('fp').onclick=()=>step(-1);$('fa').onclick=()=>step(1);
-const tile=(i,k,cap)=>{const b=document.createElement('button'),r=rows(k),d=document.createElement('div');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r.length}, ${area(r)} squares`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(16 16)">${draw(r,68,68,14)}</g></svg>`;b.onclick=()=>put(k,b);tiles.push(b);d.append(b);if(cap){const s=document.createElement('small');s.textContent=cap;d.append(s)}$(i).append(d)};
-for(const k of D.small)tile('small',k);for(const [k,m,n] of D.full)tile('full',k,`${m}×${m}: ${n}`);tiles[0].click()})();
+const tile=(i,k,cap,full)=>{const b=document.createElement('button'),r=rows(k),d=document.createElement('div');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r.length}, ${area(r)} squares`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(16 16)">${draw(r,68,68,14,0,full)}</g></svg>`;b.onclick=()=>put(k,b,full);tiles.push(b);d.append(b);if(cap){const s=document.createElement('small');s.textContent=cap;d.append(s)}$(i).append(d)};
+for(const k of D.small)tile('small',k);for(const [k,m,n] of D.full)tile('full',k,`${m}×${m}: ${n}`);for(const [k,n] of D.half)tile('half',k,`${n}×${n}`,n);tiles[0].click()})();
 </script>
 </main>
 </body>
