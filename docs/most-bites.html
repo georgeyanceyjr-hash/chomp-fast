@@ -44,7 +44,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>The most winning bites</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="most-bites.html" aria-current="page">2D</a><a href="most-bites-3d.html">3D</a></div><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
-<div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><div class="bt" style="margin-top:16px"><button class="btn" id="fa" type="button">Show another</button></div></div></div>
+<div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p></div></div>
 <div class="pt"><h2>Every record</h2><p>Every whole board solved so far has one, two or three winning bites. A partly eaten one can have 13. Here is each record, with the smallest board that reaches it.</p><div class="sym" id="rec"></div></div>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
@@ -54,9 +54,8 @@ const draw=([r,b],W)=>{const n=Math.max(r[0],r.length),z=Math.min(W/n,W/5),x0=(W
   for(let y=0;y<r.length;y++)for(let x=0;x<r[y];x++)o+=`<rect x="${(x0+x*z+g).toFixed(2)}" y="${(y0+(r.length-1-y)*z+g).toFixed(2)}" width="${q}" height="${q}" rx="${(z*.12).toFixed(2)}" fill="var(--${Y.has(`${x+1},${y+1}`)?'hit':x||y?'board':'two'})"/>`;return o};
 const show=s=>{$('fb').innerHTML=held(cur);$('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="Row lengths from the bottom: ${s[0].join(', ')}. Winning bites: ${s[1].map(m=>`(${m})`).join(' ')}"><g transform="translate(24 24)">${draw(s,392)}</g></svg>`};
 const held=r=>r===D[0]?`The champion: the most on anything up to <b>${dim(r[4])}</b>`:r[4]>r[0]?`The record from <b>${dim(r[0])}</b> to <b>${dim(r[4])}</b>`:`The record for <b>${dim(r[0])}</b>`;
-const pick=(r,b,i=0)=>{cur=r;at=i%r[3].length;$('fn').textContent=`${r[1]} winning bite${r[1]===1?'':'s'}`;$('fc').textContent=r[2]===1?`The only shape in ${dim(r[0])} with that many, however you turn it`:`One of ${say(r[2])} shapes in ${dim(r[0])} with that many`;$('fa').hidden=r[3].length<2;for(const t of tiles)t.classList.toggle('on',t===b);btn=b;show(r[3][at])};
-$('fa').onclick=()=>pick(cur,btn,at+1);
-for(const r of D){const b=document.createElement('button'),d=document.createElement('div'),c=document.createElement('small');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r[0]}: ${r[1]} winning bites`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(10 10)">${draw(r[3][0],80)}</g></svg>`;b.onclick=()=>pick(r,b);c.innerHTML=`<b>${r[1]}</b> ${dim(r[0])}`;d.append(b,c);tiles.push(b);$('rec').append(d)}
+const pick=(r,b,i=0)=>{cur=r;at=i%r[3].length;$('fn').textContent=`${r[1]} winning bite${r[1]===1?'':'s'}`;$('fc').textContent=r[2]===1?`The only shape in ${dim(r[0])} with that many, however you turn it`:`One of ${say(r[2])} shapes in ${dim(r[0])} with that many`;for(const t of tiles)t.classList.toggle('on',t===b);btn=b;show(r[3][at])};
+for(const r of D)for(const [i,e] of r[3].entries()){const b=document.createElement('button'),d=document.createElement('div'),c=document.createElement('small');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r[0]}: ${r[1]} winning bites`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(10 10)">${draw(e,80)}</g></svg>`;b.onclick=()=>pick(r,b,i);c.innerHTML=`<b>${r[1]}</b> ${dim(r[0])}`;d.append(b,c);tiles.push(b);$('rec').append(d)}
 pick(D[0],tiles[0])})();
 </script>
 </main>
