@@ -100,7 +100,7 @@ One after the other on the same Mac, both writing every P-position to an externa
 Both programs wrote the same positions. The new 20×20 file, once sorted, is byte-for-byte the [published catalog](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20)
 (SHA-256 `b2d8e2bda7c158162fc61f14f294d5deeba0acbe96c1fd62ba1e765924a88ec4`).
 
-21×21 with all 1.8 billion positions written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.
+21×21 with all 1.8 billion P-positions written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.
 
 ## Both on a small cloud machine
 

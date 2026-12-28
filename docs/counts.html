@@ -30,7 +30,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14
 @media(max-width:760px){header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px;gap:14px;flex-wrap:wrap}main{padding:32px 16px 64px}section{grid-template-columns:1fr;gap:16px}section>svg{max-width:300px}.charts{grid-template-columns:1fr}}
 @media(max-width:480px){header nav{font-size:14px;gap:6px 10px}}
 
-.w3 th{white-space:normal!important;vertical-align:bottom}.w3 td,.w3 th{font-size:15px!important;padding-left:10px!important;padding-right:0!important}.w3 th{font-size:13px!important}.w3 td:first-child,.w3 th:first-child{padding-left:0!important}@media(max-width:560px){.w3 td,.w3 th{font-size:12px!important;padding-left:6px!important}}@media(max-width:374px){.w3 td,.w3 th{font-size:10px!important;padding-left:3px!important}}@media(max-width:340px){.w3 td,.w3 th{font-size:9px!important}}@media(max-width:1060px){.side:has(.w3){grid-template-columns:1fr!important}}
+.w3 th{white-space:normal!important;vertical-align:bottom}.w3 td,.w3 th{font-size:15px!important;padding-left:10px!important;padding-right:0!important}.w3 th{font-size:13px!important}.w3 td:first-child,.w3 th:first-child{padding-left:0!important}@media(max-width:560px){.w3 td,.w3 th{font-size:12px!important;padding-left:6px!important}}@media(max-width:374px){.w3 td,.w3 th{font-size:10px!important;padding-left:3px!important}}@media(max-width:340px){.w3 td,.w3 th{font-size:9px!important}}@media(max-width:1060px){.side:has(.w3){grid-template-columns:1fr!important}}.side>.w3 th:last-child{width:92px}@media(min-width:1061px){.side:has(.w3){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}}@media(max-width:420px){.side>.w3 td,.side>.w3 th{font-size:11px!important;padding-left:5px!important}}@media(max-width:374px){.side>.w3 td,.side>.w3 th{font-size:9.5px!important;padding-left:3px!important}}@media(max-width:340px){.side>.w3 td,.side>.w3 th{font-size:8.5px!important}}.side>.w3 td:first-child,.side>.w3 th:first-child{padding-left:0!important}
 .in{font-size:20px;line-height:1.5;max-width:62ch;margin-bottom:8px}
 .sec{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px 48px;padding:40px 0;border-top:1px solid var(--line);align-items:start}.sec:first-of-type{margin-top:36px}.sec.one{display:block}
 .sec h2{font-size:22px;letter-spacing:-.025em;line-height:1.2;margin:0;position:sticky;top:24px;text-wrap:balance}
@@ -54,110 +54,160 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">P-position counts</h1>
-<p class="in"><span class="nb">P-positions</span> that fit in an n×n box.</p>
-<div class="side"><div class="t"><table>
+<p class="in"><strong>In 2D: <span class="nb">P-positions</span> that fit in an n×n square</strong></p>
+<div class="side"><div class="t w3"><table>
 <thead>
 <tr>
-<th>Box</th>
+<th>Square</th>
+<th style="text-align:right">Positions</th>
 <th style="text-align:right"><span class="nb">P-positions</span></th>
+<th style="text-align:right">Without turned copies</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1×1</td>
 <td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
 </tr>
 <tr>
 <td>2×2</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
 <td style="text-align:right">2</td>
 </tr>
 <tr>
 <td>3×3</td>
+<td style="text-align:right">19</td>
 <td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
 </tr>
 <tr>
 <td>4×4</td>
+<td style="text-align:right">69</td>
 <td style="text-align:right">10</td>
+<td style="text-align:right">7</td>
 </tr>
 <tr>
 <td>5×5</td>
+<td style="text-align:right">251</td>
 <td style="text-align:right">23</td>
+<td style="text-align:right">14</td>
 </tr>
 <tr>
 <td>6×6</td>
+<td style="text-align:right">923</td>
 <td style="text-align:right">48</td>
+<td style="text-align:right">27</td>
 </tr>
 <tr>
 <td>7×7</td>
+<td style="text-align:right">3,431</td>
 <td style="text-align:right">129</td>
+<td style="text-align:right">68</td>
 </tr>
 <tr>
 <td>8×8</td>
+<td style="text-align:right">12,869</td>
 <td style="text-align:right">322</td>
+<td style="text-align:right">165</td>
 </tr>
 <tr>
 <td>9×9</td>
+<td style="text-align:right">48,619</td>
 <td style="text-align:right">867</td>
+<td style="text-align:right">438</td>
 </tr>
 <tr>
 <td>10×10</td>
+<td style="text-align:right">184,755</td>
 <td style="text-align:right">2,612</td>
+<td style="text-align:right">1,311</td>
 </tr>
 <tr>
 <td>11×11</td>
+<td style="text-align:right">705,431</td>
 <td style="text-align:right">8,037</td>
+<td style="text-align:right">4,024</td>
 </tr>
 <tr>
 <td>12×12</td>
+<td style="text-align:right">2,704,155</td>
 <td style="text-align:right">26,838</td>
+<td style="text-align:right">13,425</td>
 </tr>
 <tr>
 <td>13×13</td>
+<td style="text-align:right">10,400,599</td>
 <td style="text-align:right">85,555</td>
+<td style="text-align:right">42,784</td>
 </tr>
 <tr>
 <td>14×14</td>
+<td style="text-align:right">40,116,599</td>
 <td style="text-align:right">256,366</td>
+<td style="text-align:right">128,190</td>
 </tr>
 <tr>
 <td>15×15</td>
+<td style="text-align:right">155,117,519</td>
 <td style="text-align:right">829,383</td>
+<td style="text-align:right">414,699</td>
 </tr>
 <tr>
 <td>16×16</td>
+<td style="text-align:right">601,080,389</td>
 <td style="text-align:right">3,317,972</td>
+<td style="text-align:right">1,658,994</td>
 </tr>
 <tr>
 <td>17×17</td>
+<td style="text-align:right">2,333,606,219</td>
 <td style="text-align:right">10,862,859</td>
+<td style="text-align:right">5,431,438</td>
 </tr>
 <tr>
 <td>18×18</td>
+<td style="text-align:right">9,075,135,299</td>
 <td style="text-align:right">37,993,832</td>
+<td style="text-align:right">18,996,925</td>
 </tr>
 <tr>
 <td>19×19</td>
+<td style="text-align:right">35,345,263,799</td>
 <td style="text-align:right">146,561,777</td>
+<td style="text-align:right">73,280,898</td>
 </tr>
 <tr>
 <td>20×20</td>
+<td style="text-align:right">137,846,528,819</td>
 <td style="text-align:right">451,253,296</td>
+<td style="text-align:right">225,626,658</td>
 </tr>
 <tr>
 <td>21×21</td>
+<td style="text-align:right">538,257,874,439</td>
 <td style="text-align:right">1,825,627,339</td>
+<td style="text-align:right">912,813,680</td>
 </tr>
 <tr>
 <td>22×22</td>
+<td style="text-align:right">2,104,098,963,719</td>
 <td style="text-align:right">5,943,237,416</td>
+<td style="text-align:right">2,971,618,719</td>
 </tr>
 <tr>
 <td>23×23</td>
+<td style="text-align:right">8,233,430,727,599</td>
 <td style="text-align:right">21,852,642,965</td>
+<td style="text-align:right">10,926,321,494</td>
 </tr>
 <tr>
 <td>24×24</td>
+<td style="text-align:right">32,247,603,683,099</td>
 <td style="text-align:right">71,209,164,430</td>
+<td style="text-align:right">35,604,582,227</td>
 </tr>
 </tbody>
 </table></div><div class="b"><p>18×18 through 21×21 match earlier solvers in the <span class="nb">chomp-fast</span> project. 22×22, 23×23 and 24×24 come from Block Sieve alone, and we could not find a complete solve of any of them published.
@@ -176,43 +226,43 @@ All three pass the solver's <a href="how-it-works.html#checking-a-run-against-it
 <tbody>
 <tr>
 <td>1×1×1</td>
-<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
 <td style="text-align:right">1</td>
 <td style="text-align:right">1</td>
 </tr>
 <tr>
 <td>2×2×2</td>
-<td style="text-align:right">20</td>
+<td style="text-align:right">19</td>
 <td style="text-align:right">5</td>
 <td style="text-align:right">3</td>
 </tr>
 <tr>
 <td>3×3×3</td>
-<td style="text-align:right">980</td>
+<td style="text-align:right">979</td>
 <td style="text-align:right">150</td>
 <td style="text-align:right">39</td>
 </tr>
 <tr>
 <td>4×4×4</td>
-<td style="text-align:right">232,848</td>
+<td style="text-align:right">232,847</td>
 <td style="text-align:right">19,675</td>
 <td style="text-align:right">3,477</td>
 </tr>
 <tr>
 <td>5×5×5</td>
-<td style="text-align:right">267,227,532</td>
+<td style="text-align:right">267,227,531</td>
 <td style="text-align:right">10,946,601</td>
 <td style="text-align:right">1,829,771</td>
 </tr>
 <tr>
 <td>6×6×6</td>
-<td style="text-align:right">1,478,619,421,136</td>
+<td style="text-align:right">1,478,619,421,135</td>
 <td style="text-align:right">34,634,920,805</td>
 <td style="text-align:right">5,772,899,931</td>
 </tr>
 </tbody>
 </table></div>
-<p>It gets out of hand fast. 7×7×7 has 39,405,996,318,420,160 positions, about 27,000 times as many as 6×6×6.</p></div></div>
+<p>It gets out of hand fast. 7×7×7 has 39,405,996,318,420,159 positions, about 27,000 times as many as 6×6×6.</p></div></div>
 
 </main>
 </body>
