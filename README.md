@@ -20,8 +20,6 @@ Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations
   <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml"><img src="https://github.com/georgeyanceyjr-hash/chomp-fast/actions/workflows/check.yml/badge.svg" alt="check"></a>
 </p>
 
-Take turns biting a chocolate bar. Each bite takes a square and everything above it and to its right. Eat the poisoned corner and you lose. Leave your opponent a **P-position** and you can always win, whatever they bite.
-
 ## How fast?
 
 | Board | Time | P-positions |
