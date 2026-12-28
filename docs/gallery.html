@@ -44,7 +44,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>P-position gallery</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="gallery.html" aria-current="page">2D</a><a href="gallery-3d.html">3D</a></div><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
-<div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="516" value="42" aria-label="Number of squares"><div class="bt"><button class="btn" id="fa" type="button">Show another</button><a class="btn b2" href="play.html">Play Chomp</a></div></div></div>
+<div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="516" value="42" aria-label="Number of squares"><div class="bt"><button class="btn" id="fp" type="button">Previous</button><button class="btn" id="fa" type="button">Next</button><a class="btn b2" href="play.html">Play Chomp</a></div></div></div>
 <div class="pt"><h2>All 68 up to 7×7</h2><p>Leaving out turned copies. Click any of them to see it above.</p><div class="sym" id="small"></div></div>
 <div class="pt"><h2>The fullest</h2><p>The most squares a P-position can have on each square board.</p><div class="sym" id="full"></div></div>
 <script>
@@ -57,9 +57,11 @@ const draw=(r,W,H,most,ghost)=>{const w=r[0],h=r.length,z=Math.min(W/w,H/h,most)
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const on=x<r[y];if(on||ghost)o+=`<rect x="${(x0+x*z+g).toFixed(2)}" y="${(y0+(h-1-y)*z+g).toFixed(2)}" width="${q}" height="${q}" rx="${(z*.12).toFixed(2)}" fill="var(--${x||y?'board':'two'})"${on?'':' opacity=".14"'}/>`}return o};
 let cur=0;const tiles=[],put=(k,t)=>{cur=k;const r=rows(k),n=area(r),c=D.count[n],s=n===1?'':'s';$('fn').textContent=`${n} square${s}`;$('fb').innerHTML=`Smallest rectangle it fits in: <b>${r[0]}×${r.length}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} square${s}, on boards up to 24×24.`;
   $('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="A P-position. Row lengths from the bottom: ${r.join(', ')}">${`<g transform="translate(30 30)">${draw(r,380,380,46,1)}</g>`}</svg>`;for(const b of tiles)b.classList.toggle('on',b===t)};
-const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));$('fs').oninput=another;$('fa').onclick=another;another();
+const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));let spot=0;$('fs').oninput=()=>{const n=tiles.findIndex(b=>b.classList.contains('on'));if(n>=0)spot=n;another()};
+const step=d=>{const n=tiles.findIndex(b=>b.classList.contains('on'));spot=((n<0?spot:n)+d+tiles.length)%tiles.length;const b=tiles[spot],v=document.querySelector('.find').getBoundingClientRect();b.click();if(v.top<1){const q=b.getBoundingClientRect();if(q.top<v.bottom+12||q.bottom>innerHeight-12)scrollBy(0,q.top-v.bottom-24)}};   // through everything listed below, round and round; the page follows once you have scrolled down
+$('fp').onclick=()=>step(-1);$('fa').onclick=()=>step(1);
 const tile=(i,k,cap)=>{const b=document.createElement('button'),r=rows(k),d=document.createElement('div');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r.length}, ${area(r)} squares`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(16 16)">${draw(r,68,68,14)}</g></svg>`;b.onclick=()=>{put(k,b);$('fs').value=area(r)};tiles.push(b);d.append(b);if(cap){const s=document.createElement('small');s.textContent=cap;d.append(s)}$(i).append(d)};
-for(const k of D.small)tile('small',k);for(const [k,m,n] of D.full)tile('full',k,`${m}×${m}: ${n}`)})();
+for(const k of D.small)tile('small',k);for(const [k,m,n] of D.full)tile('full',k,`${m}×${m}: ${n}`);tiles[0].click()})();
 </script>
 </main>
 </body>

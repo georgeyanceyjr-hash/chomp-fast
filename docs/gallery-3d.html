@@ -44,7 +44,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>P-position gallery</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="gallery.html">2D</a><a href="gallery-3d.html" aria-current="page">3D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="doubles-3d.html">Two or More</a><a href="play-3d.html">Play Chomp</a></nav></header>
 <main>
-<div class="find"><div class="pic"><canvas class="v" id="any" style="height:100%" tabindex="0" role="img" aria-label="A P-position in 3D. Drag or use the arrow keys to turn it."></canvas></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="210" value="108" aria-label="Number of cubes"><div class="bt"><button class="btn" id="fa" type="button">Show another</button><a class="btn b2" href="play-3d.html">Play 3D Chomp</a></div></div></div>
+<div class="find"><div class="pic"><canvas class="v" id="any" style="height:100%" tabindex="0" role="img" aria-label="A P-position in 3D. Drag or use the arrow keys to turn it."></canvas></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="210" value="108" aria-label="Number of cubes"><div class="bt"><button class="btn" id="fp" type="button">Previous</button><button class="btn" id="fa" type="button">Next</button><a class="btn b2" href="play-3d.html">Play 3D Chomp</a></div></div></div>
 <div class="pt"><h2>All 39 up to 3×3×3</h2><p>Leaving out turned copies. Click any of them to see it above.</p><div class="sym" id="small"></div></div>
 <div class="pt"><h2>The fullest</h2><p>The most cubes a P-position can have in each size of cube.</p><div class="sym" id="full"></div></div>
 <div class="pt"><h2>The 156 symmetric ones</h2><div class="sym" id="sym"></div></div>
@@ -56,11 +56,13 @@ const C=Chomp3D,H=s=>Uint8Array.from(s,Number),six=s=>s.length===36?s:s.match(/.
 const D=await fetch('play/3d-pages.json?v=8c6afa6d').then(r=>r.json());
 let cur='',box=[6,6,6];const tiles=[],U=C.view($('any'),()=>({h:cur?H(cur):C.full(1,1,1),dims:box,back:'--head',box:1})),put=(s,t)=>{s=six(s);cur=s;const h=H(s),n=C.count(h),c=D.count[n],e=n===1?'':'s';box=t?Array(3).fill(Math.max(...size(h))):[6,6,6];
   $('fn').textContent=`${n} cube${e}`;$('fb').innerHTML=`Smallest block it fits in: <b>${size(h).sort((a,b)=>b-a).join('×')}</b>`;$('fc').textContent=`${c===1?'The only one':'One of '+say(c)} with ${n} cube${e}, on blocks up to 6×6×6.`;U.draw();for(const b of tiles)b.classList.toggle('on',b===t)};
-const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));$('fs').oninput=another;$('fa').onclick=another;
+const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));let spot=0;$('fs').oninput=()=>{const n=tiles.findIndex(b=>b.classList.contains('on'));if(n>=0)spot=n;another()};
+const step=d=>{const n=tiles.findIndex(b=>b.classList.contains('on'));spot=((n<0?spot:n)+d+tiles.length)%tiles.length;const b=tiles[spot],v=document.querySelector('.find').getBoundingClientRect();b.click();if(v.top<1){const q=b.getBoundingClientRect();if(q.top<v.bottom+12||q.bottom>innerHeight-12)scrollBy(0,q.top-v.bottom-24)}};   // through everything listed below, round and round; the page follows once you have scrolled down
+$('fp').onclick=()=>step(-1);$('fa').onclick=()=>step(1);
 const paint=()=>{for(const b of tiles)C.paint(b.firstChild,{h:H(b.dataset.s),dims:b.dims,back:'--head',max:b.big?26:34},{a:Math.PI/4,e:.6155})};
 const tile=(i,s,cap)=>{const b=document.createElement('button'),h=H(s),d=document.createElement('div');b.type='button';b.dataset.s=s;b.dims=size(h);b.big=i!=='sym';b.setAttribute('aria-label',C.count(h)+' cubes');b.append(document.createElement('canvas'));b.onclick=()=>{put(s,b);$('fs').value=C.count(h)};tiles.push(b);d.append(b);if(cap){const q=document.createElement('small');q.textContent=cap;d.append(q)}$(i).append(d)};
 for(const s of D.small)tile('small',s);for(const [s,k,n] of D.full)tile('full',s,`${k}×${k}×${k}: ${n}`);for(const s of D.symmetric)tile('sym',s);
-new ResizeObserver(paint).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);another()})();
+new ResizeObserver(paint).observe($('sym'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);tiles[0].click()})();
 </script>
 </main>
 </body>
