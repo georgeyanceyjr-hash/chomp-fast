@@ -52,7 +52,7 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 ## More about Chomp
 
-- [Position Gallery](https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html): P-positions to look through, in 2D and 3D
+- [P-position Gallery](https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html): ones to look through, in 2D and 3D
 - [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): up to 24×24 and 6×6×6
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
