@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chomp P-position gallery, on every board up to 24×24</title>
-<meta name="description" content="P-positions of Chomp to look through: random ones of any size up to 24×24, perfect staircases, and the fullest on each board.">
+<meta name="description" content="P-positions of Chomp to look through: random ones of any size up to 24×24, all 48 up to 6×6, and the fullest on each board.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Chomp P-position gallery, on every board up to 24\u00d724", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position gallery"><meta property="og:description" content="P-positions of Chomp to look through: random ones of any size up to 24×24, perfect staircases, and the fullest on each board."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position gallery"><meta property="og:description" content="P-positions of Chomp to look through: random ones of any size up to 24×24, all 48 up to 6×6, and the fullest on each board."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -46,12 +46,11 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <main>
 <div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><input type="range" id="fs" min="1" max="516" value="42" aria-label="Number of squares"><div class="bt"><button class="btn" id="fa" type="button">Show another</button><a class="btn b2" href="play.html">Play Chomp</a></div></div></div>
 <div class="pt"><h2>All 48 up to 6×6</h2><p>Click any of them to see it above.</p><div class="sym" id="small"></div></div>
-<div class="pt"><h2>Perfect staircases</h2><p>Every step is the same size. Of all 71,209,164,430 P-positions up to 24×24, only these 18 are like that.</p><div class="sym" id="stairs"></div></div>
 <div class="pt"><h2>The fullest</h2><p>The most squares a P-position can have on each square board.</p><div class="sym" id="full"></div></div>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 const near=(l,n)=>l.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a),pickFrom=(l,cur)=>{let s=l[Math.random()*l.length|0];return s===cur&&l.length>1?l[(l.indexOf(s)+1)%l.length]:s};
-const D=await fetch('play/2d-pages.json?v=03867891').then(r=>r.json());
+const D=await fetch('play/2d-pages.json?v=3da29cd7').then(r=>r.json());
 // a position is a number: its edge, 1 = one column right, 0 = one row down
 const rows=k=>{let c=0;const r=[];for(const b of k.toString(2))b==='1'?c++:r.push(c);return r.reverse()},area=r=>r.reduce((a,b)=>a+b,0);
 const draw=(r,W,H,most,ghost)=>{const w=r[0],h=r.length,z=Math.min(W/w,H/h,most),x0=(W-w*z)/2,y0=(H-h*z)/2,g=Math.max(.6,z*.045),q=(z-2*g).toFixed(2);let o='';
@@ -60,7 +59,7 @@ let cur=0;const tiles=[],put=(k,t)=>{cur=k;const r=rows(k),n=area(r),c=D.count[n
   $('any').innerHTML=`<svg viewBox="0 0 440 440" role="img" aria-label="A P-position. Row lengths from the bottom: ${r.join(', ')}">${`<g transform="translate(30 30)">${draw(r,380,380,46,1)}</g>`}</svg>`;for(const b of tiles)b.classList.toggle('on',b===t)};
 const sizes=Object.keys(D.count).map(Number),another=()=>put(pickFrom(D.some[near(sizes,+$('fs').value)],cur));$('fs').oninput=another;$('fa').onclick=another;another();
 const tile=(i,k,cap)=>{const b=document.createElement('button'),r=rows(k),d=document.createElement('div');b.type='button';b.setAttribute('aria-label',`${r[0]} by ${r.length}, ${area(r)} squares`);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(16 16)">${draw(r,68,68,14)}</g></svg>`;b.onclick=()=>{put(k,b);$('fs').value=area(r)};tiles.push(b);d.append(b);if(cap){const s=document.createElement('small');s.textContent=cap;d.append(s)}$(i).append(d)};
-for(const k of D.small)tile('small',k);for(const k of D.stairs)tile('stairs',k);for(const [k,m,n] of D.full)tile('full',k,`${m}×${m}: ${n}`)})();
+for(const k of D.small)tile('small',k);for(const [k,m,n] of D.full)tile('full',k,`${m}×${m}: ${n}`)})();
 </script>
 </main>
 </body>
