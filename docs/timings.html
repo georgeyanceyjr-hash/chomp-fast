@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>chomp-fast timings</title>
-<meta name="description" content="How long the Chomp solver takes on every board we have timed.">
+<meta name="description" content="How long the Chomp solver takes on every board we have timed, and every version so far.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "chomp-fast timings", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Timings"><meta property="og:description" content="How long the Chomp solver takes on every board we have timed."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Timings"><meta property="og:description" content="How long the Chomp solver takes on every board we have timed, and every version so far."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -54,7 +54,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="explore.html">Explore</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">Timings</h1>
-<p class="in">Every time here is for <strong>Block Sieve</strong>, the current solver (version 14), unless it says Forward Sieve, the older one.</p>
+<p class="in">Every time here is for <strong>Block Sieve</strong>, the current solver (version 14), unless it names an older one.</p>
 <p>Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, <code>-O3 -march=native</code>. Single runs, 26 and 27 December 2026.</p>
 <section class="sec" id="2d-boards-counting-only"><h2>2D boards: counting only</h2><div class="b"><div class="t"><table>
 <thead>
@@ -379,6 +379,76 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <p>21×21 with all 1.8 billion positions written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.</p></div></section>
 <section class="sec" id="both-on-a-small-cloud-machine"><h2>Both on a small cloud machine</h2><div class="b"><p>Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only. Block Sieve: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
 Forward Sieve took 97 s for 18×18 there.</p></div></section>
+<section class="sec" id="every-version-so-far"><h2>Every version so far</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Result</th>
+<th style="text-align:right">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14">V14, Block Sieve for 2D and 3D</a></td>
+<td>24×24 / 5×5×5 / 6×6×6</td>
+<td style="text-align:right">32m 47s / 0.1 s / 7m 25s ᵃ</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13">V13, Block Sieve</a></td>
+<td>20×20 / 21×21 / 23×23</td>
+<td style="text-align:right">5.5 s / 23 s / 5m 45s ᵃ</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/forward-v1">Forward Sieve</a></td>
+<td>20×20 / 21×21</td>
+<td style="text-align:right">11m 36s / 1h 0m 33s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42">V12</a></td>
+<td>42×10, our first rectangle</td>
+<td style="text-align:right">12m 16s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20">V11</a></td>
+<td>20×20, continued from 19×19</td>
+<td style="text-align:right">22m 24s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v10-18x18">V10</a></td>
+<td>18×18</td>
+<td style="text-align:right">1m 5s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v9-18x18">V9</a></td>
+<td>18×18</td>
+<td style="text-align:right">1m 6s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v8-18x18">V8</a></td>
+<td>18×18</td>
+<td style="text-align:right">1m 14s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v7-18x18">V7</a></td>
+<td>18×18</td>
+<td style="text-align:right">1m 52s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v6-19x19">V6</a></td>
+<td>19×19</td>
+<td style="text-align:right">14m 43s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19">V5</a></td>
+<td>first complete 19×19 catalog</td>
+<td style="text-align:right">37m 54s</td>
+</tr>
+</tbody>
+</table></div>
+<p>ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from the same Mac (an M4 Pro from Forward Sieve on).</p>
+<p>V5 to V12 looked up each board's bites among the known <span class="nb">P-positions</span>. Forward Sieve started from each <span class="nb">P-position</span> and marked the boards that reach it.
+Block Sieve marks them hundreds at a time. V14 does the same in 3D. <a href="how-it-works.html">Why that matters</a></p>
+<p>The source, reports and checksums for each release are kept under its tag. V4 had a bit-counting bug, fixed in V5, so its results should not be used.</p></div></section>
 
 </main>
 </body>
