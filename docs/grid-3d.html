@@ -86,7 +86,7 @@ function show(k,go){
   if(!b)open(`<h2>${name}</h2><p>Not solved yet.</p>`);
   else{const n=b.r.length,more=b.m.length-n;
     open(`<h2>${name}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.r.map(at).join(', ')}</b>${more?`, and ${more===1?'one more':more+' more'} just like ${n>1?'them':'it'} when you turn the block`:''}`:'Only the violet cube is left, so whoever moves loses.'}</p>${k==='111'?'':'<div id="pic"></div>'}${n?`<dl><dt>First published</dt><dd><a href="${b.url}" target="_blank" rel="noopener">${b.by}</a></dd>${b.ok?'<dt>Verified by us</dt><dd>Yes</dd>':''}</dl><p class="cr"><a href="credits.html#how-credit-works">How credit works</a>${Math.max(...D)<=5?`<a class="pl" href="play-3d.html#board=${D.join('x')}&vs=bot&first=me">Play this block</a>`:''}</p>`:''}`);
-    if($('pic')){const w=Math.max(5,D[0],D[1]);pic={h:C.full(...D,w),dims:D,back:'--panel',aim:n>1?null:U(b.m[b.m.length-1]).map(v=>v-1),marks:n>1?b.r.map(m=>U(m).map(v=>v-1)):[]};if(n>1)pic.aim=[...b.r].map(m=>U(m).map(v=>v-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2])[0];   // show the biggest bite taken, so the others can be seen
+    if($('pic')){const w=Math.max(5,D[0],D[1]);pic={h:C.full(...D,w),dims:D,back:'--panel',marks:b.r.map(m=>U(m).map(v=>v-1)),through:true};   // the whole block, with the winning bites showing through
     $('pic').replaceWith(cv);V.draw()}
     const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;lit()}};a.onfocus=()=>{who=b.by;lit()};a.onpointerleave=a.onblur=()=>{who='';lit()}}}
   const c=cell(k);if(go&&c)c.scrollIntoView({block:'center',inline:'nearest'});
