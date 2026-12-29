@@ -121,7 +121,7 @@ struct Sieve{
   std::array<int,3> way;                         // which side of the block that was asked for each of our LAYERS, ROWS, COLUMNS is
   std::array<int,3> named(int l,int y,int x)const{std::array<int,3> o;o[way[0]]=l;o[way[1]]=y;o[way[2]]=x;return o;}
   Sieve(int a,int b,int c,unsigned t,int d,std::array<int,3> turn):T(t),way(turn){A=a;B=b;C=c;if(a<1||b<1||c<1||t<1||t>1024)throw std::runtime_error("sizes and workers must be positive");if(b*c>MAXCELLS||a>MAXCELLS)throw std::runtime_error("a layer can have at most 1024 cells");
-    D=std::max(2,std::min(d,A));if(D>MAXD)throw std::runtime_error("DEPTH must be 2 to 4");T0=std::max(0,A-D);mirror=B==C;double n=1;for(int i=1;i<=B;++i)n=n*(C+i)/i;if(n>13000)throw std::runtime_error("too many boards in a layer");tables(D);
+    D=std::max(2,std::min(d,A));if(D>MAXD)throw std::runtime_error("DEPTH must be 2 to 4");T0=std::max(0,A-D);mirror=B==C;double n=1;for(int i=1;i<=B;++i)n=n*(C+i)/i;if(n>18500)throw std::runtime_error("too many boards in a layer");tables(D);
     cnt.assign(T0+1,std::vector<u32>(N,1));pre.assign(T0+1,{});
     for(int l=1;l<=T0;++l){pre[l].assign((size_t)N*N,0);for(int p=0;p<N;++p){u64 s=0;for(u16 q:subs[p]){pre[l][(size_t)p*N+q]=s;s+=cnt[l-1][q];}if(s>>32)throw std::runtime_error("too many blocks: use fewer layers or a larger DEPTH");cnt[l][p]=s;}}
     const u32 nb=cnt[T0][N-1];bl.resize(nb);
@@ -228,7 +228,7 @@ static void run(const int d[3],int workers,int depth,bool openings,const char*fi
   if(!depth&&!file){                                           // no depth given: turn the block the fastest way, and pick the depth to go with it
     std::sort(w.begin(),w.end(),[&](int a,int b){return d[a]!=d[b]?d[a]<d[b]:a<b;});
     if(d[w[1]]<d[w[2]]||d[w[0]]<4)std::swap(w[0],w[1]);        // the short side and the long side make a layer, unless the two long sides are equal
-    double n=1;for(int i=1;i<=d[w[1]];++i)n=n*(d[w[2]]+i)/i;depth=n<140?4:n<500?3:2;}
+    double n=1;for(int i=1;i<=d[w[1]];++i)n=n*(d[w[2]]+i)/i;depth=n<200?4:n<(d[w[0]]<5?500:1000)?3:2;}
   Sieve s(d[w[0]],d[w[1]],d[w[2]],workers,depth?depth:3,w);
   if(file){s.out=fopen(file,"wbx");if(!s.out)throw std::runtime_error("output exists or cannot be opened");}
   s.run();if(s.out){for(auto&k:s.ws)s.flush(k);if(fclose(s.out))throw std::runtime_error("write failed");}
