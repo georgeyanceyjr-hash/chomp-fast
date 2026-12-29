@@ -13,3 +13,7 @@ function bigger(box,after,step){
   b.onclick=()=>set(!on);addEventListener('keydown',e=>{if(on&&e.key==='Escape'){set(false);b.focus()}});(box.querySelector('#box')||box).append(b);
   if(step){const d=document.createElement('div');d.className='bigs';for(const [t,n] of [['Previous',-1],['Next',1]]){const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=()=>step(n);d.append(x)}(box.querySelector('.pic')?box.children[1]:box.firstElementChild).append(d)}
   set(false);return()=>on}
+// Every section under the picture can be hidden: a Hide button next to its title. Pages that draw on canvases listen for "shown".
+function folds(){document.querySelectorAll('.pt').forEach((s,i)=>{const h=s.querySelector('h2'),w=document.createElement('div'),b=document.createElement('button');w.id='part'+i;while(h.nextSibling)w.append(h.nextSibling);s.append(w);
+  b.type='button';b.className='fold';b.textContent='Hide';b.setAttribute('aria-expanded',true);b.setAttribute('aria-controls',w.id);b.setAttribute('aria-label','Hide: '+h.textContent);const t=h.textContent;h.append(' ',b);
+  b.onclick=()=>{w.hidden=!w.hidden;b.textContent=w.hidden?'Show':'Hide';b.setAttribute('aria-expanded',!w.hidden);b.setAttribute('aria-label',b.textContent+': '+t);if(!w.hidden)document.dispatchEvent(new Event('shown'))}})}
