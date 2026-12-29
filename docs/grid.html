@@ -57,16 +57,18 @@ a{color:inherit}
   <div class="dim" role="group" aria-label="2D or 3D"><a href="grid.html" aria-current="page">2D</a><a href="grid-3d.html">3D</a></div>
   <nav><a href="./">Main</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav>
 </header>
-<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="89999" placeholder="any"><span id="n" role="status"></span></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></span></div>
+<div id="key"><span><i id="k1" style="background:var(--one)"></i>one winning bite</span><span><i style="background:var(--two)"></i>two</span><span><i style="background:var(--three)"></i>three</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="1" max="100000" placeholder="any"><span id="n" role="status"></span></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></span></div>
 <div id="wrap"><canvas id="cv"></canvas><div id="g" tabindex="0" role="application" aria-label="Grid of winning first bites. Arrow keys move, plus and minus zoom."><div id="s"></div></div><div id="d" hidden></div></div>
 <script>
-const HX=44,HY=26,N=89999,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',sel=null,multi=[],cells=[];
-const key=(w,h)=>w*1e5+h,easy=(w,h)=>w<3||h<3||w===h,css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
+const HX=50,HY=26,N=100000,DATA=1000,$=i=>document.getElementById(i),g=$('g'),s=$('s'),cv=$('cv'),M=new Map(),MAX=88;let MIN=.1,Z=60,hl=0,who='',sel=null,multi=[],cells=[];
+const key=(w,h)=>w*2e5+h,easy=(w,h)=>w<3||h<3||w===h,css=x=>getComputedStyle(document.documentElement).getPropertyValue(x).trim();
 // Boards with 3 rows go far past the rest, so past DATA columns they come from their own file into two plain arrays: the column and the row to bite.
 let end3=0,wait='Loading…';const col3=new Uint32Array(N+1),row3=new Uint8Array(N+1);
+// Brouwer's list of bites in row 3 stops at 89,999 columns, his list of bites in row 2 goes past 100,000.
+const US='The chomp-fast project (Dec 2026)',ours=n=>n>89999&&row3[n]===3;
 // One or two rows, and squares, follow a rule at every size.
 const rule=(w,h)=>w===h?(w>1?[[2,2]]:[]):h===1?[[2,1]]:w===1?[[1,2]]:h===2?[[w,2]]:w===2?[[2,h]]:null;
-const get=(w,h)=>{const b=M.get(key(w,h));if(b)return b;const m=rule(w,h);if(m)return{m,by:'Schuh (1952)',ok:'proved'};const n=Math.max(w,h);if(Math.min(w,h)===3&&n<=end3&&col3[n])return{m:[w>h?[col3[n],row3[n]]:[row3[n],col3[n]]],by:'Brouwer (2004)',ok:'yes'}};
+const get=(w,h)=>{const b=M.get(key(w,h));if(b)return b;const m=rule(w,h);if(m)return{m,by:'Schuh (1952)',ok:'proved'};const n=Math.max(w,h);if(Math.min(w,h)===3&&n<=end3&&col3[n])return{m:[w>h?[col3[n],row3[n]]:[row3[n],col3[n]]],by:ours(n)?US:'Brouwer (2004)',ok:'yes'}};
 const size=()=>{s.style.width=HX+N*Z+'px';s.style.height=HY+N*Z+'px'};size();
 function draw(){
   const k=devicePixelRatio||1,W=g.clientWidth,H=g.clientHeight,sx=g.scrollLeft,sy=g.scrollTop,t=cv.getContext('2d');
@@ -87,6 +89,7 @@ function draw(){
     if(who?who==='Schuh (1952)':hl===2){t.globalAlpha=1;t.strokeStyle=C.hit;t.lineWidth=2}else{t.strokeStyle=C.sq;t.lineWidth=1.5}t.beginPath();t.moveTo(X,Y);t.lineTo(X+N*Z,Y+N*Z);t.stroke();t.globalAlpha=1;
     if(who==='Schuh (1952)'){t.fillStyle=C.hit;t.fillRect(X,Y,N*Z,q*.6);t.fillRect(X,Y,q*.6,N*Z)}
     if(who==='Brouwer (2004)'){t.fillStyle=C.hit;t.fillRect(X+DATA*Z,Y,L-DATA*Z,q);t.fillRect(X,Y+DATA*Z,q,L-DATA*Z)}
+    if(who===US&&end3>89999){t.fillStyle=C.hit;t.fillRect(X+89999*Z,Y,L-89999*Z,q);t.fillRect(X,Y+89999*Z,q,L-89999*Z)}
     if(hl&&!who){t.fillStyle=C.hit;let u=-9,v=-9;for(let i=DATA+1;i<=end3;i++)if(col3[i]===hl||row3[i]===hl){const x=Math.round(X+(i-1)*Z),y=Math.round(Y+(i-1)*Z);if(x!==u)t.fillRect(u=x,Y,2,q);if(y!==v)t.fillRect(X,v=y,q,2)}}
   }else if(cells.length)for(let i=Math.max(DATA,Math.min(x0,y0))+1;i<=Math.max(x1,y1);i++){for(let j=1;j<4;j++){if(i>x0&&i<=x1&&j<=y1&&j>y0){const b=get(i,j);if(b)cell(i,j,b.m,b.by)}if(i>y0&&i<=y1&&j<=x1&&j>x0){const b=get(j,i);if(b)cell(j,i,b.m,b.by)}}cell(i,i,[[2,2]],'Schuh (1952)')}
   // Far out, cells with more than one bite are drawn a little larger so the pattern shows.
@@ -99,13 +102,13 @@ function draw(){
     else t.fillRect(x-e,y-e,Z-gap+2*e,Z-gap+2*e);
     if(txt){t.fillStyle='#111';const q=b.length>2?Math.min(f*.92,Z*.27):f;t.font=`600 ${q}px system-ui,sans-serif`;b.forEach((m,i)=>t.fillText(m.join(','),x+Z/2,y+Z/2+(i-(b.length-1)/2)*q*1.2));}}
   if(view==='box'){t.strokeStyle=C.soft;t.lineWidth=1.5;t.strokeRect(HX-sx-1,HY-sy-1,24*Z+1.5,24*Z+1.5)}
-  addr();if(sel){const w=Math.floor(sel/1e5),h=sel%1e5,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.ink;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
+  addr();if(sel){const w=Math.floor(sel/2e5),h=sel%2e5,l=Math.max(2,Math.min(3,Z/8)),r=Math.max(Z,9),x=HX+(w-1)*Z-sx-(r-Z)/2,y=HY+(h-1)*Z-sy-(r-Z)/2;t.strokeStyle=C.ink;t.lineWidth=l;t.strokeRect(x+l/2,y+l/2,r-l,r-l);}
   t.fillStyle=C.head;t.fillRect(0,0,cv.width,HY);t.fillRect(0,0,HX,cv.height);t.fillStyle=C.soft;t.font='600 12px system-ui,sans-serif';
   const st=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(v=>v*Z>=(x1>9999?46:32))||1e4;
-  t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if(((x+1)%st===0||st===1)&&!(sel&&Math.abs(x+1-Math.floor(sel/1e5))*Z<10+4*String(x+1).length+3*String(Math.floor(sel/1e5)).length))t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
-  t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();for(let y=y0;y<y1;y++)if(((y+1)%st===0||st===1)&&!(sel&&Math.abs(y+1-sel%1e5)*Z<15))t.fillText(y+1,HX/2,HY+(y+.5)*Z-sy);t.restore();
+  t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();for(let x=x0;x<x1;x++)if(((x+1)%st===0||st===1)&&!(sel&&Math.abs(x+1-Math.floor(sel/2e5))*Z<10+4*String(x+1).length+3*String(Math.floor(sel/2e5)).length))t.fillText(x+1,HX+(x+.5)*Z-sx,HY/2);t.restore();
+  t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();for(let y=y0;y<y1;y++)if(((y+1)%st===0||st===1)&&!(sel&&Math.abs(y+1-sel%2e5)*Z<15))t.fillText(y+1,HX/2,HY+(y+.5)*Z-sy);t.restore();
   if(sel){   // mark the open board's column and row on the rulers
-    const w=Math.floor(sel/1e5),h=sel%1e5,x=HX+(w-.5)*Z-sx,y=HY+(h-.5)*Z-sy;t.font='700 12px system-ui,sans-serif';const q=Math.max(Z,t.measureText(w).width+10),v=Math.max(Z,18);
+    const w=Math.floor(sel/2e5),h=sel%2e5,x=HX+(w-.5)*Z-sx,y=HY+(h-.5)*Z-sy;t.font='700 12px system-ui,sans-serif';const q=Math.max(Z,t.measureText(w).width+10),v=Math.max(Z,18);
     t.save();t.beginPath();t.rect(HX,0,9999,HY);t.clip();t.fillStyle=C.ink;t.fillRect(x-q/2,0,q,HY);t.fillStyle=C.bg;t.fillText(w,x,HY/2);t.restore();
     t.save();t.beginPath();t.rect(0,HY,HX,9999);t.clip();t.fillStyle=C.ink;t.fillRect(0,y-v/2,HX,v);t.fillStyle=C.bg;t.fillText(h,HX/2,y);t.restore();}
   t.fillStyle=C.head;t.fillRect(0,0,HX,HY);
@@ -119,7 +122,7 @@ const lim=()=>{$('zi').disabled=Z>=MAX;$('zo').disabled=Z<=MIN};
 // + and - go through set sizes: doubling while the squares are tiny, smaller steps once they are big enough to read (numbers show from 26).
 const STEPS=[.03,.1,.3,1,2,4,8,14,20,26,34,46,64,MAX];
 function step(up){const a=VIEWS.all();MIN=a;const z=up?STEPS.find(v=>v>Z*1.15)||MAX:[...STEPS].reverse().find(v=>v<Z/1.15&&v>=MIN*1.15)||MIN;
-  let x,y;if(sel&&pinned){x=HX+(Math.floor(sel/1e5)-.5)*Z-g.scrollLeft;y=HY+(sel%1e5-.5)*Z-g.scrollTop}   // keep the open board in place, or else the edge or corner you are looking at
+  let x,y;if(sel&&pinned){x=HX+(Math.floor(sel/2e5)-.5)*Z-g.scrollLeft;y=HY+(sel%2e5-.5)*Z-g.scrollTop}   // keep the open board in place, or else the edge or corner you are looking at
   if(!(x>=HX&&x<=g.clientWidth&&y>=HY&&y<=g.clientHeight)){x=g.scrollLeft<1?HX:undefined;y=g.scrollTop<1?HY:undefined}
   zoom(z,x,y)}
 $('zi').onclick=()=>step(1);$('zo').onclick=()=>step(0);
@@ -135,7 +138,7 @@ const R='https://github.com/',K=R+'Kitatai/chomp-forward-sieve/blob/main/',SRC={
   'Zeilberger (2001)':'https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115','Brouwer (2004)':'https://aeb.win.tue.nl/games/chomp.html','Ekhad and Zeilberger (2018)':'https://sites.math.rutgers.edu/~zeilberg/tokhniot/oCHOMP1a.txt',
   'Kitajima (2025)':R+'Kitatai/chomp-memoized-search/blob/main/images/chomp_winning_moves_color.png','Kitajima (Dec 2026)':(w,h,n)=>K+(n>1?'README.md#chomp-boards-with-2-winning-first-moves-42-sizes-up-to-transposition':h===4?'results/research/four-row-opening-check-1000.json':'results/atlas/results.json'),
   'Garg (2026)':w=>'https://doi.org/10.5281/zenodo.'+(w>500?'25305142':'19543929'),'Padhi (Aug 2026)':(w,h,n)=>n>1?'https://arxiv.org/abs/2608.11290':R+'jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_'+{5:'5x150',6:'7x110',7:'7x110',8:'8x60',9:'9x55',10:'10x45'}[h]+'.out',
-  'The chomp-fast project (Dec 2026)':R+'georgeyanceyjr-hash/chomp-fast/blob/main/docs/first-moves.csv'},
+  [US]:(w,h)=>R+`georgeyanceyjr-hash/chomp-fast/blob/main/docs/${h===3?'three-rows':'first-moves'}.csv`},
   cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(Math.max(w,h),Math.min(w,h),n)}" target="_blank" rel="noopener">${x}</a>`:x};
 function show(w,h,go){
   leave();  sel=key(w,h);const b=get(w,h),d=$('d');
@@ -145,7 +148,7 @@ function show(w,h,go){
   else{const n=b.m.length;
     d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${n?`<dl><dt>First published</dt><dd>${cite(b.by,w,h,n)}</dd>${(v=>v?`<dt>Verified by us</dt><dd>${v}</dd>`:'')({yes:'Yes',earlier:'Yes',proved:'Proved for every size'}[b.ok])}</dl><p class="cr"><a href="credits.html#how-credit-works">How credit works</a>${Math.max(w,h)<=21?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me">Play this board</a>`:''}</p>`:''}`;
     const c=d.querySelector('canvas');if(c){const k=devicePixelRatio||1,W=278,z=Math.min(W/w,150/h),zx=h>60*w?5:z,zy=w>60*h?5:z,H=h*zy;c.width=W*k;c.height=H*k;c.style.height=H+'px';const t=c.getContext('2d'),v=css;t.scale(k,k);const e=z>4?Math.max(.5,z*.08):0,gx=zx>z?.5:e,gy=zy>z?.5:e,box=(x,y,n,o,f)=>{t.fillStyle=f;t.fillRect(x*zx+gx,(h-o-y)*zy+gy,n*zx-2*gx,o*zy-2*gy)},spot=(x,y,f)=>{const s=Math.max(3,zx),q=Math.max(3,zy);t.fillStyle=f;z>=3?box(x,y,1,1,f):t.fillRect(Math.min(W-s,(x+.5)*zx-s/2),Math.max(0,Math.min(H-q,(h-.5-y)*zy-q/2)),s,q)};
-      const cut=(i,n,all)=>all?Array.from({length:n+1},(_,k)=>k):[0,...b.m.map(m=>m[i]-1).filter(x=>x).sort((p,q)=>p-q),n],xs=cut(0,w,e||h>w),ys=cut(1,h,e||h<=w),bo=v('--board');   // big boards are drawn in runs, small ones square by square
+      const cut=(i,n,all)=>all?Array.from({length:n+1},(_,k)=>k):[0,...b.m.map(m=>m[i]-1).filter(x=>x).sort((p,q)=>p-q),n],xs=cut(0,w,e||h>w&&w<100),ys=cut(1,h,e||h<=w&&h<100),bo=v('--board');   // big boards are drawn in runs, small ones square by square
       for(let j=0;j+1<ys.length;j++)for(let i=0;i+1<xs.length;i++){let gone=0;for(const m of b.m)if(xs[i]>=m[0]-1&&ys[j]>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;box(xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j],bo)}
       t.globalAlpha=1;spot(0,0,v('--two'));for(const m of b.m)spot(m[0]-1,m[1]-1,v('--hit'))}}
   const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;soon()}};a.onfocus=()=>{who=b.by;soon()};a.onpointerleave=a.onblur=()=>{who='';soon()}}   // the name lights up that person's boards
@@ -162,7 +165,7 @@ const pick=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-
 let pinned=false;
 // grid.html#27x19 opens on that board, and the address follows the board you open
 let held='';const slug=k=>k.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
-const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/1e5)}x${sel%1e5}`:held?'#by='+slug(held):'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/2e5)}x${sel%2e5}`:held?'#by='+slug(held):'';if(h!==location.hash)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
 function here(){const m=/^#(\d+)x(\d+)$/i.exec(location.hash),w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){pinned=true;show(w,h,1);return}
   const k=/^#by=(.+)$/.exec(location.hash),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p)people(p[0])}   // links on the credits page end in #by=name
 addEventListener('hashchange',here);
@@ -170,8 +173,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidde
 g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
 g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=pick(e);if(!c||!get(...c)){if(!$('d').hidden){$('d').hidden=true;sel=null;soon()}return}if(sel!==key(...c))show(...c)});
 g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!$('d').matches(':hover')){$('d').hidden=true;sel=null;soon()}});
-g.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();step(1)}else if(e.key==='-'){e.preventDefault();step(0)}else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();let w=Math.floor(sel/1e5),h=sel%1e5;if(e.key==='ArrowLeft')w--;if(e.key==='ArrowRight')w++;if(e.key==='ArrowUp')h--;if(e.key==='ArrowDown')h++;if(w>0&&h>0&&w<=N&&h<=N)show(w,h,Z>=34)}});
-$('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)/);const w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){i.setCustomValidity('');pinned=true;show(w,h,1)}else{i.setCustomValidity('Type columns and rows up to 89,999, like 42×10');i.reportValidity()}});
+g.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();step(1)}else if(e.key==='-'){e.preventDefault();step(0)}else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();let w=Math.floor(sel/2e5),h=sel%2e5;if(e.key==='ArrowLeft')w--;if(e.key==='ArrowRight')w++;if(e.key==='ArrowUp')h--;if(e.key==='ArrowDown')h++;if(w>0&&h>0&&w<=N&&h<=N)show(w,h,Z>=34)}});
+$('f').addEventListener('submit',e=>{e.preventDefault();const i=$('w'),m=i.value.match(/(\d+)\D+(\d+)/);const w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){i.setCustomValidity('');pinned=true;show(w,h,1)}else{i.setCustomValidity('Type columns and rows up to 100,000, like 42×10');i.reportValidity()}});
 $('w').addEventListener('input',()=>$('w').setCustomValidity(''));
 let reach='';
 let total='',count=0;
@@ -204,10 +207,10 @@ $('cb').onclick=()=>people();
 $('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
 fetch('first-moves.csv?v=67abb166').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
-  for(const [k,b] of M){const w=Math.floor(k/1e5),h=k%1e5;cells.push([w,h,b.m,b.by]);}
+  for(const [k,b] of M){const w=Math.floor(k/2e5),h=k%2e5;cells.push([w,h,b.m,b.by]);}
   count=n;far();light();fit('box',1);here();
-  return fetch('three-rows.csv?v=7ae89f7f').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let i=t.indexOf('\n')+1,k=0;while(i<t.length){let e=t.indexOf('\n',i);if(e<0)e=t.length;const a=t.indexOf(',',i),c=t.indexOf(':',a),w=+t.slice(i,a);col3[w]=+t.slice(a+1,c);row3[w]=+t.slice(c+1,e);end3=w;k++;i=e+1}
-    n+=k;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k;wait='';count=n;far();light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5);else if(held&&!$('d').hidden){const v=held==='Brouwer (2004)',a=[Z,g.scrollLeft,g.scrollTop],m=view;people(held);if(!v){Z=a[0];size();lim();g.scrollLeft=a[1];g.scrollTop=a[2];mark(m)}}}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/1e5),sel%1e5)});
+  return fetch('three-rows.csv?v=4fd955f5').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let i=t.indexOf('\n')+1,k=0;while(i<t.length){let e=t.indexOf('\n',i);if(e<0)e=t.length;const a=t.indexOf(',',i),c=t.indexOf(':',a),w=+t.slice(i,a);col3[w]=+t.slice(a+1,c);row3[w]=+t.slice(c+1,e);end3=w;k++;i=e+1}
+    n+=k;let us=0;for(let i=9e4;i<=end3;i++)if(ours(i))us++;owed['Brouwer (2004)']=(owed['Brouwer (2004)']||0)+k-us;owed[US]=(owed[US]||0)+us;wait='';count=n;far();light();if(pinned&&sel)show(Math.floor(sel/2e5),sel%2e5);else if(held&&!$('d').hidden){const v=held==='Brouwer (2004)',a=[Z,g.scrollLeft,g.scrollTop],m=view;people(held);if(!v){Z=a[0];size();lim();g.scrollLeft=a[1];g.scrollTop=a[2];mark(m)}}}).catch(()=>{wait='The list could not be loaded. Try reloading the page.';total='The 3-row list could not be loaded';light();if(pinned&&sel)show(Math.floor(sel/2e5),sel%2e5)});
 }).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>

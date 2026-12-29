@@ -100,7 +100,7 @@ $('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
 $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const [w,h]=q.dataset.go.split(','),r=$('b').querySelector(`[data-w="${w}"][data-h="${h}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 addEventListener('resize',again);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);
-const LONG=88999;   // boards with 3 rows listed in three-rows.csv
+const LONG=99000;   // boards with 3 rows listed in three-rows.csv
 fetch('first-moves.csv?v=67abb166').then(r=>r.text()).then(t=>{let o='',solved=LONG;const byRows={};const D=[];
   const area=l=>{const [w,h]=l.split(',');return w*h};   // fewest squares first
   for(const l of t.trim().split('\n').slice(1).sort((a,b)=>area(a)-area(b))){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2){solved++;byRows[h]=(byRows[h]||0)+1}if(m.length<2)continue;D.push({w:+w,h:+h,n:m.length,by});
