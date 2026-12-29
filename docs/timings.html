@@ -54,219 +54,173 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">Timings</h1>
-<p class="in">Every time here is for <strong>Block Sieve</strong>, the current solver (version 14), unless it names an older one.</p>
-<p>Apple M4 Pro, 12 cores, 24 GB of memory, 12 workers, Apple clang 17, <code>-O3 -march=native</code>. Single runs, 26 and 27 December 2026.</p>
-<section class="sec" id="2d-boards-counting-only"><h2>2D boards: counting only</h2><div class="b"><div class="t"><table>
+<p class="in">How long our solver takes to find every <span class="nb">P-position</span>, on a Mac with an M4 Pro chip, 12 cores and 24 GB of memory. Each run counts the <span class="nb">P-positions</span> without saving them.</p>
+<p>* Timed with Trident, the next version. It isn't out yet.</p>
+<section class="sec" id="squares"><h2>Squares</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
 <th>Board</th>
-<th style="text-align:right">Block size</th>
-<th style="text-align:right">Time</th>
-<th style="text-align:right">Most memory used for positions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>18×18</td>
-<td style="text-align:right">24</td>
-<td style="text-align:right">0.38 s</td>
-<td style="text-align:right">26 MB</td>
-</tr>
-<tr>
-<td>19×19</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">1.5 s</td>
-<td style="text-align:right">92 MB</td>
-</tr>
-<tr>
-<td>20×20</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">5.5 s</td>
-<td style="text-align:right">0.26 GB</td>
-</tr>
-<tr>
-<td>21×21</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">22.8 s</td>
-<td style="text-align:right">0.87 GB</td>
-</tr>
-<tr>
-<td>22×22</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">85.3 s</td>
-<td style="text-align:right">2.7 GB</td>
-</tr>
-<tr>
-<td>23×23</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">344.8 s</td>
-<td style="text-align:right">8.7 GB</td>
-</tr>
-<tr>
-<td>24×24</td>
-<td style="text-align:right">28</td>
-<td style="text-align:right">1967.4 s</td>
-<td style="text-align:right">29.1 GB, with 14 GB of memory and the rest on disk</td>
-</tr>
-</tbody>
-</table></div>
-<p>The 22×22 and 23×23 runs also listed the winning first bites.<br class="sb"> Total memory for 23×23 was 10.9 GB.
-24×24 also listed them and ran its self-checks.</p></div></section>
-<section class="sec" id="2d-boards-with-less-memory-than-the-board-needs"><h2>2D boards: with less memory than the board needs</h2><div class="b"><p>Blocks that don't fit go to a scratch file on the internal drive.</p>
-<div class="t"><table>
-<thead>
-<tr>
-<th>Board</th>
-<th style="text-align:right">Memory for positions</th>
-<th style="text-align:right">Time</th>
-<th style="text-align:right">Time with everything in memory</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>22×22</td>
-<td style="text-align:right">1.1 GB</td>
-<td style="text-align:right">115.0 s</td>
-<td style="text-align:right">92.6 s</td>
-</tr>
-<tr>
-<td>23×23</td>
-<td style="text-align:right">3.7 GB</td>
-<td style="text-align:right">470.6 s</td>
-<td style="text-align:right">344.8 s</td>
-</tr>
-<tr>
-<td>24×24</td>
-<td style="text-align:right">14 GB</td>
-<td style="text-align:right">1967.4 s</td>
-<td style="text-align:right">not possible on this Mac</td>
-</tr>
-</tbody>
-</table></div>
-<p>24×24 wrote 120 GB, read back 967 GB, and never used more than 28.5 GB of disk at once.</p></div></section>
-<section class="sec" id="2d-boards-long-ones"><h2>2D boards: long ones</h2><div class="b"><p>These list the winning first bites of every rectangle inside them.</p>
-<div class="t"><table>
-<thead>
-<tr>
-<th>Board</th>
-<th style="text-align:right">Block size</th>
 <th style="text-align:right">Time</th>
 <th style="text-align:right"><span class="nb">P-positions</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>45×11</td>
-<td style="text-align:right">32</td>
-<td style="text-align:right">39 s</td>
-<td style="text-align:right">753,158,333</td>
+<td>18×18</td>
+<td style="text-align:right">0.4 s</td>
+<td style="text-align:right">37,993,832</td>
 </tr>
 <tr>
-<td>44×12</td>
-<td style="text-align:right">32</td>
-<td style="text-align:right">1 min 53 s</td>
-<td style="text-align:right">2,616,376,803</td>
+<td>19×19</td>
+<td style="text-align:right">1.5 s</td>
+<td style="text-align:right">146,561,777</td>
 </tr>
 <tr>
-<td>43×13</td>
-<td style="text-align:right">32</td>
-<td style="text-align:right">5 min 4 s</td>
-<td style="text-align:right">7,670,836,944</td>
+<td>20×20</td>
+<td style="text-align:right">5.5 s</td>
+<td style="text-align:right">451,253,296</td>
 </tr>
 <tr>
-<td>33×16</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">3 min 54 s</td>
-<td style="text-align:right">13,605,458,036</td>
+<td>21×21</td>
+<td style="text-align:right">23 s</td>
+<td style="text-align:right">1,825,627,339</td>
+</tr>
+<tr>
+<td>22×22</td>
+<td style="text-align:right">1 min 25 s</td>
+<td style="text-align:right">5,943,237,416</td>
+</tr>
+<tr>
+<td>23×23</td>
+<td style="text-align:right">5 min 45 s</td>
+<td style="text-align:right">21,852,642,965</td>
+</tr>
+<tr>
+<td>24×24</td>
+<td style="text-align:right">32 min 47 s</td>
+<td style="text-align:right">71,209,164,430</td>
+</tr>
+</tbody>
+</table></div>
+<p>24×24 doesn't fit in this Mac's memory. It used 14 GB, and kept the rest in a file on the drive.</p></div></section>
+<section class="sec" id="long-boards"><h2>Long boards</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Board</th>
+<th style="text-align:right">Time</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12,000×4</td>
+<td style="text-align:right">18 min 42 s *</td>
+<td style="text-align:right">62,128,547,432</td>
+</tr>
+<tr>
+<td>1,600×5</td>
+<td style="text-align:right">5 min 7 s *</td>
+<td style="text-align:right">37,443,295,570</td>
+</tr>
+<tr>
+<td>490×6</td>
+<td style="text-align:right">3 min 50 s *</td>
+<td style="text-align:right">22,947,982,458</td>
+</tr>
+<tr>
+<td>228×7</td>
+<td style="text-align:right">3 min 36 s *</td>
+<td style="text-align:right">16,090,351,493</td>
+</tr>
+<tr>
+<td>132×8</td>
+<td style="text-align:right">3 min 47 s *</td>
+<td style="text-align:right">9,535,717,154</td>
+</tr>
+<tr>
+<td>85×9</td>
+<td style="text-align:right">3 min 39 s *</td>
+<td style="text-align:right">4,431,793,750</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="sec" id="rectangles"><h2>Rectangles</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Board</th>
+<th style="text-align:right">Time</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48×11</td>
+<td style="text-align:right">1 min 33 s *</td>
+<td style="text-align:right">1,343,858,153</td>
+</tr>
+<tr>
+<td>47×12</td>
+<td style="text-align:right">4 min 42 s *</td>
+<td style="text-align:right">5,027,488,938</td>
+</tr>
+<tr>
+<td>46×13</td>
+<td style="text-align:right">13 min 29 s *</td>
+<td style="text-align:right">16,437,050,698</td>
 </tr>
 <tr>
 <td>42×14</td>
-<td style="text-align:right">32</td>
 <td style="text-align:right">14 min 33 s</td>
 <td style="text-align:right">24,153,979,416</td>
 </tr>
 <tr>
-<td>39×15</td>
-<td style="text-align:right">30</td>
-<td style="text-align:right">17 min 39 s</td>
-<td style="text-align:right">34,125,683,461</td>
-</tr>
-<tr>
-<td>27×20</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">9 min 54 s</td>
-<td style="text-align:right">36,528,452,428</td>
-</tr>
-<tr>
-<td>33×17</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">15 min 10 s</td>
-<td style="text-align:right">36,714,497,498</td>
-</tr>
-<tr>
-<td>29×19</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">11 min 8 s</td>
-<td style="text-align:right">37,086,206,166</td>
-</tr>
-<tr>
-<td>36×16</td>
-<td style="text-align:right">28</td>
-<td style="text-align:right">17 min 7 s</td>
-<td style="text-align:right">40,072,563,726</td>
-</tr>
-<tr>
-<td>31×18</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">17 min 27 s</td>
-<td style="text-align:right">44,277,133,503</td>
-</tr>
-<tr>
-<td>26×21</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">15 min 22 s</td>
-<td style="text-align:right">51,610,759,424</td>
-</tr>
-<tr>
 <td>41×15</td>
-<td style="text-align:right">32</td>
-<td style="text-align:right">43 min 43 s ᵃ</td>
+<td style="text-align:right">43 min 43 s</td>
 <td style="text-align:right">57,905,709,561</td>
 </tr>
 <tr>
 <td>38×16</td>
-<td style="text-align:right">30</td>
-<td style="text-align:right">1 h 2 min ᵃ</td>
+<td style="text-align:right">1 h 2 min</td>
 <td style="text-align:right">82,066,357,728</td>
 </tr>
 <tr>
-<td>29×20</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">1 h 7 min ᵃ</td>
-<td style="text-align:right">96,361,765,106</td>
+<td>35×17</td>
+<td style="text-align:right">57 min 19 s</td>
+<td style="text-align:right">73,258,007,608</td>
+</tr>
+<tr>
+<td>31×18</td>
+<td style="text-align:right">17 min 27 s</td>
+<td style="text-align:right">44,277,133,503</td>
 </tr>
 <tr>
 <td>31×19</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">2 h 24 min ᵃ</td>
+<td style="text-align:right">1 h 42 min</td>
 <td style="text-align:right">105,026,276,523</td>
 </tr>
 <tr>
-<td>26×22</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">1 h 32 min ᵃ</td>
-<td style="text-align:right">110,186,861,265</td>
+<td>29×20</td>
+<td style="text-align:right">49 min 55 s</td>
+<td style="text-align:right">96,361,765,106</td>
 </tr>
 <tr>
 <td>28×21</td>
-<td style="text-align:right">26</td>
-<td style="text-align:right">1 h 48 min ᵃ</td>
+<td style="text-align:right">1 h 46 min</td>
 <td style="text-align:right">143,212,295,234</td>
+</tr>
+<tr>
+<td>26×22</td>
+<td style="text-align:right">1 h 1 min</td>
+<td style="text-align:right">110,186,861,265</td>
+</tr>
+<tr>
+<td>25×23</td>
+<td style="text-align:right">53 min 22 s</td>
+<td style="text-align:right">102,009,437,905</td>
 </tr>
 </tbody>
 </table></div>
-<p>ᵃ Too big for memory, so it also used disk.</p>
-<p>Boards at the width + height limit of 56 need blocks of 32, which are slower.</p></div></section>
+<p>These also list the winning first bites of every smaller board inside. The ones that took over 40 minutes didn't fit in memory.</p></div></section>
 <section class="sec" id="3d-blocks"><h2>3D blocks</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
@@ -277,64 +231,14 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </thead>
 <tbody>
 <tr>
-<td>3×3×3</td>
-<td style="text-align:right">under 0.001 s</td>
-<td style="text-align:right">150</td>
+<td>2×4×95</td>
+<td style="text-align:right">23 min 14 s</td>
+<td style="text-align:right">10,671,769,445</td>
 </tr>
 <tr>
-<td>4×4×4</td>
-<td style="text-align:right">0.002 s</td>
-<td style="text-align:right">19,675</td>
-</tr>
-<tr>
-<td>5×5×5</td>
-<td style="text-align:right">0.1 s</td>
-<td style="text-align:right">10,946,601</td>
-</tr>
-<tr>
-<td>4×6×6</td>
-<td style="text-align:right">1.0 s</td>
-<td style="text-align:right">48,808,661</td>
-</tr>
-<tr>
-<td>5×5×6</td>
-<td style="text-align:right">1.1 s</td>
-<td style="text-align:right">91,825,068</td>
-</tr>
-<tr>
-<td>3×7×8</td>
-<td style="text-align:right">4.9 s</td>
-<td style="text-align:right">124,706,397</td>
-</tr>
-<tr>
-<td>2×9×12</td>
-<td style="text-align:right">14 s</td>
-<td style="text-align:right">140,039,355</td>
-</tr>
-<tr>
-<td>4×4×12</td>
-<td style="text-align:right">11 s</td>
-<td style="text-align:right">476,401,585</td>
-</tr>
-<tr>
-<td>5×5×7</td>
-<td style="text-align:right">14 s</td>
-<td style="text-align:right">844,370,909</td>
-</tr>
-<tr>
-<td>3×8×8</td>
-<td style="text-align:right">52 s</td>
-<td style="text-align:right">781,853,687</td>
-</tr>
-<tr>
-<td>5×6×6</td>
-<td style="text-align:right">15 s</td>
-<td style="text-align:right">1,343,114,943</td>
-</tr>
-<tr>
-<td>2×10×12</td>
-<td style="text-align:right">1 min 18 s</td>
-<td style="text-align:right">562,153,793</td>
+<td>2×6×33</td>
+<td style="text-align:right">12 min 37 s</td>
+<td style="text-align:right">10,154,479,868</td>
 </tr>
 <tr>
 <td>2×11×11</td>
@@ -342,19 +246,24 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <td style="text-align:right">671,980,243</td>
 </tr>
 <tr>
-<td>4×6×8</td>
-<td style="text-align:right">55 s</td>
-<td style="text-align:right">2,275,092,142</td>
+<td>3×3×46</td>
+<td style="text-align:right">3 min 46 s *</td>
+<td style="text-align:right">1,327,044,157</td>
 </tr>
 <tr>
-<td>4×5×10</td>
-<td style="text-align:right">53 s</td>
-<td style="text-align:right">2,254,434,716</td>
+<td>3×4×29</td>
+<td style="text-align:right">11 min 11 s</td>
+<td style="text-align:right">12,934,311,654</td>
 </tr>
 <tr>
-<td>3×6×12</td>
-<td style="text-align:right">56 s</td>
-<td style="text-align:right">1,993,571,838</td>
+<td>3×8×9</td>
+<td style="text-align:right">2 min 41 s</td>
+<td style="text-align:right">3,626,153,096</td>
+</tr>
+<tr>
+<td>4×6×9</td>
+<td style="text-align:right">5 min 19 s</td>
+<td style="text-align:right">12,280,721,757</td>
 </tr>
 <tr>
 <td>4×7×7</td>
@@ -362,9 +271,9 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <td style="text-align:right">3,558,394,320</td>
 </tr>
 <tr>
-<td>3×8×9</td>
-<td style="text-align:right">2 min 41 s</td>
-<td style="text-align:right">3,626,153,096</td>
+<td>5×5×5</td>
+<td style="text-align:right">0.1 s</td>
+<td style="text-align:right">10,946,601</td>
 </tr>
 <tr>
 <td>5×5×8</td>
@@ -382,108 +291,69 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <td style="text-align:right">34,634,920,805</td>
 </tr>
 </tbody>
-</table></div>
-<p>Everything fits in memory.</p></div></section>
-<section class="sec" id="block-sieve-against-forward-sieve"><h2>Block Sieve against Forward Sieve</h2><div class="b"><p>One after the other on the same Mac, both writing every <span class="nb">P-position</span> to an external SSD.</p>
-<div class="t"><table>
-<thead>
-<tr>
-<th>Board</th>
-<th style="text-align:right">Forward Sieve</th>
-<th style="text-align:right">Block Sieve</th>
-<th style="text-align:right">Speedup</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>18×18</td>
-<td style="text-align:right">52.9 s</td>
-<td style="text-align:right">0.76 s</td>
-<td style="text-align:right">70×</td>
-</tr>
-<tr>
-<td>20×20</td>
-<td style="text-align:right">698.8 s</td>
-<td style="text-align:right">8.6 s</td>
-<td style="text-align:right">81×</td>
-</tr>
-</tbody>
-</table></div>
-<p>Both programs wrote the same positions.<br class="sb"> The new 20×20 file, once sorted, is byte-for-byte the <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20">published catalog</a>
-(SHA-256 <code>b2d8e2bda7c158162fc61f14f294d5deeba0acbe96c1fd62ba1e765924a88ec4</code>).</p>
-<p>21×21 with all 1.8 billion <span class="nb">P-positions</span> written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.</p></div></section>
-<section class="sec" id="both-on-a-small-cloud-machine"><h2>Both on a small cloud machine</h2><div class="b"><p>Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only. Block Sieve: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
-Forward Sieve took 97 s for 18×18 there.</p></div></section>
-<section class="sec" id="every-version-so-far"><h2>Every version so far</h2><div class="b"><div class="t"><table>
+</table></div></div></section>
+<section class="sec" id="every-version"><h2>Every version</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
 <th>Version</th>
-<th>Result</th>
+<th>What was new</th>
+<th>Board</th>
 <th style="text-align:right">Time</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14">V14, Block Sieve for 2D and 3D</a></td>
-<td>24×24 / 5×5×5 / 6×6×6</td>
-<td style="text-align:right">32m 47s / 0.1 s / 7m 25s ᵃ</td>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14">Version 14</a></td>
+<td>3D</td>
+<td>6×6×6</td>
+<td style="text-align:right">7 min 25 s</td>
 </tr>
 <tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13">V13, Block Sieve</a></td>
-<td>20×20 / 21×21 / 23×23</td>
-<td style="text-align:right">5.5 s / 23 s / 5m 45s ᵃ</td>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13">Block Sieve</a></td>
+<td>Marks hundreds of boards at once</td>
+<td>20×20</td>
+<td style="text-align:right">5.5 s</td>
 </tr>
 <tr>
 <td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/forward-v1">Forward Sieve</a></td>
-<td>20×20 / 21×21</td>
-<td style="text-align:right">11m 36s / 1h 0m 33s</td>
+<td>Starts from each <span class="nb">P-position</span>, not each board</td>
+<td>20×20</td>
+<td style="text-align:right">11 min 36 s</td>
 </tr>
 <tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42">V12</a></td>
-<td>42×10, our first rectangle</td>
-<td style="text-align:right">12m 16s</td>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42">Version 12</a></td>
+<td>Rectangles</td>
+<td>42×10</td>
+<td style="text-align:right">12 min 16 s</td>
 </tr>
 <tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20">V11</a></td>
-<td>20×20, continued from 19×19</td>
-<td style="text-align:right">22m 24s</td>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20">Version 11</a></td>
+<td>20×20, starting from a finished 19×19</td>
+<td>20×20</td>
+<td style="text-align:right">22 min 24 s</td>
 </tr>
 <tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v10-18x18">V10</a></td>
+<td>Versions 7 to 10</td>
+<td>Faster each time</td>
 <td>18×18</td>
-<td style="text-align:right">1m 5s</td>
+<td style="text-align:right"><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v7-18x18">1 min 52 s</a>, <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v8-18x18">1 min 14 s</a>, <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v9-18x18">1 min 6 s</a>, <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v10-18x18">1 min 5 s</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v9-18x18">V9</a></td>
-<td>18×18</td>
-<td style="text-align:right">1m 6s</td>
-</tr>
-<tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v8-18x18">V8</a></td>
-<td>18×18</td>
-<td style="text-align:right">1m 14s</td>
-</tr>
-<tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v7-18x18">V7</a></td>
-<td>18×18</td>
-<td style="text-align:right">1m 52s</td>
-</tr>
-<tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v6-19x19">V6</a></td>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v6-19x19">Version 6</a></td>
+<td>Faster</td>
 <td>19×19</td>
-<td style="text-align:right">14m 43s</td>
+<td style="text-align:right">14 min 43 s</td>
 </tr>
 <tr>
-<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19">V5</a></td>
-<td>first complete 19×19 catalog</td>
-<td style="text-align:right">37m 54s</td>
+<td><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19">Version 5</a></td>
+<td>The first complete 19×19</td>
+<td>19×19</td>
+<td style="text-align:right">37 min 54 s</td>
 </tr>
 </tbody>
 </table></div>
-<p>ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from the same Mac (an M4 Pro from Forward Sieve on).</p>
-<p>V5 to V12 looked up each board's bites among the known <span class="nb">P-positions</span>. Forward Sieve started from each <span class="nb">P-position</span> and marked the boards that reach it.
-Block Sieve marks them hundreds at a time. V14 does the same in 3D. <a href="how-it-works.html">Why that matters</a></p>
-<p>The source, reports and checksums for each release are kept under its tag.<br class="sb"> V4 had a bit-counting bug, fixed in V5, so its results should not be used.</p></div></section>
+<p>Forward Sieve and the versions before it saved every <span class="nb">P-position</span> to a drive as they went, so their times include that. Block Sieve takes 8.6 s for 20×20 when it does the same, about 80 times faster than Forward Sieve.</p>
+<p>Don't use results from version 4. It had a bug, fixed in version 5.</p></div></section>
 
 </main>
 </body>
