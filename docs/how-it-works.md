@@ -106,9 +106,9 @@ A 3D bite can cut several layers at once, so the solver keeps a separate set of 
 ```
 
 - `openings` lists every winning first bite for every block that fits inside, as `(layer,row,column)` from the poison at `(1,1,1)`.
-- `DEPTH` (default 3) is how many layers are solved inside each block.
+- `DEPTH` (2 to 4) is how many layers are solved inside each block. Leave it out and the solver picks it, and turns the block the fastest way.
 
-Everything has to fit in memory. It's fastest when the layers are square: `5 6 6`, not `6 6 5`.
+Everything has to fit in memory. A layer can be long: `2 4 100` works.
 
 ## Checking a run against itself
 

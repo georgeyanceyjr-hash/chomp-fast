@@ -72,7 +72,6 @@ make
 ./chomp 20 20 12 out.bin      # write them all to a file
 ./chomp 13 13 12 openings     # every winning first bite, for every rectangle
 ./chomp3d 5 5 5 12 openings   # the same in 3D: layers, rows, columns, workers
-./thin3d 2 3 100 12           # 3D, made for long thin blocks: rows, columns, layers, workers
 ```
 
 You need a C++17 compiler. `make check` tests your build.

@@ -140,9 +140,9 @@ A 3D bite can cut several layers at once, so the solver keeps a separate set of 
 </code></pre>
 <ul>
 <li><code>openings</code> lists every winning first bite for every block that fits inside, as <code>(layer,row,column)</code> from the poison at <code>(1,1,1)</code>.</li>
-<li><code>DEPTH</code> (default 3) is how many layers are solved inside each block.</li>
+<li><code>DEPTH</code> (2 to 4) is how many layers are solved inside each block. Leave it out and the solver picks it, and turns the block the fastest way.</li>
 </ul>
-<p>Everything has to fit in memory.<br class="sb"> It's fastest when the layers are square: <code>5 6 6</code>, not <code>6 6 5</code>.</p></div></section>
+<p>Everything has to fit in memory. A layer can be long: <code>2 4 100</code> works.</p></div></section>
 <section class="sec" id="checking-a-run-against-itself"><h2>Checking a run against itself</h2><div class="b"><p>Build with <code>-DCROSSCHECK</code> and a square run prints two more facts. <code>mirror_hash</code> must equal <code>set_hash</code>, because flipping every <span class="nb">P-position</span> over its diagonal gives the same set.
 <code>inner_count</code> and <code>inner_hash</code> must equal the <code>p_positions</code> and <code>set_hash</code> of the next smaller square. The solver uses neither fact, so they catch real errors.</p>
 <pre><code class="language-sh">c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
