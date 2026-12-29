@@ -45,9 +45,6 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
       else if(s.ghost!==undefined){t.globalAlpha=s.ghost;t.fillStyle=shade(f,n[2]?1.16:.6+.38*Math.abs(n[0]*sa+n[1]*ca));t.fill();t.globalAlpha=1}
       else{t.globalAlpha=.13;t.fillStyle=C.g;t.fill();t.globalAlpha=.55;t.strokeStyle=C.s;t.lineWidth=1;t.stroke();t.globalAlpha=1}}}
   t.strokeStyle=css('--ink');t.lineWidth=Math.max(2,z*.05);for(const v of mine){t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();t.stroke()}
-  // the second copy of a half: the outside faces of the empty part, see-through violet
-  if(s.other){const M=[A,B,D],col=C.p;for(const [n,q] of F){if(n[0]*sa*ce+n[1]*ca*ce+n[2]*se<=1e-6)continue;const i=n.findIndex(v=>v),j=i?0:1,k=i>1?1:2,o=[0,0,0];o[i]=n[i]>0?M[i]-1:0;
-    for(o[j]=0;o[j]<M[j];o[j]++)for(o[k]=0;o[k]<M[k];o[k]++){if(is(...o))continue;const v=q.map(p=>at(o[0]+p[0],o[1]+p[1],o[2]+p[2]));t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();t.globalAlpha=n[2]?.16:.24;t.fillStyle=t.strokeStyle=col;t.fill()}}t.globalAlpha=1}
   // marks that can't be seen from here are drawn through the block, dashed
   if(s.through){P.inside=0;const mid=(p,q,f)=>p+(q-p)*f,top=(x,y)=>{for(let i=P.length;i--;)if(inside(P[i][0],x,y))return P[i][1];return null};
     for(const m of s.marks||[]){const V=[];for(const [n,q] of F)if(n[0]*sa*ce+n[1]*ca*ce+n[2]*se>1e-6)V.push(q.map(p=>at(m[0]+p[0],m[1]+p[1],m[2]+p[2])));
