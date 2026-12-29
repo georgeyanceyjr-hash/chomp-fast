@@ -37,6 +37,7 @@ dialog{width:min(400px,calc(100vw - 32px));border:1px solid var(--line);border-r
 dialog td,dialog td:first-child{display:table-cell!important;font-size:15px;font-weight:400;letter-spacing:0;white-space:normal;padding:8px 0}dialog td:last-child{text-align:right;font-weight:600}
 .sz{display:inline-block;min-width:3.9em;white-space:nowrap}.pl{font-size:13px;font-weight:600;letter-spacing:0;margin-left:10px;padding:3px 10px;border-radius:6px;vertical-align:2px;border:1px solid var(--two);color:var(--two);text-decoration:none}.pl:hover,tr.on .pl{background:var(--twoi);color:var(--two)}
 i.new{background:var(--hit);color:#111}
+.sec th:last-child{display:table-cell}.sec th{padding:0;top:calc(var(--stage) + var(--th));z-index:1}.sec button{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink);background:none;border:0;padding:16px 12px 12px;cursor:pointer;text-align:left}.sec button::before{content:"";width:15px;height:15px;border-radius:4px;background:var(--two)}.sec .n3::before{background:var(--three)}.sec .n4::before{background:#ffc421}.sec .n5::before,.sec .n6::before{background:linear-gradient(135deg,#0a84ff,#7a3cff 52%,#d6309f)}.sec span{font-size:14px;font-weight:600;letter-spacing:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}:root{--th:47px}@media(min-height:700px),(min-width:761px) and (min-height:560px){.sec th{top:var(--th)}}
 :focus-visible{outline:3px solid var(--two);outline-offset:-3px}tr.on:focus-visible{outline-color:var(--ink)}
 @media(max-width:760px){:root{--stage:246px}header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px}
 #stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:12px 16px 14px}#size{font-size:28px;display:inline}#say{display:inline;margin-left:10px;font-size:15px}
@@ -49,7 +50,7 @@ i.new{background:var(--hit);color:#111}
 @media(max-width:760px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
 @media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
 #stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#stage{grid-template-rows:auto minmax(0,1fr)}#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
-td i.n4{background:#ffc421;color:#111}td i.n5,td i.n6{background:linear-gradient(135deg,#0a84ff,#7a3cff 52%,#d6309f);color:#fff}</style>
+</style>
 </head>
 <body>
 <noscript><p>This page lists the known blocks in 3D Chomp with two or more winning first moves. The same data is in <a href="first-moves-3d.csv">first-moves-3d.csv</a>. The list needs JavaScript.</p></noscript>
@@ -74,22 +75,28 @@ function show(tr){
   pic={h:C.full(...D,Math.max(5,D[0],D[1])),dims:D,back:'--head',marks:v,through:true,max:46};   // the whole block, with the winning bites showing through
   cv.setAttribute('aria-label',`${D.join(' by ')} block with its winning first bites in yellow. Drag or use the arrow keys to turn it.`);V.draw();
 }
-const row=e=>e.target.closest('tbody tr');
+// one title for the doubles, one for the triples and so on; each hides or shows its rows
+const NAMES={2:'Double',3:'Triple',4:'Quadruple',5:'Quintuple',6:'Sextuple'},title=(n,c)=>`<tr class="sec"><th colspan="4" scope="colgroup"><button type="button" class="n${n}" data-sec="${n}" aria-expanded="true">${NAMES[n]}${c>1?'s':''} <span>Hide</span></button></th></tr>`;
+function fold(n,open){const b=$('b').querySelector(`[data-sec="${n}"]`);b.setAttribute('aria-expanded',open);b.lastChild.textContent=open?'Hide':'Show';for(const r of $('b').querySelectorAll(`[data-n="${n}"]`))r.hidden=!open;return b}
+new ResizeObserver(([e])=>document.documentElement.style.setProperty('--th',e.target.offsetHeight+'px')).observe(document.querySelector('thead th'));   // the titles stop just under the column names
+$('b').addEventListener('click',e=>{const q=e.target.closest('[data-sec]');if(!q)return;const r=q.closest('tr'),up=r.nextElementSibling;let y=null;if(q.ariaExpanded==='true'&&up&&up.getBoundingClientRect().top<r.firstChild.getBoundingClientRect().bottom-2)y=1;
+  fold(q.dataset.sec,q.getAttribute('aria-expanded')!=='true');if(y){r.scrollIntoView({block:'start'});const l=$('list');(getComputedStyle(l).overflowY==='auto'?l:window).scrollBy(0,-document.querySelector('thead th').offsetHeight-(getComputedStyle(l).overflowY==='auto'?0:$('stage').offsetHeight))}});
+const row=e=>e.target.closest('tr[data-n]');
 // stopping on a row shows it, moving across does not; a click keeps it there until another click
 let held=false,wait=0;const drop=()=>clearTimeout(wait);
 $('b').addEventListener('pointermove',e=>{drop();const r=row(e);if(!held&&e.pointerType==='mouse'&&r&&r!==on)wait=setTimeout(()=>show(r),90)});
 $('b').addEventListener('pointerleave',drop);
 $('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))return;drop();held=!(held&&r===on);show(r)});
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
-$('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const r=$('b').querySelector(`[data-k="${q.dataset.go}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const r=$('b').querySelector(`[data-k="${q.dataset.go}"]`);fold(r.dataset.n,true);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 fetch('play/grid-3d.json?v=cf75f30f').then(r=>r.json()).then(J=>{let o='',solved=0;const D=[],vol=k=>U(k).reduce((a,b)=>a*b,1),owed={};
   for(const [q,[m,w,ok]] of Object.entries(J.blocks)){if(q[0]==='1')continue;solved++;const k=[...q].reverse().join(''),w2=m.map(b=>[...b].reverse().join('')),r=real(k,w2);if(r.length>1)D.push({k,r,all:r.map(x=>same(k,x,w2)),by:J.who[w],ok})}
   D.sort((a,b)=>a.r.length-b.r.length||vol(a.k)-vol(b.k)||(a.k<b.k?-1:1));   // doubles first, then triples and so on, each with the fewest cubes first
-  for(const d of D){owed[d.by[0]]=(owed[d.by[0]]||0)+1;o+=`<tr tabindex="0" data-k="${d.k}" data-m="${d.all.flat().join(' ')}"><td><span class="sz">${U(d.k).join(' × ')}</span>${d.r.length>2?`<i class="n${d.r.length}">${['three','four','five','six'][d.r.length-3]}</i>`:''}${d.k[0]<=5?`<a class="pl" href="play-3d.html#board=${U(d.k).join('x')}&vs=bot&first=me" aria-label="Play ${U(d.k).join(' by ')}">Play</a>`:''}</td><td>${d.all.map(g=>g.map(at).join(' or ')).join(d.all[0].length>1||d.all[1].length>1?', ':' ')}</td><td><a href="${d.by[1]}" target="_blank" rel="noopener">${d.by[0]}</a></td><td>${d.ok?'Yes':''}</td></tr>`}
+  for(const [i,d] of D.entries()){if(!i||D[i-1].r.length!==d.r.length)o+=title(d.r.length,D.filter(q=>q.r.length===d.r.length).length);owed[d.by[0]]=(owed[d.by[0]]||0)+1;o+=`<tr tabindex="0" data-n="${d.r.length}" data-k="${d.k}" data-m="${d.all.flat().join(' ')}"><td><span class="sz">${U(d.k).join(' × ')}</span>${d.k[0]<=5?`<a class="pl" href="play-3d.html#board=${U(d.k).join('x')}&vs=bot&first=me" aria-label="Play ${U(d.k).join(' by ')}">Play</a>`:''}</td><td>${d.all.map(g=>g.map(at).join(' or ')).join(d.all[0].length>1||d.all[1].length>1?', ':' ')}</td><td><a href="${d.by[1]}" target="_blank" rel="noopener">${d.by[0]}</a></td><td>${d.ok?'Yes':''}</td></tr>`}
   $('b').innerHTML=o;$('wl').innerHTML=`<table>${J.who.filter(w=>owed[w[0]]).map(w=>`<tr><td><a href="${w[1]}" target="_blank" rel="noopener">${w[0]}</a></td><td>${owed[w[0]]}</td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`;
   const go=d=>`<button type="button" data-go="${d.k}">${U(d.k).join(' × ')}</button>`,n=c=>D.filter(d=>d.r.length===c).length;
   $('facts').innerHTML=[[n(2),'doubles'],[n(3),n(3)===1?'triple':'triples'],...[4,5,6].filter(n).map(c=>[n(c),['quadruple','quintuple','sextuple'][c-4]+(n(c)>1?'s':'')]),[solved,'blocks solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(D.reduce((a,b)=>vol(b.k)>vol(a.k)?b:a)),'most cubes']].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
-  show($('b').firstChild)}).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
+  show($('b').querySelector('[data-n]'))}).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
 </html>

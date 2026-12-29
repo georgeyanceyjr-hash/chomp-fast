@@ -38,6 +38,7 @@ dialog{width:min(400px,calc(100vw - 32px));border:1px solid var(--line);border-r
 dialog td,dialog td:first-child{display:table-cell!important;font-size:15px;font-weight:400;letter-spacing:0;white-space:normal;padding:8px 0}dialog td:last-child{text-align:right;font-weight:600}
 .sz{display:inline-block;min-width:3.9em;white-space:nowrap}.pl{font-size:13px;font-weight:600;letter-spacing:0;margin-left:10px;padding:3px 10px;border-radius:6px;vertical-align:2px;border:1px solid var(--two);color:var(--two);text-decoration:none}.pl:hover,tr.on .pl{background:var(--twoi);color:var(--two)}
 i.new{background:var(--hit);color:#111}
+.sec th:last-child{display:table-cell}.sec th{padding:0;top:calc(var(--stage) + var(--th));z-index:1}.sec button{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink);background:none;border:0;padding:16px 12px 12px;cursor:pointer;text-align:left}.sec button::before{content:"";width:15px;height:15px;border-radius:4px;background:var(--two)}.sec .n3::before{background:var(--three)}.sec .n4::before{background:#ffc421}.sec .n5::before,.sec .n6::before{background:linear-gradient(135deg,#0a84ff,#7a3cff 52%,#d6309f)}.sec span{font-size:14px;font-weight:600;letter-spacing:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}:root{--th:47px}@media(min-height:700px),(min-width:761px) and (min-height:560px){.sec th{top:var(--th)}}
 :focus-visible{outline:3px solid var(--two);outline-offset:-3px}tr.on:focus-visible{outline-color:var(--ink)}
 @media(max-width:760px){:root{--stage:246px}header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px}
 #stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:12px 16px 14px}#size{font-size:28px;display:inline}#say{display:inline;margin-left:10px;font-size:15px}
@@ -91,26 +92,32 @@ function show(tr){
   const s=performance.now(),f=n=>{const q=Math.min(1,Math.max(0,(n-s)/260));paint(w,h,m,1-(1-q)**3);if(q<1)raf=requestAnimationFrame(f)};paint(w,h,m,0);raf=requestAnimationFrame(f);
 }
 const again=()=>{if(on){cancelAnimationFrame(raf);paint(+on.dataset.w,+on.dataset.h,JSON.parse(on.dataset.m),1)}};
-const row=e=>e.target.closest('tbody tr');
+// one title for the doubles, one for the triples and so on; each hides or shows its rows
+const NAMES={2:'Double',3:'Triple',4:'Quadruple',5:'Quintuple',6:'Sextuple'},title=(n,c)=>`<tr class="sec"><th colspan="4" scope="colgroup"><button type="button" class="n${n}" data-sec="${n}" aria-expanded="true">${NAMES[n]}${c>1?'s':''} <span>Hide</span></button></th></tr>`;
+function fold(n,open){const b=$('b').querySelector(`[data-sec="${n}"]`);b.setAttribute('aria-expanded',open);b.lastChild.textContent=open?'Hide':'Show';for(const r of $('b').querySelectorAll(`[data-n="${n}"]`))r.hidden=!open;return b}
+new ResizeObserver(([e])=>document.documentElement.style.setProperty('--th',e.target.offsetHeight+'px')).observe(document.querySelector('thead th'));   // the titles stop just under the column names
+$('b').addEventListener('click',e=>{const q=e.target.closest('[data-sec]');if(!q)return;const r=q.closest('tr'),up=r.nextElementSibling;let y=null;if(q.ariaExpanded==='true'&&up&&up.getBoundingClientRect().top<r.firstChild.getBoundingClientRect().bottom-2)y=1;
+  fold(q.dataset.sec,q.getAttribute('aria-expanded')!=='true');if(y){r.scrollIntoView({block:'start'});const l=$('list');(getComputedStyle(l).overflowY==='auto'?l:window).scrollBy(0,-document.querySelector('thead th').offsetHeight-(getComputedStyle(l).overflowY==='auto'?0:$('stage').offsetHeight))}});
+const row=e=>e.target.closest('tr[data-n]');
 // stopping on a row shows it, moving across does not; a click keeps it there until another click
 let held=false,wait=0;const drop=()=>clearTimeout(wait);
 $('b').addEventListener('pointermove',e=>{drop();const r=row(e);if(!held&&e.pointerType==='mouse'&&r&&r!==on)wait=setTimeout(()=>show(r),90)});
 $('b').addEventListener('pointerleave',drop);
 $('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))return;drop();held=!(held&&r===on);show(r)});
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
-$('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const [w,h]=q.dataset.go.split(','),r=$('b').querySelector(`[data-w="${w}"][data-h="${h}"]`);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const [w,h]=q.dataset.go.split(','),r=$('b').querySelector(`[data-w="${w}"][data-h="${h}"]`);fold(r.dataset.n,true);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 addEventListener('resize',again);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);
 const LONG=99000;   // boards with 3 rows listed in three-rows.csv
 fetch('first-moves.csv?v=72c36c7f').then(r=>r.text()).then(t=>{let o='',solved=LONG;const byRows={};const D=[];
   const area=l=>{const [w,h]=l.split(',');return w*h},many=l=>l.split(',')[2].split(' ').length;   // doubles first, then triples, each with the fewest squares first
-  for(const l of t.trim().split('\n').slice(1).sort((a,b)=>many(a)-many(b)||area(a)-area(b))){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2){solved++;byRows[h]=(byRows[h]||0)+1}if(m.length<2)continue;D.push({w:+w,h:+h,n:m.length,by});
-    o+=`<tr tabindex="0" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td><span class="sz">${w} × ${h}</span>${m.length>2?'<i>three</i>':by.startsWith('The chomp-fast project')?'<i class="new">new</i>':''}${Math.max(w,h)<=21?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me" aria-label="Play ${w} by ${h}">Play</a>`:''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{once:'',yes:'Yes',earlier:'Yes',no:''}[ok]}</td></tr>`;}
-  $('b').innerHTML=o;const owed={};for(const d of D)owed[d.by]=(owed[d.by]||0)+1;$('wl').innerHTML=credits(owed);
+  for(const l of t.trim().split('\n').slice(1).sort((a,b)=>many(a)-many(b)||area(a)-area(b))){const [w,h,s,by,ok]=l.split(','),m=s.split(' ').map(x=>x.split(':').map(Number));if(w!==h&&w>2&&h>2){solved++;byRows[h]=(byRows[h]||0)+1}if(m.length<2)continue;if(!D.length||D[D.length-1].n!==m.length)o+=`<!--${m.length}-->`;D.push({w:+w,h:+h,n:m.length,by});
+    o+=`<tr tabindex="0" data-n="${m.length}" data-w="${w}" data-h="${h}" data-m="${JSON.stringify(m)}"><td><span class="sz">${w} × ${h}</span>${by.startsWith('The chomp-fast project')?'<i class="new">new</i>':''}${Math.max(w,h)<=21?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me" aria-label="Play ${w} by ${h}">Play</a>`:''}</td><td>${m.map(b=>`(${b[0]},${b[1]})`).join(' ')}</td><td>${cite(by,w,h,m.length)}</td><td>${{once:'',yes:'Yes',earlier:'Yes',no:''}[ok]}</td></tr>`;}
+  $('b').innerHTML=o.replace(/<!--(\d)-->/g,(_,n)=>title(n,D.filter(d=>d.n===+n).length));const owed={};for(const d of D)owed[d.by]=(owed[d.by]||0)+1;$('wl').innerHTML=credits(owed);
   const low=Math.min(...D.map(d=>d.h));let from=0;for(const h in byRows)if(h>=low)from+=byRows[h];   // counted from the fewest rows that have a double
   const best=f=>D.reduce((a,b)=>f(b)>f(a)?b:a),go=d=>`<button type="button" data-go="${d.w},${d.h}">${d.w} × ${d.h}</button>`,ours=D.filter(d=>d.by.startsWith('The chomp-fast project')),count=n=>D.filter(d=>d.n===n).length;
   $('facts').innerHTML=[[count(2),count(2)===1?'double':'doubles'],[count(3),count(3)===1?'triple':'triples'],[solved.toLocaleString('en-US'),'rectangles solved'],['1 in '+Math.round(from/D.length),`has two or more, from ${low} rows up`],[go(best(d=>-d.w*d.h)),'fewest squares'],[go(best(d=>d.w*d.h)),'most squares'],...(ours.length?[[go(ours.find(d=>d.w+'x'+d.h===NEWEST)||ours[ours.length-1]),'newest']]:[])].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
 const by=/^#by=(.+)$/.exec(location.hash),slug=k=>k.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),f=by&&D.find(d=>slug(d.by)===by[1]);   // links on the credits page end in #by=name
-if(f){const r=$('b').querySelector(`[data-w="${f.w}"][data-h="${f.h}"]`);show(r);r.scrollIntoView({block:'center'})}else show($('b').firstChild);
+if(f){const r=$('b').querySelector(`[data-w="${f.w}"][data-h="${f.h}"]`);show(r);r.scrollIntoView({block:'center'})}else show($('b').querySelector('[data-n]'));
 }).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
