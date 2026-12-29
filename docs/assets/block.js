@@ -56,7 +56,7 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
 const inside=(v,x,y)=>{let o=false;for(let i=0,j=v.length-1;i<v.length;j=i++){const [a,b]=v[i],[c,d]=v[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)o=!o}return o};
 // a canvas you can turn. on.move(cube or null) follows the pointer and on.tap(cube, kind of pointer) is a click that wasn't a drag
 function view(c,get,on={}){const v={a:.72,e:.56};let P=[],held=null,q=0,spin=!!on.spin&&!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,seen=true;
-  const now=()=>{P=paint(c,get(),v);if(on.paint)on.paint(P)},soon=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;now()})},find=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=P.length;i--;)if(inside(P[i][0],x,y))return P[i][1];return null};
+  const now=()=>{const s=get();P=(s.paint||paint)(c,s,v);if(on.paint)on.paint(P)},soon=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;now()})},find=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=P.length;i--;)if(inside(P[i][0],x,y))return P[i][1];return null};
   const turn=(da,de)=>{spin=false;v.a+=da;v.e=Math.max(.1,Math.min(1.35,v.e+de));soon()};
   c.addEventListener('pointerdown',e=>{held=[e.clientX,e.clientY,v.a,v.e,false];c.setPointerCapture(e.pointerId)});
   c.addEventListener('pointermove',e=>{if(held){const x=e.clientX-held[0],y=e.clientY-held[1];if(!held[4]&&Math.hypot(x,y)<6)return;held[4]=true;spin=false;v.a=held[2]-x*.01;v.e=Math.max(.1,Math.min(1.35,held[3]+y*.008));if(on.move)on.move(null);soon()}else if(on.move&&e.pointerType==='mouse')on.move(find(e))});

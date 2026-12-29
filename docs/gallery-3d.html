@@ -50,7 +50,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <div class="pt"><h2>The fullest</h2><p>The most cubes a P-position can have in each size of cube.</p><div class="sym" id="full"></div></div>
 <div class="pt"><h2>The 156 threefold achiral ones up to 6×6×6</h2><p>Give one a third of a turn around the violet corner and it looks the same.<br class="sb"> Its mirror image is the same too.</p><div class="sym" id="sym"></div></div>
 <div class="pt"><h2>The 111 threefold chiral ones up to 5×5×5</h2><p>Give one a third of a turn around the violet corner and it looks the same.<br class="sb"> Its mirror image is different, so this shows one from each mirror pair.</p><div class="sym" id="tw"></div></div>
-<script src="assets/block.js?v=540bb295"></script>
+<script src="assets/block.js?v=3d0d2e2c"></script>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 const C=Chomp3D,H=s=>Uint8Array.from(s,Number),six=s=>{const R=Math.sqrt(s.length);let o='';for(let x=0;x<6;x++)for(let y=0;y<6;y++)o+=x<R&&y<R?s[x*R+y]:0;return o},size=h=>{const R=Math.sqrt(h.length),n=[0,0,0];h.forEach((t,j)=>{if(t){n[0]=Math.max(n[0],(j/R|0)+1);n[1]=Math.max(n[1],j%R+1);n[2]=Math.max(n[2],t)}});return n};
