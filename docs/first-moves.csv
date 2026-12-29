@@ -17534,8 +17534,8 @@ columns,rows,bites_column_row,first_published,checked_here
 44,10,12:3,Padhi (Aug 2026),yes
 45,10,8:2,Padhi (Aug 2026),yes
 46,10,19:4,Kitajima (Dec 2026),yes
-47,10,13:3,Kitajima (Dec 2026),no
-48,10,11:2,Kitajima (Dec 2026),no
+47,10,13:3,Kitajima (Dec 2026),yes
+48,10,11:2,Kitajima (Dec 2026),yes
 49,10,29:4,Kitajima (Dec 2026),no
 50,10,9:2,Kitajima (Dec 2026),no
 51,10,40:8,Kitajima (Dec 2026),no
@@ -17586,9 +17586,9 @@ columns,rows,bites_column_row,first_published,checked_here
 43,11,7:2,Kitajima (Dec 2026),yes
 44,11,11:3,Kitajima (Dec 2026),yes
 45,11,24:6,Kitajima (Dec 2026),yes
-46,11,18:5,Kitajima (Dec 2026),no
-47,11,27:7,Kitajima (Dec 2026),no
-48,11,29:7,Kitajima (Dec 2026),no
+46,11,18:5,Kitajima (Dec 2026),yes
+47,11,27:7,Kitajima (Dec 2026),yes
+48,11,29:7,Kitajima (Dec 2026),yes
 49,11,12:3,Kitajima (Dec 2026),no
 50,11,8:2,Kitajima (Dec 2026),no
 51,11,19:5,Kitajima (Dec 2026),no
@@ -17634,8 +17634,9 @@ columns,rows,bites_column_row,first_published,checked_here
 42,12,28:8,Kitajima (Dec 2026),yes
 43,12,8:2,Kitajima (Dec 2026),yes
 44,12,10:3,Kitajima (Dec 2026),yes
-45,12,23:6 18:8,Kitajima (Dec 2026),earlier
-46,12,7:2,Kitajima (Dec 2026),no
+45,12,23:6 18:8,Kitajima (Dec 2026),yes
+46,12,7:2,Kitajima (Dec 2026),yes
+47,12,11:3,The chomp-fast project (Dec 2026),yes
 13,13,2:2,Schuh (1952),proved
 14,13,3:3,Ekhad and Zeilberger (2018),yes
 15,13,5:4,Kitajima (2025),yes
