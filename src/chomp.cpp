@@ -20,7 +20,7 @@ static const char*HELP=
 "  --memory GB         how much memory it may use (default: 3/4 of what there is)\n"
 "  --scratch FILE      sieve: where finished work goes when it doesn't fit in memory\n"
 "  --scratch2 GB FILE  sieve: put the first GB in the first file and the rest in this one\n"
-"  --block N           sieve: 12 to 32 symbols are solved at a time\n"
+"  --block N           sieve: 12 to 40 symbols are solved at a time\n"
 "  --depth N           layers: 2 to 4 layers are solved at a time; also keeps the block the way you typed it\n";
 
 int main(int c,char**v){try{
@@ -44,7 +44,7 @@ int main(int c,char**v){try{
     if(!flat)method="layers";
     else if(old||file||scratch||block)method="sieve";
     else if(W+H>(H<8?0:H==8?46:55)&&H<=10&&rows::need(H,W,workers)<most)method="rows";   // where rows gets faster than the sieve, by timing both
-    else if(W+H<=59)method="sieve";                            // it goes to 63, but slows down as its blocks get smaller next to the board
+    else if(W+H<=63)method="sieve";
     else method="layers";}
   Result R;const u64 t0=now();
   if(method=="sieve"){if(!flat)throw std::runtime_error("the sieve method is for 2D");sieve::Options o;o.block=block;o.memory=memory?memory:ram*.6;o.scratch=scratch;o.second=second;o.first=first;o.file=file;o.openings=openings;

@@ -45,7 +45,7 @@ static inline void cp3(u64*d,const u64*a,const u64*b,const u64*c,size_t n){SL(a[
 #ifndef LEAF
 #define LEAF 12
 #endif
-constexpr int L=LEAF, LW=LEAF<=10?4:LEAF==11?8:16, MAXM=32;
+constexpr int L=LEAF, LW=LEAF<=10?4:LEAF==11?8:16, MAXM=40;
 static_assert(L>=9&&L<=12,"LEAF must be 9..12");
 static u32 szT[MAXM+2][MAXM+5];                 // words for (length, ones)
 static inline u32 sz(int m,int k){return szT[m][k+2];}
@@ -180,7 +180,7 @@ struct Sieve{
     if(W<1||H<1||T<1||T>1024)throw std::runtime_error("width, height and workers must be positive");
     if(W+H>63)throw std::runtime_error("the sieve method takes boards up to width + height = 63");
     if(W+H<L)H=L-W>0?std::max(H,L-W):H;
-    int n=W+H; M=std::max(L,std::min({m,n,MAXM}));if(n-M>24)M=std::min(n-24,MAXM);
+    int n=W+H; M=std::max(L,std::min({m,n,MAXM}));if(n-M>28)M=std::min(n-28,MAXM);
     AN=n-M;tables(M);at.page.resize(((size_t)1<<AN>>12)+1);
     std::vector<u32> pres;for(int ones=std::max(0,W-M);ones<=std::min(AN,W);++ones){if(!ones){pres.push_back(0);continue;}   // every prefix with that many ones, smallest first
       for(u64 a=(1ull<<ones)-1;a<1ull<<AN;){pres.push_back(a);const u64 c=a&-a,q=a+c;a=(((q^a)>>2)/c)|q;}}
@@ -249,7 +249,7 @@ struct Sieve{
     w.ns[3]+=now()-t0;
   }
   void run(){
-    u32 mx=0;for(int k=0;k<=M;++k)mx=std::max(mx,sz(M,k));
+    u32 mx=0;for(auto&b:bl)for(int k=b.k;k<=std::min(M,b.k+1);++k)mx=std::max(mx,sz(M,k));   // k+1: the lift
     ws.resize(T);for(auto&w:ws)w.init(mx);
     // Last phase that reads each block; its storage is released after that.
     int maxPhi=AN*(AN+1)/2;std::vector<std::vector<u32>> expire(maxPhi+1);
@@ -322,7 +322,9 @@ struct Sieve{
 
 struct Options{int block=0;double memory=0,first=0;const char*scratch=nullptr,*second=nullptr,*file=nullptr;bool openings=false;};
 static void run(int w,int h,int workers,const Options&o,Result&R){
-  const int n=w+h;const bool slim=std::max(w,h)*2>=std::min(w,h)*5;const int m=o.block?o.block:slim?(n<=36?24:n<=46?28:32):n<=40?24:n<=47?26:28;   // the fastest in tests
+  const int n=w+h;const bool slim=std::max(w,h)*2>=std::min(w,h)*5;int m=o.block?o.block:slim?(n<=36?24:n<=46?28:32):n<=40?24:n<=47?26:28;   // the fastest in tests
+  if(!o.block)while(n-m>24&&m<MAXM){                          // past 56, bigger blocks save a lot of time, if every worker has room for one
+    double c=1;for(int i=1,k=std::min({w,h,(m+1)/2});i<=k;++i)c=c*(m+2-i)/i;if(workers*c*7/8>o.memory*5e8)break;++m;}
   Sieve s(w,h,workers,m);s.wantOpenings=o.openings;
   if(o.file){s.out=fopen(o.file,"wbx");if(!s.out)throw std::runtime_error("output exists or cannot be opened");}
   if(o.scratch){s.budget=(u64)(o.memory*1e9);s.scratch.fd=Scratch::open(o.scratch);
