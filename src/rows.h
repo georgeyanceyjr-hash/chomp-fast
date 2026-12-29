@@ -20,7 +20,7 @@ template<int H>struct Rows{
   struct Worker{std::vector<u8> D[H+1][H+1],Y;u64 found=0,hash=0;};std::vector<Worker> ws;
   std::vector<std::vector<u64>> open;                         // open[(rows-1)*N + columns-1]: winning bites, row*2^32+column
   std::mutex*lock;
-  std::unique_ptr<std::atomic<int>[]> done;
+  std::unique_ptr<std::atomic<int>[]> done;std::atomic<int> nextRow{0};
   Rows(int n,int t,std::mutex*l):hashed(n+H<=63),N(n),T(t),L((n+8)/8),G(step(n)),lock(l){
     binom.assign(H+1,std::vector<u64>(N+2,0));for(int s=0;s<=N+1;s++)binom[0][s]=0;for(int m=1;m<=H;m++)for(int s=1;s<=N+1;s++)binom[m][s]=binom[m][s-1]+(m==1?1:binom[m-1][s]);   // rows of s-1 and then m-1 rows no longer
     for(int j=2;j<=H;j++){D2[j].assign(room(H-j),0);shut[j].assign(sets(H-j,N)/64+1,0);if(j>2)D3[j].assign(room(H-j),0);}
@@ -99,7 +99,7 @@ template<int H>struct Rows{
     else for(int d=0;d<=c;d++){wait(d+1);r[4]=d;loop(w,r,5);done[c].store(d+1,std::memory_order_release);}}
   u64 solve(){std::atomic<int> turn{-1},left{0};
     auto work=[&](int t){for(int b=0;b<=N;b++){while(turn.load(std::memory_order_acquire)<b)std::this_thread::yield();
-        for(int c=t;c<=b;c+=T)row(ws[t],b,c);
+        for(int c;(c=nextRow.fetch_add(1))<=b;)row(ws[t],b,c);
         if(left.fetch_sub(1,std::memory_order_acq_rel)==1)start(b+1,turn,left);}};
     start(0,turn,left);std::vector<std::thread> th;for(int t=1;t<T;t++)th.emplace_back(work,t);work(0);for(auto&x:th)x.join();
     u64 n=0;for(auto&w:ws)n+=w.found;return n;}
@@ -107,7 +107,7 @@ template<int H>struct Rows{
     const size_t old=L-Q,now=old-G;Q+=G;
     for(int j=2;j<=H;j++){u8*p=D2[j].data();const u64 n=sets(H-j,b-1);u64 o=0;for(;o<n&&o<64;o++)std::memmove(p+o*now,p+o*old+G,now);
       for(;o<n;o++){u8*to=p+o*now;const u8*from=p+o*old+G;for(size_t k=0;k<now;k+=8){const u64 v=get8(from+k);std::memcpy(to+k,&v,8);}}}}
-  void start(int b,std::atomic<int>&turn,std::atomic<int>&left){if(b>N)return;if(b&&b%(8*G)==0)drop(b);for(int c=0;c<=b;c++)done[c].store(0,std::memory_order_relaxed);clear(ws[0],3);left.store(T);turn.store(b,std::memory_order_release);}
+  void start(int b,std::atomic<int>&turn,std::atomic<int>&left){if(b>N)return;if(b&&b%(8*G)==0)drop(b);for(int c=0;c<=b;c++)done[c].store(0,std::memory_order_relaxed);clear(ws[0],3);left.store(T);nextRow.store(0,std::memory_order_relaxed);turn.store(b,std::memory_order_release);}
 };
 
 // how much memory H rows up to N columns take
