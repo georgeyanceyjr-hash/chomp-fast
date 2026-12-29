@@ -6,7 +6,7 @@ Questions nobody has answered yet, with links to where they are asked.
 - **What wins on a 1001×1003 board?** Ekhad and Zeilberger promise a $500 donation to the OEIS for the answer. [Their challenge](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html)
 - **Is there another triple?** 42×10 is the only flat board known with three winning first bites. In 3D there are [at least two](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html). Nobody knows where the next one is, or whether there are infinitely many. [Padhi, section 4.7](https://arxiv.org/abs/2608.11290)
 - **Do doubles like to sit side by side?** 29×7 and 30×7 are both doubles, and so are 22×8 and 23×8. On our grid it [looks like luck](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html), but nobody has proved it. [Padhi, section 4.7](https://arxiv.org/abs/2608.11290)
-- **Can a board with 4 or 5 rows be a double?** There are none up to 4,500 columns with 4 rows, or 1,200 columns with 5. This one comes from [our grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html).
+- **Can a board with 4 or 5 rows be a double?** There are none up to 8,000 columns with 4 rows, or 1,600 columns with 5. This one comes from [our grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html).
 
 **Three and four rows**
 - **Is there a fast way to tell who wins with three rows?** Zeilberger calls this the "BIG PROBLEM". [Chomp, recurrences and chaos(?)](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/byrnes.pdf)
