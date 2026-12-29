@@ -65,4 +65,4 @@ function view(c,get,on={}){const v={a:.72,e:.56};let P=[],held=null,q=0,spin=!!o
   new ResizeObserver(now).observe(c);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',soon);
   if(spin){new IntersectionObserver(x=>{seen=x[0].isIntersecting}).observe(c);const f=n=>{const d=Math.min(50,n-last);last=n;if(!spin)return;if(seen&&!held){v.a+=d*.00022;now()}requestAnimationFrame(f)};requestAnimationFrame(f)}
   now();return{draw:soon,angle:v}}
-return{full,count,bite,bites,load,has,nth,paint,view,css}})();
+return{full,count,bite,bites,load,has,nth,paint,view,css,inside}})();
