@@ -42,17 +42,15 @@ int main(int c,char**v){try{
   const bool flat=d.size()==2;const int W=flat?std::max(d[0],d[1]):0,H=flat?std::min(d[0],d[1]):0;
   if(method.empty()){
     if(!flat)method="layers";
-    else if(old||file||scratch||block||W+H<=40)method="sieve";
-    else if(H<=8&&rows::need(H,W)<most)method="rows";
-    else if(W+H<=56)method="sieve";
-    else if(H<=10&&rows::need(H,W)<most)method="rows";
+    else if(old||file||scratch||block)method="sieve";
+    else if(W+H>(H<8?0:H==8?46:55)&&H<=10&&rows::need(H,W,workers)<most)method="rows";   // where rows gets faster than the sieve, by timing both
     else if(W+H<=59)method="sieve";                            // it goes to 63, but slows down as its blocks get smaller next to the board
     else method="layers";}
   Result R;const u64 t0=now();
   if(method=="sieve"){if(!flat)throw std::runtime_error("the sieve method is for 2D");sieve::Options o;o.block=block;o.memory=memory?memory:ram*.6;o.scratch=scratch;o.second=second;o.first=first;o.file=file;o.openings=openings;
     if(file||old)sieve::run(d[0],d[1],workers,o,R);else sieve::run(W,H,workers,o,R);}
   else if(method=="rows"){if(!flat||file)throw std::runtime_error("the rows method counts 2D boards and lists their winning bites; it can't write a file");
-    const double need=rows::need(H,W);if(need>most)throw std::runtime_error("the rows method would need "+std::to_string((int)(need/1e9)+1)+" GB");rows::run(H,W,workers,openings,R);}
+    const double need=rows::need(H,W,workers);if(need>most)throw std::runtime_error("the rows method would need "+std::to_string((int)(need/1e9)+1)+" GB");rows::run(H,W,workers,openings,R);}
   else if(method=="layers"){const int f[3]={H,1,W},*x=flat?f:d.data();if(flat&&file)throw std::runtime_error("use the sieve method to write a file");
     const int dd=flat&&!depth?(W<=110&&H>5?4:3):depth;layers::run(x,workers,flat?std::min(dd,std::max(2,H)):dd,openings,file,R);
     if(flat)for(auto&o:R.openings){o.box={o.box[2],o.box[0],1};o.bite={o.bite[2],o.bite[0],1};}}

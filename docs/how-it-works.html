@@ -70,7 +70,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tr>
 <tr>
 <td><strong>Rows</strong></td>
-<td>2D boards with up to 8 rows, however long</td>
+<td>Long 2D boards with up to 10 rows</td>
 </tr>
 <tr>
 <td><strong>Layers</strong></td>
@@ -146,7 +146,9 @@ So instead of testing every board, the solver finds that one length for each set
 <p>It is the first length that no other bite rules out. The lengths a row's bites rule out grow by one each time the row gets one longer, so the solver keeps those lists and adds to them.
 It never has to work them out again.</p>
 <p>That makes long boards quick. Every board with 5 rows up to 256 columns takes 2 seconds on two cores.
-What it needs is memory, which grows fast with the number of rows. When there isn't enough, the solver uses layers instead.</p></div></section>
+What it needs is memory, which grows fast with the number of rows. So it only keeps what it will still look at.
+Row 1 can't be shorter than row 2, and row 2 only gets longer as the solver goes. Every length shorter than row 2 is dropped from the lists along the way.
+That is how 109×8 fits in 5 GB. When there still isn't enough memory, the solver uses layers instead.</p></div></section>
 <section class="sec" id="options"><h2>Options</h2><div class="b"><pre><code>./chomp SIZE [options]
 </code></pre>
 <ul>

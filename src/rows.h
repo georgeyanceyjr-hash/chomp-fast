@@ -3,32 +3,35 @@
 // F is the first number from r2 up that no bite above row 1 rules out. Z(i) = the values ruled out by bites in row i: F of the same rows with row i, and any longer row after it, cut to x.
 // The Z(i) grow by one value each time row i grows by one, so they are kept and added to, never worked out again.
 // D[i][j] keeps Z(i) while rows i..j are all equal; it is indexed by the rows after j. When row i first equals row i+1, D[i][i] starts as a copy of D[i][i+1].
-// Only values from r2 up are ever looked at in Z(2), so its sets leave out the words below their own first row: that saves most of the memory.
-// A bite in row 1 that also cuts row 2 leaves r1 = r2 = x. If that is a P-position, no longer r2 can ever have one: the rows after are shut.
+// Only values from r2 up are ever looked at, and r2 only grows. So every set leaves out the bytes below r2, and drops more of them as r2 grows.
+// The sets for rows longer than r2 don't exist yet. At the worst moment that leaves only a small part of what keeping everything would take.
+// Sets lie side by side, a whole number of bytes each. They are read 8 bytes at a time, so a read can run into the next set; those bits stand for lengths past the board and are never used.
+// A bite in row 1 that also cuts row 2 leaves r1 = r2 = x. If that is a P-position, no longer r2 can ever have one: the rows after are shut. The last bit of a set in Z(2) says so.
 // Three rows have their own version, light enough for 100,000 columns.
 #pragma once
 #include "common.h"
 namespace rows{
 template<int H>struct Rows{
-  bool hashed;int N,T;size_t W;                               // hashed: small enough for the same hash of the whole set that the sieve gives
+  bool hashed;int N,T;                                        // hashed: small enough for the same hash of the whole set that the sieve gives
+  size_t L,G,Q=0;                                             // bytes in a whole set (values 0 to N, and the shut bit), how many go at a time, and how many every set leaves out for now
   std::vector<std::vector<u64>> binom;       // binom[m][s]: how many ways to pick m rows, longest first, all shorter than s
-  std::vector<u64> base[H+1];                                 // D[2][j]: where the sets whose first row is s begin, less the words they leave out
-  std::vector<u64> D2[H+1],D3[H+1];std::vector<u8> shut[H+1]; // D[2][j], D[3][j] for all; shut[j] goes with D[2][j]
-  struct Worker{std::vector<u64> D[H+1][H+1];u64 found=0,hash=0;};std::vector<Worker> ws;
+  std::vector<u8> D2[H+1],D3[H+1];                            // D[2][j], D[3][j] for all
+  struct Worker{std::vector<u8> D[H+1][H+1];u64 found=0,hash=0;};std::vector<Worker> ws;
   std::vector<std::vector<u64>> open;                         // open[(rows-1)*N + columns-1]: winning bites, row*2^32+column
   std::mutex*lock;
   std::unique_ptr<std::atomic<int>[]> done;
-  Rows(int n,int t,std::mutex*l):hashed(n+H<=63),N(n),T(t),W((n+64)/64),lock(l){
+  Rows(int n,int t,std::mutex*l):hashed(n+H<=63),N(n),T(t),L((n+9)/8),G(step(n)),lock(l){
     binom.assign(H+1,std::vector<u64>(N+2,0));for(int s=0;s<=N+1;s++)binom[0][s]=0;for(int m=1;m<=H;m++)for(int s=1;s<=N+1;s++)binom[m][s]=binom[m][s-1]+(m==1?1:binom[m-1][s]);   // rows of s-1 and then m-1 rows no longer
-    for(int j=2;j<=H;j++){const int m=H-j;u64 at=0;if(m)for(int s=0;s<=N;s++){base[j].push_back(at);at+=(m>1?binom[m-1][s+1]:1)*(W-(s>>6));}else at=W;D2[j].assign(at,0);shut[j].assign(sets(H-j),0);if(j>2)D3[j].assign(sets(H-j)*W,0);}
-    ws.resize(T);for(auto&w:ws)for(int i=4;i<=H;i++)for(int j=i;j<=H;j++)w.D[i][j].assign(sets(H-j)*W,0);
+    for(int j=2;j<=H;j++){D2[j].assign(room(H-j),0);if(j>2)D3[j].assign(room(H-j),0);}
+    ws.resize(T);for(auto&w:ws)for(int i=4;i<=H;i++)for(int j=i;j<=H;j++)w.D[i][j].assign(room(H-j),0);
     open.resize((size_t)H*N);done.reset(new std::atomic<int>[N+2]);}
-  u64 sets(int m)const{return m?binom[m][N+1]:1;}
-  u64 bytes()const{u64 b=0;for(int j=2;j<=H;j++)b+=D2[j].size()*8+shut[j].size()+D3[j].size()*8;return b;}
-  // the set for rows i..j equal, with the rows after j as in r; o is their number. Words below its first row must not be touched.
-  u64*set(Worker&w,int i,int j,u64 o,int first){if(j==H)return i==2?D2[H].data():i==3?D3[H].data():w.D[i][H].data();
-    if(i>2)return(i==3?D3[j].data():w.D[i][j].data())+o*W;
-    const int q=first>>6;return D2[j].data()+base[j][first]+(o-binom[H-j][first])*(W-q)-q;}
+  static size_t step(int n){return n<500?1:n<1000?2:n<2000?4:8;}
+  u64 sets(int m,int top)const{return m?binom[m][top+1]:1;}   // ways to pick m rows, none longer than top
+  u64 room(int m)const{u64 b=L;if(m)for(size_t q=0;q<L;q+=G)b=std::max(b,sets(m,std::min<size_t>(N,(q+G)*8-1))*(L-q));return b+8;}
+  u64 bytes()const{u64 b=0;for(int j=2;j<=H;j++)b+=D2[j].size()+D3[j].size();return b;}
+  // the set for rows i..j equal, with the rows after j as in r; o is their number. The bytes below r2 must not be touched.
+  u8*set(Worker&w,int i,int j,u64 o){return(i==2?D2[j]:i==3?D3[j]:w.D[i][j]).data()+o*(L-Q)-Q;}
+  static u64 get8(const u8*p){u64 v;std::memcpy(&v,p,8);return v;}
   void note(const int*r,int a){                               // a P-position a,r2..rH that is a bitten rectangle?
     int k=1;while(k<H&&r[k+1]==a)k++;                         // rows of full length
     if(k==H)return;                                           // a whole rectangle: only the 1 x 1
@@ -39,38 +42,33 @@ template<int H>struct Rows{
     const int b=r[2],d=r[H-1];int top[H+1];bool init=false;u64 at[H+1][H+1];
     for(int i=2;i<H;i++){int k=i;while(k<H-1&&r[k+1]==r[i])k++;top[i]=k;init|=k>i&&i>2;
       for(int j=i;j<=k;j++){u64 o=0;for(int g=j+1;g<H;g++)o+=binom[H-g+1][r[g]];at[i][j]=o;}}
-    u64*U=w.D[H][H].data();if(H==3)U=D3[3].data();
-    // where each set is when the last row is 0, and how far apart they are from one last row to the next
-    u64*p0[H+1][H+1];size_t step[H+1][H+1];
-    for(int i=2;i<H;i++)for(int j=i;j<=top[i];j++){const bool cutoff=i==2&&j<H-1;step[i][j]=cutoff?W-(r[j+1]>>6):W;
-      p0[i][j]=cutoff?D2[j].data()+base[j][r[j+1]]+(at[i][j]-binom[H-j][r[j+1]])*step[i][j]-(r[j+1]>>6):i==2?nullptr:(i==3?D3[j].data():w.D[i][j].data())+at[i][j]*W;}
-    auto get=[&](int i,int j,int e)->u64*{return p0[i][j]?p0[i][j]+e*step[i][j]:set(w,2,j,e,e);};   // rows 2 to H-1 all equal: the set starts at the last row
-    const u8*s2=shut[top[2]].data()+at[2][top[2]];
+    u8*U=H==3?set(w,3,3,0):set(w,H,H,0);
+    u8*p0[H+1][H+1];const size_t apart=L-Q,first=b>>3,size=L-first;      // where each set is when the last row is 0, and how far apart they are from one last row to the next
+    for(int i=2;i<H;i++)for(int j=i;j<=top[i];j++)p0[i][j]=set(w,i,j,at[i][j]);
+    auto get=[&](int i,int j,int e){return p0[i][j]+e*apart;};
+    const size_t sb=(N+1)>>3;const u8 sm=1<<((N+1)&7);          // the shut bit
     for(int e=lo;e<hi;e++){r[H]=e;const bool eq=e==d;
-      bool closed;int t2=top[2];if(eq&&t2==H-1)t2=H;
-      closed=t2==H?shut[H][0]:s2[e];
-      if(!init&&!eq&&closed&&t2==2)continue;                  // nothing to do here
-      const u64*z[H+1];int tk[H+1];
-      for(int i=2;i<H;i++){int k=top[i];const u64*p;if(eq&&k==H-1)k=H;p=k==H?set(w,i,H,0,0):get(i,k,e);
-        tk[i]=k;z[i]=p;
-        if(k>i&&!(i==2&&closed))for(int j=i;j<k;j++){const size_t q0=r[i]>>6;std::memcpy(get(i,j,e)+q0,p+q0,(W-q0)*8);}
-        if(i==2&&k>i)for(int j=i;j<k;j++)shut[j][at[i][j]+e]=closed;}
+      const bool closed=(eq&&top[2]==H-1?set(w,2,H,0):get(2,top[2],e))[sb]&sm;
+      if(!init&&!eq&&closed&&top[2]==2)continue;              // nothing to do here
+      const u8*z[H+1];int tk[H+1];
+      for(int i=2;i<H;i++){int k=top[i];if(eq&&k==H-1)k=H;const u8*p=k==H?set(w,i,H,0):get(i,k,e);
+        tk[i]=k;z[i]=p;if(k>i)for(int j=i;j<k;j++)std::memcpy(get(i,j,e)+first,p+first,size);}
       if(closed)continue;
-      const int from=b?b:1;size_t q=from>>6;u64 f=~0ull<<(from&63);int a=0;
-      for(;q<W;q++,f=~0ull){u64 o=U[q];for(int i=2;i<H;i++)o|=z[i][q];f&=~o;if(f){a=q*64+__builtin_ctzll(f);break;}}
+      size_t q=first;u64 f=~0ull<<(b?b&7:1);int a=0;
+      for(;q<L;q+=8,f=~0ull){u64 o=get8(U+q);for(int i=2;i<H;i++)o|=get8(z[i]+q);f&=~o;if(f){a=q*8+__builtin_ctzll(f);break;}}
       if(!a||a>N)continue;
-      w.found++;if(hashed){u64 k=0;int c=0;for(int i=H;i>=1;i--){const int v=i>1?r[i]:a;k=(k<<(v-c)|((1ull<<(v-c))-1))<<1;c=v;}w.hash+=mix(k);}const size_t g=a>>6;const u64 m=1ull<<(a&63);U[g]|=m;
-      for(int i=2;i<H;i++)for(int j=i;j<=tk[i];j++)(j==H?set(w,i,H,0,0):get(i,j,e))[g]|=m;
-      if(a==b)for(int j=2;j<=tk[2];j++)shut[j][j==H?0:at[2][j]+e]=1;
+      w.found++;if(hashed){u64 k=0;int c=0;for(int i=H;i>=1;i--){const int v=i>1?r[i]:a;k=(k<<(v-c)|((1ull<<(v-c))-1))<<1;c=v;}w.hash+=mix(k);}const size_t g=a>>3;const u8 m=1<<(a&7);U[g]|=m;
+      for(int i=2;i<H;i++)for(int j=i;j<=tk[i];j++)(j==H?set(w,i,H,0):get(i,j,e))[g]|=m;
+      if(a==b)for(int j=2;j<=tk[2];j++)(j==H?set(w,2,H,0):get(2,j,e))[sb]|=sm;
       if(e==0||eq||d==a)note(r,a);
     }}
-  static void clear(std::vector<u64>&v,size_t n){std::memset(v.data(),0,n*8);}
+  void clear(Worker&w,int i){std::memset(set(w,i,H,0)+Q,0,L-Q);}   // the set for rows i..H all equal
   void loop(Worker&w,int*r,int g){                            // choose row g, for g from 5 to H-1
-    if constexpr(H>4){if(g==H){clear(w.D[H][H],W);run(w,r,0,r[H-1]+1);return;}
-      clear(w.D[g][H],W);for(int v=0;v<=r[g-1];v++){r[g]=v;loop(w,r,g+1);}}}
+    if constexpr(H>4){if(g==H){clear(w,H);run(w,r,0,r[H-1]+1);return;}
+      clear(w,g);for(int v=0;v<=r[g-1];v++){r[g]=v;loop(w,r,g+1);}}}
   void row(Worker&w,int b,int c){                             // everything with r2 = b, r3 = c
     int r[H+2]={0,0,b,c};auto wait=[&](int d){if(c)while(done[c-1].load(std::memory_order_acquire)<std::min(d,c))std::this_thread::yield();};
-    clear(w.D[4][H],W);
+    clear(w,4);
     if constexpr(H==4){for(int d=0;d<=c;){int e=std::min(d+256,c+1);wait(e);run(w,r,d,e);done[c].store(e,std::memory_order_release);d=e;}}
     else for(int d=0;d<=c;d++){wait(d+1);r[4]=d;loop(w,r,5);done[c].store(d+1,std::memory_order_release);}}
   u64 solve(){std::atomic<int> turn{-1},left{0};
@@ -79,14 +77,17 @@ template<int H>struct Rows{
         if(left.fetch_sub(1,std::memory_order_acq_rel)==1)start(b+1,turn,left);}};
     start(0,turn,left);std::vector<std::thread> th;for(int t=1;t<T;t++)th.emplace_back(work,t);work(0);for(auto&x:th)x.join();
     u64 n=0;for(auto&w:ws)n+=w.found;return n;}
-  void start(int b,std::atomic<int>&turn,std::atomic<int>&left){if(b>N)return;for(int c=0;c<=b;c++)done[c].store(0,std::memory_order_relaxed);clear(D3[H],W);left.store(T);turn.store(b,std::memory_order_release);}
+  void drop(int b){                                           // r2 is about to reach b: every set leaves out G more bytes
+    const size_t old=L-Q,now=old-G;Q+=G;
+    for(int j=2;j<=H;j++){u8*p=D2[j].data();const u64 n=sets(H-j,b-1);u64 o=0;for(;o<n&&o<64;o++)std::memmove(p+o*now,p+o*old+G,now);
+      for(;o<n;o++){u8*to=p+o*now;const u8*from=p+o*old+G;for(size_t k=0;k<now;k+=8){const u64 v=get8(from+k);std::memcpy(to+k,&v,8);}}}}
+  void start(int b,std::atomic<int>&turn,std::atomic<int>&left){if(b>N)return;if(b&&b%(8*G)==0)drop(b);for(int c=0;c<=b;c++)done[c].store(0,std::memory_order_relaxed);clear(ws[0],3);left.store(T);turn.store(b,std::memory_order_release);}
 };
 
 // how much memory H rows up to N columns take
-static double need(int H,int N){const int m=H-2;double s=0,c=1;       // c: ways to pick the rows after the first one, none longer than f
-  if(m<1)return 0;if(H==3)return N*(double)N*3/64;
-  for(int f=0;f<=N;f++){c=1;for(int i=1;i<m;i++)c=c*(f+i)/i;s+=c*((((N+64)/64)-(f>>6))*8+1);}
-  double d=1;for(int i=1;i<m;i++)d=d*(N+i)/i;return s+d*((N+64)/64)*8+(1<<20);}
+static double need(int H,int N,int T){if(H<3)return 0;if(H==3)return N*(double)N*3/64;
+  const int L=(N+9)/8,G=Rows<4>::step(N);auto room=[&](int m){double s=L;for(int q=0;q<L;q+=G){double c=1;for(int i=1;i<=m;i++)c=c*(std::min(N,(q+G)*8-1)+i)/i;s=std::max(s,c*(L-q));}return s;};
+  double s=1<<20;for(int j=2;j<=H;j++)s+=room(H-j)*(j>2?2:1);for(int i=4;i<=H;i++)for(int j=i;j<=H;j++)s+=T*room(H-j);return s;}
 template<int H>static void solve(int N,int T,bool openings,Result&R){std::mutex l;auto s=std::make_unique<Rows<H>>(N,T,&l);R.found=s->solve();R.bytes=s->bytes();
   if((R.hasHash=s->hashed))for(auto&w:s->ws)R.hash+=w.hash;
   if(openings)for(int h=1;h<=H;h++)for(int w=1;w<=N;w++){if(h==1){if(w>1)R.openings.push_back({{w,1,1},{2,1,1}});continue;}

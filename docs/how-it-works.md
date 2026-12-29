@@ -9,7 +9,7 @@ No single method is fastest for every shape, so the solver has three and picks o
 | Method | For |
 |---|---|
 | **Block Sieve** | 2D boards up to about width + height = 56 |
-| **Rows** | 2D boards with up to 8 rows, however long |
+| **Rows** | Long 2D boards with up to 10 rows |
 | **Layers** | 3D, and long 2D boards with more rows than that |
 
 Where they overlap, they find exactly the same P-positions. Most of this page is about Block Sieve. [Rows](#long-boards) and [layers](#in-3d) are further down.
@@ -90,7 +90,9 @@ It is the first length that no other bite rules out. The lengths a row's bites r
 It never has to work them out again.
 
 That makes long boards quick. Every board with 5 rows up to 256 columns takes 2 seconds on two cores.
-What it needs is memory, which grows fast with the number of rows. When there isn't enough, the solver uses layers instead.
+What it needs is memory, which grows fast with the number of rows. So it only keeps what it will still look at.
+Row 1 can't be shorter than row 2, and row 2 only gets longer as the solver goes. Every length shorter than row 2 is dropped from the lists along the way.
+That is how 109×8 fits in 5 GB. When there still isn't enough memory, the solver uses layers instead.
 
 ## Options
 
