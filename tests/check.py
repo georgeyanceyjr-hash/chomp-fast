@@ -113,15 +113,32 @@ def main():
             want = slow3d(a, b, c); n = a * b
             for depth in '2', '3', '4':
                 path = os.path.join(tmp, f'{i}-{depth}.bin')
-                subprocess.run(['./chomp3d', str(a), str(b), str(c), '3', path, depth], check=True, stdout=subprocess.DEVNULL)
+                run(f'{a}x{b}x{c}', '--workers', 3, '--out', path, '--depth', depth)
                 raw = open(path, 'rb').read(); got = [raw[j:j+n] for j in range(0, len(raw), n)]
                 assert len(got) == len(want) and set(got) == want, (a, b, c, depth)
     known = {(4,4,4): 19675, (5,5,5): 10946601}
     for shape, count in known.items():
-        r = json.loads(subprocess.run(['./chomp3d', *map(str, shape), '2'], check=True, capture_output=True, text=True).stdout)
+        r = json.loads(run('x'.join(map(str, shape)))[-1])
         assert r['p_positions'] == count, shape
         assert r['without_turned_copies'] == {19675: 3477, 10946601: 1829771}[count], shape
-    print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals, {spill} runs with a scratch file, {len(blocks)} 3D blocks')
+    # the three methods have to agree: the winning bites, the totals, and a hash of the whole set
+    same = 0
+    for size in '7x2', '40x3', '30x4', '5x18', '25x6', '20x7', '18x8', '14x9', '12x10':
+        seen = []
+        for method in 'sieve', 'rows', 'layers':
+            *lines, last = run(size, '--openings', '--method', method); r = json.loads(last)
+            seen.append((lines, r['p_positions'], r.get('set_hash')))
+        assert seen[0] == seen[1] and seen[0][:2] == seen[2][:2], size
+        same += 1
+    long = {}                                                 # past what the sieve can do, rows against layers
+    for method in 'rows', 'layers':
+        *lines, last = run('90x5', '--openings', '--method', method); long[method] = lines, json.loads(last)['p_positions']
+    assert long['rows'] == long['layers']
+    # a block turned another way has the same bites, turned
+    a, b = run('2x3x7', '--openings')[:-1], run('7x3x2', '--openings', '--depth', 2)[:-1]
+    turn = lambda line: [tuple(reversed(x.strip('()').replace('x', ',').split(','))) for x in line.split()]
+    assert sorted((t[0], sorted(t[1:])) for t in map(turn, b)) == sorted((x[0], sorted(x[1:])) for x in ([tuple(y.strip('()').replace('x', ',').split(',')) for y in l.split()] for l in a))
+    print(f'ok: {done} position sets, {len(SHAPES)} opening tables, {len(KNOWN)} known totals, {spill} runs with a scratch file, {len(blocks)} 3D blocks, {same} boards solved by all three methods')
 
 
 if __name__ == '__main__':

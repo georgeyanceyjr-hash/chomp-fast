@@ -1,35 +1,12 @@
-// Block Sieve for 3D Chomp: every P-position in a LAYERS x ROWS x COLUMNS block. The same ideas as chomp.cpp, one dimension up.
+// Block Sieve for 3D Chomp: every P-position in a LAYERS x ROWS x COLUMNS block. The same ideas as sieve.h, one dimension up.
 //
 // A position is a stack of layers r1 >= r2 >= ... Each layer is a flat Chomp board, numbered so that every bite gives a smaller number.
 // The bottom layers name a block. The top DEPTH layers are solved inside it, a whole top layer (924 boards when it is 6 x 6) per step.
 // A bite at cell m, from layer i up, cuts every layer from i up at m. So for each cell m we keep one bitmap:
 // the endings that some bite at m lower down turns into a P-position. Bites that miss a layer pass its bitmap straight through.
-#include <algorithm>
-#include <array>
-#include <atomic>
-#include <chrono>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <functional>
-#include <map>
-#include <mutex>
-#include <stdexcept>
-#include <string>
-#include <thread>
-#include <unordered_map>
-#include <vector>
-#if defined(__AVX512F__)
-#include <immintrin.h>
-#elif defined(__ARM_NEON)
-#include <arm_neon.h>
-#endif
-typedef uint64_t u64;typedef uint32_t u32;typedef uint16_t u16;typedef uint8_t u8;
-static inline u64 now(){return std::chrono::steady_clock::now().time_since_epoch().count();}
-static inline u64 mix(u64 x){x^=x>>30;x*=0xbf58476d1ce4e5b9ull;x^=x>>27;x*=0x94d049bb133111ebull;return x^x>>31;}
-[[noreturn]] static void fail(const char*m){fprintf(stderr,"%s\n",m);exit(1);}
-
+#pragma once
+#include "common.h"
+namespace layers{
 // ---- word-parallel primitives (lengths are always even word counts) ----
 #if defined(__AVX512F__)
 #define EACH(BODY) size_t i=0;for(;i+8<=n;i+=8){const __mmask8 k=0xff;BODY}if(i<n){const __mmask8 k=(__mmask8)((1u<<(n-i))-1);BODY}
@@ -138,11 +115,11 @@ struct Sieve{
   int D,T0;unsigned T;bool mirror;std::vector<Worker> ws;
   std::vector<std::vector<u32>> cnt,pre;        // numbering of the blocks
   struct Block{u8*data=nullptr;u32 bytes=0,next=~0u;};std::vector<Block> bl;std::vector<u32> order;std::vector<u64> levelAt;
-  struct Bite{u32 at;int bit,no;};std::unordered_map<u32,std::vector<Bite>> watch;std::vector<std::string> biteName;std::vector<u8> biteHit;std::vector<int> biteBox;std::vector<std::vector<u16>> turned;std::vector<u8> turnedHit; // bites to look up, and cubes that look the same turned
-  std::vector<std::string> boxName;
+  struct Bite{u32 at;int bit,no;};std::unordered_map<u32,std::vector<Bite>> watch;std::vector<std::array<int,3>> biteName;std::vector<u8> biteHit;std::vector<int> biteBox;std::vector<std::vector<u16>> turned;std::vector<u8> turnedHit; // bites to look up, and cubes that look the same turned
+  std::vector<std::array<int,3>> boxSize;
   std::atomic<u64> live{0};u64 peak=0,blocks=0;FILE*out=nullptr;std::mutex outLock;
   std::array<int,3> way;                         // which side of the block that was asked for each of our LAYERS, ROWS, COLUMNS is
-  std::string named(int l,int y,int x,const char*sep)const{int o[3];o[way[0]]=l;o[way[1]]=y;o[way[2]]=x;return std::to_string(o[0])+sep+std::to_string(o[1])+sep+std::to_string(o[2]);}
+  std::array<int,3> named(int l,int y,int x)const{std::array<int,3> o;o[way[0]]=l;o[way[1]]=y;o[way[2]]=x;return o;}
   Sieve(int a,int b,int c,unsigned t,int d,std::array<int,3> turn):T(t),way(turn){A=a;B=b;C=c;if(a<1||b<1||c<1||t<1||t>1024)throw std::runtime_error("sizes and workers must be positive");if(b*c>MAXCELLS||a>MAXCELLS)throw std::runtime_error("a layer can have at most 1024 cells");
     D=std::max(2,std::min(d,A));if(D>MAXD)throw std::runtime_error("DEPTH must be 2 to 4");T0=std::max(0,A-D);mirror=B==C;double n=1;for(int i=1;i<=B;++i)n=n*(C+i)/i;if(n>13000)throw std::runtime_error("too many boards in a layer");tables(D);
     cnt.assign(T0+1,std::vector<u32>(N,1));pre.assign(T0+1,{});
@@ -156,9 +133,9 @@ struct Sieve{
     // every bite of every block inside this one
     std::map<std::vector<int>,int> boardNo;for(int p=0;p<N;++p)boardNo[rowsOf[p]]=p;
     auto rect=[&](int y,int x){std::vector<int> v(B,0);std::fill(v.begin(),v.begin()+y,x);return boardNo[v];};
-    for(int a1=1;a1<=A;++a1)for(int b1=1;b1<=B;++b1)for(int c1=1;c1<=C;++c1){const int f=rect(b1,c1);boxName.push_back(named(a1,b1,c1,"x"));
+    for(int a1=1;a1<=A;++a1)for(int b1=1;b1<=B;++b1)for(int c1=1;c1<=C;++c1){const int f=rect(b1,c1);boxSize.push_back(named(a1,b1,c1));
       for(int i=0;i<a1;++i)FOR_CELLS(m,cw(f,k)){if(!i&&!m)continue;std::vector<u16> z(std::max(A,D),0);for(int l=0;l<a1;++l)z[l]=l<i?f:cut(f,m);
-        lookFor(z,biteName.size());biteBox.push_back(boxName.size()-1);biteName.push_back("("+named(i+1,m/C+1,m%C+1,",")+")");}}
+        lookFor(z,biteName.size());biteBox.push_back(boxSize.size()-1);biteName.push_back(named(i+1,m/C+1,m%C+1));}}
     biteHit.assign(biteName.size(),0);
     if(A==B&&B==C){                                            // every position that is the same after a third of a turn: grow them from nothing
       std::map<std::vector<u16>,int> seen;std::vector<std::vector<u16>> list{std::vector<u16>(std::max(A,D),0)};seen[list[0]]=1;
@@ -244,25 +221,25 @@ struct Sieve{
       if(talk){u64 f=0;for(auto&w:ws)f+=w.found;fprintf(stderr,"level %d/%d blocks %llu/%llu live %.2f GB found %llu %.0f s\n",l,LV-1,(unsigned long long)end,(unsigned long long)blocks,live/1e9,(unsigned long long)f,(now()-t0)/1e9);}}
     stop=true;gen.fetch_add(1);for(auto&t:pool)t.join();}
 };
-int main(int c,char**v){try{
-  if(c<5){fprintf(stderr,"usage: %s LAYERS ROWS COLUMNS WORKERS [OUTPUT.bin|openings|-] [DEPTH]\n",v[0]);return 2;}
-  const bool list=c>5&&!strcmp(v[5],"openings"),file=c>5&&!list&&strcmp(v[5],"-");const int d[3]={atoi(v[1]),atoi(v[2]),atoi(v[3])};
-  std::array<int,3> w{0,1,2};int depth=c>6?atoi(v[6]):3;
-  if(c<7&&!file){                                              // no DEPTH: turn the block the fastest way, and pick the depth to go with it
+
+// 3D: d is LAYERS, ROWS, COLUMNS. 2D works too, as layers of one row.
+static void run(const int d[3],int workers,int depth,bool openings,const char*file,Result&R){
+  std::array<int,3> w{0,1,2};
+  if(!depth&&!file){                                           // no depth given: turn the block the fastest way, and pick the depth to go with it
     std::sort(w.begin(),w.end(),[&](int a,int b){return d[a]!=d[b]?d[a]<d[b]:a<b;});
     if(d[w[1]]<d[w[2]]||d[w[0]]<4)std::swap(w[0],w[1]);        // the short side and the long side make a layer, unless the two long sides are equal
     double n=1;for(int i=1;i<=d[w[1]];++i)n=n*(d[w[2]]+i)/i;depth=n<140?4:n<500?3:2;}
-  const u64 t0=now();Sieve s(d[w[0]],d[w[1]],d[w[2]],atoi(v[4]),depth,w);
-  if(file){s.out=fopen(v[5],"wbx");if(!s.out)throw std::runtime_error("output exists or cannot be opened");}
-  s.run();if(s.out){for(auto&w:s.ws)s.flush(w);if(fclose(s.out))throw std::runtime_error("write failed");}
-  const double sec=(now()-t0)/1e9;
-  if(list){int box=-1;for(size_t i=0;i<s.biteName.size();++i)if(s.biteHit[i]){if(s.biteBox[i]!=box){printf("%s%s",box<0?"":"\n",s.boxName[s.biteBox[i]].c_str());box=s.biteBox[i];}printf(" %s",s.biteName[i].c_str());}if(box>=0)puts("");}
-  u64 n=0,h=0,ns[3]={};std::vector<u64> hist(A*CELLS+4*CELLS+1);for(auto&w:s.ws){n+=w.found;for(size_t i=0;i<w.hist.size();++i)hist[i]+=w.hist[i];for(int i=0;i<3;++i)ns[i]+=w.ns[i];}
-  u64 kinds=0;
-  if(A==B&&B==C){u64 m=0,t=0;for(auto&w:s.ws)m+=w.mirrored;for(size_t i=0;i<s.turned.size();++i)if(s.turnedHit[i]){++t;auto&z=s.turned[i];bool all=true;for(int l=0;l<A;++l)all&=flipT[z[l]]==z[l];
-      if(all&&list){printf("symmetric ");for(int l=0;l<A;++l)for(int x:rowsOf[z[l]])printf("%d",x);puts("");}}
-    kinds=(n+3*m+2*t)/6;}
-  for(size_t i=0;i<hist.size();++i)h+=mix(hist[i]*1000003+i)*(hist[i]>0);
-  if(getenv("CHOMP_SIZES")){for(size_t i=0;i<hist.size();++i)if(hist[i])printf("%zu:%llu ",i,(unsigned long long)hist[i]);puts("");}
-  printf("{\"block\":\"%dx%dx%d\",\"workers\":%u,\"depth\":%d,\"p_positions\":%llu,%s\"sizes_hash\":\"%016llx\",\"peak_store_bytes\":%llu,\"cpu_seconds\":{\"gather\":%.2f,\"solve\":%.2f,\"store\":%.2f},\"seconds\":%.3f}\n",d[0],d[1],d[2],s.T,s.D,(unsigned long long)n,(kinds?"\"without_turned_copies\":"+std::to_string(kinds)+",":"").c_str(),(unsigned long long)h,(unsigned long long)s.peak,ns[0]/1e9,ns[1]/1e9,ns[2]/1e9,sec);
-}catch(const std::exception&e){fprintf(stderr,"%s\n",e.what());return 1;}}
+  Sieve s(d[w[0]],d[w[1]],d[w[2]],workers,depth?depth:3,w);
+  if(file){s.out=fopen(file,"wbx");if(!s.out)throw std::runtime_error("output exists or cannot be opened");}
+  s.run();if(s.out){for(auto&k:s.ws)s.flush(k);if(fclose(s.out))throw std::runtime_error("write failed");}
+  if(openings)for(size_t i=0;i<s.biteName.size();++i)if(s.biteHit[i])R.openings.push_back({s.boxSize[s.biteBox[i]],s.biteName[i]});
+  u64 n=0;std::vector<u64> hist(A*CELLS+4*CELLS+1);for(auto&k:s.ws){n+=k.found;for(size_t i=0;i<k.hist.size();++i)hist[i]+=k.hist[i];}
+  if(A==B&&B==C){u64 m=0,t=0;for(auto&k:s.ws)m+=k.mirrored;for(size_t i=0;i<s.turned.size();++i)if(s.turnedHit[i]){++t;auto&z=s.turned[i];bool all=true;for(int l=0;l<A;++l)all&=flipT[z[l]]==z[l];
+      if(all&&openings){std::string x="symmetric ";for(int l=0;l<A;++l)for(int y:rowsOf[z[l]])x+=std::to_string(y);R.lines.push_back(x);}}
+    R.kinds=(n+3*m+2*t)/6;}
+  for(size_t i=0;i<hist.size();++i)R.sizes+=mix(hist[i]*1000003+i)*(hist[i]>0);
+  R.found=n;R.bytes=s.peak;R.detail="\"depth\":"+std::to_string(s.D);
+}
+}
+#undef EACH
+#undef FOR_CELLS

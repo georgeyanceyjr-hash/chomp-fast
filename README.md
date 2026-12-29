@@ -68,13 +68,15 @@ This one builds a whole pattern of crossings-out at once and stamps it onto hund
 
 ```sh
 make
-./chomp 20 20 12              # width, height, workers: count them
-./chomp 20 20 12 out.bin      # write them all to a file
-./chomp 13 13 12 openings     # every winning first bite, for every rectangle
-./chomp3d 5 5 5 12 openings   # the same in 3D: layers, rows, columns, workers
+./chomp 20x20                 # count the P-positions
+./chomp 20x20 --out all.bin   # write them all to a file
+./chomp 13x13 --openings      # every winning first bite, for every board that fits
+./chomp 400x5 --openings      # long boards work too
+./chomp 5x5x5 --openings      # and 3D
+./chomp --help                # everything else
 ```
 
-You need a C++17 compiler. `make check` tests your build.
+It picks the fastest method for the shape, and uses all your cores. You need a C++17 compiler. `make check` tests your build.
 
 ## Get in touch
 

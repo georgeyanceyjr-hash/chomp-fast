@@ -2,6 +2,18 @@
 
 A **P-position** is a board you want to leave your opponent: whatever they bite, you can win. The solver finds every one that fits in a rectangle.
 
+## Which method it uses
+
+No single method is fastest for every shape, so the solver has three and picks one.
+
+| Method | For |
+|---|---|
+| **Block Sieve** | 2D boards up to about width + height = 56 |
+| **Rows** | 2D boards with up to 8 rows, however long |
+| **Layers** | 3D, and long 2D boards with more rows than that |
+
+Where they overlap, they find exactly the same P-positions. Most of this page is about Block Sieve. [Rows](#long-boards) and [layers](#in-3d) are further down.
+
 ## From trial division, to a sieve, to a stamp
 
 Finding P-positions is a lot like finding primes. In both, you go through everything in order and keep whatever has not been ruled out by something smaller.
@@ -69,25 +81,39 @@ A bite that leads to another block always lowers the total. So blocks with the s
 A finished block takes 2 bytes per P-position, and is thrown away once no later block needs it.
 That is why 21×21, with 1.8 billion P-positions, never holds more than 0.87 GB of them.
 
+## Long boards
+
+Take a board with 5 rows. Once you know rows 2 to 5, **at most one length of row 1 makes a P-position**. If there were two, you could bite the longer one down to the shorter one.
+So instead of testing every board, the solver finds that one length for each set of shorter rows.
+
+It is the first length that no other bite rules out. The lengths a row's bites rule out grow by one each time the row gets one longer, so the solver keeps those lists and adds to them.
+It never has to work them out again.
+
+That makes long boards quick. Every board with 5 rows up to 256 columns takes 2 seconds on two cores.
+What it needs is memory, which grows fast with the number of rows. When there isn't enough, the solver uses layers instead.
+
 ## Options
 
 ```
-./chomp WIDTH HEIGHT WORKERS [OUTPUT.bin | openings | -] [BLOCK] [MEMORY_GB SCRATCH_FILE [FIRST_GB SECOND_FILE]]
+./chomp SIZE [options]
 ```
 
-- `OUTPUT.bin` writes every P-position as a little-endian 64-bit number, unsorted, with the padding removed. The file must not exist yet.
-- `openings` lists every winning first bite for every rectangle that fits in the board, as `(column,row)` from the poison at `(1,1)`.
-- `-` prints only the summary.
-- `BLOCK` (12 to 32, default 24) is the number of symbols solved inside each block. We used 26 for 19×19 to 23×23, 28 for 24×24, and 26 to 32 for long boards.
-- `MEMORY_GB SCRATCH_FILE` is for boards too big for your memory. Finished blocks use at most this much memory, and the rest wait in the file. See below.
-- `FIRST_GB SECOND_FILE` splits the scratch file over two disks: this much on the first, the rest on the second.
+- `SIZE` is like `24x24`, `400x5` or `5x5x5`.
+- `--openings` lists every winning first bite for every board that fits inside, as `(column,row)` from the poison at `(1,1)`. In 3D the order is the one you typed the size in.
+- `--out FILE` writes every P-position. In 2D each one is a little-endian 64-bit number, unsorted, with the padding removed. The file must not exist yet.
+- `--scratch FILE` is for boards too big for your memory. Finished blocks use at most `--memory`, and the rest wait in the file. See below.
+- `--scratch2 GB FILE` splits the scratch file over two disks: this much on the first, the rest on the second.
+- `--block N` (12 to 32) is the number of symbols Block Sieve solves inside each block. We used 26 for 19×19 to 23×23, 28 for 24×24, and 26 to 32 for long boards.
+- `--depth N` (2 to 4) is how many layers are solved together. It also keeps a block the way you typed it, instead of turning it the fastest way.
+
+The way it was typed before, `./chomp 20 20 12 openings`, still works.
 
 `./catalog raw.bin sorted.bin WIDTH HEIGHT` sorts a raw file into the same format as our downloads. [The catalog page](catalogs.md) explains that format and how to look a board up.
 
 ## When a board doesn't fit in memory
 
 ```sh
-./chomp 24 24 12 - 28 14 scratch.tmp
+./chomp 24x24 --block 28 --memory 14 --scratch scratch.tmp
 ```
 
 This solves 24×24 with 14 GB for finished blocks and the rest in `scratch.tmp`, which grew to 28.5 GB. The file must not exist yet. It won't show up in the folder, and its space is freed when the run ends.
@@ -98,17 +124,10 @@ Every block has a checksum that is tested when it is read back, and the run stop
 
 ## In 3D
 
-`chomp3d` works the same way, one dimension up. A 2D board is a stack of rows, and a 3D position is a stack of flat boards. The bottom layers name a block, and the top layers are solved inside it, many positions at a time.
+Layers works like Block Sieve, one dimension up. A 2D board is a stack of rows, and a 3D position is a stack of flat boards. The bottom layers name a block, and the top layers are solved inside it, many positions at a time.
 A 3D bite can cut several layers at once, so the solver keeps a separate set of marks for each square you can bite.
 
-```
-./chomp3d LAYERS ROWS COLUMNS WORKERS [OUTPUT.bin | openings | -] [DEPTH]
-```
-
-- `openings` lists every winning first bite for every block that fits inside, as `(layer,row,column)` from the poison at `(1,1,1)`.
-- `DEPTH` (2 to 4) is how many layers are solved inside each block. Leave it out and the solver picks it, and turns the block the fastest way.
-
-Everything has to fit in memory. A layer can be long: `2 4 100` works.
+It turns the block the fastest way first. Everything has to fit in memory.
 
 ## Checking a run against itself
 
@@ -121,7 +140,6 @@ c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
 
 ## Limits
 
-- Width + height can be at most 56.
+- Block Sieve stops at width + height = 63. Past that, boards with more than about 10 rows are out of reach.
 - There is no pause and resume.
 - 23×23 needs about 11 GB of memory, or less with a scratch file. 24×24 holds 29 GB of P-positions at its busiest moment.
-- For long boards, put the long side first. 42×10 runs about twice as fast as 10×42.

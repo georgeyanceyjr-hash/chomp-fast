@@ -55,6 +55,30 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <main>
 <h1 class="ti">How it works</h1>
 <p class="in">A <strong><span class="nb">P-position</span></strong> is a board you want to leave your opponent: whatever they bite, you can win. The solver finds every one that fits in a rectangle.</p>
+<section class="sec" id="which-method-it-uses"><h2>Which method it uses</h2><div class="b"><p>No single method is fastest for every shape, so the solver has three and picks one.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Block Sieve</strong></td>
+<td>2D boards up to about width + height = 56</td>
+</tr>
+<tr>
+<td><strong>Rows</strong></td>
+<td>2D boards with up to 8 rows, however long</td>
+</tr>
+<tr>
+<td><strong>Layers</strong></td>
+<td>3D, and long 2D boards with more rows than that</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where they overlap, they find exactly the same <span class="nb">P-positions</span>.<br class="sb"> Most of this page is about Block Sieve. <a href="#long-boards">Rows</a> and <a href="#in-3d">layers</a> are further down.</p></div></section>
 <section class="sec" id="from-trial-division-to-a-sieve-to-a-stamp"><h2>From trial division, to a sieve, to a stamp</h2><div class="b"><p>Finding <span class="nb">P-positions</span> is a lot like finding primes. In both, you go through everything in order and keep whatever has not been ruled out by something smaller.
 Our solvers have gone through the same three stages.</p>
 <div class="t cmp"><table>
@@ -117,41 +141,42 @@ So the entire stamp costs about as much as a few passes over the bitmap, using o
 <section class="sec" id="blocks-and-threads"><h2>Blocks and threads</h2><div class="b"><p>Boards are grouped into blocks by the first symbols of their words. Give each <code>1</code> among those symbols a score: the further left it is, the higher the score.
 A bite that leads to another block always lowers the total. So blocks with the same total cannot affect each other, and the solver runs them in parallel, from the lowest total to the highest.</p>
 <p>A finished block takes 2 bytes per <span class="nb">P-position</span>, and is thrown away once no later block needs it.<br class="sb"> That is why 21×21, with 1.8 billion <span class="nb">P-positions</span>, never holds more than 0.87 GB of them.</p></div></section>
-<section class="sec" id="options"><h2>Options</h2><div class="b"><pre><code>./chomp WIDTH HEIGHT WORKERS [OUTPUT.bin | openings | -] [BLOCK] [MEMORY_GB SCRATCH_FILE [FIRST_GB SECOND_FILE]]
+<section class="sec" id="long-boards"><h2>Long boards</h2><div class="b"><p>Take a board with 5 rows. Once you know rows 2 to 5, <strong>at most one length of row 1 makes a <span class="nb">P-position</span></strong>. If there were two, you could bite the longer one down to the shorter one.
+So instead of testing every board, the solver finds that one length for each set of shorter rows.</p>
+<p>It is the first length that no other bite rules out. The lengths a row's bites rule out grow by one each time the row gets one longer, so the solver keeps those lists and adds to them.
+It never has to work them out again.</p>
+<p>That makes long boards quick. Every board with 5 rows up to 256 columns takes 2 seconds on two cores.
+What it needs is memory, which grows fast with the number of rows. When there isn't enough, the solver uses layers instead.</p></div></section>
+<section class="sec" id="options"><h2>Options</h2><div class="b"><pre><code>./chomp SIZE [options]
 </code></pre>
 <ul>
-<li><code>OUTPUT.bin</code> writes every <span class="nb">P-position</span> as a little-endian 64-bit number, unsorted, with the padding removed. The file must not exist yet.</li>
-<li><code>openings</code> lists every winning first bite for every rectangle that fits in the board, as <code>(column,row)</code> from the poison at <code>(1,1)</code>.</li>
-<li><code>-</code> prints only the summary.</li>
-<li><code>BLOCK</code> (12 to 32, default 24) is the number of symbols solved inside each block.<br class="sb"> We used 26 for 19×19 to 23×23, 28 for 24×24, and 26 to 32 for long boards.</li>
-<li><code>MEMORY_GB SCRATCH_FILE</code> is for boards too big for your memory.<br class="sb"> Finished blocks use at most this much memory, and the rest wait in the file. See below.</li>
-<li><code>FIRST_GB SECOND_FILE</code> splits the scratch file over two disks: this much on the first, the rest on the second.</li>
+<li><code>SIZE</code> is like <code>24x24</code>, <code>400x5</code> or <code>5x5x5</code>.</li>
+<li><code>--openings</code> lists every winning first bite for every board that fits inside, as <code>(column,row)</code> from the poison at <code>(1,1)</code>.<br class="sb"> In 3D the order is the one you typed the size in.</li>
+<li><code>--out FILE</code> writes every <span class="nb">P-position</span>. In 2D each one is a little-endian 64-bit number, unsorted, with the padding removed. The file must not exist yet.</li>
+<li><code>--scratch FILE</code> is for boards too big for your memory.<br class="sb"> Finished blocks use at most <code>--memory</code>, and the rest wait in the file. See below.</li>
+<li><code>--scratch2 GB FILE</code> splits the scratch file over two disks: this much on the first, the rest on the second.</li>
+<li><code>--block N</code> (12 to 32) is the number of symbols Block Sieve solves inside each block.<br class="sb"> We used 26 for 19×19 to 23×23, 28 for 24×24, and 26 to 32 for long boards.</li>
+<li><code>--depth N</code> (2 to 4) is how many layers are solved together.<br class="sb"> It also keeps a block the way you typed it, instead of turning it the fastest way.</li>
 </ul>
+<p>The way it was typed before, <code>./chomp 20 20 12 openings</code>, still works.</p>
 <p><code>./catalog raw.bin sorted.bin WIDTH HEIGHT</code> sorts a raw file into the same format as our downloads. <a href="catalogs.html">The catalog page</a> explains that format and how to look a board up.</p></div></section>
-<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><pre><code class="language-sh">./chomp 24 24 12 - 28 14 scratch.tmp
+<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><pre><code class="language-sh">./chomp 24x24 --block 28 --memory 14 --scratch scratch.tmp
 </code></pre>
 <p>This solves 24×24 with 14 GB for finished blocks and the rest in <code>scratch.tmp</code>, which grew to 28.5 GB. The file must not exist yet. It won't show up in the folder, and its space is freed when the run ends.
 Allow a few GB of memory on top for the solver itself.</p>
 <p>The order of the work is known from the start, so the solver knows when each block will be needed next. When memory is full, it moves out the blocks that will wait the longest.
 Every block has a checksum that is tested when it is read back, and the run stops if anything has changed.</p></div></section>
-<section class="sec" id="in-3d"><h2>In 3D</h2><div class="b"><p><code>chomp3d</code> works the same way, one dimension up. A 2D board is a stack of rows, and a 3D position is a stack of flat boards. The bottom layers name a block, and the top layers are solved inside it, many positions at a time.
+<section class="sec" id="in-3d"><h2>In 3D</h2><div class="b"><p>Layers works like Block Sieve, one dimension up. A 2D board is a stack of rows, and a 3D position is a stack of flat boards. The bottom layers name a block, and the top layers are solved inside it, many positions at a time.
 A 3D bite can cut several layers at once, so the solver keeps a separate set of marks for each square you can bite.</p>
-<pre><code>./chomp3d LAYERS ROWS COLUMNS WORKERS [OUTPUT.bin | openings | -] [DEPTH]
-</code></pre>
-<ul>
-<li><code>openings</code> lists every winning first bite for every block that fits inside, as <code>(layer,row,column)</code> from the poison at <code>(1,1,1)</code>.</li>
-<li><code>DEPTH</code> (2 to 4) is how many layers are solved inside each block. Leave it out and the solver picks it, and turns the block the fastest way.</li>
-</ul>
-<p>Everything has to fit in memory. A layer can be long: <code>2 4 100</code> works.</p></div></section>
+<p>It turns the block the fastest way first. Everything has to fit in memory.</p></div></section>
 <section class="sec" id="checking-a-run-against-itself"><h2>Checking a run against itself</h2><div class="b"><p>Build with <code>-DCROSSCHECK</code> and a square run prints two more facts. <code>mirror_hash</code> must equal <code>set_hash</code>, because flipping every <span class="nb">P-position</span> over its diagonal gives the same set.
 <code>inner_count</code> and <code>inner_hash</code> must equal the <code>p_positions</code> and <code>set_hash</code> of the next smaller square. The solver uses neither fact, so they catch real errors.</p>
 <pre><code class="language-sh">c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
 </code></pre></div></section>
 <section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
-<li>Width + height can be at most 56.</li>
+<li>Block Sieve stops at width + height = 63.<br class="sb"> Past that, boards with more than about 10 rows are out of reach.</li>
 <li>There is no pause and resume.</li>
 <li>23×23 needs about 11 GB of memory, or less with a scratch file.<br class="sb"> 24×24 holds 29 GB of <span class="nb">P-positions</span> at its busiest moment.</li>
-<li>For long boards, put the long side first. 42×10 runs about twice as fast as 10×42.</li>
 </ul></div></section>
 
 </main>
