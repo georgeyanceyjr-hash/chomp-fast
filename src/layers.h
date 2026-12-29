@@ -33,6 +33,7 @@ static inline u64 cw(u32 p,int k){return cellsOf[(size_t)p*KW+k];}
 static inline bool has(u32 p,int m){return cellsOf[(size_t)p*KW+(m>>6)]>>(m&63)&1;}
 static std::vector<u16> cutT,flipT,sizeOf;static std::vector<std::vector<int>> rowsOf;      // cut[p][m]: p after biting m; flip: mirror image
 static inline u16 cut(u32 p,int m){return cutT[p*CELLS+m];}
+struct End{int cell;u16 cut;u8 no;};static std::vector<End> ends;                          // [p][row]: the row's last cell (-1 if the row is empty), p after a bite there, and which corner of that board the cell is
 static std::vector<std::vector<u16>> subs;      // boards inside p, smallest first
 static std::vector<u64> subMask,parent,above;   // rows of W words: boards inside p; boards one bite above p; boards that a bite at m cuts to p
 static std::vector<int> aboveAt;                // [p][m], or -1 when m can't be added to p
@@ -55,7 +56,7 @@ static void tables(int D){
     for(int q=0;q<=p;++q)if([&]{for(int y=0;y<B;++y)if(s[q][y]>s[p][y])return false;return true;}()){subs[p].push_back(q);set(&subMask[(size_t)p*W],q);}
     int c=0;for(int m=0;m<CELLS;++m)if(!has(p,m)&&(m%C==0||has(p,m-1))&&(m<C||has(p,m-C))){corners[(size_t)p*KW+(m>>6)]|=1ull<<(m&63);set(&hasCorner[(size_t)m*W],p);cornerNo[(size_t)p*CELLS+m]=c++;}
     if(c>CORNERS)fail("layer too wide");}
-  rowsOf=s;
+  rowsOf=s;ends.resize((size_t)N*B);for(int p=0;p<N;++p)for(int y=0;y<B;++y){End e{-1,0,0};if(s[p][y]){e.cell=y*C+s[p][y]-1;e.cut=cut(p,e.cell);e.no=cornerNo[(size_t)e.cut*CELLS+e.cell];}ends[(size_t)p*B+y]=e;}
   for(int p=0;p<N;++p)FOR_CELLS(m,kw(p,k)){aboveAt[(size_t)p*CELLS+m]=above.size();above.resize(above.size()+W,0);}
   for(int q=0;q<N;++q)for(int m=0;m<CELLS;++m){int a=aboveAt[cut(q,m)*CELLS+m];if(a>=0)set(&above[a],q);}
   sp[1].resize(N);for(int p=0;p<N;++p)sp[1][p]=(p+128)/128*2;
@@ -70,6 +71,29 @@ static void tables(int D){
 struct Worker{
   u16 at[MAXCELLS];                                                // the bottom layers of the block it is solving
   std::vector<u64> S,P,X,Y[MAXD+1];std::vector<const u64*> yp[MAXD+1];std::vector<u8> pack,run,text;std::vector<u64> hist;u64 found=0,mirrored=0,ns[3]={};
+  // The last two layers inside p, when the block is solved two layers at a time.
+  // S: endings already ruled out. low[q]: for each corner cell m that can be added to q, the last layers y for which q, y is a P-position after some bite at m lower down.
+  // The bites in row r of q that land further in than its last cell are the same as for q after a bite at that last cell. So each row keeps one bitmap, and only the last cell's bite is new.
+  std::vector<u64> L,E;std::vector<u32> lowAt;std::vector<const u64*> rowT,cornerE;
+  u32 last2(u32 p,u64*S,u64*P){
+    const u32*o=offs(2,p);const u32 full=sp[1][p];u32 total=0;const size_t room=(subs[p].size()*(2*B+1)+1)*full;if(E.size()<room)E.resize(room+room/4);u64*fresh=E.data();
+    if(rowT.empty()){rowT.resize((size_t)N*B);cornerE.resize((size_t)N*(B+1));}
+    for(const u16 q:subs[p]){const u32 w=sp[1][q];u64*s=S+o[q],*out=P+o[q];
+      for(int y=0;y<B;++y){const End&e=ends[(size_t)q*B+y];const u64*&t=rowT[(size_t)q*B+y];if(e.cell<0){t=nullptr;continue;}
+        const u64*a=rowT[(size_t)e.cut*B+y],*b=cornerE[(size_t)e.cut*(B+1)+e.no];if(a&&b){cp2(fresh,a,b,full);t=fresh;fresh+=full;}else t=a?a:b;
+        if(t)or1(s,t,w);}
+      const u64*in=&subMask[(size_t)q*W];u32 cnt=0;
+      for(u32 i=0;i<w;++i){u64 got=0,f=in[i]&~s[i];
+        while(f){const int b=__builtin_ctzll(f);got|=1ull<<b;++cnt;const u32 e=i&~1u;or1(s+e,&parent[(size_t)(i*64+b)*W+e],w-e);f=in[i]&~s[i]&~((2ull<<b)-1);}
+        out[i]=got;}
+      total+=cnt;
+      // what a bite at m does when it cuts this layer to q: the last layer y stays, or it was one that the same bite cuts to y
+      FOR_CELLS(m,cw(p,k)&kw(q,k)){const int no=cornerNo[(size_t)q*CELLS+m];const u64*x=L.data()+lowAt[q]+(size_t)no*w,*h=&hasCorner[(size_t)m*W];u64 any=0;
+        memset(fresh+w,0,(full-w)*8);for(u32 i=0;i<w;++i)any|=fresh[i]=x[i]|out[i];const u64*&e=cornerE[(size_t)q*(B+1)+no];if(!any){e=nullptr;continue;}
+        u64*d=fresh;for(u32 i=0;i<w;++i)for(u64 f=(x[i]|out[i])&h[i];f;f&=f-1)or1(d,&above[aboveAt[(i*64+__builtin_ctzll(f))*CELLS+m]],full);
+        e=fresh;fresh+=full;}}
+    return total;
+  }
   // n more layers inside p. S: endings already ruled out. X[m]: endings, of p cut at m, that are P-positions after some bite at m lower down.
   template<int n>u32 solve(u32 p,u64*S,const u64*const*X,u64*P){
     const u32*o=offs(n,p);const u64*xb[MAXCELLS];const u32*xo[MAXCELLS];
@@ -161,6 +185,14 @@ struct Sieve{
       u64*d=t+at;u32 id=0;if(DIRECT){for(u32 c=take(p);c;--c){id+=take(p);d[id>>6]|=1ull<<(id&63);}continue;}
       const u32*bit=(flip?pairFlip:pairBit).data()+pairAt[k];
       for(u32 c=take(p);c;--c){id+=take(p);const u32 x=bit[id];d[x>>6]|=1ull<<(x&63);}}}
+  // The same for a block two layers short, for the bite at m: its P-positions rule out endings of the block above it, and the ones that m can be added to are kept in w.L.
+  void read2(const Block&b,u32 R,bool flip,u32 above,int m,Worker&w)const{const u8*p=b.data;const u32 F=flip?flipT[R]:R;const u32*o=offs(2,above),*from=DIRECT?offs(2,F):nullptr;const auto&list=subs[F];
+    size_t j=0;u32 base=0,id=0;const u16*in=subs[list[0]].data();u32 size=DIRECT?sp[1][list[0]]*64:subs[list[0]].size();
+    for(u32 c=take(p);c;--c){id+=take(p);
+      while(id-base>=size){base+=size;++j;const u16 q=list[j];in=subs[q].data();size=DIRECT?sp[1][q]*64:subs[q].size();}
+      u32 q=list[j],y=DIRECT?id-base:in[id-base];if(flip){q=flipT[q];y=flipT[y];}
+      w.S[o[q]+(y>>6)]|=1ull<<(y&63);if(kw(q,m>>6)>>(m&63)&1)w.L[w.lowAt[q]+(size_t)cornerNo[(size_t)q*CELLS+m]*sp[1][q]+(y>>6)]|=1ull<<(y&63);}
+    (void)from;}
   // OUTPUT.bin: ROWS bytes for each layer from the bottom up, saying how long each row is.
   void write(Worker&w,const u16*key,u32 q,u32 y,u32 mult){for(u32 f=0;f<mult;++f){int l=0;auto layer=[&](u32 p){if(l++<A)for(int x:rowsOf[f?flipT[p]:p])w.text.push_back(x);};
       for(int i=0;i<T0;++i)layer(w.at[i]);
@@ -188,7 +220,8 @@ struct Sieve{
     return best;}
   int block(Worker&w,u32 id){u16*r=w.at,z[MAXCELLS];layers(id,r);const u32 R=T0?r[T0-1]:N-1;u64 t0=now(),t1;const u32 n=sp[D][R];
     auto need=[](std::vector<u64>&v,size_t k){if(v.size()<k)v.resize(k+k/4);};need(w.S,n+8);need(w.P,n+8);memset(w.S.data(),0,n*8ull);
-    const u64*X[MAXCELLS];u64*xw[MAXCELLS];{size_t t=0;FOR_CELLS(m,cw(R,k))t+=sp[D][cut(R,m)];need(w.X,t+8);memset(w.X.data(),0,t*8);t=0;FOR_CELLS(m,cw(R,k)){X[m]=xw[m]=w.X.data()+t;t+=sp[D][cut(R,m)];}}
+    const u64*X[MAXCELLS];u64*xw[MAXCELLS];if(D==2){if(w.lowAt.empty())w.lowAt.resize(N);size_t t=0;for(u16 q:subs[R]){w.lowAt[q]=t;int c=0;for(int k=0;k<KW;++k)c+=__builtin_popcountll(kw(q,k));t+=(size_t)c*sp[1][q];}need(w.L,t+8);memset(w.L.data(),0,t*8);}
+    else{size_t t=0;FOR_CELLS(m,cw(R,k))t+=sp[D][cut(R,m)];need(w.X,t+8);memset(w.X.data(),0,t*8);t=0;FOR_CELLS(m,cw(R,k)){X[m]=xw[m]=w.X.data()+t;t+=sp[D][cut(R,m)];}}
     if(A==1)for(u16 q:subs[R])for(u32 i=0;i<sp[1][q];++i)w.S[offs(2,R)[q]+i]=i?~0ull:~1ull; // one layer only: the second must stay empty
     if(id==0)w.S[0]|=1;                                        // the empty block is not a P-position
     for(int i=0;i<T0;++i)FOR_CELLS(m,cw(r[i],k)){
@@ -196,11 +229,11 @@ struct Sieve{
       bool flip=false;
       if(mirror)for(int j=0;j<T0;++j)if(flipT[z[j]]!=z[j]){flip=z[j]>flipT[z[j]];break;}
       if(flip)for(int j=0;j<T0;++j)z[j]=flipT[z[j]];
-      const Block&b=bl[number(z)];if(b.bytes)read(b,flip?flipT[z[T0-1]]:z[T0-1],flip,has(R,m)?xw[m]:w.S.data());}
+      const Block&b=bl[number(z)];if(!b.bytes)continue;if(D==2&&has(R,m))read2(b,flip?flipT[z[T0-1]]:z[T0-1],flip,R,m,w);else read(b,flip?flipT[z[T0-1]]:z[T0-1],flip,has(R,m)?xw[m]:w.S.data());}
     t1=now();w.ns[0]+=t1-t0;t0=t1;
     if(!w.yp[2].size()){w.hist.assign(A*CELLS+D*CELLS+1,0);for(int d=2;d<=D;++d)w.yp[d].resize((size_t)N*CORNERS);}
-    for(int d=2;d<=D;++d){size_t t=0;for(u16 q:subs[R])for(int k=0;k<KW;++k)t+=(size_t)__builtin_popcountll(kw(q,k)&cw(R,k))*sp[d-1][q];need(w.Y[d],t+8);}
-    const u32 found=D==2?w.solve<2>(R,w.S.data(),X,w.P.data()):D==3?w.solve<3>(R,w.S.data(),X,w.P.data()):w.solve<4>(R,w.S.data(),X,w.P.data());
+    if(D>2)for(int d=2;d<=D;++d){size_t t=0;for(u16 q:subs[R])for(int k=0;k<KW;++k)t+=(size_t)__builtin_popcountll(kw(q,k)&cw(R,k))*sp[d-1][q];need(w.Y[d],t+8);}
+    const u32 found=D==2?w.last2(R,w.S.data(),w.P.data()):D==3?w.solve<3>(R,w.S.data(),X,w.P.data()):w.solve<4>(R,w.S.data(),X,w.P.data());
     t1=now();w.ns[1]+=t1-t0;t0=t1;
     u32 mult=1;if(mirror)for(int j=0;j<T0;++j)if(flipT[r[j]]!=r[j])mult=2;
     w.found+=(u64)found*mult;int size=0;for(int i=0;i<T0;++i)size+=sizeOf[r[i]];
