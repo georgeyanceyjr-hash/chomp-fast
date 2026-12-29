@@ -76,7 +76,7 @@ function show(tr){
   cv.setAttribute('aria-label',`${D.join(' by ')} block with its winning first bites in yellow. Drag or use the arrow keys to turn it.`);V.draw();
 }
 // one title for the doubles, one for the triples and so on; each hides or shows its rows
-const NAMES={2:'Double',3:'Triple',4:'Quadruple',5:'Quintuple',6:'Sextuple'},title=(n,c)=>`<tr class="sec"><th colspan="4" scope="colgroup"><button type="button" class="n${n}" data-sec="${n}" aria-expanded="true">${NAMES[n]}${c>1?'s':''} <span>Hide</span></button></th></tr>`;
+const NAMES={2:'Double',3:'Triple',4:'Quadruple',5:'Quintuple',6:'Sextuple'},title=(n,c)=>`<tr class="sec"><th colspan="4" scope="colgroup"><button type="button" class="n${n}" data-sec="${n}" aria-expanded="true">${NAMES[n]}s - ${c} <span>Hide</span></button></th></tr>`;
 function fold(n,open){const b=$('b').querySelector(`[data-sec="${n}"]`);b.setAttribute('aria-expanded',open);b.lastChild.textContent=open?'Hide':'Show';for(const r of $('b').querySelectorAll(`[data-n="${n}"]`))r.hidden=!open;return b}
 new ResizeObserver(([e])=>document.documentElement.style.setProperty('--th',e.target.offsetHeight+'px')).observe(document.querySelector('thead th'));   // the titles stop just under the column names
 $('b').addEventListener('click',e=>{const q=e.target.closest('[data-sec]');if(!q)return;const r=q.closest('tr'),up=r.nextElementSibling;let y=null;if(q.ariaExpanded==='true'&&up&&up.getBoundingClientRect().top<r.firstChild.getBoundingClientRect().bottom-2)y=1;
