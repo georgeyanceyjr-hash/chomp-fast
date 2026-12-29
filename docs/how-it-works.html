@@ -245,7 +245,7 @@ If even one is missing, the code changes completely:</p>
 <p>Boards that say <strong>Proved for every size</strong> don't need a computer. There is a proof that covers every board of that kind, however big it is.</p>
 <p>These checks are strong evidence, but they are not a mathematical proof. The best check of all is someone else solving the same boards with their own solver. If you do, <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new">tell us what you find</a>.</p></div></section>
 <section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
-<li>Block Sieve stops at width + height = 63.<br class="sb"> Past that, boards with more than about 10 rows need too much memory.</li>
+<li>Block Sieve stops at width + height = 71, or 63 when it saves the <span class="nb">P-positions</span> to a file. Wide boards near that limit need a lot of memory.</li>
 <li>You can't pause a run and continue it later.</li>
 <li>23×23 needs about 11 GB of memory, or less with a scratch file. 24×24 has up to 29 GB of <span class="nb">P-positions</span> waiting at once.</li>
 </ul></div></section>

@@ -32,5 +32,6 @@ struct Opening{std::array<int,3> box,bite;};     // a winning first bite, and th
 struct Result{
   std::vector<Opening> openings;std::vector<std::string> lines;std::string detail;
   u64 found=0,kinds=0,bytes=0;                   // P-positions; the same without turned copies (cubes only); most memory held by finished work
+  int workers=0;                                 // how many it used, if memory allowed fewer than it was given
   u64 hash=0,sizes=0;bool hasHash=false;         // 2D: a hash of the whole set, whatever method found it. 3D: a hash of how many there are of each size
 };

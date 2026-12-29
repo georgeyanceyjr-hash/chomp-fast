@@ -236,6 +236,6 @@ These checks are strong evidence, but they are not a mathematical proof. The bes
 
 ## Limits
 
-- Block Sieve stops at width + height = 63. Past that, boards with more than about 10 rows need too much memory.
+- Block Sieve stops at width + height = 71, or 63 when it saves the P-positions to a file. Wide boards near that limit need a lot of memory.
 - You can't pause a run and continue it later.
 - 23×23 needs about 11 GB of memory, or less with a scratch file. 24×24 has up to 29 GB of P-positions waiting at once.

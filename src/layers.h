@@ -94,6 +94,42 @@ struct Worker{
         e=fresh;fresh+=full;}}
     return total;
   }
+  // The same with more layers underneath: X[m] holds, for the endings of p cut at m, the P-positions that some bite at m lower down leaves.
+  u32 under2(u32 p,u64*S,const u64*const*X,u64*P){
+    const u32*o=offs(2,p);const u32 full=sp[1][p];u32 total=0;const size_t room=(subs[p].size()*(2*B+1)+1)*full;if(E.size()<room)E.resize(room+room/4);u64*fresh=E.data();
+    if(rowT.empty()){rowT.resize((size_t)N*B);cornerE.resize((size_t)N*(B+1));}
+    const u64*xb[MAXCELLS];const u32*xo[MAXCELLS];FOR_CELLS(m,cw(p,k)){xb[m]=X[m];xo[m]=offs(2,cut(p,m));}
+    for(const u16 q:subs[p]){const u32 w=sp[1][q];u64*s=S+o[q],*out=P+o[q];u32 cnt=0;
+      if(full==2){V2 a=ld2(s);
+        FOR_CELLS(m,cw(p,k)&~cw(q,k)){a|=ld2(xb[m]+xo[m][q]);}
+        for(int y=0;y<B;++y){const End&e=ends[(size_t)q*B+y];const u64*&t=rowT[(size_t)q*B+y];if(e.cell<0){t=nullptr;continue;}
+          const u64*c=rowT[(size_t)e.cut*B+y],*b=cornerE[(size_t)e.cut*(B+1)+e.no];if(c&&b){const V2 v=ld2(c)|ld2(b);memcpy(fresh,&v,16);t=fresh;fresh+=2;}else t=c?c:b;
+          if(t)a|=ld2(t);}
+        const V2 in=ld2(&subMask[(size_t)q*W]);V2 got={0,0};
+        for(u64 f;(f=in[0]&~a[0]);){const int b=__builtin_ctzll(f);got[0]|=1ull<<b;++cnt;a|=ld2(&parent[(size_t)b*W]);a[0]|=1ull<<b;}
+        for(u64 f;(f=in[1]&~a[1]);){const int b=__builtin_ctzll(f);got[1]|=1ull<<b;++cnt;a|=ld2(&parent[(size_t)(64+b)*W]);a[1]|=1ull<<b;}
+        memcpy(out,&got,16);
+        FOR_CELLS(m,cw(p,k)&kw(q,k)){const V2 t=ld2(xb[m]+xo[m][q])|got;const u64*&e=cornerE[(size_t)q*(B+1)+cornerNo[(size_t)q*CELLS+m]];if(!(t[0]|t[1])){e=nullptr;continue;}
+          const V2 h=t&ld2(&hasCorner[(size_t)m*W]);V2 d=t;
+          for(u64 f=h[0];f;f&=f-1)d|=ld2(&above[aboveAt[__builtin_ctzll(f)*CELLS+m]]);
+          for(u64 f=h[1];f;f&=f-1)d|=ld2(&above[aboveAt[(64+__builtin_ctzll(f))*CELLS+m]]);
+          memcpy(fresh,&d,16);e=fresh;fresh+=2;}
+      }else{
+        FOR_CELLS(m,cw(p,k)&~cw(q,k)){or1(s,xb[m]+xo[m][q],w);}
+        for(int y=0;y<B;++y){const End&e=ends[(size_t)q*B+y];const u64*&t=rowT[(size_t)q*B+y];if(e.cell<0){t=nullptr;continue;}
+          const u64*a=rowT[(size_t)e.cut*B+y],*b=cornerE[(size_t)e.cut*(B+1)+e.no];if(a&&b){cp2(fresh,a,b,full);t=fresh;fresh+=full;}else t=a?a:b;
+          if(t)or1(s,t,w);}
+        const u64*in=&subMask[(size_t)q*W];
+        for(u32 i=0;i<w;++i){u64 got=0,f=in[i]&~s[i];
+          while(f){const int b=__builtin_ctzll(f);got|=1ull<<b;++cnt;const u32 e=i&~1u;or1(s+e,&parent[(size_t)(i*64+b)*W+e],w-e);f=in[i]&~s[i]&~((2ull<<b)-1);}
+          out[i]=got;}
+        FOR_CELLS(m,cw(p,k)&kw(q,k)){const u64*x=xb[m]+xo[m][q],*h=&hasCorner[(size_t)m*W];u64 any=0;
+          for(u32 i=0;i<w;++i)any|=fresh[i]=x[i]|out[i];const u64*&e=cornerE[(size_t)q*(B+1)+cornerNo[(size_t)q*CELLS+m]];if(!any){e=nullptr;continue;}
+          memset(fresh+w,0,(full-w)*8);u64*d=fresh;for(u32 i=0;i<w;++i)for(u64 f=(x[i]|out[i])&h[i];f;f&=f-1)or1(d,&above[aboveAt[(i*64+__builtin_ctzll(f))*CELLS+m]],full);
+          e=fresh;fresh+=full;}}
+      total+=cnt;}
+    return total;
+  }
   // n more layers inside p. S: endings already ruled out. X[m]: endings, of p cut at m, that are P-positions after some bite at m lower down.
   template<int n>u32 solve(u32 p,u64*S,const u64*const*X,u64*P){
     const u32*o=offs(n,p);const u64*xb[MAXCELLS];const u32*xo[MAXCELLS];
@@ -124,7 +160,7 @@ struct Worker{
           out[i]=got;}
       }else{
         const u64*cx[MAXCELLS];FOR_CELLS(m,cw(q,k)){const u32 z=cut(q,m);cx[m]=y[z*CORNERS+cornerNo[z*CELLS+m]];}
-        cnt=solve<n-1>(q,s,cx,out);
+        if constexpr(n==3)cnt=under2(q,s,cx,out);else cnt=solve<n-1>(q,s,cx,out);
       }}
       total+=cnt;
       // Bites at m that cut this layer to q: the ones from lower layers, and now the ones from this layer too.

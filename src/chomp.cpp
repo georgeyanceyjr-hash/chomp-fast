@@ -1,7 +1,7 @@
 // The chomp-fast solver: every P-position of a Chomp board, and every winning first bite of every board inside it. 2D and 3D, any shape.
 //
 // There is more than one method, because no single one is fastest everywhere:
-//   sieve    2D boards that are not too long: width + height up to 63 (sieve.h)
+//   sieve    2D boards that are not too long: width + height up to 71 (sieve.h)
 //   rows     2D boards with few rows, however long (rows.h)
 //   layers   3D, and 2D boards too long for the sieve with too many rows for the memory that "rows" needs (layers.h)
 // Give it a size and it picks.
@@ -53,7 +53,7 @@ int main(int c,char**v){try{
     if(!flat)method="layers";
     else if(old||file||scratch||block)method="sieve";
     else if(W+H>(H<8?0:H==8?46:55)&&H<=10&&rows::need(H,W,workers)<most)method="rows";   // where rows gets faster than the sieve, by timing both
-    else if(W+H<=63)method="sieve";
+    else if(W+H<=63||(W+H<=71&&H>5&&sieve::fit(W,H,workers,(memory?memory:ram*.6)*1e9).first))method="sieve";
     else method="layers";}
   if(all&&method=="rows"&&(H==4||H==5))workers=std::min(workers,fastCores());   // with so few rows, the fast cores would only wait for the slow ones
   Result R;const u64 t0=now();
@@ -76,7 +76,7 @@ int main(int c,char**v){try{
       printf(flat?" (%d,%d)":" (%d,%d,%d)",o.bite[0],o.bite[1],o.bite[2]);}
     if(!R.openings.empty())puts("");for(auto&l:R.lines)puts(l.c_str());}
   if(flat)printf("{\"width\":%d,\"height\":%d,",d[0],d[1]);else printf("{\"block\":\"%dx%dx%d\",",d[0],d[1],d[2]);
-  printf("\"method\":\"%s\",\"workers\":%d,%s%s\"p_positions\":%llu,",method.c_str(),workers,R.detail.c_str(),R.detail.empty()?"":",",(unsigned long long)R.found);
+  printf("\"method\":\"%s\",\"workers\":%d,%s%s\"p_positions\":%llu,",method.c_str(),R.workers?R.workers:workers,R.detail.c_str(),R.detail.empty()?"":",",(unsigned long long)R.found);
   if(R.kinds)printf("\"without_turned_copies\":%llu,",(unsigned long long)R.kinds);
   if(R.hasHash)printf("\"set_hash\":\"%016llx\",",(unsigned long long)R.hash);
   if(!flat)printf("\"sizes_hash\":\"%016llx\",",(unsigned long long)R.sizes);

@@ -134,6 +134,11 @@ def main():
     for method in 'rows', 'layers':
         *lines, last = run('90x5', '--openings', '--method', method); long[method] = lines, json.loads(last)['p_positions']
     assert long['rows'] == long['layers']
+    for size in '59x5', '62x6':                       # words of more than 63 symbols, sieve against rows
+        seen = []
+        for method in 'sieve', 'rows':
+            *lines, last = run(size, '--openings', '--method', method); seen.append((lines, json.loads(last)['p_positions']))
+        assert seen[0] == seen[1], size
     # a block turned another way has the same bites, turned
     a, b = run('2x3x7', '--openings')[:-1], run('7x3x2', '--openings', '--depth', 2)[:-1]
     turn = lambda line: [tuple(reversed(x.strip('()').replace('x', ',').split(','))) for x in line.split()]
