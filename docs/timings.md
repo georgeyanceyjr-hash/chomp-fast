@@ -80,5 +80,3 @@ These also list the winning first bites of every smaller board inside. The ones 
 | [Version 5](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19) | The first complete 19×19 | 19×19 | 37 min 54 s |
 
 Forward Sieve and the versions before it saved every P-position to a drive as they went, so their times include that. Block Sieve takes 8.6 s for 20×20 when it does the same, about 80 times faster than Forward Sieve.
-
-Don't use results from version 4. It had a bug, fixed in version 5.
