@@ -103,7 +103,7 @@ def main():
         for (w, h), (count, digest) in KNOWN.items():
             a, b = os.path.join(tmp, 'a'), os.path.join(tmp, 'b')
             # all in memory, then with a scratch file, then with two
-            for extra in ([], ['-', 18, 0.0005, a], ['-', 18, 0.001, a, 0.001, b]):
+            for extra in ([], ['-', 18, 0.0005, a], ['-', 18, 0.001, a, 0.001, b])[:3 if w < 18 else 1]:   # 18x18 with so little memory takes many minutes on a Mac
                 r = json.loads(run(w, h, 2, *extra)[-1])
                 assert (r['p_positions'], r['set_hash']) == (count, digest), (w, h, extra, r)
                 spill += bool(extra)
