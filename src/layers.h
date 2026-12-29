@@ -167,7 +167,7 @@ struct Sieve{
       for(int i=0;i<D-2;++i)layer(key[i]);
       layer(q);layer(y);}
     if(w.text.size()>1<<20)flush(w);}
-  void flush(Worker&w){std::lock_guard<std::mutex> g(outLock);if(fwrite(w.text.data(),1,w.text.size(),out)!=w.text.size())fail("write failed");w.text.clear();}
+  void flush(Worker&w){if(w.text.empty())return;std::lock_guard<std::mutex> g(outLock);if(fwrite(w.text.data(),1,w.text.size(),out)!=w.text.size())fail("write failed");w.text.clear();}
   template<int n>void store(Worker&w,u32 p,const u64*P,u32 size,u16*key,u32 mult){
     if constexpr(n==2){const u32*o=offs(2,p);u32 last=0,c=0,base=0;w.run.clear();
       for(u16 q:subs[p]){const u64*x=P+o[q];const u32 e=sp[1][q];u32 no=0;
