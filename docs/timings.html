@@ -110,7 +110,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tr>
 </tbody>
 </table></div>
-<p>The 22×22 and 23×23 runs also listed the winning first bites. Total memory for 23×23 was 10.9 GB.
+<p>The 22×22 and 23×23 runs also listed the winning first bites.<br class="sb"> Total memory for 23×23 was 10.9 GB.
 24×24 also listed them and ran its self-checks.</p></div></section>
 <section class="sec" id="2d-boards-with-less-memory-than-the-board-needs"><h2>2D boards: with less memory than the board needs</h2><div class="b"><p>Blocks that don't fit go to a scratch file on the internal drive.</p>
 <div class="t"><table>
@@ -409,7 +409,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tr>
 </tbody>
 </table></div>
-<p>Both programs wrote the same positions. The new 20×20 file, once sorted, is byte-for-byte the <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20">published catalog</a>
+<p>Both programs wrote the same positions.<br class="sb"> The new 20×20 file, once sorted, is byte-for-byte the <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20">published catalog</a>
 (SHA-256 <code>b2d8e2bda7c158162fc61f14f294d5deeba0acbe96c1fd62ba1e765924a88ec4</code>).</p>
 <p>21×21 with all 1.8 billion <span class="nb">P-positions</span> written (14.6 GB) took 101 s, most of it waiting for the drive. Forward Sieve's published time for that is 1 h 0 min 33 s.</p></div></section>
 <section class="sec" id="both-on-a-small-cloud-machine"><h2>Both on a small cloud machine</h2><div class="b"><p>Two virtual cores of a 2.3 GHz Xeon, 8 GB of memory, counting only. Block Sieve: 18×18 in 2.7 s, 20×20 in 35 s, 21×21 in 2 min 39 s, 22×22 in 16 min 11 s.
@@ -483,7 +483,7 @@ Forward Sieve took 97 s for 18×18 there.</p></div></section>
 <p>ᵃ Counting only; 8.6 s for 20×20 with every position written. Every other time includes writing results to disk. All times are from the same Mac (an M4 Pro from Forward Sieve on).</p>
 <p>V5 to V12 looked up each board's bites among the known <span class="nb">P-positions</span>. Forward Sieve started from each <span class="nb">P-position</span> and marked the boards that reach it.
 Block Sieve marks them hundreds at a time. V14 does the same in 3D. <a href="how-it-works.html">Why that matters</a></p>
-<p>The source, reports and checksums for each release are kept under its tag. V4 had a bit-counting bug, fixed in V5, so its results should not be used.</p></div></section>
+<p>The source, reports and checksums for each release are kept under its tag.<br class="sb"> V4 had a bit-counting bug, fixed in V5, so its results should not be used.</p></div></section>
 
 </main>
 </body>

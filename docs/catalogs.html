@@ -86,14 +86,14 @@ gunzip chomp_ppositions_20x20_v11.bin.gz
 # 21×21, with all three parts in one folder
 cat chomp_21x21.bin.gz.part-* | gunzip &gt; chomp_21x21.bin
 </code></pre></div></section>
-<section class="sec" id="look-up-a-board"><h2>Look up a board</h2><div class="b"><p><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/lookup.py"><code>lookup.py</code></a> needs only Python 3. Give it a catalog and the row lengths, starting with the poisoned row:</p>
+<section class="sec" id="look-up-a-board"><h2>Look up a board</h2><div class="b"><p><a href="https://github.com/georgeyanceyjr-hash/chomp-fast/blob/main/lookup.py"><code>lookup.py</code></a> needs only Python 3.<br class="sb"> Give it a catalog and the row lengths, starting with the poisoned row:</p>
 <pre><code class="language-sh">$ python3 lookup.py chomp_21x21.bin 5 3 2
 P-position: leave this for your opponent.
 
 $ python3 lookup.py chomp_21x21.bin 10 10 10 10 10 10 10 10
 Not a P-position. Bite (column,row) to win: (9,4) (6,5)
 </code></pre></div></section>
-<section class="sec" id="make-it-yourself"><h2>Make it yourself</h2><div class="b"><p>For 21×21 you need a C++17 compiler, about 3 GB of free memory and 45 GB of free disk. Change <code>12</code> to the number of cores you want to use.</p>
+<section class="sec" id="make-it-yourself"><h2>Make it yourself</h2><div class="b"><p>For 21×21 you need a C++17 compiler, about 3 GB of free memory and 45 GB of free disk.<br class="sb"> Change <code>12</code> to the number of cores you want to use.</p>
 <pre><code class="language-sh">git clone https://github.com/georgeyanceyjr-hash/chomp-fast
 cd chomp-fast
 make
@@ -172,13 +172,13 @@ make
 <section class="sec" id="the-file-format"><h2>The file format</h2><div class="b"><p>For anyone writing their own program to read one. All numbers are little-endian.</p>
 <ul>
 <li><strong>Header, 32 bytes:</strong> the 8 letters <code>CHOMPP02</code>, the number of positions (64-bit), the largest position (64-bit), the width (32-bit) and the height (32-bit).</li>
-<li><strong>Then one 64-bit number for each position</strong>, from smallest to largest. In binary, it traces the edge of the board from the top row down: <code>1</code> is one column to the right, <code>0</code> is one row down.</li>
+<li><strong>Then one 64-bit number for each position</strong>, from smallest to largest.<br class="sb"> In binary, it traces the edge of the board from the top row down: <code>1</code> is one column to the right, <code>0</code> is one row down.</li>
 </ul>
-<p>The board with rows of 5, 3 and 2 is <code>11010110</code>, or 214. The poisoned square alone is <code>10</code>, or 2. The empty board is left out.</p></div></section>
+<p>The board with rows of 5, 3 and 2 is <code>11010110</code>, or 214.<br class="sb"> The poisoned square alone is <code>10</code>, or 2. The empty board is left out.</p></div></section>
 <section class="sec" id="555-in-3d"><h2>5×5×5 in 3D</h2><div class="b"><p><a href="play/chomp_5x5x5.bin.gz">Every <span class="nb">P-position</span> of 5×5×5</a>: 10,946,601 of them, 39 MB. Unpacked, it's 274 MB.</p>
 <p>It has no header, just 25 bytes for each position: one for each stack of cubes, saying how many cubes tall it is. The first five are the stacks along one side, starting at the violet cube, and so on.
 Every smaller block is in there too, and so are the turned copies.</p>
-<p>We checked it three ways. Small blocks match a slow solver that shares none of its code, blocks one cube thick match the flat boards, and every <span class="nb">P-position</span> is still one when you turn it on its side.</p></div></section>
+<p>We checked it three ways.<br class="sb"> Small blocks match a slow solver that shares none of its code, blocks one cube thick match the flat boards, and every <span class="nb">P-position</span> is still one when you turn it on its side.</p></div></section>
 
 </main>
 </body>
