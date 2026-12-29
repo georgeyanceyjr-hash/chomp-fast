@@ -50,7 +50,7 @@ i.new{background:var(--hit);color:#111}
 @media(max-width:760px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
 @media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
 #stage{background:var(--bg);grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:36px;padding-block:16px}#stage>#box{position:relative;order:-1;background:var(--head);border-radius:12px;height:100%;min-height:0;overflow:hidden}#stage #size{font-size:44px;line-height:1.1}#stage #say{color:var(--ink);margin:8px 0 2px}#by{margin:0}
-@media(max-width:760px){#stage{grid-template-columns:44% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:10px 16px}#stage #size{font-size:23px;display:block}#stage #say{display:block;margin:4px 0;font-size:14px;line-height:1.35}#stage.isbig{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}}
+@media(max-width:760px){#stage{grid-template-columns:44% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:10px 16px}#stage #size{font-size:23px;display:block}#stage #say{display:block;margin:4px 0;font-size:14px;line-height:1.35}}@media(max-width:760px) and (orientation:portrait){#stage.isbig{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}}
 #stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
 </style>
 </head>
@@ -64,7 +64,7 @@ i.new{background:var(--hit);color:#111}
 <table><thead><tr><th scope="col">Columns × rows × layers</th><th scope="col">Winning first bites</th><th scope="col">First published <button id="cb" type="button">Credits</button></th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
 </main></div>
 <script src="assets/block.js?v=f4578ffe"></script>
-<script src="assets/bigger.js?v=5ad646dd"></script>
+<script src="assets/bigger.js?v=6df9d1b2"></script>
 <script>
 const $=i=>document.getElementById(i),C=Chomp3D,cv=$('box').firstChild;let big=()=>false,on=null,pic={h:C.full(1,1,1),dims:[1,1,1]};
 const V=C.view(cv,()=>pic,{spin:1});

@@ -48,7 +48,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <div class="find"><div class="pic"><canvas class="v" id="any" style="height:100%" tabindex="0" role="img" aria-label="A partly eaten block with its winning bites in yellow. Drag or use the arrow keys to turn it."></canvas></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><p id="fi" style="min-height:1.5em"></p><p class="by">Found by <a href="credits.html">the chomp-fast project</a></p></div></div>
 <div class="pt"><h2>Every record</h2><p>Every whole block solved so far has one to five winning bites. A partly eaten one can have 16. Here is each record, with the smallest cube that reaches it.</p><div class="sym" id="rec"></div></div>
 <script src="assets/block.js?v=f4578ffe"></script>
-<script src="assets/bigger.js?v=5ad646dd"></script>
+<script src="assets/bigger.js?v=6df9d1b2"></script>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 bigger(document.querySelector('.find'),v=>{},d=>tiles[(tiles.findIndex(t=>t.classList.contains('on'))+d+tiles.length)%tiles.length].click());const dim=n=>`${n}×${n}×${n}`,C=Chomp3D,H=s=>Uint8Array.from(s,Number),D=(await fetch('play/most.json?v=8e0f097a').then(r=>r.json())).three;let cur,at,btn,pic={h:C.full(1,1,1),dims:[1,1,1],back:'--head'};const tiles=[];

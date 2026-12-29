@@ -47,7 +47,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <main>
 <div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><p class="by">Found by <a href="credits.html">the chomp-fast project</a></p></div></div>
 <div class="pt"><h2>Every record</h2><p>Every whole board solved so far has one, two or three winning bites. A partly eaten one can have 13. Here is each record, with the smallest board that reaches it.</p><div class="sym" id="rec"></div></div>
-<script src="assets/bigger.js?v=5ad646dd"></script>
+<script src="assets/bigger.js?v=6df9d1b2"></script>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 bigger(document.querySelector('.find'),v=>{},d=>tiles[(tiles.findIndex(t=>t.classList.contains('on'))+d+tiles.length)%tiles.length].click());const dim=n=>`${n}×${n}`,D=(await fetch('play/most.json?v=8e0f097a').then(r=>r.json())).two;let cur,at,btn;const tiles=[];
