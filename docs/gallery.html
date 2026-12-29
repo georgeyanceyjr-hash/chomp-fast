@@ -45,13 +45,14 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>P-position gallery</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="gallery.html" aria-current="page">2D</a><a href="gallery-3d.html">3D</a></div><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
-<div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><div class="bt"><button class="btn" id="fp" type="button">Previous</button><button class="btn" id="fa" type="button">Next</button><a class="btn b2" href="play.html">Play Chomp</a></div></div></div>
+<div class="find"><div class="pic" id="any"></div><div><b class="n" id="fn"></b><p id="fb"></p><p id="fc" aria-live="polite"></p><p class="by">Found by <a href="credits.html">the chomp-fast project</a></p><div class="bt"><button class="btn" id="fp" type="button">Previous</button><button class="btn" id="fa" type="button">Next</button><a class="btn b2" href="play.html">Play Chomp</a></div></div></div>
 <p class="tip">Click any P-position to see it above.</p>
 <div class="pt"><h2>All 68 up to 7×7</h2><p>Leaving out turned copies.</p><div class="sym" id="small"></div></div>
 <div class="pt"><h2>The fullest</h2><p>The most squares a P-position can have on each square board.</p><div class="sym" id="full"></div></div>
+<script src="assets/bigger.js?v=5ad646dd"></script>
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
-const D=await fetch('play/2d-pages.json?v=579abc85').then(r=>r.json());
+bigger(document.querySelector('.find'),v=>{});const D=await fetch('play/2d-pages.json?v=579abc85').then(r=>r.json());
 // a position is a number: its edge, 1 = one column right, 0 = one row down
 const rows=k=>{let c=0;const r=[];for(const b of k.toString(2))b==='1'?c++:r.push(c);return r.reverse()},area=r=>r.reduce((a,b)=>a+b,0);
 const draw=(r,W,H,most,ghost)=>{const w=r[0],h=r.length,z=Math.min(W/w,H/h,most),x0=(W-w*z)/2,y0=(H-h*z)/2,g=Math.max(.6,z*.045),q=(z-2*g).toFixed(2);let o='';

@@ -44,35 +44,38 @@ i.new{background:var(--hit);color:#111}
 #facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 12px;padding:12px 16px 14px;min-height:0}#facts dd{font-size:19px}#facts dt{font-size:12px}#facts button{text-underline-offset:4px}main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}#cb{display:block;margin:2px 0 0}}
 /* The top stays put and only the list scrolls, unless the screen is too short for that. */
 @media(min-width:761px) and (max-height:760px){:root{--stage:240px}}
-@media(min-height:700px),(min-width:761px) and (min-height:560px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header,#facts,#stage{flex:none}#stage{position:static}
+@media(min-height:700px),(min-width:761px) and (min-height:560px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header,#facts,#stage{flex:none}#stage{position:relative}
 #list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}th{top:0}}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 @media(max-width:760px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
 @media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
-#stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#stage{grid-template-rows:auto minmax(0,1fr)}#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
+#stage{background:var(--bg);grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:36px;padding-block:16px}#stage>#box{position:relative;order:-1;background:var(--head);border-radius:12px;height:100%;min-height:0;overflow:hidden}#stage #size{font-size:44px;line-height:1.1}#stage #say{color:var(--ink);margin:8px 0 2px}#by{margin:0}
+@media(max-width:760px){#stage{grid-template-columns:44% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:10px 16px}#stage #size{font-size:23px;display:block}#stage #say{display:block;margin:4px 0;font-size:14px;line-height:1.35}#stage.isbig{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}}
+#stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
 </style>
 </head>
 <body>
 <noscript><p>This page lists the known blocks in 3D Chomp with two or more winning first moves. The same data is in <a href="first-moves-3d.csv">first-moves-3d.csv</a>. The list needs JavaScript.</p></noscript>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Two or more winning first bites</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="doubles.html">2D</a><a href="doubles-3d.html" aria-current="page">3D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="play-3d.html">Play Chomp</a></nav></header>
 <dl id="facts"></dl>
-<section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p></div><div id="box"><canvas role="img" tabindex="0"></canvas></div></section>
+<section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p><p id="by" class="by"></p></div><div id="box"><canvas role="img" tabindex="0"></canvas></div></section>
 <div id="list" tabindex="-1"><main>
 <dialog id="who" aria-labelledby="wt"><button id="wx" type="button" aria-label="Close">✕</button><h2 id="wt">Credits</h2><p>How many blocks on this list each person published first.</p><div id="wl"></div></dialog>
 <table><thead><tr><th scope="col">Columns × rows × layers</th><th scope="col">Winning first bites</th><th scope="col">First published <button id="cb" type="button">Credits</button></th><th scope="col">Verified by us</th></tr></thead><tbody id="b"></tbody></table>
 </main></div>
 <script src="assets/block.js?v=f4578ffe"></script>
+<script src="assets/bigger.js?v=5ad646dd"></script>
 <script>
-const $=i=>document.getElementById(i),C=Chomp3D,cv=$('box').firstChild;let on=null,pic={h:C.full(1,1,1),dims:[1,1,1]};
+const $=i=>document.getElementById(i),C=Chomp3D,cv=$('box').firstChild;let big=()=>false,on=null,pic={h:C.full(1,1,1),dims:[1,1,1]};
 const V=C.view(cv,()=>pic,{spin:1});
 $('cb').onclick=()=>$('who').showModal();$('wx').onclick=()=>$('who').close();$('who').onclick=e=>{if(e.target===$('who')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 // turning a block onto itself can turn one bite into another, so those count once
 const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],real=(k,w)=>{const S=P.filter(p=>p.every((v,i)=>k[v]===k[i]));return [...new Set(w.map(b=>S.map(p=>p.map(v=>b[v]).join('')).sort().pop()))].sort().reverse()},same=(k,r,w)=>[...new Set([r,...P.filter(p=>p.every((v,i)=>k[v]===k[i])).map(p=>p.map(v=>r[v]).join(''))])].filter(b=>w.includes(b)),U=k=>[...k].map(c=>c>'z'?c.charCodeAt(0)-256:parseInt(c,36)),at=m=>`(${U(m).join(',')})`;
 function show(tr){
   if(on===tr)return;if(on)on.classList.remove('on');on=tr;tr.classList.add('on');
-  const D=U(tr.dataset.k),m=tr.dataset.m.split(' '),v=m.map(b=>U(b).map(x=>x-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);$('size').textContent=D.join(' × ');
+  const D=U(tr.dataset.k),m=tr.dataset.m.split(' '),v=m.map(b=>U(b).map(x=>x-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);$('size').textContent=D.join(' × ');$('by').innerHTML=`First published: ${tr.cells[2].innerHTML}`;
   $('say').innerHTML=`Bite <b>${m.map(at).join(m.length>2?', ':' or ')}</b>`.replace(/, (?=\([^(]*$)/,' or ');
-  pic={h:C.full(...D,Math.max(5,D[0],D[1])),dims:D,back:'--head',marks:v,through:true,max:46};   // the whole block, with the winning bites showing through
+  pic={h:C.full(...D,Math.max(5,D[0],D[1])),dims:D,back:'--head',marks:v,through:true,max:46};if(big())pic.max=120;   // the whole block, with the winning bites showing through
   cv.setAttribute('aria-label',`${D.join(' by ')} block with its winning first bites in yellow. Drag or use the arrow keys to turn it.`);V.draw();
 }
 // one title for the doubles, one for the triples and so on; each hides or shows its rows
@@ -86,6 +89,7 @@ const row=e=>e.target.closest('tr[data-n]');
 let held=false,wait=0;const drop=()=>clearTimeout(wait);
 $('b').addEventListener('pointermove',e=>{drop();const r=row(e);if(!held&&e.pointerType==='mouse'&&r&&r!==on)wait=setTimeout(()=>show(r),90)});
 $('b').addEventListener('pointerleave',drop);
+const next=n=>{const L=[...$('b').querySelectorAll('[data-n]:not([hidden])')];if(!L.length)return;const i=L.indexOf(on),r=L[(i+n+L.length)%L.length];held=true;show(r);r.scrollIntoView({block:'center'})};big=bigger($('stage'),v=>{pic.max=v?120:46;V.draw()},next);   // the arrows button: fill the screen
 $('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))return;drop();held=!(held&&r===on);show(r)});
 $('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
 $('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const r=$('b').querySelector(`[data-k="${q.dataset.go}"]`);fold(r.dataset.n,true);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
