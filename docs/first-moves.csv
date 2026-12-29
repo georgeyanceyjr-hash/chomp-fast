@@ -5992,6 +5992,1506 @@ columns,rows,bites_column_row,first_published,checked_here
 2998,4,2623:4,Garg (2026),yes
 2999,4,1749:3,Garg (2026),yes
 3000,4,1314:2,Garg (2026),yes
+3001,4,1315:2,The chomp-fast project (Dec 2026),yes
+3002,4,1750:3,The chomp-fast project (Dec 2026),yes
+3003,4,1751:3,The chomp-fast project (Dec 2026),yes
+3004,4,1317:2,The chomp-fast project (Dec 2026),yes
+3005,4,1754:3,The chomp-fast project (Dec 2026),yes
+3006,4,1316:2,The chomp-fast project (Dec 2026),yes
+3007,4,2648:4,The chomp-fast project (Dec 2026),yes
+3008,4,1318:2,The chomp-fast project (Dec 2026),yes
+3009,4,1755:3,The chomp-fast project (Dec 2026),yes
+3010,4,1321:2,The chomp-fast project (Dec 2026),yes
+3011,4,1319:2,The chomp-fast project (Dec 2026),yes
+3012,4,2663:4,The chomp-fast project (Dec 2026),yes
+3013,4,1320:2,The chomp-fast project (Dec 2026),yes
+3014,4,1758:3,The chomp-fast project (Dec 2026),yes
+3015,4,1759:3,The chomp-fast project (Dec 2026),yes
+3016,4,1322:2,The chomp-fast project (Dec 2026),yes
+3017,4,2661:4,The chomp-fast project (Dec 2026),yes
+3018,4,1323:2,The chomp-fast project (Dec 2026),yes
+3019,4,2659:4,The chomp-fast project (Dec 2026),yes
+3020,4,1760:3,The chomp-fast project (Dec 2026),yes
+3021,4,1324:2,The chomp-fast project (Dec 2026),yes
+3022,4,2675:4,The chomp-fast project (Dec 2026),yes
+3023,4,1763:3,The chomp-fast project (Dec 2026),yes
+3024,4,1325:2,The chomp-fast project (Dec 2026),yes
+3025,4,1766:3,The chomp-fast project (Dec 2026),yes
+3026,4,1765:3,The chomp-fast project (Dec 2026),yes
+3027,4,1326:2,The chomp-fast project (Dec 2026),yes
+3028,4,1328:2,The chomp-fast project (Dec 2026),yes
+3029,4,2666:4,The chomp-fast project (Dec 2026),yes
+3030,4,1327:2,The chomp-fast project (Dec 2026),yes
+3031,4,1768:3,The chomp-fast project (Dec 2026),yes
+3032,4,1329:2,The chomp-fast project (Dec 2026),yes
+3033,4,2682:4,The chomp-fast project (Dec 2026),yes
+3034,4,1330:2,The chomp-fast project (Dec 2026),yes
+3035,4,1770:3,The chomp-fast project (Dec 2026),yes
+3036,4,1331:2,The chomp-fast project (Dec 2026),yes
+3037,4,1771:3,The chomp-fast project (Dec 2026),yes
+3038,4,2679:4,The chomp-fast project (Dec 2026),yes
+3039,4,1772:3,The chomp-fast project (Dec 2026),yes
+3040,4,1332:2,The chomp-fast project (Dec 2026),yes
+3041,4,1774:3,The chomp-fast project (Dec 2026),yes
+3042,4,1333:2,The chomp-fast project (Dec 2026),yes
+3043,4,1334:2,The chomp-fast project (Dec 2026),yes
+3044,4,2681:4,The chomp-fast project (Dec 2026),yes
+3045,4,2694:4,The chomp-fast project (Dec 2026),yes
+3046,4,2691:4,The chomp-fast project (Dec 2026),yes
+3047,4,1335:2,The chomp-fast project (Dec 2026),yes
+3048,4,2698:4,The chomp-fast project (Dec 2026),yes
+3049,4,1336:2,The chomp-fast project (Dec 2026),yes
+3050,4,1338:2,The chomp-fast project (Dec 2026),yes
+3051,4,1337:2,The chomp-fast project (Dec 2026),yes
+3052,4,1779:3,The chomp-fast project (Dec 2026),yes
+3053,4,1780:3,The chomp-fast project (Dec 2026),yes
+3054,4,2707:4,The chomp-fast project (Dec 2026),yes
+3055,4,1340:2,The chomp-fast project (Dec 2026),yes
+3056,4,1341:2,The chomp-fast project (Dec 2026),yes
+3057,4,1339:2,The chomp-fast project (Dec 2026),yes
+3058,4,1783:3,The chomp-fast project (Dec 2026),yes
+3059,4,1784:3,The chomp-fast project (Dec 2026),yes
+3060,4,1786:3,The chomp-fast project (Dec 2026),yes
+3061,4,1342:2,The chomp-fast project (Dec 2026),yes
+3062,4,2699:4,The chomp-fast project (Dec 2026),yes
+3063,4,1343:2,The chomp-fast project (Dec 2026),yes
+3064,4,1787:3,The chomp-fast project (Dec 2026),yes
+3065,4,2713:4,The chomp-fast project (Dec 2026),yes
+3066,4,2702:4,The chomp-fast project (Dec 2026),yes
+3067,4,1790:3,The chomp-fast project (Dec 2026),yes
+3068,4,1789:3,The chomp-fast project (Dec 2026),yes
+3069,4,1344:2,The chomp-fast project (Dec 2026),yes
+3070,4,1345:2,The chomp-fast project (Dec 2026),yes
+3071,4,1346:2,The chomp-fast project (Dec 2026),yes
+3072,4,1792:3,The chomp-fast project (Dec 2026),yes
+3073,4,1793:3,The chomp-fast project (Dec 2026),yes
+3074,4,1348:2,The chomp-fast project (Dec 2026),yes
+3075,4,1347:2,The chomp-fast project (Dec 2026),yes
+3076,4,1794:3,The chomp-fast project (Dec 2026),yes
+3077,4,1350:2,The chomp-fast project (Dec 2026),yes
+3078,4,2725:4,The chomp-fast project (Dec 2026),yes
+3079,4,1349:2,The chomp-fast project (Dec 2026),yes
+3080,4,1796:3,The chomp-fast project (Dec 2026),yes
+3081,4,1351:2,The chomp-fast project (Dec 2026),yes
+3082,4,1352:2,The chomp-fast project (Dec 2026),yes
+3083,4,1798:3,The chomp-fast project (Dec 2026),yes
+3084,4,1799:3,The chomp-fast project (Dec 2026),yes
+3085,4,1802:3,The chomp-fast project (Dec 2026),yes
+3086,4,1353:2,The chomp-fast project (Dec 2026),yes
+3087,4,1801:3,The chomp-fast project (Dec 2026),yes
+3088,4,2739:4,The chomp-fast project (Dec 2026),yes
+3089,4,1803:3,The chomp-fast project (Dec 2026),yes
+3090,4,1354:2,The chomp-fast project (Dec 2026),yes
+3091,4,1356:2,The chomp-fast project (Dec 2026),yes
+3092,4,1805:3,The chomp-fast project (Dec 2026),yes
+3093,4,1355:2,The chomp-fast project (Dec 2026),yes
+3094,4,2712:4,The chomp-fast project (Dec 2026),yes
+3095,4,1804:3,The chomp-fast project (Dec 2026),yes
+3096,4,1806:3,The chomp-fast project (Dec 2026),yes
+3097,4,2730:4,The chomp-fast project (Dec 2026),yes
+3098,4,1357:2,The chomp-fast project (Dec 2026),yes
+3099,4,1808:3,The chomp-fast project (Dec 2026),yes
+3100,4,1359:2,The chomp-fast project (Dec 2026),yes
+3101,4,1358:2,The chomp-fast project (Dec 2026),yes
+3102,4,1810:3,The chomp-fast project (Dec 2026),yes
+3103,4,1360:2,The chomp-fast project (Dec 2026),yes
+3104,4,1811:3,The chomp-fast project (Dec 2026),yes
+3105,4,1361:2,The chomp-fast project (Dec 2026),yes
+3106,4,2737:4,The chomp-fast project (Dec 2026),yes
+3107,4,1362:2,The chomp-fast project (Dec 2026),yes
+3108,4,1813:3,The chomp-fast project (Dec 2026),yes
+3109,4,1363:2,The chomp-fast project (Dec 2026),yes
+3110,4,2724:4,The chomp-fast project (Dec 2026),yes
+3111,4,1815:3,The chomp-fast project (Dec 2026),yes
+3112,4,1364:2,The chomp-fast project (Dec 2026),yes
+3113,4,1365:2,The chomp-fast project (Dec 2026),yes
+3114,4,1816:3,The chomp-fast project (Dec 2026),yes
+3115,4,1814:3,The chomp-fast project (Dec 2026),yes
+3116,4,1817:3,The chomp-fast project (Dec 2026),yes
+3117,4,1367:2,The chomp-fast project (Dec 2026),yes
+3118,4,1366:2,The chomp-fast project (Dec 2026),yes
+3119,4,1819:3,The chomp-fast project (Dec 2026),yes
+3120,4,1368:2,The chomp-fast project (Dec 2026),yes
+3121,4,2763:4,The chomp-fast project (Dec 2026),yes
+3122,4,2752:4,The chomp-fast project (Dec 2026),yes
+3123,4,1369:2,The chomp-fast project (Dec 2026),yes
+3124,4,1370:2,The chomp-fast project (Dec 2026),yes
+3125,4,2760:4,The chomp-fast project (Dec 2026),yes
+3126,4,1822:3,The chomp-fast project (Dec 2026),yes
+3127,4,1371:2,The chomp-fast project (Dec 2026),yes
+3128,4,1824:3,The chomp-fast project (Dec 2026),yes
+3129,4,2766:4,The chomp-fast project (Dec 2026),yes
+3130,4,1825:3,The chomp-fast project (Dec 2026),yes
+3131,4,1372:2,The chomp-fast project (Dec 2026),yes
+3132,4,1373:2,The chomp-fast project (Dec 2026),yes
+3133,4,1375:2,The chomp-fast project (Dec 2026),yes
+3134,4,1374:2,The chomp-fast project (Dec 2026),yes
+3135,4,1828:3,The chomp-fast project (Dec 2026),yes
+3136,4,2774:4,The chomp-fast project (Dec 2026),yes
+3137,4,1376:2,The chomp-fast project (Dec 2026),yes
+3138,4,1830:3,The chomp-fast project (Dec 2026),yes
+3139,4,1829:3,The chomp-fast project (Dec 2026),yes
+3140,4,1377:2,The chomp-fast project (Dec 2026),yes
+3141,4,1831:3,The chomp-fast project (Dec 2026),yes
+3142,4,1378:2,The chomp-fast project (Dec 2026),yes
+3143,4,2773:4,The chomp-fast project (Dec 2026),yes
+3144,4,1835:3,The chomp-fast project (Dec 2026),yes
+3145,4,1836:3,The chomp-fast project (Dec 2026),yes
+3146,4,1382:2,The chomp-fast project (Dec 2026),yes
+3147,4,1380:2,The chomp-fast project (Dec 2026),yes
+3148,4,1379:2,The chomp-fast project (Dec 2026),yes
+3149,4,1838:3,The chomp-fast project (Dec 2026),yes
+3150,4,1837:3,The chomp-fast project (Dec 2026),yes
+3151,4,2778:4,The chomp-fast project (Dec 2026),yes
+3152,4,1381:2,The chomp-fast project (Dec 2026),yes
+3153,4,1384:2,The chomp-fast project (Dec 2026),yes
+3154,4,1383:2,The chomp-fast project (Dec 2026),yes
+3155,4,2755:4,The chomp-fast project (Dec 2026),yes
+3156,4,1841:3,The chomp-fast project (Dec 2026),yes
+3157,4,2787:4,The chomp-fast project (Dec 2026),yes
+3158,4,1843:3,The chomp-fast project (Dec 2026),yes
+3159,4,1385:2,The chomp-fast project (Dec 2026),yes
+3160,4,1842:3,The chomp-fast project (Dec 2026),yes
+3161,4,1386:2,The chomp-fast project (Dec 2026),yes
+3162,4,2794:4,The chomp-fast project (Dec 2026),yes
+3163,4,2786:4,The chomp-fast project (Dec 2026),yes
+3164,4,1387:2,The chomp-fast project (Dec 2026),yes
+3165,4,1845:3,The chomp-fast project (Dec 2026),yes
+3166,4,1389:2,The chomp-fast project (Dec 2026),yes
+3167,4,1388:2,The chomp-fast project (Dec 2026),yes
+3168,4,1848:3,The chomp-fast project (Dec 2026),yes
+3169,4,1390:2,The chomp-fast project (Dec 2026),yes
+3170,4,2800:4,The chomp-fast project (Dec 2026),yes
+3171,4,1850:3,The chomp-fast project (Dec 2026),yes
+3172,4,1391:2,The chomp-fast project (Dec 2026),yes
+3173,4,2805:4,The chomp-fast project (Dec 2026),yes
+3174,4,1392:2,The chomp-fast project (Dec 2026),yes
+3175,4,1852:3,The chomp-fast project (Dec 2026),yes
+3176,4,2810:4,The chomp-fast project (Dec 2026),yes
+3177,4,1853:3,The chomp-fast project (Dec 2026),yes
+3178,4,1393:2,The chomp-fast project (Dec 2026),yes
+3179,4,1394:2,The chomp-fast project (Dec 2026),yes
+3180,4,1854:3,The chomp-fast project (Dec 2026),yes
+3181,4,1395:2,The chomp-fast project (Dec 2026),yes
+3182,4,1397:2,The chomp-fast project (Dec 2026),yes
+3183,4,1396:2,The chomp-fast project (Dec 2026),yes
+3184,4,1856:3,The chomp-fast project (Dec 2026),yes
+3185,4,2814:4,The chomp-fast project (Dec 2026),yes
+3186,4,1858:3,The chomp-fast project (Dec 2026),yes
+3187,4,1398:2,The chomp-fast project (Dec 2026),yes
+3188,4,1859:3,The chomp-fast project (Dec 2026),yes
+3189,4,2815:4,The chomp-fast project (Dec 2026),yes
+3190,4,1860:3,The chomp-fast project (Dec 2026),yes
+3191,4,2831:4,The chomp-fast project (Dec 2026),yes
+3192,4,1861:3,The chomp-fast project (Dec 2026),yes
+3193,4,1399:2,The chomp-fast project (Dec 2026),yes
+3194,4,1401:2,The chomp-fast project (Dec 2026),yes
+3195,4,1400:2,The chomp-fast project (Dec 2026),yes
+3196,4,1863:3,The chomp-fast project (Dec 2026),yes
+3197,4,1402:2,The chomp-fast project (Dec 2026),yes
+3198,4,2819:4,The chomp-fast project (Dec 2026),yes
+3199,4,1866:3,The chomp-fast project (Dec 2026),yes
+3200,4,2826:4,The chomp-fast project (Dec 2026),yes
+3201,4,1403:2,The chomp-fast project (Dec 2026),yes
+3202,4,2837:4,The chomp-fast project (Dec 2026),yes
+3203,4,2832:4,The chomp-fast project (Dec 2026),yes
+3204,4,1404:2,The chomp-fast project (Dec 2026),yes
+3205,4,1406:2,The chomp-fast project (Dec 2026),yes
+3206,4,1405:2,The chomp-fast project (Dec 2026),yes
+3207,4,1869:3,The chomp-fast project (Dec 2026),yes
+3208,4,1407:2,The chomp-fast project (Dec 2026),yes
+3209,4,1870:3,The chomp-fast project (Dec 2026),yes
+3210,4,1871:3,The chomp-fast project (Dec 2026),yes
+3211,4,1872:3,The chomp-fast project (Dec 2026),yes
+3212,4,1410:2,The chomp-fast project (Dec 2026),yes
+3213,4,1408:2,The chomp-fast project (Dec 2026),yes
+3214,4,1873:3,The chomp-fast project (Dec 2026),yes
+3215,4,1874:3,The chomp-fast project (Dec 2026),yes
+3216,4,1409:2,The chomp-fast project (Dec 2026),yes
+3217,4,2846:4,The chomp-fast project (Dec 2026),yes
+3218,4,1411:2,The chomp-fast project (Dec 2026),yes
+3219,4,1877:3,The chomp-fast project (Dec 2026),yes
+3220,4,1876:3,The chomp-fast project (Dec 2026),yes
+3221,4,1412:2,The chomp-fast project (Dec 2026),yes
+3222,4,2854:4,The chomp-fast project (Dec 2026),yes
+3223,4,1413:2,The chomp-fast project (Dec 2026),yes
+3224,4,1879:3,The chomp-fast project (Dec 2026),yes
+3225,4,1878:3,The chomp-fast project (Dec 2026),yes
+3226,4,1414:2,The chomp-fast project (Dec 2026),yes
+3227,4,1415:2,The chomp-fast project (Dec 2026),yes
+3228,4,1881:3,The chomp-fast project (Dec 2026),yes
+3229,4,1416:2,The chomp-fast project (Dec 2026),yes
+3230,4,1882:3,The chomp-fast project (Dec 2026),yes
+3231,4,1883:3,The chomp-fast project (Dec 2026),yes
+3232,4,1417:2,The chomp-fast project (Dec 2026),yes
+3233,4,1418:2,The chomp-fast project (Dec 2026),yes
+3234,4,1885:3,The chomp-fast project (Dec 2026),yes
+3235,4,2859:4,The chomp-fast project (Dec 2026),yes
+3236,4,1886:3,The chomp-fast project (Dec 2026),yes
+3237,4,1419:2,The chomp-fast project (Dec 2026),yes
+3238,4,2855:4,The chomp-fast project (Dec 2026),yes
+3239,4,2858:4,The chomp-fast project (Dec 2026),yes
+3240,4,1421:2,The chomp-fast project (Dec 2026),yes
+3241,4,1420:2,The chomp-fast project (Dec 2026),yes
+3242,4,1422:2,The chomp-fast project (Dec 2026),yes
+3243,4,2868:4,The chomp-fast project (Dec 2026),yes
+3244,4,1889:3,The chomp-fast project (Dec 2026),yes
+3245,4,1423:2,The chomp-fast project (Dec 2026),yes
+3246,4,1890:3,The chomp-fast project (Dec 2026),yes
+3247,4,1892:3,The chomp-fast project (Dec 2026),yes
+3248,4,1424:2,The chomp-fast project (Dec 2026),yes
+3249,4,1893:3,The chomp-fast project (Dec 2026),yes
+3250,4,1425:2,The chomp-fast project (Dec 2026),yes
+3251,4,1894:3,The chomp-fast project (Dec 2026),yes
+3252,4,1426:2,The chomp-fast project (Dec 2026),yes
+3253,4,1895:3,The chomp-fast project (Dec 2026),yes
+3254,4,1897:3,The chomp-fast project (Dec 2026),yes
+3255,4,1896:3,The chomp-fast project (Dec 2026),yes
+3256,4,1427:2,The chomp-fast project (Dec 2026),yes
+3257,4,1898:3,The chomp-fast project (Dec 2026),yes
+3258,4,1428:2,The chomp-fast project (Dec 2026),yes
+3259,4,1430:2,The chomp-fast project (Dec 2026),yes
+3260,4,1429:2,The chomp-fast project (Dec 2026),yes
+3261,4,2878:4,The chomp-fast project (Dec 2026),yes
+3262,4,1899:3,The chomp-fast project (Dec 2026),yes
+3263,4,1901:3,The chomp-fast project (Dec 2026),yes
+3264,4,1431:2,The chomp-fast project (Dec 2026),yes
+3265,4,2894:4,The chomp-fast project (Dec 2026),yes
+3266,4,1432:2,The chomp-fast project (Dec 2026),yes
+3267,4,1434:2,The chomp-fast project (Dec 2026),yes
+3268,4,1904:3,The chomp-fast project (Dec 2026),yes
+3269,4,1433:2,The chomp-fast project (Dec 2026),yes
+3270,4,2893:4,The chomp-fast project (Dec 2026),yes
+3271,4,1905:3,The chomp-fast project (Dec 2026),yes
+3272,4,1903:3,The chomp-fast project (Dec 2026),yes
+3273,4,1435:2,The chomp-fast project (Dec 2026),yes
+3274,4,1907:3,The chomp-fast project (Dec 2026),yes
+3275,4,1436:2,The chomp-fast project (Dec 2026),yes
+3276,4,1908:3,The chomp-fast project (Dec 2026),yes
+3277,4,1909:3,The chomp-fast project (Dec 2026),yes
+3278,4,1437:2,The chomp-fast project (Dec 2026),yes
+3279,4,1438:2,The chomp-fast project (Dec 2026),yes
+3280,4,2898:4,The chomp-fast project (Dec 2026),yes
+3281,4,1439:2,The chomp-fast project (Dec 2026),yes
+3282,4,1440:2,The chomp-fast project (Dec 2026),yes
+3283,4,1911:3,The chomp-fast project (Dec 2026),yes
+3284,4,2899:4,The chomp-fast project (Dec 2026),yes
+3285,4,1914:3,The chomp-fast project (Dec 2026),yes
+3286,4,1913:3,The chomp-fast project (Dec 2026),yes
+3287,4,1441:2,The chomp-fast project (Dec 2026),yes
+3288,4,1443:2,The chomp-fast project (Dec 2026),yes
+3289,4,1442:2,The chomp-fast project (Dec 2026),yes
+3290,4,1917:3,The chomp-fast project (Dec 2026),yes
+3291,4,1919:3,The chomp-fast project (Dec 2026),yes
+3292,4,1918:3,The chomp-fast project (Dec 2026),yes
+3293,4,1444:2,The chomp-fast project (Dec 2026),yes
+3294,4,2920:4,The chomp-fast project (Dec 2026),yes
+3295,4,1445:2,The chomp-fast project (Dec 2026),yes
+3296,4,2921:4,The chomp-fast project (Dec 2026),yes
+3297,4,2923:4,The chomp-fast project (Dec 2026),yes
+3298,4,1446:2,The chomp-fast project (Dec 2026),yes
+3299,4,1925:3,The chomp-fast project (Dec 2026),yes
+3300,4,1922:3,The chomp-fast project (Dec 2026),yes
+3301,4,1448:2,The chomp-fast project (Dec 2026),yes
+3302,4,1924:3,The chomp-fast project (Dec 2026),yes
+3303,4,2912:4,The chomp-fast project (Dec 2026),yes
+3304,4,1447:2,The chomp-fast project (Dec 2026),yes
+3305,4,1449:2,The chomp-fast project (Dec 2026),yes
+3306,4,2929:4,The chomp-fast project (Dec 2026),yes
+3307,4,1450:2,The chomp-fast project (Dec 2026),yes
+3308,4,1928:3,The chomp-fast project (Dec 2026),yes
+3309,4,1929:3,The chomp-fast project (Dec 2026),yes
+3310,4,2934:4,The chomp-fast project (Dec 2026),yes
+3311,4,1451:2,The chomp-fast project (Dec 2026),yes
+3312,4,2942:4,The chomp-fast project (Dec 2026),yes
+3313,4,1453:2,The chomp-fast project (Dec 2026),yes
+3314,4,2935:4,The chomp-fast project (Dec 2026),yes
+3315,4,1452:2,The chomp-fast project (Dec 2026),yes
+3316,4,1454:2,The chomp-fast project (Dec 2026),yes
+3317,4,1933:3,The chomp-fast project (Dec 2026),yes
+3318,4,1935:3,The chomp-fast project (Dec 2026),yes
+3319,4,1936:3,The chomp-fast project (Dec 2026),yes
+3320,4,1455:2,The chomp-fast project (Dec 2026),yes
+3321,4,1456:2,The chomp-fast project (Dec 2026),yes
+3322,4,1939:3,The chomp-fast project (Dec 2026),yes
+3323,4,2931:4,The chomp-fast project (Dec 2026),yes
+3324,4,1942:3,The chomp-fast project (Dec 2026),yes
+3325,4,1457:2,The chomp-fast project (Dec 2026),yes
+3326,4,1458:2,The chomp-fast project (Dec 2026),yes
+3327,4,1941:3,The chomp-fast project (Dec 2026),yes
+3328,4,2947:4,The chomp-fast project (Dec 2026),yes
+3329,4,2948:4,The chomp-fast project (Dec 2026),yes
+3330,4,1459:2,The chomp-fast project (Dec 2026),yes
+3331,4,2943:4,The chomp-fast project (Dec 2026),yes
+3332,4,1460:2,The chomp-fast project (Dec 2026),yes
+3333,4,1943:3,The chomp-fast project (Dec 2026),yes
+3334,4,2951:4,The chomp-fast project (Dec 2026),yes
+3335,4,1461:2,The chomp-fast project (Dec 2026),yes
+3336,4,1946:3,The chomp-fast project (Dec 2026),yes
+3337,4,1462:2,The chomp-fast project (Dec 2026),yes
+3338,4,2945:4,The chomp-fast project (Dec 2026),yes
+3339,4,1947:3,The chomp-fast project (Dec 2026),yes
+3340,4,1463:2,The chomp-fast project (Dec 2026),yes
+3341,4,2944:4,The chomp-fast project (Dec 2026),yes
+3342,4,1464:2,The chomp-fast project (Dec 2026),yes
+3343,4,1950:3,The chomp-fast project (Dec 2026),yes
+3344,4,1951:3,The chomp-fast project (Dec 2026),yes
+3345,4,1465:2,The chomp-fast project (Dec 2026),yes
+3346,4,1466:2,The chomp-fast project (Dec 2026),yes
+3347,4,2961:4,The chomp-fast project (Dec 2026),yes
+3348,4,1953:3,The chomp-fast project (Dec 2026),yes
+3349,4,1468:2,The chomp-fast project (Dec 2026),yes
+3350,4,1467:2,The chomp-fast project (Dec 2026),yes
+3351,4,2953:4,The chomp-fast project (Dec 2026),yes
+3352,4,1954:3,The chomp-fast project (Dec 2026),yes
+3353,4,1956:3,The chomp-fast project (Dec 2026),yes
+3354,4,1469:2,The chomp-fast project (Dec 2026),yes
+3355,4,1470:2,The chomp-fast project (Dec 2026),yes
+3356,4,2930:4,The chomp-fast project (Dec 2026),yes
+3357,4,1471:2,The chomp-fast project (Dec 2026),yes
+3358,4,1472:2,The chomp-fast project (Dec 2026),yes
+3359,4,1960:3,The chomp-fast project (Dec 2026),yes
+3360,4,1959:3,The chomp-fast project (Dec 2026),yes
+3361,4,2963:4,The chomp-fast project (Dec 2026),yes
+3362,4,1962:3,The chomp-fast project (Dec 2026),yes
+3363,4,1474:2,The chomp-fast project (Dec 2026),yes
+3364,4,1473:2,The chomp-fast project (Dec 2026),yes
+3365,4,2976:4,The chomp-fast project (Dec 2026),yes
+3366,4,1964:3,The chomp-fast project (Dec 2026),yes
+3367,4,1475:2,The chomp-fast project (Dec 2026),yes
+3368,4,1965:3,The chomp-fast project (Dec 2026),yes
+3369,4,1476:2,The chomp-fast project (Dec 2026),yes
+3370,4,1966:3,The chomp-fast project (Dec 2026),yes
+3371,4,2980:4,The chomp-fast project (Dec 2026),yes
+3372,4,1477:2,The chomp-fast project (Dec 2026),yes
+3373,4,1968:3,The chomp-fast project (Dec 2026),yes
+3374,4,1478:2,The chomp-fast project (Dec 2026),yes
+3375,4,1479:2,The chomp-fast project (Dec 2026),yes
+3376,4,2975:4,The chomp-fast project (Dec 2026),yes
+3377,4,1480:2,The chomp-fast project (Dec 2026),yes
+3378,4,1970:3,The chomp-fast project (Dec 2026),yes
+3379,4,2985:4,The chomp-fast project (Dec 2026),yes
+3380,4,1971:3,The chomp-fast project (Dec 2026),yes
+3381,4,1972:3,The chomp-fast project (Dec 2026),yes
+3382,4,1481:2,The chomp-fast project (Dec 2026),yes
+3383,4,1482:2,The chomp-fast project (Dec 2026),yes
+3384,4,1483:2,The chomp-fast project (Dec 2026),yes
+3385,4,1974:3,The chomp-fast project (Dec 2026),yes
+3386,4,3003:4,The chomp-fast project (Dec 2026),yes
+3387,4,1975:3,The chomp-fast project (Dec 2026),yes
+3388,4,1976:3,The chomp-fast project (Dec 2026),yes
+3389,4,1484:2,The chomp-fast project (Dec 2026),yes
+3390,4,1485:2,The chomp-fast project (Dec 2026),yes
+3391,4,1977:3,The chomp-fast project (Dec 2026),yes
+3392,4,1978:3,The chomp-fast project (Dec 2026),yes
+3393,4,1486:2,The chomp-fast project (Dec 2026),yes
+3394,4,1487:2,The chomp-fast project (Dec 2026),yes
+3395,4,3013:4,The chomp-fast project (Dec 2026),yes
+3396,4,1488:2,The chomp-fast project (Dec 2026),yes
+3397,4,1980:3,The chomp-fast project (Dec 2026),yes
+3398,4,1981:3,The chomp-fast project (Dec 2026),yes
+3399,4,1489:2,The chomp-fast project (Dec 2026),yes
+3400,4,1490:2,The chomp-fast project (Dec 2026),yes
+3401,4,1982:3,The chomp-fast project (Dec 2026),yes
+3402,4,1983:3,The chomp-fast project (Dec 2026),yes
+3403,4,1491:2,The chomp-fast project (Dec 2026),yes
+3404,4,3017:4,The chomp-fast project (Dec 2026),yes
+3405,4,1984:3,The chomp-fast project (Dec 2026),yes
+3406,4,1493:2,The chomp-fast project (Dec 2026),yes
+3407,4,1492:2,The chomp-fast project (Dec 2026),yes
+3408,4,1985:3,The chomp-fast project (Dec 2026),yes
+3409,4,3022:4,The chomp-fast project (Dec 2026),yes
+3410,4,1494:2,The chomp-fast project (Dec 2026),yes
+3411,4,3016:4,The chomp-fast project (Dec 2026),yes
+3412,4,1495:2,The chomp-fast project (Dec 2026),yes
+3413,4,1989:3,The chomp-fast project (Dec 2026),yes
+3414,4,1496:2,The chomp-fast project (Dec 2026),yes
+3415,4,3028:4,The chomp-fast project (Dec 2026),yes
+3416,4,1497:2,The chomp-fast project (Dec 2026),yes
+3417,4,1990:3,The chomp-fast project (Dec 2026),yes
+3418,4,1498:2,The chomp-fast project (Dec 2026),yes
+3419,4,3046:4,The chomp-fast project (Dec 2026),yes
+3420,4,1500:2,The chomp-fast project (Dec 2026),yes
+3421,4,1993:3,The chomp-fast project (Dec 2026),yes
+3422,4,1992:3,The chomp-fast project (Dec 2026),yes
+3423,4,1499:2,The chomp-fast project (Dec 2026),yes
+3424,4,1994:3,The chomp-fast project (Dec 2026),yes
+3425,4,1501:2,The chomp-fast project (Dec 2026),yes
+3426,4,1502:2,The chomp-fast project (Dec 2026),yes
+3427,4,1997:3,The chomp-fast project (Dec 2026),yes
+3428,4,3045:4,The chomp-fast project (Dec 2026),yes
+3429,4,1503:2,The chomp-fast project (Dec 2026),yes
+3430,4,1998:3,The chomp-fast project (Dec 2026),yes
+3431,4,3051:4,The chomp-fast project (Dec 2026),yes
+3432,4,3038:4,The chomp-fast project (Dec 2026),yes
+3433,4,1504:2,The chomp-fast project (Dec 2026),yes
+3434,4,1505:2,The chomp-fast project (Dec 2026),yes
+3435,4,2001:3,The chomp-fast project (Dec 2026),yes
+3436,4,1506:2,The chomp-fast project (Dec 2026),yes
+3437,4,3058:4,The chomp-fast project (Dec 2026),yes
+3438,4,1507:2,The chomp-fast project (Dec 2026),yes
+3439,4,2004:3,The chomp-fast project (Dec 2026),yes
+3440,4,1508:2,The chomp-fast project (Dec 2026),yes
+3441,4,2005:3,The chomp-fast project (Dec 2026),yes
+3442,4,1509:2,The chomp-fast project (Dec 2026),yes
+3443,4,3056:4,The chomp-fast project (Dec 2026),yes
+3444,4,1510:2,The chomp-fast project (Dec 2026),yes
+3445,4,2007:3,The chomp-fast project (Dec 2026),yes
+3446,4,2008:3,The chomp-fast project (Dec 2026),yes
+3447,4,1511:2,The chomp-fast project (Dec 2026),yes
+3448,4,3074:4,The chomp-fast project (Dec 2026),yes
+3449,4,1513:2,The chomp-fast project (Dec 2026),yes
+3450,4,1512:2,The chomp-fast project (Dec 2026),yes
+3451,4,2011:3,The chomp-fast project (Dec 2026),yes
+3452,4,1515:2,The chomp-fast project (Dec 2026),yes
+3453,4,1514:2,The chomp-fast project (Dec 2026),yes
+3454,4,2013:3,The chomp-fast project (Dec 2026),yes
+3455,4,3064:4,The chomp-fast project (Dec 2026),yes
+3456,4,1516:2,The chomp-fast project (Dec 2026),yes
+3457,4,2014:3,The chomp-fast project (Dec 2026),yes
+3458,4,1517:2,The chomp-fast project (Dec 2026),yes
+3459,4,3049:4,The chomp-fast project (Dec 2026),yes
+3460,4,1519:2,The chomp-fast project (Dec 2026),yes
+3461,4,1518:2,The chomp-fast project (Dec 2026),yes
+3462,4,2015:3,The chomp-fast project (Dec 2026),yes
+3463,4,3072:4,The chomp-fast project (Dec 2026),yes
+3464,4,2017:3,The chomp-fast project (Dec 2026),yes
+3465,4,2019:3,The chomp-fast project (Dec 2026),yes
+3466,4,3063:4,The chomp-fast project (Dec 2026),yes
+3467,4,1520:2,The chomp-fast project (Dec 2026),yes
+3468,4,1521:2,The chomp-fast project (Dec 2026),yes
+3469,4,2022:3,The chomp-fast project (Dec 2026),yes
+3470,4,1522:2,The chomp-fast project (Dec 2026),yes
+3471,4,3088:4,The chomp-fast project (Dec 2026),yes
+3472,4,2023:3,The chomp-fast project (Dec 2026),yes
+3473,4,1523:2,The chomp-fast project (Dec 2026),yes
+3474,4,1524:2,The chomp-fast project (Dec 2026),yes
+3475,4,3083:4,The chomp-fast project (Dec 2026),yes
+3476,4,2026:3,The chomp-fast project (Dec 2026),yes
+3477,4,3094:4,The chomp-fast project (Dec 2026),yes
+3478,4,1525:2,The chomp-fast project (Dec 2026),yes
+3479,4,2027:3,The chomp-fast project (Dec 2026),yes
+3480,4,1526:2,The chomp-fast project (Dec 2026),yes
+3481,4,1527:2,The chomp-fast project (Dec 2026),yes
+3482,4,2029:3,The chomp-fast project (Dec 2026),yes
+3483,4,1528:2,The chomp-fast project (Dec 2026),yes
+3484,4,1529:2,The chomp-fast project (Dec 2026),yes
+3485,4,2030:3,The chomp-fast project (Dec 2026),yes
+3486,4,3078:4,The chomp-fast project (Dec 2026),yes
+3487,4,2032:3,The chomp-fast project (Dec 2026),yes
+3488,4,1530:2,The chomp-fast project (Dec 2026),yes
+3489,4,2033:3,The chomp-fast project (Dec 2026),yes
+3490,4,2035:3,The chomp-fast project (Dec 2026),yes
+3491,4,1531:2,The chomp-fast project (Dec 2026),yes
+3492,4,2034:3,The chomp-fast project (Dec 2026),yes
+3493,4,1532:2,The chomp-fast project (Dec 2026),yes
+3494,4,1533:2,The chomp-fast project (Dec 2026),yes
+3495,4,2036:3,The chomp-fast project (Dec 2026),yes
+3496,4,1534:2,The chomp-fast project (Dec 2026),yes
+3497,4,2037:3,The chomp-fast project (Dec 2026),yes
+3498,4,3107:4,The chomp-fast project (Dec 2026),yes
+3499,4,2038:3,The chomp-fast project (Dec 2026),yes
+3500,4,3095:4,The chomp-fast project (Dec 2026),yes
+3501,4,1535:2,The chomp-fast project (Dec 2026),yes
+3502,4,1536:2,The chomp-fast project (Dec 2026),yes
+3503,4,2041:3,The chomp-fast project (Dec 2026),yes
+3504,4,1538:2,The chomp-fast project (Dec 2026),yes
+3505,4,1537:2,The chomp-fast project (Dec 2026),yes
+3506,4,3115:4,The chomp-fast project (Dec 2026),yes
+3507,4,2042:3,The chomp-fast project (Dec 2026),yes
+3508,4,1540:2,The chomp-fast project (Dec 2026),yes
+3509,4,3103:4,The chomp-fast project (Dec 2026),yes
+3510,4,2044:3,The chomp-fast project (Dec 2026),yes
+3511,4,3109:4,The chomp-fast project (Dec 2026),yes
+3512,4,1539:2,The chomp-fast project (Dec 2026),yes
+3513,4,2047:3,The chomp-fast project (Dec 2026),yes
+3514,4,1542:2,The chomp-fast project (Dec 2026),yes
+3515,4,1541:2,The chomp-fast project (Dec 2026),yes
+3516,4,1543:2,The chomp-fast project (Dec 2026),yes
+3517,4,3116:4,The chomp-fast project (Dec 2026),yes
+3518,4,3120:4,The chomp-fast project (Dec 2026),yes
+3519,4,1546:2,The chomp-fast project (Dec 2026),yes
+3520,4,1544:2,The chomp-fast project (Dec 2026),yes
+3521,4,2051:3,The chomp-fast project (Dec 2026),yes
+3522,4,1545:2,The chomp-fast project (Dec 2026),yes
+3523,4,3106:4,The chomp-fast project (Dec 2026),yes
+3524,4,2050:3,The chomp-fast project (Dec 2026),yes
+3525,4,1547:2,The chomp-fast project (Dec 2026),yes
+3526,4,2053:3,The chomp-fast project (Dec 2026),yes
+3527,4,3136:4,The chomp-fast project (Dec 2026),yes
+3528,4,1548:2,The chomp-fast project (Dec 2026),yes
+3529,4,3124:4,The chomp-fast project (Dec 2026),yes
+3530,4,2056:3,The chomp-fast project (Dec 2026),yes
+3531,4,1549:2,The chomp-fast project (Dec 2026),yes
+3532,4,2057:3,The chomp-fast project (Dec 2026),yes
+3533,4,1550:2,The chomp-fast project (Dec 2026),yes
+3534,4,2055:3,The chomp-fast project (Dec 2026),yes
+3535,4,3132:4,The chomp-fast project (Dec 2026),yes
+3536,4,1551:2,The chomp-fast project (Dec 2026),yes
+3537,4,1552:2,The chomp-fast project (Dec 2026),yes
+3538,4,2060:3,The chomp-fast project (Dec 2026),yes
+3539,4,2061:3,The chomp-fast project (Dec 2026),yes
+3540,4,1554:2,The chomp-fast project (Dec 2026),yes
+3541,4,2062:3,The chomp-fast project (Dec 2026),yes
+3542,4,3128:4,The chomp-fast project (Dec 2026),yes
+3543,4,1556:2,The chomp-fast project (Dec 2026),yes
+3544,4,1555:2,The chomp-fast project (Dec 2026),yes
+3545,4,1553:2,The chomp-fast project (Dec 2026),yes
+3546,4,2065:3,The chomp-fast project (Dec 2026),yes
+3547,4,1557:2,The chomp-fast project (Dec 2026),yes
+3548,4,2066:3,The chomp-fast project (Dec 2026),yes
+3549,4,1559:2,The chomp-fast project (Dec 2026),yes
+3550,4,2067:3,The chomp-fast project (Dec 2026),yes
+3551,4,1558:2,The chomp-fast project (Dec 2026),yes
+3552,4,2068:3,The chomp-fast project (Dec 2026),yes
+3553,4,2069:3,The chomp-fast project (Dec 2026),yes
+3554,4,3155:4,The chomp-fast project (Dec 2026),yes
+3555,4,1560:2,The chomp-fast project (Dec 2026),yes
+3556,4,2072:3,The chomp-fast project (Dec 2026),yes
+3557,4,2071:3,The chomp-fast project (Dec 2026),yes
+3558,4,3143:4,The chomp-fast project (Dec 2026),yes
+3559,4,1561:2,The chomp-fast project (Dec 2026),yes
+3560,4,1562:2,The chomp-fast project (Dec 2026),yes
+3561,4,2074:3,The chomp-fast project (Dec 2026),yes
+3562,4,1564:2,The chomp-fast project (Dec 2026),yes
+3563,4,1563:2,The chomp-fast project (Dec 2026),yes
+3564,4,2075:3,The chomp-fast project (Dec 2026),yes
+3565,4,1566:2,The chomp-fast project (Dec 2026),yes
+3566,4,2078:3,The chomp-fast project (Dec 2026),yes
+3567,4,1565:2,The chomp-fast project (Dec 2026),yes
+3568,4,2077:3,The chomp-fast project (Dec 2026),yes
+3569,4,2079:3,The chomp-fast project (Dec 2026),yes
+3570,4,3175:4,The chomp-fast project (Dec 2026),yes
+3571,4,2080:3,The chomp-fast project (Dec 2026),yes
+3572,4,1569:2,The chomp-fast project (Dec 2026),yes
+3573,4,1567:2,The chomp-fast project (Dec 2026),yes
+3574,4,3173:4,The chomp-fast project (Dec 2026),yes
+3575,4,1568:2,The chomp-fast project (Dec 2026),yes
+3576,4,2082:3,The chomp-fast project (Dec 2026),yes
+3577,4,2083:3,The chomp-fast project (Dec 2026),yes
+3578,4,1570:2,The chomp-fast project (Dec 2026),yes
+3579,4,2084:3,The chomp-fast project (Dec 2026),yes
+3580,4,1571:2,The chomp-fast project (Dec 2026),yes
+3581,4,3160:4,The chomp-fast project (Dec 2026),yes
+3582,4,1572:2,The chomp-fast project (Dec 2026),yes
+3583,4,2086:3,The chomp-fast project (Dec 2026),yes
+3584,4,2088:3,The chomp-fast project (Dec 2026),yes
+3585,4,1574:2,The chomp-fast project (Dec 2026),yes
+3586,4,1573:2,The chomp-fast project (Dec 2026),yes
+3587,4,2089:3,The chomp-fast project (Dec 2026),yes
+3588,4,3180:4,The chomp-fast project (Dec 2026),yes
+3589,4,3183:4,The chomp-fast project (Dec 2026),yes
+3590,4,1575:2,The chomp-fast project (Dec 2026),yes
+3591,4,1576:2,The chomp-fast project (Dec 2026),yes
+3592,4,2093:3,The chomp-fast project (Dec 2026),yes
+3593,4,1577:2,The chomp-fast project (Dec 2026),yes
+3594,4,3187:4,The chomp-fast project (Dec 2026),yes
+3595,4,2094:3,The chomp-fast project (Dec 2026),yes
+3596,4,3174:4,The chomp-fast project (Dec 2026),yes
+3597,4,3179:4,The chomp-fast project (Dec 2026),yes
+3598,4,1578:2,The chomp-fast project (Dec 2026),yes
+3599,4,2096:3,The chomp-fast project (Dec 2026),yes
+3600,4,1579:2,The chomp-fast project (Dec 2026),yes
+3601,4,1580:2,The chomp-fast project (Dec 2026),yes
+3602,4,2097:3,The chomp-fast project (Dec 2026),yes
+3603,4,3185:4,The chomp-fast project (Dec 2026),yes
+3604,4,1581:2,The chomp-fast project (Dec 2026),yes
+3605,4,2100:3,The chomp-fast project (Dec 2026),yes
+3606,4,2099:3,The chomp-fast project (Dec 2026),yes
+3607,4,1583:2,The chomp-fast project (Dec 2026),yes
+3608,4,2101:3,The chomp-fast project (Dec 2026),yes
+3609,4,1582:2,The chomp-fast project (Dec 2026),yes
+3610,4,1586:2,The chomp-fast project (Dec 2026),yes
+3611,4,1584:2,The chomp-fast project (Dec 2026),yes
+3612,4,2102:3,The chomp-fast project (Dec 2026),yes
+3613,4,3199:4,The chomp-fast project (Dec 2026),yes
+3614,4,2105:3,The chomp-fast project (Dec 2026),yes
+3615,4,2106:3,The chomp-fast project (Dec 2026),yes
+3616,4,1585:2,The chomp-fast project (Dec 2026),yes
+3617,4,2107:3,The chomp-fast project (Dec 2026),yes
+3618,4,3200:4,The chomp-fast project (Dec 2026),yes
+3619,4,2108:3,The chomp-fast project (Dec 2026),yes
+3620,4,1588:2,The chomp-fast project (Dec 2026),yes
+3621,4,1587:2,The chomp-fast project (Dec 2026),yes
+3622,4,3190:4,The chomp-fast project (Dec 2026),yes
+3623,4,2109:3,The chomp-fast project (Dec 2026),yes
+3624,4,1589:2,The chomp-fast project (Dec 2026),yes
+3625,4,2110:3,The chomp-fast project (Dec 2026),yes
+3626,4,1590:2,The chomp-fast project (Dec 2026),yes
+3627,4,1591:2,The chomp-fast project (Dec 2026),yes
+3628,4,3214:4,The chomp-fast project (Dec 2026),yes
+3629,4,2113:3,The chomp-fast project (Dec 2026),yes
+3630,4,3218:4,The chomp-fast project (Dec 2026),yes
+3631,4,1593:2,The chomp-fast project (Dec 2026),yes
+3632,4,3201:4,The chomp-fast project (Dec 2026),yes
+3633,4,3207:4,The chomp-fast project (Dec 2026),yes
+3634,4,1595:2,The chomp-fast project (Dec 2026),yes
+3635,4,1592:2,The chomp-fast project (Dec 2026),yes
+3636,4,1594:2,The chomp-fast project (Dec 2026),yes
+3637,4,1596:2,The chomp-fast project (Dec 2026),yes
+3638,4,2118:3,The chomp-fast project (Dec 2026),yes
+3639,4,2117:3,The chomp-fast project (Dec 2026),yes
+3640,4,2119:3,The chomp-fast project (Dec 2026),yes
+3641,4,3221:4,The chomp-fast project (Dec 2026),yes
+3642,4,1597:2,The chomp-fast project (Dec 2026),yes
+3643,4,3208:4,The chomp-fast project (Dec 2026),yes
+3644,4,1598:2,The chomp-fast project (Dec 2026),yes
+3645,4,2121:3,The chomp-fast project (Dec 2026),yes
+3646,4,2123:3,The chomp-fast project (Dec 2026),yes
+3647,4,1599:2,The chomp-fast project (Dec 2026),yes
+3648,4,3217:4,The chomp-fast project (Dec 2026),yes
+3649,4,2124:3,The chomp-fast project (Dec 2026),yes
+3650,4,1600:2,The chomp-fast project (Dec 2026),yes
+3651,4,2126:3,The chomp-fast project (Dec 2026),yes
+3652,4,1601:2,The chomp-fast project (Dec 2026),yes
+3653,4,3236:4,The chomp-fast project (Dec 2026),yes
+3654,4,2125:3,The chomp-fast project (Dec 2026),yes
+3655,4,1602:2,The chomp-fast project (Dec 2026),yes
+3656,4,2127:3,The chomp-fast project (Dec 2026),yes
+3657,4,2128:3,The chomp-fast project (Dec 2026),yes
+3658,4,1603:2,The chomp-fast project (Dec 2026),yes
+3659,4,2130:3,The chomp-fast project (Dec 2026),yes
+3660,4,1604:2,The chomp-fast project (Dec 2026),yes
+3661,4,2131:3,The chomp-fast project (Dec 2026),yes
+3662,4,1605:2,The chomp-fast project (Dec 2026),yes
+3663,4,3230:4,The chomp-fast project (Dec 2026),yes
+3664,4,2132:3,The chomp-fast project (Dec 2026),yes
+3665,4,2133:3,The chomp-fast project (Dec 2026),yes
+3666,4,1606:2,The chomp-fast project (Dec 2026),yes
+3667,4,1607:2,The chomp-fast project (Dec 2026),yes
+3668,4,2135:3,The chomp-fast project (Dec 2026),yes
+3669,4,3242:4,The chomp-fast project (Dec 2026),yes
+3670,4,1608:2,The chomp-fast project (Dec 2026),yes
+3671,4,2136:3,The chomp-fast project (Dec 2026),yes
+3672,4,2137:3,The chomp-fast project (Dec 2026),yes
+3673,4,1609:2,The chomp-fast project (Dec 2026),yes
+3674,4,3235:4,The chomp-fast project (Dec 2026),yes
+3675,4,3243:4,The chomp-fast project (Dec 2026),yes
+3676,4,1611:2,The chomp-fast project (Dec 2026),yes
+3677,4,1610:2,The chomp-fast project (Dec 2026),yes
+3678,4,2141:3,The chomp-fast project (Dec 2026),yes
+3679,4,3245:4,The chomp-fast project (Dec 2026),yes
+3680,4,1612:2,The chomp-fast project (Dec 2026),yes
+3681,4,2142:3,The chomp-fast project (Dec 2026),yes
+3682,4,1614:2,The chomp-fast project (Dec 2026),yes
+3683,4,1613:2,The chomp-fast project (Dec 2026),yes
+3684,4,2144:3,The chomp-fast project (Dec 2026),yes
+3685,4,1615:2,The chomp-fast project (Dec 2026),yes
+3686,4,2145:3,The chomp-fast project (Dec 2026),yes
+3687,4,3238:4,The chomp-fast project (Dec 2026),yes
+3688,4,1616:2,The chomp-fast project (Dec 2026),yes
+3689,4,1617:2,The chomp-fast project (Dec 2026),yes
+3690,4,2146:3,The chomp-fast project (Dec 2026),yes
+3691,4,2147:3,The chomp-fast project (Dec 2026),yes
+3692,4,1618:2,The chomp-fast project (Dec 2026),yes
+3693,4,3256:4,The chomp-fast project (Dec 2026),yes
+3694,4,1619:2,The chomp-fast project (Dec 2026),yes
+3695,4,2149:3,The chomp-fast project (Dec 2026),yes
+3696,4,2151:3,The chomp-fast project (Dec 2026),yes
+3697,4,1620:2,The chomp-fast project (Dec 2026),yes
+3698,4,2152:3,The chomp-fast project (Dec 2026),yes
+3699,4,1621:2,The chomp-fast project (Dec 2026),yes
+3700,4,2153:3,The chomp-fast project (Dec 2026),yes
+3701,4,1623:2,The chomp-fast project (Dec 2026),yes
+3702,4,1622:2,The chomp-fast project (Dec 2026),yes
+3703,4,3284:4,The chomp-fast project (Dec 2026),yes
+3704,4,2156:3,The chomp-fast project (Dec 2026),yes
+3705,4,1624:2,The chomp-fast project (Dec 2026),yes
+3706,4,2157:3,The chomp-fast project (Dec 2026),yes
+3707,4,2155:3,The chomp-fast project (Dec 2026),yes
+3708,4,1625:2,The chomp-fast project (Dec 2026),yes
+3709,4,1626:2,The chomp-fast project (Dec 2026),yes
+3710,4,2159:3,The chomp-fast project (Dec 2026),yes
+3711,4,3271:4,The chomp-fast project (Dec 2026),yes
+3712,4,1627:2,The chomp-fast project (Dec 2026),yes
+3713,4,2160:3,The chomp-fast project (Dec 2026),yes
+3714,4,1629:2,The chomp-fast project (Dec 2026),yes
+3715,4,1628:2,The chomp-fast project (Dec 2026),yes
+3716,4,2161:3,The chomp-fast project (Dec 2026),yes
+3717,4,3278:4,The chomp-fast project (Dec 2026),yes
+3718,4,2162:3,The chomp-fast project (Dec 2026),yes
+3719,4,1630:2,The chomp-fast project (Dec 2026),yes
+3720,4,3295:4,The chomp-fast project (Dec 2026),yes
+3721,4,2164:3,The chomp-fast project (Dec 2026),yes
+3722,4,1631:2,The chomp-fast project (Dec 2026),yes
+3723,4,3293:4,The chomp-fast project (Dec 2026),yes
+3724,4,2168:3,The chomp-fast project (Dec 2026),yes
+3725,4,1632:2,The chomp-fast project (Dec 2026),yes
+3726,4,2167:3,The chomp-fast project (Dec 2026),yes
+3727,4,1633:2,The chomp-fast project (Dec 2026),yes
+3728,4,3279:4,The chomp-fast project (Dec 2026),yes
+3729,4,1635:2,The chomp-fast project (Dec 2026),yes
+3730,4,1634:2,The chomp-fast project (Dec 2026),yes
+3731,4,3301:4,The chomp-fast project (Dec 2026),yes
+3732,4,2170:3,The chomp-fast project (Dec 2026),yes
+3733,4,1636:2,The chomp-fast project (Dec 2026),yes
+3734,4,1637:2,The chomp-fast project (Dec 2026),yes
+3735,4,1638:2,The chomp-fast project (Dec 2026),yes
+3736,4,2171:3,The chomp-fast project (Dec 2026),yes
+3737,4,3303:4,The chomp-fast project (Dec 2026),yes
+3738,4,2174:3,The chomp-fast project (Dec 2026),yes
+3739,4,2175:3,The chomp-fast project (Dec 2026),yes
+3740,4,2177:3,The chomp-fast project (Dec 2026),yes
+3741,4,2176:3,The chomp-fast project (Dec 2026),yes
+3742,4,1639:2,The chomp-fast project (Dec 2026),yes
+3743,4,2178:3,The chomp-fast project (Dec 2026),yes
+3744,4,1640:2,The chomp-fast project (Dec 2026),yes
+3745,4,1641:2,The chomp-fast project (Dec 2026),yes
+3746,4,1644:2,The chomp-fast project (Dec 2026),yes
+3747,4,2179:3,The chomp-fast project (Dec 2026),yes
+3748,4,1642:2,The chomp-fast project (Dec 2026),yes
+3749,4,1643:2,The chomp-fast project (Dec 2026),yes
+3750,4,2181:3,The chomp-fast project (Dec 2026),yes
+3751,4,3334:4,The chomp-fast project (Dec 2026),yes
+3752,4,3313:4,The chomp-fast project (Dec 2026),yes
+3753,4,3323:4,The chomp-fast project (Dec 2026),yes
+3754,4,2185:3,The chomp-fast project (Dec 2026),yes
+3755,4,1646:2,The chomp-fast project (Dec 2026),yes
+3756,4,1645:2,The chomp-fast project (Dec 2026),yes
+3757,4,3327:4,The chomp-fast project (Dec 2026),yes
+3758,4,1647:2,The chomp-fast project (Dec 2026),yes
+3759,4,2186:3,The chomp-fast project (Dec 2026),yes
+3760,4,1649:2,The chomp-fast project (Dec 2026),yes
+3761,4,1648:2,The chomp-fast project (Dec 2026),yes
+3762,4,3335:4,The chomp-fast project (Dec 2026),yes
+3763,4,2189:3,The chomp-fast project (Dec 2026),yes
+3764,4,1650:2,The chomp-fast project (Dec 2026),yes
+3765,4,2190:3,The chomp-fast project (Dec 2026),yes
+3766,4,2192:3,The chomp-fast project (Dec 2026),yes
+3767,4,1651:2,The chomp-fast project (Dec 2026),yes
+3768,4,2193:3,The chomp-fast project (Dec 2026),yes
+3769,4,1652:2,The chomp-fast project (Dec 2026),yes
+3770,4,2194:3,The chomp-fast project (Dec 2026),yes
+3771,4,3330:4,The chomp-fast project (Dec 2026),yes
+3772,4,1653:2,The chomp-fast project (Dec 2026),yes
+3773,4,2197:3,The chomp-fast project (Dec 2026),yes
+3774,4,1654:2,The chomp-fast project (Dec 2026),yes
+3775,4,2198:3,The chomp-fast project (Dec 2026),yes
+3776,4,1655:2,The chomp-fast project (Dec 2026),yes
+3777,4,1656:2,The chomp-fast project (Dec 2026),yes
+3778,4,2199:3,The chomp-fast project (Dec 2026),yes
+3779,4,2200:3,The chomp-fast project (Dec 2026),yes
+3780,4,2201:3,The chomp-fast project (Dec 2026),yes
+3781,4,1657:2,The chomp-fast project (Dec 2026),yes
+3782,4,3344:4,The chomp-fast project (Dec 2026),yes
+3783,4,1658:2,The chomp-fast project (Dec 2026),yes
+3784,4,2203:3,The chomp-fast project (Dec 2026),yes
+3785,4,2204:3,The chomp-fast project (Dec 2026),yes
+3786,4,1659:2,The chomp-fast project (Dec 2026),yes
+3787,4,2205:3,The chomp-fast project (Dec 2026),yes
+3788,4,1660:2,The chomp-fast project (Dec 2026),yes
+3789,4,1661:2,The chomp-fast project (Dec 2026),yes
+3790,4,2206:3,The chomp-fast project (Dec 2026),yes
+3791,4,2207:3,The chomp-fast project (Dec 2026),yes
+3792,4,2210:3,The chomp-fast project (Dec 2026),yes
+3793,4,1663:2,The chomp-fast project (Dec 2026),yes
+3794,4,1662:2,The chomp-fast project (Dec 2026),yes
+3795,4,3350:4,The chomp-fast project (Dec 2026),yes
+3796,4,3371:4,The chomp-fast project (Dec 2026),yes
+3797,4,2211:3,The chomp-fast project (Dec 2026),yes
+3798,4,3355:4,The chomp-fast project (Dec 2026),yes
+3799,4,1664:2,The chomp-fast project (Dec 2026),yes
+3800,4,1665:2,The chomp-fast project (Dec 2026),yes
+3801,4,1666:2,The chomp-fast project (Dec 2026),yes
+3802,4,1667:2,The chomp-fast project (Dec 2026),yes
+3803,4,2214:3,The chomp-fast project (Dec 2026),yes
+3804,4,3363:4,The chomp-fast project (Dec 2026),yes
+3805,4,2216:3,The chomp-fast project (Dec 2026),yes
+3806,4,1669:2,The chomp-fast project (Dec 2026),yes
+3807,4,1668:2,The chomp-fast project (Dec 2026),yes
+3808,4,3372:4,The chomp-fast project (Dec 2026),yes
+3809,4,1670:2,The chomp-fast project (Dec 2026),yes
+3810,4,1671:2,The chomp-fast project (Dec 2026),yes
+3811,4,3368:4,The chomp-fast project (Dec 2026),yes
+3812,4,2219:3,The chomp-fast project (Dec 2026),yes
+3813,4,1673:2,The chomp-fast project (Dec 2026),yes
+3814,4,1672:2,The chomp-fast project (Dec 2026),yes
+3815,4,3373:4,The chomp-fast project (Dec 2026),yes
+3816,4,2221:3,The chomp-fast project (Dec 2026),yes
+3817,4,1674:2,The chomp-fast project (Dec 2026),yes
+3818,4,2223:3,The chomp-fast project (Dec 2026),yes
+3819,4,3378:4,The chomp-fast project (Dec 2026),yes
+3820,4,1675:2,The chomp-fast project (Dec 2026),yes
+3821,4,2225:3,The chomp-fast project (Dec 2026),yes
+3822,4,2224:3,The chomp-fast project (Dec 2026),yes
+3823,4,1676:2,The chomp-fast project (Dec 2026),yes
+3824,4,3365:4,The chomp-fast project (Dec 2026),yes
+3825,4,2227:3,The chomp-fast project (Dec 2026),yes
+3826,4,1677:2,The chomp-fast project (Dec 2026),yes
+3827,4,3379:4,The chomp-fast project (Dec 2026),yes
+3828,4,2230:3,The chomp-fast project (Dec 2026),yes
+3829,4,1678:2,The chomp-fast project (Dec 2026),yes
+3830,4,1679:2,The chomp-fast project (Dec 2026),yes
+3831,4,2231:3,The chomp-fast project (Dec 2026),yes
+3832,4,1680:2,The chomp-fast project (Dec 2026),yes
+3833,4,3388:4,The chomp-fast project (Dec 2026),yes
+3834,4,2232:3,The chomp-fast project (Dec 2026),yes
+3835,4,1681:2,The chomp-fast project (Dec 2026),yes
+3836,4,1684:2,The chomp-fast project (Dec 2026),yes
+3837,4,1682:2,The chomp-fast project (Dec 2026),yes
+3838,4,2235:3,The chomp-fast project (Dec 2026),yes
+3839,4,2234:3,The chomp-fast project (Dec 2026),yes
+3840,4,1683:2,The chomp-fast project (Dec 2026),yes
+3841,4,2236:3,The chomp-fast project (Dec 2026),yes
+3842,4,3399:4,The chomp-fast project (Dec 2026),yes
+3843,4,2237:3,The chomp-fast project (Dec 2026),yes
+3844,4,1685:2,The chomp-fast project (Dec 2026),yes
+3845,4,1686:2,The chomp-fast project (Dec 2026),yes
+3846,4,1687:2,The chomp-fast project (Dec 2026),yes
+3847,4,2239:3,The chomp-fast project (Dec 2026),yes
+3848,4,3395:4,The chomp-fast project (Dec 2026),yes
+3849,4,3402:4,The chomp-fast project (Dec 2026),yes
+3850,4,1689:2,The chomp-fast project (Dec 2026),yes
+3851,4,1688:2,The chomp-fast project (Dec 2026),yes
+3852,4,2241:3,The chomp-fast project (Dec 2026),yes
+3853,4,2243:3,The chomp-fast project (Dec 2026),yes
+3854,4,2242:3,The chomp-fast project (Dec 2026),yes
+3855,4,1690:2,The chomp-fast project (Dec 2026),yes
+3856,4,1691:2,The chomp-fast project (Dec 2026),yes
+3857,4,2245:3,The chomp-fast project (Dec 2026),yes
+3858,4,2246:3,The chomp-fast project (Dec 2026),yes
+3859,4,1692:2,The chomp-fast project (Dec 2026),yes
+3860,4,2247:3,The chomp-fast project (Dec 2026),yes
+3861,4,1693:2,The chomp-fast project (Dec 2026),yes
+3862,4,2248:3,The chomp-fast project (Dec 2026),yes
+3863,4,1694:2,The chomp-fast project (Dec 2026),yes
+3864,4,2249:3,The chomp-fast project (Dec 2026),yes
+3865,4,1695:2,The chomp-fast project (Dec 2026),yes
+3866,4,2250:3,The chomp-fast project (Dec 2026),yes
+3867,4,1696:2,The chomp-fast project (Dec 2026),yes
+3868,4,2252:3,The chomp-fast project (Dec 2026),yes
+3869,4,1697:2,The chomp-fast project (Dec 2026),yes
+3870,4,2253:3,The chomp-fast project (Dec 2026),yes
+3871,4,2255:3,The chomp-fast project (Dec 2026),yes
+3872,4,1698:2,The chomp-fast project (Dec 2026),yes
+3873,4,3406:4,The chomp-fast project (Dec 2026),yes
+3874,4,1699:2,The chomp-fast project (Dec 2026),yes
+3875,4,2256:3,The chomp-fast project (Dec 2026),yes
+3876,4,1700:2,The chomp-fast project (Dec 2026),yes
+3877,4,3410:4,The chomp-fast project (Dec 2026),yes
+3878,4,3408:4,The chomp-fast project (Dec 2026),yes
+3879,4,3414:4,The chomp-fast project (Dec 2026),yes
+3880,4,1701:2,The chomp-fast project (Dec 2026),yes
+3881,4,2258:3,The chomp-fast project (Dec 2026),yes
+3882,4,1702:2,The chomp-fast project (Dec 2026),yes
+3883,4,2259:3,The chomp-fast project (Dec 2026),yes
+3884,4,1705:2,The chomp-fast project (Dec 2026),yes
+3885,4,1703:2,The chomp-fast project (Dec 2026),yes
+3886,4,1704:2,The chomp-fast project (Dec 2026),yes
+3887,4,2262:3,The chomp-fast project (Dec 2026),yes
+3888,4,2263:3,The chomp-fast project (Dec 2026),yes
+3889,4,2264:3,The chomp-fast project (Dec 2026),yes
+3890,4,3417:4,The chomp-fast project (Dec 2026),yes
+3891,4,1706:2,The chomp-fast project (Dec 2026),yes
+3892,4,1709:2,The chomp-fast project (Dec 2026),yes
+3893,4,1707:2,The chomp-fast project (Dec 2026),yes
+3894,4,3418:4,The chomp-fast project (Dec 2026),yes
+3895,4,1708:2,The chomp-fast project (Dec 2026),yes
+3896,4,2267:3,The chomp-fast project (Dec 2026),yes
+3897,4,3427:4,The chomp-fast project (Dec 2026),yes
+3898,4,3420:4,The chomp-fast project (Dec 2026),yes
+3899,4,2269:3,The chomp-fast project (Dec 2026),yes
+3900,4,2270:3,The chomp-fast project (Dec 2026),yes
+3901,4,1710:2,The chomp-fast project (Dec 2026),yes
+3902,4,1711:2,The chomp-fast project (Dec 2026),yes
+3903,4,2272:3,The chomp-fast project (Dec 2026),yes
+3904,4,1712:2,The chomp-fast project (Dec 2026),yes
+3905,4,2273:3,The chomp-fast project (Dec 2026),yes
+3906,4,1713:2,The chomp-fast project (Dec 2026),yes
+3907,4,1714:2,The chomp-fast project (Dec 2026),yes
+3908,4,3428:4,The chomp-fast project (Dec 2026),yes
+3909,4,2274:3,The chomp-fast project (Dec 2026),yes
+3910,4,1715:2,The chomp-fast project (Dec 2026),yes
+3911,4,2275:3,The chomp-fast project (Dec 2026),yes
+3912,4,1716:2,The chomp-fast project (Dec 2026),yes
+3913,4,1717:2,The chomp-fast project (Dec 2026),yes
+3914,4,3441:4,The chomp-fast project (Dec 2026),yes
+3915,4,2278:3,The chomp-fast project (Dec 2026),yes
+3916,4,2279:3,The chomp-fast project (Dec 2026),yes
+3917,4,1719:2,The chomp-fast project (Dec 2026),yes
+3918,4,1718:2,The chomp-fast project (Dec 2026),yes
+3919,4,2280:3,The chomp-fast project (Dec 2026),yes
+3920,4,3448:4,The chomp-fast project (Dec 2026),yes
+3921,4,1720:2,The chomp-fast project (Dec 2026),yes
+3922,4,1721:2,The chomp-fast project (Dec 2026),yes
+3923,4,2283:3,The chomp-fast project (Dec 2026),yes
+3924,4,3453:4,The chomp-fast project (Dec 2026),yes
+3925,4,1722:2,The chomp-fast project (Dec 2026),yes
+3926,4,3444:4,The chomp-fast project (Dec 2026),yes
+3927,4,2284:3,The chomp-fast project (Dec 2026),yes
+3928,4,1723:2,The chomp-fast project (Dec 2026),yes
+3929,4,1724:2,The chomp-fast project (Dec 2026),yes
+3930,4,2288:3,The chomp-fast project (Dec 2026),yes
+3931,4,2290:3,The chomp-fast project (Dec 2026),yes
+3932,4,1726:2,The chomp-fast project (Dec 2026),yes
+3933,4,1725:2,The chomp-fast project (Dec 2026),yes
+3934,4,3461:4,The chomp-fast project (Dec 2026),yes
+3935,4,2291:3,The chomp-fast project (Dec 2026),yes
+3936,4,1728:2,The chomp-fast project (Dec 2026),yes
+3937,4,1727:2,The chomp-fast project (Dec 2026),yes
+3938,4,3463:4,The chomp-fast project (Dec 2026),yes
+3939,4,3446:4,The chomp-fast project (Dec 2026),yes
+3940,4,2294:3,The chomp-fast project (Dec 2026),yes
+3941,4,2296:3,The chomp-fast project (Dec 2026),yes
+3942,4,1729:2,The chomp-fast project (Dec 2026),yes
+3943,4,2295:3,The chomp-fast project (Dec 2026),yes
+3944,4,1732:2,The chomp-fast project (Dec 2026),yes
+3945,4,1731:2,The chomp-fast project (Dec 2026),yes
+3946,4,1730:2,The chomp-fast project (Dec 2026),yes
+3947,4,2298:3,The chomp-fast project (Dec 2026),yes
+3948,4,2299:3,The chomp-fast project (Dec 2026),yes
+3949,4,2300:3,The chomp-fast project (Dec 2026),yes
+3950,4,2301:3,The chomp-fast project (Dec 2026),yes
+3951,4,2302:3,The chomp-fast project (Dec 2026),yes
+3952,4,1733:2,The chomp-fast project (Dec 2026),yes
+3953,4,2304:3,The chomp-fast project (Dec 2026),yes
+3954,4,1735:2,The chomp-fast project (Dec 2026),yes
+3955,4,1734:2,The chomp-fast project (Dec 2026),yes
+3956,4,3477:4,The chomp-fast project (Dec 2026),yes
+3957,4,2306:3,The chomp-fast project (Dec 2026),yes
+3958,4,1736:2,The chomp-fast project (Dec 2026),yes
+3959,4,3487:4,The chomp-fast project (Dec 2026),yes
+3960,4,1738:2,The chomp-fast project (Dec 2026),yes
+3961,4,1737:2,The chomp-fast project (Dec 2026),yes
+3962,4,3476:4,The chomp-fast project (Dec 2026),yes
+3963,4,3496:4,The chomp-fast project (Dec 2026),yes
+3964,4,1740:2,The chomp-fast project (Dec 2026),yes
+3965,4,1739:2,The chomp-fast project (Dec 2026),yes
+3966,4,2309:3,The chomp-fast project (Dec 2026),yes
+3967,4,3484:4,The chomp-fast project (Dec 2026),yes
+3968,4,1741:2,The chomp-fast project (Dec 2026),yes
+3969,4,3501:4,The chomp-fast project (Dec 2026),yes
+3970,4,2311:3,The chomp-fast project (Dec 2026),yes
+3971,4,1742:2,The chomp-fast project (Dec 2026),yes
+3972,4,1743:2,The chomp-fast project (Dec 2026),yes
+3973,4,2314:3,The chomp-fast project (Dec 2026),yes
+3974,4,2316:3,The chomp-fast project (Dec 2026),yes
+3975,4,1744:2,The chomp-fast project (Dec 2026),yes
+3976,4,2315:3,The chomp-fast project (Dec 2026),yes
+3977,4,3498:4,The chomp-fast project (Dec 2026),yes
+3978,4,2317:3,The chomp-fast project (Dec 2026),yes
+3979,4,1745:2,The chomp-fast project (Dec 2026),yes
+3980,4,1746:2,The chomp-fast project (Dec 2026),yes
+3981,4,2320:3,The chomp-fast project (Dec 2026),yes
+3982,4,2319:3,The chomp-fast project (Dec 2026),yes
+3983,4,1747:2,The chomp-fast project (Dec 2026),yes
+3984,4,2322:3,The chomp-fast project (Dec 2026),yes
+3985,4,1748:2,The chomp-fast project (Dec 2026),yes
+3986,4,3508:4,The chomp-fast project (Dec 2026),yes
+3987,4,2323:3,The chomp-fast project (Dec 2026),yes
+3988,4,1749:2,The chomp-fast project (Dec 2026),yes
+3989,4,1750:2,The chomp-fast project (Dec 2026),yes
+3990,4,2325:3,The chomp-fast project (Dec 2026),yes
+3991,4,1751:2,The chomp-fast project (Dec 2026),yes
+3992,4,2326:3,The chomp-fast project (Dec 2026),yes
+3993,4,1753:2,The chomp-fast project (Dec 2026),yes
+3994,4,2327:3,The chomp-fast project (Dec 2026),yes
+3995,4,1752:2,The chomp-fast project (Dec 2026),yes
+3996,4,2328:3,The chomp-fast project (Dec 2026),yes
+3997,4,3526:4,The chomp-fast project (Dec 2026),yes
+3998,4,2329:3,The chomp-fast project (Dec 2026),yes
+3999,4,1754:2,The chomp-fast project (Dec 2026),yes
+4000,4,2330:3,The chomp-fast project (Dec 2026),yes
+4001,4,2333:3,The chomp-fast project (Dec 2026),yes
+4002,4,1755:2,The chomp-fast project (Dec 2026),yes
+4003,4,2332:3,The chomp-fast project (Dec 2026),yes
+4004,4,2334:3,The chomp-fast project (Dec 2026),yes
+4005,4,1756:2,The chomp-fast project (Dec 2026),yes
+4006,4,3532:4,The chomp-fast project (Dec 2026),yes
+4007,4,1757:2,The chomp-fast project (Dec 2026),yes
+4008,4,2336:3,The chomp-fast project (Dec 2026),yes
+4009,4,1758:2,The chomp-fast project (Dec 2026),yes
+4010,4,2337:3,The chomp-fast project (Dec 2026),yes
+4011,4,1759:2,The chomp-fast project (Dec 2026),yes
+4012,4,3535:4,The chomp-fast project (Dec 2026),yes
+4013,4,2339:3,The chomp-fast project (Dec 2026),yes
+4014,4,1761:2,The chomp-fast project (Dec 2026),yes
+4015,4,1760:2,The chomp-fast project (Dec 2026),yes
+4016,4,3531:4,The chomp-fast project (Dec 2026),yes
+4017,4,1763:2,The chomp-fast project (Dec 2026),yes
+4018,4,3520:4,The chomp-fast project (Dec 2026),yes
+4019,4,1762:2,The chomp-fast project (Dec 2026),yes
+4020,4,1764:2,The chomp-fast project (Dec 2026),yes
+4021,4,3551:4,The chomp-fast project (Dec 2026),yes
+4022,4,2344:3,The chomp-fast project (Dec 2026),yes
+4023,4,3533:4,The chomp-fast project (Dec 2026),yes
+4024,4,1765:2,The chomp-fast project (Dec 2026),yes
+4025,4,3541:4,The chomp-fast project (Dec 2026),yes
+4026,4,1766:2,The chomp-fast project (Dec 2026),yes
+4027,4,2346:3,The chomp-fast project (Dec 2026),yes
+4028,4,3550:4,The chomp-fast project (Dec 2026),yes
+4029,4,2347:3,The chomp-fast project (Dec 2026),yes
+4030,4,2348:3,The chomp-fast project (Dec 2026),yes
+4031,4,1767:2,The chomp-fast project (Dec 2026),yes
+4032,4,1768:2,The chomp-fast project (Dec 2026),yes
+4033,4,2351:3,The chomp-fast project (Dec 2026),yes
+4034,4,2350:3,The chomp-fast project (Dec 2026),yes
+4035,4,1769:2,The chomp-fast project (Dec 2026),yes
+4036,4,3544:4,The chomp-fast project (Dec 2026),yes
+4037,4,1770:2,The chomp-fast project (Dec 2026),yes
+4038,4,2353:3,The chomp-fast project (Dec 2026),yes
+4039,4,1771:2,The chomp-fast project (Dec 2026),yes
+4040,4,1772:2,The chomp-fast project (Dec 2026),yes
+4041,4,2355:3,The chomp-fast project (Dec 2026),yes
+4042,4,2356:3,The chomp-fast project (Dec 2026),yes
+4043,4,1773:2,The chomp-fast project (Dec 2026),yes
+4044,4,2359:3,The chomp-fast project (Dec 2026),yes
+4045,4,2357:3,The chomp-fast project (Dec 2026),yes
+4046,4,1774:2,The chomp-fast project (Dec 2026),yes
+4047,4,2358:3,The chomp-fast project (Dec 2026),yes
+4048,4,3570:4,The chomp-fast project (Dec 2026),yes
+4049,4,1775:2,The chomp-fast project (Dec 2026),yes
+4050,4,2360:3,The chomp-fast project (Dec 2026),yes
+4051,4,1776:2,The chomp-fast project (Dec 2026),yes
+4052,4,2361:3,The chomp-fast project (Dec 2026),yes
+4053,4,1777:2,The chomp-fast project (Dec 2026),yes
+4054,4,2364:3,The chomp-fast project (Dec 2026),yes
+4055,4,3577:4,The chomp-fast project (Dec 2026),yes
+4056,4,1778:2,The chomp-fast project (Dec 2026),yes
+4057,4,2366:3,The chomp-fast project (Dec 2026),yes
+4058,4,2365:3,The chomp-fast project (Dec 2026),yes
+4059,4,1779:2,The chomp-fast project (Dec 2026),yes
+4060,4,3586:4,The chomp-fast project (Dec 2026),yes
+4061,4,2370:3,The chomp-fast project (Dec 2026),yes
+4062,4,1780:2,The chomp-fast project (Dec 2026),yes
+4063,4,2369:3,The chomp-fast project (Dec 2026),yes
+4064,4,2368:3,The chomp-fast project (Dec 2026),yes
+4065,4,1781:2,The chomp-fast project (Dec 2026),yes
+4066,4,1784:2,The chomp-fast project (Dec 2026),yes
+4067,4,1782:2,The chomp-fast project (Dec 2026),yes
+4068,4,3584:4,The chomp-fast project (Dec 2026),yes
+4069,4,1783:2,The chomp-fast project (Dec 2026),yes
+4070,4,2372:3,The chomp-fast project (Dec 2026),yes
+4071,4,3591:4,The chomp-fast project (Dec 2026),yes
+4072,4,1785:2,The chomp-fast project (Dec 2026),yes
+4073,4,2375:3,The chomp-fast project (Dec 2026),yes
+4074,4,2376:3,The chomp-fast project (Dec 2026),yes
+4075,4,2373:3,The chomp-fast project (Dec 2026),yes
+4076,4,1788:2,The chomp-fast project (Dec 2026),yes
+4077,4,3593:4,The chomp-fast project (Dec 2026),yes
+4078,4,1787:2,The chomp-fast project (Dec 2026),yes
+4079,4,1786:2,The chomp-fast project (Dec 2026),yes
+4080,4,3601:4,The chomp-fast project (Dec 2026),yes
+4081,4,1789:2,The chomp-fast project (Dec 2026),yes
+4082,4,2380:3,The chomp-fast project (Dec 2026),yes
+4083,4,2382:3,The chomp-fast project (Dec 2026),yes
+4084,4,2381:3,The chomp-fast project (Dec 2026),yes
+4085,4,1790:2,The chomp-fast project (Dec 2026),yes
+4086,4,3609:4,The chomp-fast project (Dec 2026),yes
+4087,4,2383:3,The chomp-fast project (Dec 2026),yes
+4088,4,3625:4,The chomp-fast project (Dec 2026),yes
+4089,4,1791:2,The chomp-fast project (Dec 2026),yes
+4090,4,3614:4,The chomp-fast project (Dec 2026),yes
+4091,4,1792:2,The chomp-fast project (Dec 2026),yes
+4092,4,2386:3,The chomp-fast project (Dec 2026),yes
+4093,4,1793:2,The chomp-fast project (Dec 2026),yes
+4094,4,2388:3,The chomp-fast project (Dec 2026),yes
+4095,4,2387:3,The chomp-fast project (Dec 2026),yes
+4096,4,1794:2,The chomp-fast project (Dec 2026),yes
+4097,4,2389:3,The chomp-fast project (Dec 2026),yes
+4098,4,1795:2,The chomp-fast project (Dec 2026),yes
+4099,4,1796:2,The chomp-fast project (Dec 2026),yes
+4100,4,1797:2,The chomp-fast project (Dec 2026),yes
+4101,4,3628:4,The chomp-fast project (Dec 2026),yes
+4102,4,2391:3,The chomp-fast project (Dec 2026),yes
+4103,4,3642:4,The chomp-fast project (Dec 2026),yes
+4104,4,2392:3,The chomp-fast project (Dec 2026),yes
+4105,4,1798:2,The chomp-fast project (Dec 2026),yes
+4106,4,2395:3,The chomp-fast project (Dec 2026),yes
+4107,4,3643:4,The chomp-fast project (Dec 2026),yes
+4108,4,1799:2,The chomp-fast project (Dec 2026),yes
+4109,4,1800:2,The chomp-fast project (Dec 2026),yes
+4110,4,2396:3,The chomp-fast project (Dec 2026),yes
+4111,4,2397:3,The chomp-fast project (Dec 2026),yes
+4112,4,1801:2,The chomp-fast project (Dec 2026),yes
+4113,4,2399:3,The chomp-fast project (Dec 2026),yes
+4114,4,1802:2,The chomp-fast project (Dec 2026),yes
+4115,4,1803:2,The chomp-fast project (Dec 2026),yes
+4116,4,3632:4,The chomp-fast project (Dec 2026),yes
+4117,4,2402:3,The chomp-fast project (Dec 2026),yes
+4118,4,1804:2,The chomp-fast project (Dec 2026),yes
+4119,4,3639:4,The chomp-fast project (Dec 2026),yes
+4120,4,1805:2,The chomp-fast project (Dec 2026),yes
+4121,4,1806:2,The chomp-fast project (Dec 2026),yes
+4122,4,2405:3,The chomp-fast project (Dec 2026),yes
+4123,4,1807:2,The chomp-fast project (Dec 2026),yes
+4124,4,2406:3,The chomp-fast project (Dec 2026),yes
+4125,4,2404:3,The chomp-fast project (Dec 2026),yes
+4126,4,3652:4,The chomp-fast project (Dec 2026),yes
+4127,4,1808:2,The chomp-fast project (Dec 2026),yes
+4128,4,2408:3,The chomp-fast project (Dec 2026),yes
+4129,4,2409:3,The chomp-fast project (Dec 2026),yes
+4130,4,1809:2,The chomp-fast project (Dec 2026),yes
+4131,4,3635:4,The chomp-fast project (Dec 2026),yes
+4132,4,2410:3,The chomp-fast project (Dec 2026),yes
+4133,4,1810:2,The chomp-fast project (Dec 2026),yes
+4134,4,2411:3,The chomp-fast project (Dec 2026),yes
+4135,4,1811:2,The chomp-fast project (Dec 2026),yes
+4136,4,2413:3,The chomp-fast project (Dec 2026),yes
+4137,4,1813:2,The chomp-fast project (Dec 2026),yes
+4138,4,3646:4,The chomp-fast project (Dec 2026),yes
+4139,4,1812:2,The chomp-fast project (Dec 2026),yes
+4140,4,3670:4,The chomp-fast project (Dec 2026),yes
+4141,4,2416:3,The chomp-fast project (Dec 2026),yes
+4142,4,1814:2,The chomp-fast project (Dec 2026),yes
+4143,4,2417:3,The chomp-fast project (Dec 2026),yes
+4144,4,3653:4,The chomp-fast project (Dec 2026),yes
+4145,4,1815:2,The chomp-fast project (Dec 2026),yes
+4146,4,1816:2,The chomp-fast project (Dec 2026),yes
+4147,4,2419:3,The chomp-fast project (Dec 2026),yes
+4148,4,1817:2,The chomp-fast project (Dec 2026),yes
+4149,4,3664:4,The chomp-fast project (Dec 2026),yes
+4150,4,2420:3,The chomp-fast project (Dec 2026),yes
+4151,4,2418:3,The chomp-fast project (Dec 2026),yes
+4152,4,1818:2,The chomp-fast project (Dec 2026),yes
+4153,4,1819:2,The chomp-fast project (Dec 2026),yes
+4154,4,1821:2,The chomp-fast project (Dec 2026),yes
+4155,4,2423:3,The chomp-fast project (Dec 2026),yes
+4156,4,1820:2,The chomp-fast project (Dec 2026),yes
+4157,4,2425:3,The chomp-fast project (Dec 2026),yes
+4158,4,3676:4,The chomp-fast project (Dec 2026),yes
+4159,4,2424:3,The chomp-fast project (Dec 2026),yes
+4160,4,1822:2,The chomp-fast project (Dec 2026),yes
+4161,4,2427:3,The chomp-fast project (Dec 2026),yes
+4162,4,1823:2,The chomp-fast project (Dec 2026),yes
+4163,4,3680:4,The chomp-fast project (Dec 2026),yes
+4164,4,2429:3,The chomp-fast project (Dec 2026),yes
+4165,4,1824:2,The chomp-fast project (Dec 2026),yes
+4166,4,2428:3,The chomp-fast project (Dec 2026),yes
+4167,4,2430:3,The chomp-fast project (Dec 2026),yes
+4168,4,1825:2,The chomp-fast project (Dec 2026),yes
+4169,4,3672:4,The chomp-fast project (Dec 2026),yes
+4170,4,1826:2,The chomp-fast project (Dec 2026),yes
+4171,4,2433:3,The chomp-fast project (Dec 2026),yes
+4172,4,1827:2,The chomp-fast project (Dec 2026),yes
+4173,4,3663:4,The chomp-fast project (Dec 2026),yes
+4174,4,1828:2,The chomp-fast project (Dec 2026),yes
+4175,4,2435:3,The chomp-fast project (Dec 2026),yes
+4176,4,2436:3,The chomp-fast project (Dec 2026),yes
+4177,4,1830:2,The chomp-fast project (Dec 2026),yes
+4178,4,1829:2,The chomp-fast project (Dec 2026),yes
+4179,4,2437:3,The chomp-fast project (Dec 2026),yes
+4180,4,2438:3,The chomp-fast project (Dec 2026),yes
+4181,4,1832:2,The chomp-fast project (Dec 2026),yes
+4182,4,1831:2,The chomp-fast project (Dec 2026),yes
+4183,4,1833:2,The chomp-fast project (Dec 2026),yes
+4184,4,2439:3,The chomp-fast project (Dec 2026),yes
+4185,4,3690:4,The chomp-fast project (Dec 2026),yes
+4186,4,2440:3,The chomp-fast project (Dec 2026),yes
+4187,4,1835:2,The chomp-fast project (Dec 2026),yes
+4188,4,1834:2,The chomp-fast project (Dec 2026),yes
+4189,4,2443:3,The chomp-fast project (Dec 2026),yes
+4190,4,3684:4,The chomp-fast project (Dec 2026),yes
+4191,4,1836:2,The chomp-fast project (Dec 2026),yes
+4192,4,2445:3,The chomp-fast project (Dec 2026),yes
+4193,4,1838:2,The chomp-fast project (Dec 2026),yes
+4194,4,2446:3,The chomp-fast project (Dec 2026),yes
+4195,4,3696:4,The chomp-fast project (Dec 2026),yes
+4196,4,1837:2,The chomp-fast project (Dec 2026),yes
+4197,4,1839:2,The chomp-fast project (Dec 2026),yes
+4198,4,1840:2,The chomp-fast project (Dec 2026),yes
+4199,4,3711:4,The chomp-fast project (Dec 2026),yes
+4200,4,1841:2,The chomp-fast project (Dec 2026),yes
+4201,4,2449:3,The chomp-fast project (Dec 2026),yes
+4202,4,2450:3,The chomp-fast project (Dec 2026),yes
+4203,4,1843:2,The chomp-fast project (Dec 2026),yes
+4204,4,2452:3,The chomp-fast project (Dec 2026),yes
+4205,4,1842:2,The chomp-fast project (Dec 2026),yes
+4206,4,3715:4,The chomp-fast project (Dec 2026),yes
+4207,4,1844:2,The chomp-fast project (Dec 2026),yes
+4208,4,2454:3,The chomp-fast project (Dec 2026),yes
+4209,4,2455:3,The chomp-fast project (Dec 2026),yes
+4210,4,1846:2,The chomp-fast project (Dec 2026),yes
+4211,4,3720:4,The chomp-fast project (Dec 2026),yes
+4212,4,1845:2,The chomp-fast project (Dec 2026),yes
+4213,4,2457:3,The chomp-fast project (Dec 2026),yes
+4214,4,3734:4,The chomp-fast project (Dec 2026),yes
+4215,4,1847:2,The chomp-fast project (Dec 2026),yes
+4216,4,1848:2,The chomp-fast project (Dec 2026),yes
+4217,4,3717:4,The chomp-fast project (Dec 2026),yes
+4218,4,2459:3,The chomp-fast project (Dec 2026),yes
+4219,4,1849:2,The chomp-fast project (Dec 2026),yes
+4220,4,3722:4,The chomp-fast project (Dec 2026),yes
+4221,4,2461:3,The chomp-fast project (Dec 2026),yes
+4222,4,1850:2,The chomp-fast project (Dec 2026),yes
+4223,4,3739:4,The chomp-fast project (Dec 2026),yes
+4224,4,1851:2,The chomp-fast project (Dec 2026),yes
+4225,4,2464:3,The chomp-fast project (Dec 2026),yes
+4226,4,1852:2,The chomp-fast project (Dec 2026),yes
+4227,4,3730:4,The chomp-fast project (Dec 2026),yes
+4228,4,2466:3,The chomp-fast project (Dec 2026),yes
+4229,4,1853:2,The chomp-fast project (Dec 2026),yes
+4230,4,1854:2,The chomp-fast project (Dec 2026),yes
+4231,4,2468:3,The chomp-fast project (Dec 2026),yes
+4232,4,1855:2,The chomp-fast project (Dec 2026),yes
+4233,4,3740:4,The chomp-fast project (Dec 2026),yes
+4234,4,2470:3,The chomp-fast project (Dec 2026),yes
+4235,4,2471:3,The chomp-fast project (Dec 2026),yes
+4236,4,1856:2,The chomp-fast project (Dec 2026),yes
+4237,4,1857:2,The chomp-fast project (Dec 2026),yes
+4238,4,2473:3,The chomp-fast project (Dec 2026),yes
+4239,4,1858:2,The chomp-fast project (Dec 2026),yes
+4240,4,2475:3,The chomp-fast project (Dec 2026),yes
+4241,4,1859:2,The chomp-fast project (Dec 2026),yes
+4242,4,2474:3,The chomp-fast project (Dec 2026),yes
+4243,4,3750:4,The chomp-fast project (Dec 2026),yes
+4244,4,2477:3,The chomp-fast project (Dec 2026),yes
+4245,4,1860:2,The chomp-fast project (Dec 2026),yes
+4246,4,3752:4,The chomp-fast project (Dec 2026),yes
+4247,4,1861:2,The chomp-fast project (Dec 2026),yes
+4248,4,2478:3,The chomp-fast project (Dec 2026),yes
+4249,4,1862:2,The chomp-fast project (Dec 2026),yes
+4250,4,2480:3,The chomp-fast project (Dec 2026),yes
+4251,4,1863:2,The chomp-fast project (Dec 2026),yes
+4252,4,2482:3,The chomp-fast project (Dec 2026),yes
+4253,4,3763:4,The chomp-fast project (Dec 2026),yes
+4254,4,1864:2,The chomp-fast project (Dec 2026),yes
+4255,4,2483:3,The chomp-fast project (Dec 2026),yes
+4256,4,1865:2,The chomp-fast project (Dec 2026),yes
+4257,4,2485:3,The chomp-fast project (Dec 2026),yes
+4258,4,3746:4,The chomp-fast project (Dec 2026),yes
+4259,4,1866:2,The chomp-fast project (Dec 2026),yes
+4260,4,1868:2,The chomp-fast project (Dec 2026),yes
+4261,4,2487:3,The chomp-fast project (Dec 2026),yes
+4262,4,1867:2,The chomp-fast project (Dec 2026),yes
+4263,4,1869:2,The chomp-fast project (Dec 2026),yes
+4264,4,2488:3,The chomp-fast project (Dec 2026),yes
+4265,4,2489:3,The chomp-fast project (Dec 2026),yes
+4266,4,3770:4,The chomp-fast project (Dec 2026),yes
+4267,4,1871:2,The chomp-fast project (Dec 2026),yes
+4268,4,3775:4,The chomp-fast project (Dec 2026),yes
+4269,4,1870:2,The chomp-fast project (Dec 2026),yes
+4270,4,3767:4,The chomp-fast project (Dec 2026),yes
+4271,4,2491:3,The chomp-fast project (Dec 2026),yes
+4272,4,1872:2,The chomp-fast project (Dec 2026),yes
+4273,4,3781:4,The chomp-fast project (Dec 2026),yes
+4274,4,2493:3,The chomp-fast project (Dec 2026),yes
+4275,4,1873:2,The chomp-fast project (Dec 2026),yes
+4276,4,1874:2,The chomp-fast project (Dec 2026),yes
+4277,4,2495:3,The chomp-fast project (Dec 2026),yes
+4278,4,3760:4,The chomp-fast project (Dec 2026),yes
+4279,4,1875:2,The chomp-fast project (Dec 2026),yes
+4280,4,2496:3,The chomp-fast project (Dec 2026),yes
+4281,4,1878:2,The chomp-fast project (Dec 2026),yes
+4282,4,1877:2,The chomp-fast project (Dec 2026),yes
+4283,4,1876:2,The chomp-fast project (Dec 2026),yes
+4284,4,3766:4,The chomp-fast project (Dec 2026),yes
+4285,4,2498:3,The chomp-fast project (Dec 2026),yes
+4286,4,2499:3,The chomp-fast project (Dec 2026),yes
+4287,4,1879:2,The chomp-fast project (Dec 2026),yes
+4288,4,2501:3,The chomp-fast project (Dec 2026),yes
+4289,4,1881:2,The chomp-fast project (Dec 2026),yes
+4290,4,2502:3,The chomp-fast project (Dec 2026),yes
+4291,4,1880:2,The chomp-fast project (Dec 2026),yes
+4292,4,1882:2,The chomp-fast project (Dec 2026),yes
+4293,4,2503:3,The chomp-fast project (Dec 2026),yes
+4294,4,2504:3,The chomp-fast project (Dec 2026),yes
+4295,4,3786:4,The chomp-fast project (Dec 2026),yes
+4296,4,1883:2,The chomp-fast project (Dec 2026),yes
+4297,4,2505:3,The chomp-fast project (Dec 2026),yes
+4298,4,1885:2,The chomp-fast project (Dec 2026),yes
+4299,4,1884:2,The chomp-fast project (Dec 2026),yes
+4300,4,2507:3,The chomp-fast project (Dec 2026),yes
+4301,4,1886:2,The chomp-fast project (Dec 2026),yes
+4302,4,3780:4,The chomp-fast project (Dec 2026),yes
+4303,4,2508:3,The chomp-fast project (Dec 2026),yes
+4304,4,2509:3,The chomp-fast project (Dec 2026),yes
+4305,4,1887:2,The chomp-fast project (Dec 2026),yes
+4306,4,1888:2,The chomp-fast project (Dec 2026),yes
+4307,4,2511:3,The chomp-fast project (Dec 2026),yes
+4308,4,3797:4,The chomp-fast project (Dec 2026),yes
+4309,4,1889:2,The chomp-fast project (Dec 2026),yes
+4310,4,3822:4,The chomp-fast project (Dec 2026),yes
+4311,4,1890:2,The chomp-fast project (Dec 2026),yes
+4312,4,2513:3,The chomp-fast project (Dec 2026),yes
+4313,4,2514:3,The chomp-fast project (Dec 2026),yes
+4314,4,1891:2,The chomp-fast project (Dec 2026),yes
+4315,4,3817:4,The chomp-fast project (Dec 2026),yes
+4316,4,1892:2,The chomp-fast project (Dec 2026),yes
+4317,4,2515:3,The chomp-fast project (Dec 2026),yes
+4318,4,1893:2,The chomp-fast project (Dec 2026),yes
+4319,4,2518:3,The chomp-fast project (Dec 2026),yes
+4320,4,3793:4,The chomp-fast project (Dec 2026),yes
+4321,4,1894:2,The chomp-fast project (Dec 2026),yes
+4322,4,2520:3,The chomp-fast project (Dec 2026),yes
+4323,4,3806:4,The chomp-fast project (Dec 2026),yes
+4324,4,1895:2,The chomp-fast project (Dec 2026),yes
+4325,4,2522:3,The chomp-fast project (Dec 2026),yes
+4326,4,1896:2,The chomp-fast project (Dec 2026),yes
+4327,4,1897:2,The chomp-fast project (Dec 2026),yes
+4328,4,3813:4,The chomp-fast project (Dec 2026),yes
+4329,4,3828:4,The chomp-fast project (Dec 2026),yes
+4330,4,2523:3,The chomp-fast project (Dec 2026),yes
+4331,4,1898:2,The chomp-fast project (Dec 2026),yes
+4332,4,3826:4,The chomp-fast project (Dec 2026),yes
+4333,4,1899:2,The chomp-fast project (Dec 2026),yes
+4334,4,2527:3,The chomp-fast project (Dec 2026),yes
+4335,4,3807:4,The chomp-fast project (Dec 2026),yes
+4336,4,1900:2,The chomp-fast project (Dec 2026),yes
+4337,4,1902:2,The chomp-fast project (Dec 2026),yes
+4338,4,1901:2,The chomp-fast project (Dec 2026),yes
+4339,4,3841:4,The chomp-fast project (Dec 2026),yes
+4340,4,1903:2,The chomp-fast project (Dec 2026),yes
+4341,4,2530:3,The chomp-fast project (Dec 2026),yes
+4342,4,3829:4,The chomp-fast project (Dec 2026),yes
+4343,4,1904:2,The chomp-fast project (Dec 2026),yes
+4344,4,2532:3,The chomp-fast project (Dec 2026),yes
+4345,4,3830:4,The chomp-fast project (Dec 2026),yes
+4346,4,1905:2,The chomp-fast project (Dec 2026),yes
+4347,4,3844:4,The chomp-fast project (Dec 2026),yes
+4348,4,1906:2,The chomp-fast project (Dec 2026),yes
+4349,4,2536:3,The chomp-fast project (Dec 2026),yes
+4350,4,1907:2,The chomp-fast project (Dec 2026),yes
+4351,4,1910:2,The chomp-fast project (Dec 2026),yes
+4352,4,3840:4,The chomp-fast project (Dec 2026),yes
+4353,4,1908:2,The chomp-fast project (Dec 2026),yes
+4354,4,2537:3,The chomp-fast project (Dec 2026),yes
+4355,4,1909:2,The chomp-fast project (Dec 2026),yes
+4356,4,3848:4,The chomp-fast project (Dec 2026),yes
+4357,4,1911:2,The chomp-fast project (Dec 2026),yes
+4358,4,2540:3,The chomp-fast project (Dec 2026),yes
+4359,4,1912:2,The chomp-fast project (Dec 2026),yes
+4360,4,2542:3,The chomp-fast project (Dec 2026),yes
+4361,4,2543:3,The chomp-fast project (Dec 2026),yes
+4362,4,2544:3,The chomp-fast project (Dec 2026),yes
+4363,4,1913:2,The chomp-fast project (Dec 2026),yes
+4364,4,1914:2,The chomp-fast project (Dec 2026),yes
+4365,4,2546:3,The chomp-fast project (Dec 2026),yes
+4366,4,3831:4,The chomp-fast project (Dec 2026),yes
+4367,4,2547:3,The chomp-fast project (Dec 2026),yes
+4368,4,1915:2,The chomp-fast project (Dec 2026),yes
+4369,4,3836:4,The chomp-fast project (Dec 2026),yes
+4370,4,2548:3,The chomp-fast project (Dec 2026),yes
+4371,4,1916:2,The chomp-fast project (Dec 2026),yes
+4372,4,1917:2,The chomp-fast project (Dec 2026),yes
+4373,4,1918:2,The chomp-fast project (Dec 2026),yes
+4374,4,2550:3,The chomp-fast project (Dec 2026),yes
+4375,4,3859:4,The chomp-fast project (Dec 2026),yes
+4376,4,1919:2,The chomp-fast project (Dec 2026),yes
+4377,4,2553:3,The chomp-fast project (Dec 2026),yes
+4378,4,1920:2,The chomp-fast project (Dec 2026),yes
+4379,4,3849:4,The chomp-fast project (Dec 2026),yes
+4380,4,2552:3,The chomp-fast project (Dec 2026),yes
+4381,4,1921:2,The chomp-fast project (Dec 2026),yes
+4382,4,2554:3,The chomp-fast project (Dec 2026),yes
+4383,4,1922:2,The chomp-fast project (Dec 2026),yes
+4384,4,2555:3,The chomp-fast project (Dec 2026),yes
+4385,4,1923:2,The chomp-fast project (Dec 2026),yes
+4386,4,2556:3,The chomp-fast project (Dec 2026),yes
+4387,4,1924:2,The chomp-fast project (Dec 2026),yes
+4388,4,1925:2,The chomp-fast project (Dec 2026),yes
+4389,4,2559:3,The chomp-fast project (Dec 2026),yes
+4390,4,2558:3,The chomp-fast project (Dec 2026),yes
+4391,4,1926:2,The chomp-fast project (Dec 2026),yes
+4392,4,3872:4,The chomp-fast project (Dec 2026),yes
+4393,4,2561:3,The chomp-fast project (Dec 2026),yes
+4394,4,3868:4,The chomp-fast project (Dec 2026),yes
+4395,4,1927:2,The chomp-fast project (Dec 2026),yes
+4396,4,1928:2,The chomp-fast project (Dec 2026),yes
+4397,4,2564:3,The chomp-fast project (Dec 2026),yes
+4398,4,3882:4,The chomp-fast project (Dec 2026),yes
+4399,4,3884:4,The chomp-fast project (Dec 2026),yes
+4400,4,1929:2,The chomp-fast project (Dec 2026),yes
+4401,4,2565:3,The chomp-fast project (Dec 2026),yes
+4402,4,3869:4,The chomp-fast project (Dec 2026),yes
+4403,4,1930:2,The chomp-fast project (Dec 2026),yes
+4404,4,2566:3,The chomp-fast project (Dec 2026),yes
+4405,4,1931:2,The chomp-fast project (Dec 2026),yes
+4406,4,1932:2,The chomp-fast project (Dec 2026),yes
+4407,4,3883:4,The chomp-fast project (Dec 2026),yes
+4408,4,1933:2,The chomp-fast project (Dec 2026),yes
+4409,4,2570:3,The chomp-fast project (Dec 2026),yes
+4410,4,2569:3,The chomp-fast project (Dec 2026),yes
+4411,4,2572:3,The chomp-fast project (Dec 2026),yes
+4412,4,3889:4,The chomp-fast project (Dec 2026),yes
+4413,4,1934:2,The chomp-fast project (Dec 2026),yes
+4414,4,2573:3,The chomp-fast project (Dec 2026),yes
+4415,4,3895:4,The chomp-fast project (Dec 2026),yes
+4416,4,1935:2,The chomp-fast project (Dec 2026),yes
+4417,4,3897:4,The chomp-fast project (Dec 2026),yes
+4418,4,1936:2,The chomp-fast project (Dec 2026),yes
+4419,4,1937:2,The chomp-fast project (Dec 2026),yes
+4420,4,2576:3,The chomp-fast project (Dec 2026),yes
+4421,4,2577:3,The chomp-fast project (Dec 2026),yes
+4422,4,3894:4,The chomp-fast project (Dec 2026),yes
+4423,4,1938:2,The chomp-fast project (Dec 2026),yes
+4424,4,1940:2,The chomp-fast project (Dec 2026),yes
+4425,4,1939:2,The chomp-fast project (Dec 2026),yes
+4426,4,2579:3,The chomp-fast project (Dec 2026),yes
+4427,4,3913:4,The chomp-fast project (Dec 2026),yes
+4428,4,2580:3,The chomp-fast project (Dec 2026),yes
+4429,4,2581:3,The chomp-fast project (Dec 2026),yes
+4430,4,1941:2,The chomp-fast project (Dec 2026),yes
+4431,4,3906:4,The chomp-fast project (Dec 2026),yes
+4432,4,1943:2,The chomp-fast project (Dec 2026),yes
+4433,4,1942:2,The chomp-fast project (Dec 2026),yes
+4434,4,3917:4,The chomp-fast project (Dec 2026),yes
+4435,4,2585:3,The chomp-fast project (Dec 2026),yes
+4436,4,2586:3,The chomp-fast project (Dec 2026),yes
+4437,4,1944:2,The chomp-fast project (Dec 2026),yes
+4438,4,2587:3,The chomp-fast project (Dec 2026),yes
+4439,4,1945:2,The chomp-fast project (Dec 2026),yes
+4440,4,1946:2,The chomp-fast project (Dec 2026),yes
+4441,4,2588:3,The chomp-fast project (Dec 2026),yes
+4442,4,1948:2,The chomp-fast project (Dec 2026),yes
+4443,4,1947:2,The chomp-fast project (Dec 2026),yes
+4444,4,3931:4,The chomp-fast project (Dec 2026),yes
+4445,4,2589:3,The chomp-fast project (Dec 2026),yes
+4446,4,2591:3,The chomp-fast project (Dec 2026),yes
+4447,4,3921:4,The chomp-fast project (Dec 2026),yes
+4448,4,1949:2,The chomp-fast project (Dec 2026),yes
+4449,4,3924:4,The chomp-fast project (Dec 2026),yes
+4450,4,2593:3,The chomp-fast project (Dec 2026),yes
+4451,4,1950:2,The chomp-fast project (Dec 2026),yes
+4452,4,2594:3,The chomp-fast project (Dec 2026),yes
+4453,4,1951:2,The chomp-fast project (Dec 2026),yes
+4454,4,2597:3,The chomp-fast project (Dec 2026),yes
+4455,4,1952:2,The chomp-fast project (Dec 2026),yes
+4456,4,2598:3,The chomp-fast project (Dec 2026),yes
+4457,4,1953:2,The chomp-fast project (Dec 2026),yes
+4458,4,3937:4,The chomp-fast project (Dec 2026),yes
+4459,4,2601:3,The chomp-fast project (Dec 2026),yes
+4460,4,1954:2,The chomp-fast project (Dec 2026),yes
+4461,4,1955:2,The chomp-fast project (Dec 2026),yes
+4462,4,1956:2,The chomp-fast project (Dec 2026),yes
+4463,4,3942:4,The chomp-fast project (Dec 2026),yes
+4464,4,2602:3,The chomp-fast project (Dec 2026),yes
+4465,4,3936:4,The chomp-fast project (Dec 2026),yes
+4466,4,3951:4,The chomp-fast project (Dec 2026),yes
+4467,4,1957:2,The chomp-fast project (Dec 2026),yes
+4468,4,1962:2,The chomp-fast project (Dec 2026),yes
+4469,4,2606:3,The chomp-fast project (Dec 2026),yes
+4470,4,1958:2,The chomp-fast project (Dec 2026),yes
+4471,4,2605:3,The chomp-fast project (Dec 2026),yes
+4472,4,3934:4,The chomp-fast project (Dec 2026),yes
+4473,4,1959:2,The chomp-fast project (Dec 2026),yes
+4474,4,1960:2,The chomp-fast project (Dec 2026),yes
+4475,4,3956:4,The chomp-fast project (Dec 2026),yes
+4476,4,1961:2,The chomp-fast project (Dec 2026),yes
+4477,4,2609:3,The chomp-fast project (Dec 2026),yes
+4478,4,3950:4,The chomp-fast project (Dec 2026),yes
+4479,4,2612:3,The chomp-fast project (Dec 2026),yes
+4480,4,2611:3,The chomp-fast project (Dec 2026),yes
+4481,4,1963:2,The chomp-fast project (Dec 2026),yes
+4482,4,2614:3,The chomp-fast project (Dec 2026),yes
+4483,4,1964:2,The chomp-fast project (Dec 2026),yes
+4484,4,2615:3,The chomp-fast project (Dec 2026),yes
+4485,4,2613:3,The chomp-fast project (Dec 2026),yes
+4486,4,3959:4,The chomp-fast project (Dec 2026),yes
+4487,4,1965:2,The chomp-fast project (Dec 2026),yes
+4488,4,1966:2,The chomp-fast project (Dec 2026),yes
+4489,4,3970:4,The chomp-fast project (Dec 2026),yes
+4490,4,1967:2,The chomp-fast project (Dec 2026),yes
+4491,4,2617:3,The chomp-fast project (Dec 2026),yes
+4492,4,1969:2,The chomp-fast project (Dec 2026),yes
+4493,4,1968:2,The chomp-fast project (Dec 2026),yes
+4494,4,2619:3,The chomp-fast project (Dec 2026),yes
+4495,4,2620:3,The chomp-fast project (Dec 2026),yes
+4496,4,1970:2,The chomp-fast project (Dec 2026),yes
+4497,4,2621:3,The chomp-fast project (Dec 2026),yes
+4498,4,3973:4,The chomp-fast project (Dec 2026),yes
+4499,4,3977:4,The chomp-fast project (Dec 2026),yes
+4500,4,2624:3,The chomp-fast project (Dec 2026),yes
 5,5,2:2,Schuh (1952),proved
 6,5,4:3,Winning Ways (1982),yes
 7,5,3:2,Ekhad and Zeilberger (2018),yes
@@ -6039,211 +7539,855 @@ columns,rows,bites_column_row,first_published,checked_here
 49,5,46:5,Padhi (Aug 2026),yes
 50,5,18:2,Padhi (Aug 2026),yes
 51,5,42:5,Padhi (Aug 2026),yes
-52,5,37:4,Padhi (Aug 2026),no
-53,5,19:2,Padhi (Aug 2026),no
-54,5,27:3,Padhi (Aug 2026),no
-55,5,50:5,Padhi (Aug 2026),no
-56,5,40:4,Padhi (Aug 2026),no
-57,5,20:2,Padhi (Aug 2026),no
-58,5,41:4,Padhi (Aug 2026),no
-59,5,21:2,Padhi (Aug 2026),no
-60,5,28:3,Padhi (Aug 2026),no
-61,5,22:2,Padhi (Aug 2026),no
-62,5,44:4,Padhi (Aug 2026),no
-63,5,53:5,Padhi (Aug 2026),no
-64,5,45:4,Padhi (Aug 2026),no
-65,5,32:3,Padhi (Aug 2026),no
-66,5,60:5,Padhi (Aug 2026),no
-67,5,23:2,Padhi (Aug 2026),no
-68,5,24:2,Padhi (Aug 2026),no
-69,5,33:3,Padhi (Aug 2026),no
-70,5,34:3,Padhi (Aug 2026),no
-71,5,25:2,Padhi (Aug 2026),no
-72,5,36:3,Padhi (Aug 2026),no
-73,5,52:4,Padhi (Aug 2026),no
-74,5,26:2,Padhi (Aug 2026),no
-75,5,27:2,Padhi (Aug 2026),no
-76,5,37:3,Padhi (Aug 2026),no
-77,5,38:3,Padhi (Aug 2026),no
-78,5,57:4,Padhi (Aug 2026),no
-79,5,58:4,Padhi (Aug 2026),no
-80,5,40:3,Padhi (Aug 2026),no
-81,5,28:2,Padhi (Aug 2026),no
-82,5,29:2,Padhi (Aug 2026),no
-83,5,59:4,Padhi (Aug 2026),no
-84,5,41:3,Padhi (Aug 2026),no
-85,5,60:4,Padhi (Aug 2026),no
-86,5,66:5,Padhi (Aug 2026),no
-87,5,30:2,Padhi (Aug 2026),no
-88,5,45:3,Padhi (Aug 2026),no
-89,5,66:4,Padhi (Aug 2026),no
-90,5,31:2,Padhi (Aug 2026),no
-91,5,44:3,Padhi (Aug 2026),no
-92,5,46:3,Padhi (Aug 2026),no
-93,5,67:4,Padhi (Aug 2026),no
-94,5,32:2,Padhi (Aug 2026),no
-95,5,47:3,Padhi (Aug 2026),no
-96,5,49:3,Padhi (Aug 2026),no
-97,5,33:2,Padhi (Aug 2026),no
-98,5,34:2,Padhi (Aug 2026),no
-99,5,51:3,Padhi (Aug 2026),no
-100,5,70:4,Padhi (Aug 2026),no
-101,5,86:5,Padhi (Aug 2026),no
-102,5,35:2,Padhi (Aug 2026),no
-103,5,50:3,Padhi (Aug 2026),no
-104,5,85:5,Padhi (Aug 2026),no
-105,5,52:3,Padhi (Aug 2026),no
-106,5,36:2,Padhi (Aug 2026),no
-107,5,53:3,Padhi (Aug 2026),no
-108,5,54:3,Padhi (Aug 2026),no
-109,5,37:2,Padhi (Aug 2026),no
-110,5,38:2,Padhi (Aug 2026),no
-111,5,97:5,Padhi (Aug 2026),no
-112,5,56:3,Padhi (Aug 2026),no
-113,5,80:4,Padhi (Aug 2026),no
-114,5,58:3,Padhi (Aug 2026),no
-115,5,39:2,Padhi (Aug 2026),no
-116,5,40:2,Padhi (Aug 2026),no
-117,5,83:4,Padhi (Aug 2026),no
-118,5,60:3,Padhi (Aug 2026),no
-119,5,41:2,Padhi (Aug 2026),no
-120,5,42:2,Padhi (Aug 2026),no
-121,5,59:3,Padhi (Aug 2026),no
-122,5,61:3,Padhi (Aug 2026),no
-123,5,85:4,Padhi (Aug 2026),no
-124,5,43:2,Padhi (Aug 2026),no
-125,5,111:5,Padhi (Aug 2026),no
-126,5,88:4,Padhi (Aug 2026),no
-127,5,63:3,Padhi (Aug 2026),no
-128,5,44:2,Padhi (Aug 2026),no
-129,5,112:5,Padhi (Aug 2026),no
-130,5,47:2,Padhi (Aug 2026),no
-131,5,45:2,Padhi (Aug 2026),no
-132,5,95:4,Padhi (Aug 2026),no
-133,5,46:2,Padhi (Aug 2026),no
-134,5,97:4,Padhi (Aug 2026),no
-135,5,48:2,Padhi (Aug 2026),no
-136,5,94:4,Padhi (Aug 2026),no
-137,5,122:5,Padhi (Aug 2026),no
-138,5,96:4,Padhi (Aug 2026),no
-139,5,67:3,Padhi (Aug 2026),no
-140,5,69:3,Padhi (Aug 2026),no
-141,5,49:2,Padhi (Aug 2026),no
-142,5,71:3,Padhi (Aug 2026),no
-143,5,50:2,Padhi (Aug 2026),no
-144,5,72:3,Padhi (Aug 2026),no
-145,5,105:4,Padhi (Aug 2026),no
-146,5,132:5,Padhi (Aug 2026),no
-147,5,51:2,Padhi (Aug 2026),no
-148,5,106:4,Padhi (Aug 2026),no
-149,5,52:2,Padhi (Aug 2026),no
-150,5,107:4,Padhi (Aug 2026),no
-151,5,54:2,Kitajima (Dec 2026),no
-152,5,74:3,Kitajima (Dec 2026),no
-153,5,53:2,Kitajima (Dec 2026),no
-154,5,110:4,Kitajima (Dec 2026),no
-155,5,109:4,Kitajima (Dec 2026),no
-156,5,111:4,Kitajima (Dec 2026),no
-157,5,76:3,Kitajima (Dec 2026),no
-158,5,55:2,Kitajima (Dec 2026),no
-159,5,139:5,Kitajima (Dec 2026),no
-160,5,78:3,Kitajima (Dec 2026),no
-161,5,56:2,Kitajima (Dec 2026),no
-162,5,57:2,Kitajima (Dec 2026),no
-163,5,117:4,Kitajima (Dec 2026),no
-164,5,80:3,Kitajima (Dec 2026),no
-165,5,119:4,Kitajima (Dec 2026),no
-166,5,81:3,Kitajima (Dec 2026),no
-167,5,58:2,Kitajima (Dec 2026),no
-168,5,59:2,Kitajima (Dec 2026),no
-169,5,150:5,Kitajima (Dec 2026),no
-170,5,83:3,Kitajima (Dec 2026),no
-171,5,60:2,Kitajima (Dec 2026),no
-172,5,125:4,Kitajima (Dec 2026),no
-173,5,148:5,Kitajima (Dec 2026),no
-174,5,84:3,Kitajima (Dec 2026),no
-175,5,61:2,Kitajima (Dec 2026),no
-176,5,85:3,Kitajima (Dec 2026),no
-177,5,159:5,Kitajima (Dec 2026),no
-178,5,62:2,Kitajima (Dec 2026),no
-179,5,86:3,Kitajima (Dec 2026),no
-180,5,157:5,Kitajima (Dec 2026),no
-181,5,87:3,Kitajima (Dec 2026),no
-182,5,63:2,Kitajima (Dec 2026),no
-183,5,129:4,Kitajima (Dec 2026),no
-184,5,64:2,Kitajima (Dec 2026),no
-185,5,130:4,Kitajima (Dec 2026),no
-186,5,145:5,Kitajima (Dec 2026),no
-187,5,132:4,Kitajima (Dec 2026),no
-188,5,65:2,Kitajima (Dec 2026),no
-189,5,93:3,Kitajima (Dec 2026),no
-190,5,137:4,Kitajima (Dec 2026),no
-191,5,134:4,Kitajima (Dec 2026),no
-192,5,66:2,Kitajima (Dec 2026),no
-193,5,173:5,Kitajima (Dec 2026),no
-194,5,67:2,Kitajima (Dec 2026),no
-195,5,68:2,Kitajima (Dec 2026),no
-196,5,138:4,Kitajima (Dec 2026),no
-197,5,140:4,Kitajima (Dec 2026),no
-198,5,178:5,Kitajima (Dec 2026),no
-199,5,95:3,Kitajima (Dec 2026),no
-200,5,69:2,Kitajima (Dec 2026),no
-201,5,97:3,Kitajima (Dec 2026),no
-202,5,144:4,Kitajima (Dec 2026),no
-203,5,70:2,Kitajima (Dec 2026),no
-204,5,71:2,Kitajima (Dec 2026),no
-205,5,98:3,Kitajima (Dec 2026),no
-206,5,179:5,Kitajima (Dec 2026),no
-207,5,150:4,Kitajima (Dec 2026),no
-208,5,72:2,Kitajima (Dec 2026),no
-209,5,99:3,Kitajima (Dec 2026),no
-210,5,100:3,Kitajima (Dec 2026),no
-211,5,101:3,Kitajima (Dec 2026),no
-212,5,73:2,Kitajima (Dec 2026),no
-213,5,148:4,Kitajima (Dec 2026),no
-214,5,76:2,Kitajima (Dec 2026),no
-215,5,74:2,Kitajima (Dec 2026),no
-216,5,105:3,Kitajima (Dec 2026),no
-217,5,75:2,Kitajima (Dec 2026),no
-218,5,157:4,Kitajima (Dec 2026),no
-219,5,195:5,Kitajima (Dec 2026),no
-220,5,78:2,Kitajima (Dec 2026),no
-221,5,77:2,Kitajima (Dec 2026),no
-222,5,106:3,Kitajima (Dec 2026),no
-223,5,162:4,Kitajima (Dec 2026),no
-224,5,153:4,Kitajima (Dec 2026),no
-225,5,107:3,Kitajima (Dec 2026),no
-226,5,108:3,Kitajima (Dec 2026),no
-227,5,193:5,Kitajima (Dec 2026),no
-228,5,79:2,Kitajima (Dec 2026),no
-229,5,110:3,Kitajima (Dec 2026),no
-230,5,111:3,Kitajima (Dec 2026),no
-231,5,166:4,Kitajima (Dec 2026),no
-232,5,80:2,Kitajima (Dec 2026),no
-233,5,168:4,Kitajima (Dec 2026),no
-234,5,81:2,Kitajima (Dec 2026),no
-235,5,113:3,Kitajima (Dec 2026),no
-236,5,169:4,Kitajima (Dec 2026),no
-237,5,213:5,Kitajima (Dec 2026),no
-238,5,117:3,Kitajima (Dec 2026),no
-239,5,82:2,Kitajima (Dec 2026),no
-240,5,170:4,Kitajima (Dec 2026),no
-241,5,83:2,Kitajima (Dec 2026),no
-242,5,212:5,Kitajima (Dec 2026),no
-243,5,118:3,Kitajima (Dec 2026),no
-244,5,218:5,Kitajima (Dec 2026),no
-245,5,84:2,Kitajima (Dec 2026),no
-246,5,219:5,Kitajima (Dec 2026),no
-247,5,174:4,Kitajima (Dec 2026),no
-248,5,85:2,Kitajima (Dec 2026),no
-249,5,88:2,Kitajima (Dec 2026),no
-250,5,121:3,Kitajima (Dec 2026),no
-251,5,86:2,Kitajima (Dec 2026),no
-252,5,179:4,Kitajima (Dec 2026),no
-253,5,87:2,Kitajima (Dec 2026),no
-254,5,180:4,Kitajima (Dec 2026),no
-255,5,124:3,Kitajima (Dec 2026),no
-256,5,182:4,Kitajima (Dec 2026),no
+52,5,37:4,Padhi (Aug 2026),yes
+53,5,19:2,Padhi (Aug 2026),yes
+54,5,27:3,Padhi (Aug 2026),yes
+55,5,50:5,Padhi (Aug 2026),yes
+56,5,40:4,Padhi (Aug 2026),yes
+57,5,20:2,Padhi (Aug 2026),yes
+58,5,41:4,Padhi (Aug 2026),yes
+59,5,21:2,Padhi (Aug 2026),yes
+60,5,28:3,Padhi (Aug 2026),yes
+61,5,22:2,Padhi (Aug 2026),yes
+62,5,44:4,Padhi (Aug 2026),yes
+63,5,53:5,Padhi (Aug 2026),yes
+64,5,45:4,Padhi (Aug 2026),yes
+65,5,32:3,Padhi (Aug 2026),yes
+66,5,60:5,Padhi (Aug 2026),yes
+67,5,23:2,Padhi (Aug 2026),yes
+68,5,24:2,Padhi (Aug 2026),yes
+69,5,33:3,Padhi (Aug 2026),yes
+70,5,34:3,Padhi (Aug 2026),yes
+71,5,25:2,Padhi (Aug 2026),yes
+72,5,36:3,Padhi (Aug 2026),yes
+73,5,52:4,Padhi (Aug 2026),yes
+74,5,26:2,Padhi (Aug 2026),yes
+75,5,27:2,Padhi (Aug 2026),yes
+76,5,37:3,Padhi (Aug 2026),yes
+77,5,38:3,Padhi (Aug 2026),yes
+78,5,57:4,Padhi (Aug 2026),yes
+79,5,58:4,Padhi (Aug 2026),yes
+80,5,40:3,Padhi (Aug 2026),yes
+81,5,28:2,Padhi (Aug 2026),yes
+82,5,29:2,Padhi (Aug 2026),yes
+83,5,59:4,Padhi (Aug 2026),yes
+84,5,41:3,Padhi (Aug 2026),yes
+85,5,60:4,Padhi (Aug 2026),yes
+86,5,66:5,Padhi (Aug 2026),yes
+87,5,30:2,Padhi (Aug 2026),yes
+88,5,45:3,Padhi (Aug 2026),yes
+89,5,66:4,Padhi (Aug 2026),yes
+90,5,31:2,Padhi (Aug 2026),yes
+91,5,44:3,Padhi (Aug 2026),yes
+92,5,46:3,Padhi (Aug 2026),yes
+93,5,67:4,Padhi (Aug 2026),yes
+94,5,32:2,Padhi (Aug 2026),yes
+95,5,47:3,Padhi (Aug 2026),yes
+96,5,49:3,Padhi (Aug 2026),yes
+97,5,33:2,Padhi (Aug 2026),yes
+98,5,34:2,Padhi (Aug 2026),yes
+99,5,51:3,Padhi (Aug 2026),yes
+100,5,70:4,Padhi (Aug 2026),yes
+101,5,86:5,Padhi (Aug 2026),yes
+102,5,35:2,Padhi (Aug 2026),yes
+103,5,50:3,Padhi (Aug 2026),yes
+104,5,85:5,Padhi (Aug 2026),yes
+105,5,52:3,Padhi (Aug 2026),yes
+106,5,36:2,Padhi (Aug 2026),yes
+107,5,53:3,Padhi (Aug 2026),yes
+108,5,54:3,Padhi (Aug 2026),yes
+109,5,37:2,Padhi (Aug 2026),yes
+110,5,38:2,Padhi (Aug 2026),yes
+111,5,97:5,Padhi (Aug 2026),yes
+112,5,56:3,Padhi (Aug 2026),yes
+113,5,80:4,Padhi (Aug 2026),yes
+114,5,58:3,Padhi (Aug 2026),yes
+115,5,39:2,Padhi (Aug 2026),yes
+116,5,40:2,Padhi (Aug 2026),yes
+117,5,83:4,Padhi (Aug 2026),yes
+118,5,60:3,Padhi (Aug 2026),yes
+119,5,41:2,Padhi (Aug 2026),yes
+120,5,42:2,Padhi (Aug 2026),yes
+121,5,59:3,Padhi (Aug 2026),yes
+122,5,61:3,Padhi (Aug 2026),yes
+123,5,85:4,Padhi (Aug 2026),yes
+124,5,43:2,Padhi (Aug 2026),yes
+125,5,111:5,Padhi (Aug 2026),yes
+126,5,88:4,Padhi (Aug 2026),yes
+127,5,63:3,Padhi (Aug 2026),yes
+128,5,44:2,Padhi (Aug 2026),yes
+129,5,112:5,Padhi (Aug 2026),yes
+130,5,47:2,Padhi (Aug 2026),yes
+131,5,45:2,Padhi (Aug 2026),yes
+132,5,95:4,Padhi (Aug 2026),yes
+133,5,46:2,Padhi (Aug 2026),yes
+134,5,97:4,Padhi (Aug 2026),yes
+135,5,48:2,Padhi (Aug 2026),yes
+136,5,94:4,Padhi (Aug 2026),yes
+137,5,122:5,Padhi (Aug 2026),yes
+138,5,96:4,Padhi (Aug 2026),yes
+139,5,67:3,Padhi (Aug 2026),yes
+140,5,69:3,Padhi (Aug 2026),yes
+141,5,49:2,Padhi (Aug 2026),yes
+142,5,71:3,Padhi (Aug 2026),yes
+143,5,50:2,Padhi (Aug 2026),yes
+144,5,72:3,Padhi (Aug 2026),yes
+145,5,105:4,Padhi (Aug 2026),yes
+146,5,132:5,Padhi (Aug 2026),yes
+147,5,51:2,Padhi (Aug 2026),yes
+148,5,106:4,Padhi (Aug 2026),yes
+149,5,52:2,Padhi (Aug 2026),yes
+150,5,107:4,Padhi (Aug 2026),yes
+151,5,54:2,Kitajima (Dec 2026),yes
+152,5,74:3,Kitajima (Dec 2026),yes
+153,5,53:2,Kitajima (Dec 2026),yes
+154,5,110:4,Kitajima (Dec 2026),yes
+155,5,109:4,Kitajima (Dec 2026),yes
+156,5,111:4,Kitajima (Dec 2026),yes
+157,5,76:3,Kitajima (Dec 2026),yes
+158,5,55:2,Kitajima (Dec 2026),yes
+159,5,139:5,Kitajima (Dec 2026),yes
+160,5,78:3,Kitajima (Dec 2026),yes
+161,5,56:2,Kitajima (Dec 2026),yes
+162,5,57:2,Kitajima (Dec 2026),yes
+163,5,117:4,Kitajima (Dec 2026),yes
+164,5,80:3,Kitajima (Dec 2026),yes
+165,5,119:4,Kitajima (Dec 2026),yes
+166,5,81:3,Kitajima (Dec 2026),yes
+167,5,58:2,Kitajima (Dec 2026),yes
+168,5,59:2,Kitajima (Dec 2026),yes
+169,5,150:5,Kitajima (Dec 2026),yes
+170,5,83:3,Kitajima (Dec 2026),yes
+171,5,60:2,Kitajima (Dec 2026),yes
+172,5,125:4,Kitajima (Dec 2026),yes
+173,5,148:5,Kitajima (Dec 2026),yes
+174,5,84:3,Kitajima (Dec 2026),yes
+175,5,61:2,Kitajima (Dec 2026),yes
+176,5,85:3,Kitajima (Dec 2026),yes
+177,5,159:5,Kitajima (Dec 2026),yes
+178,5,62:2,Kitajima (Dec 2026),yes
+179,5,86:3,Kitajima (Dec 2026),yes
+180,5,157:5,Kitajima (Dec 2026),yes
+181,5,87:3,Kitajima (Dec 2026),yes
+182,5,63:2,Kitajima (Dec 2026),yes
+183,5,129:4,Kitajima (Dec 2026),yes
+184,5,64:2,Kitajima (Dec 2026),yes
+185,5,130:4,Kitajima (Dec 2026),yes
+186,5,145:5,Kitajima (Dec 2026),yes
+187,5,132:4,Kitajima (Dec 2026),yes
+188,5,65:2,Kitajima (Dec 2026),yes
+189,5,93:3,Kitajima (Dec 2026),yes
+190,5,137:4,Kitajima (Dec 2026),yes
+191,5,134:4,Kitajima (Dec 2026),yes
+192,5,66:2,Kitajima (Dec 2026),yes
+193,5,173:5,Kitajima (Dec 2026),yes
+194,5,67:2,Kitajima (Dec 2026),yes
+195,5,68:2,Kitajima (Dec 2026),yes
+196,5,138:4,Kitajima (Dec 2026),yes
+197,5,140:4,Kitajima (Dec 2026),yes
+198,5,178:5,Kitajima (Dec 2026),yes
+199,5,95:3,Kitajima (Dec 2026),yes
+200,5,69:2,Kitajima (Dec 2026),yes
+201,5,97:3,Kitajima (Dec 2026),yes
+202,5,144:4,Kitajima (Dec 2026),yes
+203,5,70:2,Kitajima (Dec 2026),yes
+204,5,71:2,Kitajima (Dec 2026),yes
+205,5,98:3,Kitajima (Dec 2026),yes
+206,5,179:5,Kitajima (Dec 2026),yes
+207,5,150:4,Kitajima (Dec 2026),yes
+208,5,72:2,Kitajima (Dec 2026),yes
+209,5,99:3,Kitajima (Dec 2026),yes
+210,5,100:3,Kitajima (Dec 2026),yes
+211,5,101:3,Kitajima (Dec 2026),yes
+212,5,73:2,Kitajima (Dec 2026),yes
+213,5,148:4,Kitajima (Dec 2026),yes
+214,5,76:2,Kitajima (Dec 2026),yes
+215,5,74:2,Kitajima (Dec 2026),yes
+216,5,105:3,Kitajima (Dec 2026),yes
+217,5,75:2,Kitajima (Dec 2026),yes
+218,5,157:4,Kitajima (Dec 2026),yes
+219,5,195:5,Kitajima (Dec 2026),yes
+220,5,78:2,Kitajima (Dec 2026),yes
+221,5,77:2,Kitajima (Dec 2026),yes
+222,5,106:3,Kitajima (Dec 2026),yes
+223,5,162:4,Kitajima (Dec 2026),yes
+224,5,153:4,Kitajima (Dec 2026),yes
+225,5,107:3,Kitajima (Dec 2026),yes
+226,5,108:3,Kitajima (Dec 2026),yes
+227,5,193:5,Kitajima (Dec 2026),yes
+228,5,79:2,Kitajima (Dec 2026),yes
+229,5,110:3,Kitajima (Dec 2026),yes
+230,5,111:3,Kitajima (Dec 2026),yes
+231,5,166:4,Kitajima (Dec 2026),yes
+232,5,80:2,Kitajima (Dec 2026),yes
+233,5,168:4,Kitajima (Dec 2026),yes
+234,5,81:2,Kitajima (Dec 2026),yes
+235,5,113:3,Kitajima (Dec 2026),yes
+236,5,169:4,Kitajima (Dec 2026),yes
+237,5,213:5,Kitajima (Dec 2026),yes
+238,5,117:3,Kitajima (Dec 2026),yes
+239,5,82:2,Kitajima (Dec 2026),yes
+240,5,170:4,Kitajima (Dec 2026),yes
+241,5,83:2,Kitajima (Dec 2026),yes
+242,5,212:5,Kitajima (Dec 2026),yes
+243,5,118:3,Kitajima (Dec 2026),yes
+244,5,218:5,Kitajima (Dec 2026),yes
+245,5,84:2,Kitajima (Dec 2026),yes
+246,5,219:5,Kitajima (Dec 2026),yes
+247,5,174:4,Kitajima (Dec 2026),yes
+248,5,85:2,Kitajima (Dec 2026),yes
+249,5,88:2,Kitajima (Dec 2026),yes
+250,5,121:3,Kitajima (Dec 2026),yes
+251,5,86:2,Kitajima (Dec 2026),yes
+252,5,179:4,Kitajima (Dec 2026),yes
+253,5,87:2,Kitajima (Dec 2026),yes
+254,5,180:4,Kitajima (Dec 2026),yes
+255,5,124:3,Kitajima (Dec 2026),yes
+256,5,182:4,Kitajima (Dec 2026),yes
+257,5,89:2,The chomp-fast project (Dec 2026),yes
+258,5,125:3,The chomp-fast project (Dec 2026),yes
+259,5,184:4,The chomp-fast project (Dec 2026),yes
+260,5,90:2,The chomp-fast project (Dec 2026),yes
+261,5,126:3,The chomp-fast project (Dec 2026),yes
+262,5,230:5,The chomp-fast project (Dec 2026),yes
+263,5,91:2,The chomp-fast project (Dec 2026),yes
+264,5,128:3,The chomp-fast project (Dec 2026),yes
+265,5,92:2,The chomp-fast project (Dec 2026),yes
+266,5,186:4,The chomp-fast project (Dec 2026),yes
+267,5,131:3,The chomp-fast project (Dec 2026),yes
+268,5,239:5,The chomp-fast project (Dec 2026),yes
+269,5,130:3,The chomp-fast project (Dec 2026),yes
+270,5,93:2,The chomp-fast project (Dec 2026),yes
+271,5,136:3,The chomp-fast project (Dec 2026),yes
+272,5,132:3,The chomp-fast project (Dec 2026),yes
+273,5,134:3,The chomp-fast project (Dec 2026),yes
+274,5,94:2,The chomp-fast project (Dec 2026),yes
+275,5,95:2,The chomp-fast project (Dec 2026),yes
+276,5,196:4,The chomp-fast project (Dec 2026),yes
+277,5,194:4,The chomp-fast project (Dec 2026),yes
+278,5,197:4,The chomp-fast project (Dec 2026),yes
+279,5,96:2,The chomp-fast project (Dec 2026),yes
+280,5,97:2,The chomp-fast project (Dec 2026),yes
+281,5,138:3,The chomp-fast project (Dec 2026),yes
+282,5,199:4,The chomp-fast project (Dec 2026),yes
+283,5,201:4,The chomp-fast project (Dec 2026),yes
+284,5,98:2,The chomp-fast project (Dec 2026),yes
+285,5,139:3,The chomp-fast project (Dec 2026),yes
+286,5,202:4,The chomp-fast project (Dec 2026),yes
+287,5,99:2,The chomp-fast project (Dec 2026),yes
+288,5,143:3,The chomp-fast project (Dec 2026),yes
+289,5,206:4,The chomp-fast project (Dec 2026),yes
+290,5,100:2,The chomp-fast project (Dec 2026),yes
+291,5,207:4,The chomp-fast project (Dec 2026),yes
+292,5,141:3,The chomp-fast project (Dec 2026),yes
+293,5,144:3,The chomp-fast project (Dec 2026),yes
+294,5,258:5,The chomp-fast project (Dec 2026),yes
+295,5,101:2,The chomp-fast project (Dec 2026),yes
+296,5,102:2,The chomp-fast project (Dec 2026),yes
+297,5,209:4,The chomp-fast project (Dec 2026),yes
+298,5,205:4,The chomp-fast project (Dec 2026),yes
+299,5,145:3,The chomp-fast project (Dec 2026),yes
+300,5,103:2,The chomp-fast project (Dec 2026),yes
+301,5,152:3,The chomp-fast project (Dec 2026),yes
+302,5,104:2,The chomp-fast project (Dec 2026),yes
+303,5,150:3,The chomp-fast project (Dec 2026),yes
+304,5,149:3,The chomp-fast project (Dec 2026),yes
+305,5,211:4,The chomp-fast project (Dec 2026),yes
+306,5,105:2,The chomp-fast project (Dec 2026),yes
+307,5,106:2,The chomp-fast project (Dec 2026),yes
+308,5,216:4,The chomp-fast project (Dec 2026),yes
+309,5,107:2,The chomp-fast project (Dec 2026),yes
+310,5,151:3,The chomp-fast project (Dec 2026),yes
+311,5,220:4,The chomp-fast project (Dec 2026),yes
+312,5,108:2,The chomp-fast project (Dec 2026),yes
+313,5,223:4,The chomp-fast project (Dec 2026),yes
+314,5,153:3,The chomp-fast project (Dec 2026),yes
+315,5,154:3,The chomp-fast project (Dec 2026),yes
+316,5,155:3,The chomp-fast project (Dec 2026),yes
+317,5,109:2,The chomp-fast project (Dec 2026),yes
+318,5,226:4,The chomp-fast project (Dec 2026),yes
+319,5,110:2,The chomp-fast project (Dec 2026),yes
+320,5,284:5,The chomp-fast project (Dec 2026),yes
+321,5,156:3,The chomp-fast project (Dec 2026),yes
+322,5,157:3,The chomp-fast project (Dec 2026),yes
+323,5,158:3,The chomp-fast project (Dec 2026),yes
+324,5,111:2,The chomp-fast project (Dec 2026),yes
+325,5,229:4,The chomp-fast project (Dec 2026),yes
+326,5,112:2,The chomp-fast project (Dec 2026),yes
+327,5,159:3,The chomp-fast project (Dec 2026),yes
+328,5,291:5,The chomp-fast project (Dec 2026),yes
+329,5,160:3,The chomp-fast project (Dec 2026),yes
+330,5,116:2,The chomp-fast project (Dec 2026),yes
+331,5,113:2,The chomp-fast project (Dec 2026),yes
+332,5,295:5,The chomp-fast project (Dec 2026),yes
+333,5,114:2,The chomp-fast project (Dec 2026),yes
+334,5,294:5,The chomp-fast project (Dec 2026),yes
+335,5,163:3,The chomp-fast project (Dec 2026),yes
+336,5,115:2,The chomp-fast project (Dec 2026),yes
+337,5,239:4,The chomp-fast project (Dec 2026),yes
+338,5,164:3,The chomp-fast project (Dec 2026),yes
+339,5,243:4,The chomp-fast project (Dec 2026),yes
+340,5,117:2,The chomp-fast project (Dec 2026),yes
+341,5,166:3,The chomp-fast project (Dec 2026),yes
+342,5,118:2,The chomp-fast project (Dec 2026),yes
+343,5,172:3,The chomp-fast project (Dec 2026),yes
+344,5,120:2,The chomp-fast project (Dec 2026),yes
+345,5,167:3,The chomp-fast project (Dec 2026),yes
+346,5,119:2,The chomp-fast project (Dec 2026),yes
+347,5,169:3,The chomp-fast project (Dec 2026),yes
+348,5,173:3,The chomp-fast project (Dec 2026),yes
+349,5,301:5,The chomp-fast project (Dec 2026),yes
+350,5,171:3,The chomp-fast project (Dec 2026),yes
+351,5,250:4,The chomp-fast project (Dec 2026),yes
+352,5,122:2,The chomp-fast project (Dec 2026),yes
+353,5,121:2,The chomp-fast project (Dec 2026),yes
+354,5,253:4,The chomp-fast project (Dec 2026),yes
+355,5,254:4,The chomp-fast project (Dec 2026),yes
+356,5,317:5,The chomp-fast project (Dec 2026),yes
+357,5,174:3,The chomp-fast project (Dec 2026),yes
+358,5,252:4,The chomp-fast project (Dec 2026),yes
+359,5,123:2,The chomp-fast project (Dec 2026),yes
+360,5,266:4,The chomp-fast project (Dec 2026),yes
+361,5,315:5,The chomp-fast project (Dec 2026),yes
+362,5,124:2,The chomp-fast project (Dec 2026),yes
+363,5,260:4,The chomp-fast project (Dec 2026),yes
+364,5,125:2,The chomp-fast project (Dec 2026),yes
+365,5,261:4,The chomp-fast project (Dec 2026),yes
+366,5,256:4,The chomp-fast project (Dec 2026),yes
+367,5,312:5,The chomp-fast project (Dec 2026),yes
+368,5,126:2,The chomp-fast project (Dec 2026),yes
+369,5,128:2,The chomp-fast project (Dec 2026),yes
+370,5,183:3,The chomp-fast project (Dec 2026),yes
+371,5,328:5,The chomp-fast project (Dec 2026),yes
+372,5,127:2,The chomp-fast project (Dec 2026),yes
+373,5,181:3,The chomp-fast project (Dec 2026),yes
+374,5,184:3,The chomp-fast project (Dec 2026),yes
+375,5,269:4,The chomp-fast project (Dec 2026),yes
+376,5,186:3,The chomp-fast project (Dec 2026),yes
+377,5,129:2,The chomp-fast project (Dec 2026),yes
+378,5,131:2,The chomp-fast project (Dec 2026),yes
+379,5,130:2,The chomp-fast project (Dec 2026),yes
+380,5,187:3,The chomp-fast project (Dec 2026),yes
+381,5,272:4,The chomp-fast project (Dec 2026),yes
+382,5,300:5,The chomp-fast project (Dec 2026),yes
+383,5,188:3,The chomp-fast project (Dec 2026),yes
+384,5,189:3,The chomp-fast project (Dec 2026),yes
+385,5,132:2,The chomp-fast project (Dec 2026),yes
+386,5,190:3,The chomp-fast project (Dec 2026),yes
+387,5,133:2,The chomp-fast project (Dec 2026),yes
+388,5,277:4,The chomp-fast project (Dec 2026),yes
+389,5,135:2,The chomp-fast project (Dec 2026),yes
+390,5,134:2,The chomp-fast project (Dec 2026),yes
+391,5,279:4,The chomp-fast project (Dec 2026),yes
+392,5,191:3,The chomp-fast project (Dec 2026),yes
+393,5,345:5,The chomp-fast project (Dec 2026),yes
+394,5,192:3,The chomp-fast project (Dec 2026),yes
+395,5,342:5,The chomp-fast project (Dec 2026),yes
+396,5,136:2,The chomp-fast project (Dec 2026),yes
+397,5,193:3,The chomp-fast project (Dec 2026),yes
+398,5,195:3,The chomp-fast project (Dec 2026),yes
+399,5,137:2,The chomp-fast project (Dec 2026),yes
+400,5,290:4,The chomp-fast project (Dec 2026),yes
+401,5,196:3,The chomp-fast project (Dec 2026),yes
+402,5,138:2,The chomp-fast project (Dec 2026),yes
+403,5,319:5,The chomp-fast project (Dec 2026),yes
+404,5,139:2,The chomp-fast project (Dec 2026),yes
+405,5,199:3,The chomp-fast project (Dec 2026),yes
+406,5,140:2,The chomp-fast project (Dec 2026),yes
+407,5,198:3,The chomp-fast project (Dec 2026),yes
+408,5,141:2,The chomp-fast project (Dec 2026),yes
+409,5,200:3,The chomp-fast project (Dec 2026),yes
+410,5,201:3,The chomp-fast project (Dec 2026),yes
+411,5,292:4,The chomp-fast project (Dec 2026),yes
+412,5,142:2,The chomp-fast project (Dec 2026),yes
+413,5,202:3,The chomp-fast project (Dec 2026),yes
+414,5,209:3,The chomp-fast project (Dec 2026),yes
+415,5,143:2,The chomp-fast project (Dec 2026),yes
+416,5,145:2,The chomp-fast project (Dec 2026),yes
+417,5,372:5,The chomp-fast project (Dec 2026),yes
+418,5,144:2,The chomp-fast project (Dec 2026),yes
+419,5,206:3,The chomp-fast project (Dec 2026),yes
+420,5,298:4,The chomp-fast project (Dec 2026),yes
+421,5,152:2,The chomp-fast project (Dec 2026),yes
+422,5,299:4,The chomp-fast project (Dec 2026),yes
+423,5,300:4,The chomp-fast project (Dec 2026),yes
+424,5,207:3,The chomp-fast project (Dec 2026),yes
+425,5,147:2,The chomp-fast project (Dec 2026),yes
+426,5,208:3,The chomp-fast project (Dec 2026),yes
+427,5,146:2,The chomp-fast project (Dec 2026),yes
+428,5,354:5,The chomp-fast project (Dec 2026),yes
+429,5,148:2,The chomp-fast project (Dec 2026),yes
+430,5,303:4,The chomp-fast project (Dec 2026),yes
+431,5,149:2,The chomp-fast project (Dec 2026),yes
+432,5,212:3,The chomp-fast project (Dec 2026),yes
+433,5,213:3,The chomp-fast project (Dec 2026),yes
+434,5,211:3,The chomp-fast project (Dec 2026),yes
+435,5,310:4,The chomp-fast project (Dec 2026),yes
+436,5,150:2,The chomp-fast project (Dec 2026),yes
+437,5,151:2,The chomp-fast project (Dec 2026),yes
+438,5,215:3,The chomp-fast project (Dec 2026),yes
+439,5,214:3,The chomp-fast project (Dec 2026),yes
+440,5,308:4,The chomp-fast project (Dec 2026),yes
+441,5,376:5,The chomp-fast project (Dec 2026),yes
+442,5,316:4,The chomp-fast project (Dec 2026),yes
+443,5,314:4,The chomp-fast project (Dec 2026),yes
+444,5,223:3,The chomp-fast project (Dec 2026),yes
+445,5,153:2,The chomp-fast project (Dec 2026),yes
+446,5,218:3,The chomp-fast project (Dec 2026),yes
+447,5,219:3,The chomp-fast project (Dec 2026),yes
+448,5,154:2,The chomp-fast project (Dec 2026),yes
+449,5,221:3,The chomp-fast project (Dec 2026),yes
+450,5,155:2,The chomp-fast project (Dec 2026),yes
+451,5,324:4,The chomp-fast project (Dec 2026),yes
+452,5,156:2,The chomp-fast project (Dec 2026),yes
+453,5,320:4,The chomp-fast project (Dec 2026),yes
+454,5,319:4,The chomp-fast project (Dec 2026),yes
+455,5,321:4,The chomp-fast project (Dec 2026),yes
+456,5,369:5,The chomp-fast project (Dec 2026),yes
+457,5,157:2,The chomp-fast project (Dec 2026),yes
+458,5,404:5,The chomp-fast project (Dec 2026),yes
+459,5,158:2,The chomp-fast project (Dec 2026),yes
+460,5,225:3,The chomp-fast project (Dec 2026),yes
+461,5,226:3,The chomp-fast project (Dec 2026),yes
+462,5,160:2,The chomp-fast project (Dec 2026),yes
+463,5,159:2,The chomp-fast project (Dec 2026),yes
+464,5,161:2,The chomp-fast project (Dec 2026),yes
+465,5,228:3,The chomp-fast project (Dec 2026),yes
+466,5,227:3,The chomp-fast project (Dec 2026),yes
+467,5,403:5,The chomp-fast project (Dec 2026),yes
+468,5,329:4,The chomp-fast project (Dec 2026),yes
+469,5,333:4,The chomp-fast project (Dec 2026),yes
+470,5,162:2,The chomp-fast project (Dec 2026),yes
+471,5,412:5,The chomp-fast project (Dec 2026),yes
+472,5,164:2,The chomp-fast project (Dec 2026),yes
+473,5,230:3,The chomp-fast project (Dec 2026),yes
+474,5,232:3,The chomp-fast project (Dec 2026),yes
+475,5,163:2,The chomp-fast project (Dec 2026),yes
+476,5,416:5,The chomp-fast project (Dec 2026),yes
+477,5,165:2,The chomp-fast project (Dec 2026),yes
+478,5,341:4,The chomp-fast project (Dec 2026),yes
+479,5,166:2,The chomp-fast project (Dec 2026),yes
+480,5,236:3,The chomp-fast project (Dec 2026),yes
+481,5,233:3,The chomp-fast project (Dec 2026),yes
+482,5,345:4,The chomp-fast project (Dec 2026),yes
+483,5,168:2,The chomp-fast project (Dec 2026),yes
+484,5,346:4,The chomp-fast project (Dec 2026),yes
+485,5,237:3,The chomp-fast project (Dec 2026),yes
+486,5,167:2,The chomp-fast project (Dec 2026),yes
+487,5,347:4,The chomp-fast project (Dec 2026),yes
+488,5,169:2,The chomp-fast project (Dec 2026),yes
+489,5,238:3,The chomp-fast project (Dec 2026),yes
+490,5,170:2,The chomp-fast project (Dec 2026),yes
+491,5,383:5,The chomp-fast project (Dec 2026),yes
+492,5,240:3,The chomp-fast project (Dec 2026),yes
+493,5,171:2,The chomp-fast project (Dec 2026),yes
+494,5,351:4,The chomp-fast project (Dec 2026),yes
+495,5,248:3,The chomp-fast project (Dec 2026),yes
+496,5,352:4,The chomp-fast project (Dec 2026),yes
+497,5,353:4,The chomp-fast project (Dec 2026),yes
+498,5,172:2,The chomp-fast project (Dec 2026),yes
+499,5,243:3,The chomp-fast project (Dec 2026),yes
+500,5,173:2,The chomp-fast project (Dec 2026),yes
+501,5,357:4,The chomp-fast project (Dec 2026),yes
+502,5,358:4,The chomp-fast project (Dec 2026),yes
+503,5,395:5,The chomp-fast project (Dec 2026),yes
+504,5,177:2,The chomp-fast project (Dec 2026),yes
+505,5,174:2,The chomp-fast project (Dec 2026),yes
+506,5,355:4,The chomp-fast project (Dec 2026),yes
+507,5,442:5,The chomp-fast project (Dec 2026),yes
+508,5,175:2,The chomp-fast project (Dec 2026),yes
+509,5,450:5,The chomp-fast project (Dec 2026),yes
+510,5,251:3,The chomp-fast project (Dec 2026),yes
+511,5,181:2,The chomp-fast project (Dec 2026),yes
+512,5,176:2,The chomp-fast project (Dec 2026),yes
+513,5,361:4,The chomp-fast project (Dec 2026),yes
+514,5,178:2,The chomp-fast project (Dec 2026),yes
+515,5,365:4,The chomp-fast project (Dec 2026),yes
+516,5,372:4,The chomp-fast project (Dec 2026),yes
+517,5,252:3,The chomp-fast project (Dec 2026),yes
+518,5,179:2,The chomp-fast project (Dec 2026),yes
+519,5,253:3,The chomp-fast project (Dec 2026),yes
+520,5,254:3,The chomp-fast project (Dec 2026),yes
+521,5,255:3,The chomp-fast project (Dec 2026),yes
+522,5,180:2,The chomp-fast project (Dec 2026),yes
+523,5,374:4,The chomp-fast project (Dec 2026),yes
+524,5,256:3,The chomp-fast project (Dec 2026),yes
+525,5,182:2,The chomp-fast project (Dec 2026),yes
+526,5,257:3,The chomp-fast project (Dec 2026),yes
+527,5,258:3,The chomp-fast project (Dec 2026),yes
+528,5,259:3,The chomp-fast project (Dec 2026),yes
+529,5,261:3,The chomp-fast project (Dec 2026),yes
+530,5,183:2,The chomp-fast project (Dec 2026),yes
+531,5,414:5,The chomp-fast project (Dec 2026),yes
+532,5,373:4,The chomp-fast project (Dec 2026),yes
+533,5,184:2,The chomp-fast project (Dec 2026),yes
+534,5,378:4,The chomp-fast project (Dec 2026),yes
+535,5,423:5,The chomp-fast project (Dec 2026),yes
+536,5,185:2,The chomp-fast project (Dec 2026),yes
+537,5,186:2,The chomp-fast project (Dec 2026),yes
+538,5,262:3,The chomp-fast project (Dec 2026),yes
+539,5,264:3,The chomp-fast project (Dec 2026),yes
+540,5,187:2,The chomp-fast project (Dec 2026),yes
+541,5,457:5,The chomp-fast project (Dec 2026),yes
+542,5,428:5,The chomp-fast project (Dec 2026),yes
+543,5,386:4,The chomp-fast project (Dec 2026),yes
+544,5,190:2,The chomp-fast project (Dec 2026),yes
+545,5,266:3,The chomp-fast project (Dec 2026),yes
+546,5,435:5,The chomp-fast project (Dec 2026),yes
+547,5,188:2,The chomp-fast project (Dec 2026),yes
+548,5,189:2,The chomp-fast project (Dec 2026),yes
+549,5,473:5,The chomp-fast project (Dec 2026),yes
+550,5,392:4,The chomp-fast project (Dec 2026),yes
+551,5,269:3,The chomp-fast project (Dec 2026),yes
+552,5,276:3,The chomp-fast project (Dec 2026),yes
+553,5,191:2,The chomp-fast project (Dec 2026),yes
+554,5,192:2,The chomp-fast project (Dec 2026),yes
+555,5,393:4,The chomp-fast project (Dec 2026),yes
+556,5,396:4,The chomp-fast project (Dec 2026),yes
+557,5,193:2,The chomp-fast project (Dec 2026),yes
+558,5,272:3,The chomp-fast project (Dec 2026),yes
+559,5,194:2,The chomp-fast project (Dec 2026),yes
+560,5,273:3,The chomp-fast project (Dec 2026),yes
+561,5,403:4,The chomp-fast project (Dec 2026),yes
+562,5,275:3,The chomp-fast project (Dec 2026),yes
+563,5,196:2,The chomp-fast project (Dec 2026),yes
+564,5,401:4,The chomp-fast project (Dec 2026),yes
+565,5,402:4,The chomp-fast project (Dec 2026),yes
+566,5,195:2,The chomp-fast project (Dec 2026),yes
+567,5,407:4,The chomp-fast project (Dec 2026),yes
+568,5,400:4,The chomp-fast project (Dec 2026),yes
+569,5,492:5,The chomp-fast project (Dec 2026),yes
+570,5,197:2,The chomp-fast project (Dec 2026),yes
+571,5,444:5,The chomp-fast project (Dec 2026),yes
+572,5,279:3,The chomp-fast project (Dec 2026),yes
+573,5,283:3,The chomp-fast project (Dec 2026),yes
+574,5,198:2,The chomp-fast project (Dec 2026),yes
+575,5,282:3,The chomp-fast project (Dec 2026),yes
+576,5,280:3,The chomp-fast project (Dec 2026),yes
+577,5,199:2,The chomp-fast project (Dec 2026),yes
+578,5,448:5,The chomp-fast project (Dec 2026),yes
+579,5,200:2,The chomp-fast project (Dec 2026),yes
+580,5,508:5,The chomp-fast project (Dec 2026),yes
+581,5,201:2,The chomp-fast project (Dec 2026),yes
+582,5,285:3,The chomp-fast project (Dec 2026),yes
+583,5,418:4,The chomp-fast project (Dec 2026),yes
+584,5,202:2,The chomp-fast project (Dec 2026),yes
+585,5,286:3,The chomp-fast project (Dec 2026),yes
+586,5,287:3,The chomp-fast project (Dec 2026),yes
+587,5,502:5,The chomp-fast project (Dec 2026),yes
+588,5,469:5,The chomp-fast project (Dec 2026),yes
+589,5,203:2,The chomp-fast project (Dec 2026),yes
+590,5,459:5,The chomp-fast project (Dec 2026),yes
+591,5,204:2,The chomp-fast project (Dec 2026),yes
+592,5,206:2,The chomp-fast project (Dec 2026),yes
+593,5,422:4,The chomp-fast project (Dec 2026),yes
+594,5,205:2,The chomp-fast project (Dec 2026),yes
+595,5,290:3,The chomp-fast project (Dec 2026),yes
+596,5,289:3,The chomp-fast project (Dec 2026),yes
+597,5,425:4,The chomp-fast project (Dec 2026),yes
+598,5,207:2,The chomp-fast project (Dec 2026),yes
+599,5,427:4,The chomp-fast project (Dec 2026),yes
+600,5,293:3,The chomp-fast project (Dec 2026),yes
+601,5,428:4,The chomp-fast project (Dec 2026),yes
+602,5,208:2,The chomp-fast project (Dec 2026),yes
+603,5,430:4,The chomp-fast project (Dec 2026),yes
+604,5,209:2,The chomp-fast project (Dec 2026),yes
+605,5,294:3,The chomp-fast project (Dec 2026),yes
+606,5,300:3,The chomp-fast project (Dec 2026),yes
+607,5,298:3,The chomp-fast project (Dec 2026),yes
+608,5,210:2,The chomp-fast project (Dec 2026),yes
+609,5,212:2,The chomp-fast project (Dec 2026),yes
+610,5,437:4,The chomp-fast project (Dec 2026),yes
+611,5,211:2,The chomp-fast project (Dec 2026),yes
+612,5,436:4,The chomp-fast project (Dec 2026),yes
+613,5,514:5,The chomp-fast project (Dec 2026),yes
+614,5,213:2,The chomp-fast project (Dec 2026),yes
+615,5,535:5,The chomp-fast project (Dec 2026),yes
+616,5,301:3,The chomp-fast project (Dec 2026),yes
+617,5,440:4,The chomp-fast project (Dec 2026),yes
+618,5,302:3,The chomp-fast project (Dec 2026),yes
+619,5,215:2,The chomp-fast project (Dec 2026),yes
+620,5,303:3,The chomp-fast project (Dec 2026),yes
+621,5,214:2,The chomp-fast project (Dec 2026),yes
+622,5,537:5,The chomp-fast project (Dec 2026),yes
+623,5,444:4,The chomp-fast project (Dec 2026),yes
+624,5,216:2,The chomp-fast project (Dec 2026),yes
+625,5,304:3,The chomp-fast project (Dec 2026),yes
+626,5,448:4,The chomp-fast project (Dec 2026),yes
+627,5,306:3,The chomp-fast project (Dec 2026),yes
+628,5,217:2,The chomp-fast project (Dec 2026),yes
+629,5,307:3,The chomp-fast project (Dec 2026),yes
+630,5,218:2,The chomp-fast project (Dec 2026),yes
+631,5,308:3,The chomp-fast project (Dec 2026),yes
+632,5,497:5,The chomp-fast project (Dec 2026),yes
+633,5,309:3,The chomp-fast project (Dec 2026),yes
+634,5,453:4,The chomp-fast project (Dec 2026),yes
+635,5,310:3,The chomp-fast project (Dec 2026),yes
+636,5,219:2,The chomp-fast project (Dec 2026),yes
+637,5,311:3,The chomp-fast project (Dec 2026),yes
+638,5,221:2,The chomp-fast project (Dec 2026),yes
+639,5,220:2,The chomp-fast project (Dec 2026),yes
+640,5,505:5,The chomp-fast project (Dec 2026),yes
+641,5,313:3,The chomp-fast project (Dec 2026),yes
+642,5,315:3,The chomp-fast project (Dec 2026),yes
+643,5,462:4,The chomp-fast project (Dec 2026),yes
+644,5,224:2,The chomp-fast project (Dec 2026),yes
+645,5,222:2,The chomp-fast project (Dec 2026),yes
+646,5,317:3,The chomp-fast project (Dec 2026),yes
+647,5,223:2,The chomp-fast project (Dec 2026),yes
+648,5,316:3,The chomp-fast project (Dec 2026),yes
+649,5,528:5,The chomp-fast project (Dec 2026),yes
+650,5,466:4,The chomp-fast project (Dec 2026),yes
+651,5,319:3,The chomp-fast project (Dec 2026),yes
+652,5,225:2,The chomp-fast project (Dec 2026),yes
+653,5,318:3,The chomp-fast project (Dec 2026),yes
+654,5,226:2,The chomp-fast project (Dec 2026),yes
+655,5,469:4,The chomp-fast project (Dec 2026),yes
+656,5,320:3,The chomp-fast project (Dec 2026),yes
+657,5,227:2,The chomp-fast project (Dec 2026),yes
+658,5,321:3,The chomp-fast project (Dec 2026),yes
+659,5,569:5,The chomp-fast project (Dec 2026),yes
+660,5,228:2,The chomp-fast project (Dec 2026),yes
+661,5,322:3,The chomp-fast project (Dec 2026),yes
+662,5,476:4,The chomp-fast project (Dec 2026),yes
+663,5,323:3,The chomp-fast project (Dec 2026),yes
+664,5,229:2,The chomp-fast project (Dec 2026),yes
+665,5,475:4,The chomp-fast project (Dec 2026),yes
+666,5,231:2,The chomp-fast project (Dec 2026),yes
+667,5,230:2,The chomp-fast project (Dec 2026),yes
+668,5,478:4,The chomp-fast project (Dec 2026),yes
+669,5,325:3,The chomp-fast project (Dec 2026),yes
+670,5,580:5,The chomp-fast project (Dec 2026),yes
+671,5,326:3,The chomp-fast project (Dec 2026),yes
+672,5,232:2,The chomp-fast project (Dec 2026),yes
+673,5,531:5,The chomp-fast project (Dec 2026),yes
+674,5,479:4,The chomp-fast project (Dec 2026),yes
+675,5,233:2,The chomp-fast project (Dec 2026),yes
+676,5,329:3,The chomp-fast project (Dec 2026),yes
+677,5,328:3,The chomp-fast project (Dec 2026),yes
+678,5,234:2,The chomp-fast project (Dec 2026),yes
+679,5,235:2,The chomp-fast project (Dec 2026),yes
+680,5,331:3,The chomp-fast project (Dec 2026),yes
+681,5,489:4,The chomp-fast project (Dec 2026),yes
+682,5,332:3,The chomp-fast project (Dec 2026),yes
+683,5,559:5,The chomp-fast project (Dec 2026),yes
+684,5,237:2,The chomp-fast project (Dec 2026),yes
+685,5,236:2,The chomp-fast project (Dec 2026),yes
+686,5,335:3,The chomp-fast project (Dec 2026),yes
+687,5,493:4,The chomp-fast project (Dec 2026),yes
+688,5,238:2,The chomp-fast project (Dec 2026),yes
+689,5,241:2,The chomp-fast project (Dec 2026),yes
+690,5,494:4,The chomp-fast project (Dec 2026),yes
+691,5,239:2,The chomp-fast project (Dec 2026),yes
+692,5,337:3,The chomp-fast project (Dec 2026),yes
+693,5,490:4,The chomp-fast project (Dec 2026),yes
+694,5,591:5,The chomp-fast project (Dec 2026),yes
+695,5,496:4,The chomp-fast project (Dec 2026),yes
+696,5,240:2,The chomp-fast project (Dec 2026),yes
+697,5,498:4,The chomp-fast project (Dec 2026),yes
+698,5,502:4,The chomp-fast project (Dec 2026),yes
+699,5,340:3,The chomp-fast project (Dec 2026),yes
+700,5,243:2,The chomp-fast project (Dec 2026),yes
+701,5,247:2,The chomp-fast project (Dec 2026),yes
+702,5,242:2,The chomp-fast project (Dec 2026),yes
+703,5,341:3,The chomp-fast project (Dec 2026),yes
+704,5,557:5,The chomp-fast project (Dec 2026),yes
+705,5,342:3,The chomp-fast project (Dec 2026),yes
+706,5,343:3,The chomp-fast project (Dec 2026),yes
+707,5,244:2,The chomp-fast project (Dec 2026),yes
+708,5,245:2,The chomp-fast project (Dec 2026),yes
+709,5,615:5,The chomp-fast project (Dec 2026),yes
+710,5,345:3,The chomp-fast project (Dec 2026),yes
+711,5,246:2,The chomp-fast project (Dec 2026),yes
+712,5,511:4,The chomp-fast project (Dec 2026),yes
+713,5,347:3,The chomp-fast project (Dec 2026),yes
+714,5,570:5,The chomp-fast project (Dec 2026),yes
+715,5,346:3,The chomp-fast project (Dec 2026),yes
+716,5,349:3,The chomp-fast project (Dec 2026),yes
+717,5,248:2,The chomp-fast project (Dec 2026),yes
+718,5,584:5,The chomp-fast project (Dec 2026),yes
+719,5,249:2,The chomp-fast project (Dec 2026),yes
+720,5,350:3,The chomp-fast project (Dec 2026),yes
+721,5,251:2,The chomp-fast project (Dec 2026),yes
+722,5,518:4,The chomp-fast project (Dec 2026),yes
+723,5,581:5,The chomp-fast project (Dec 2026),yes
+724,5,250:2,The chomp-fast project (Dec 2026),yes
+725,5,352:3,The chomp-fast project (Dec 2026),yes
+726,5,621:5,The chomp-fast project (Dec 2026),yes
+727,5,520:4,The chomp-fast project (Dec 2026),yes
+728,5,353:3,The chomp-fast project (Dec 2026),yes
+729,5,253:2,The chomp-fast project (Dec 2026),yes
+730,5,252:2,The chomp-fast project (Dec 2026),yes
+731,5,525:4,The chomp-fast project (Dec 2026),yes
+732,5,356:3,The chomp-fast project (Dec 2026),yes
+733,5,523:4,The chomp-fast project (Dec 2026),yes
+734,5,254:2,The chomp-fast project (Dec 2026),yes
+735,5,527:4,The chomp-fast project (Dec 2026),yes
+736,5,358:3,The chomp-fast project (Dec 2026),yes
+737,5,529:4,The chomp-fast project (Dec 2026),yes
+738,5,612:5,The chomp-fast project (Dec 2026),yes
+739,5,255:2,The chomp-fast project (Dec 2026),yes
+740,5,257:2,The chomp-fast project (Dec 2026),yes
+741,5,521:4,The chomp-fast project (Dec 2026),yes
+742,5,256:2,The chomp-fast project (Dec 2026),yes
+743,5,533:4,The chomp-fast project (Dec 2026),yes
+744,5,362:3,The chomp-fast project (Dec 2026),yes
+745,5,619:5,The chomp-fast project (Dec 2026),yes
+746,5,259:2,The chomp-fast project (Dec 2026),yes
+747,5,531:4,The chomp-fast project (Dec 2026),yes
+748,5,258:2,The chomp-fast project (Dec 2026),yes
+749,5,536:4,The chomp-fast project (Dec 2026),yes
+750,5,366:3,The chomp-fast project (Dec 2026),yes
+751,5,365:3,The chomp-fast project (Dec 2026),yes
+752,5,260:2,The chomp-fast project (Dec 2026),yes
+753,5,594:5,The chomp-fast project (Dec 2026),yes
+754,5,530:4,The chomp-fast project (Dec 2026),yes
+755,5,261:2,The chomp-fast project (Dec 2026),yes
+756,5,609:5,The chomp-fast project (Dec 2026),yes
+757,5,262:2,The chomp-fast project (Dec 2026),yes
+758,5,368:3,The chomp-fast project (Dec 2026),yes
+759,5,369:3,The chomp-fast project (Dec 2026),yes
+760,5,263:2,The chomp-fast project (Dec 2026),yes
+761,5,370:3,The chomp-fast project (Dec 2026),yes
+762,5,373:3,The chomp-fast project (Dec 2026),yes
+763,5,547:4,The chomp-fast project (Dec 2026),yes
+764,5,264:2,The chomp-fast project (Dec 2026),yes
+765,5,628:5,The chomp-fast project (Dec 2026),yes
+766,5,548:4,The chomp-fast project (Dec 2026),yes
+767,5,265:2,The chomp-fast project (Dec 2026),yes
+768,5,551:4,The chomp-fast project (Dec 2026),yes
+769,5,374:3,The chomp-fast project (Dec 2026),yes
+770,5,266:2,The chomp-fast project (Dec 2026),yes
+771,5,614:5,The chomp-fast project (Dec 2026),yes
+772,5,376:3,The chomp-fast project (Dec 2026),yes
+773,5,666:5,The chomp-fast project (Dec 2026),yes
+774,5,267:2,The chomp-fast project (Dec 2026),yes
+775,5,268:2,The chomp-fast project (Dec 2026),yes
+776,5,379:3,The chomp-fast project (Dec 2026),yes
+777,5,555:4,The chomp-fast project (Dec 2026),yes
+778,5,380:3,The chomp-fast project (Dec 2026),yes
+779,5,378:3,The chomp-fast project (Dec 2026),yes
+780,5,388:3,The chomp-fast project (Dec 2026),yes
+781,5,269:2,The chomp-fast project (Dec 2026),yes
+782,5,271:2,The chomp-fast project (Dec 2026),yes
+783,5,561:4,The chomp-fast project (Dec 2026),yes
+784,5,270:2,The chomp-fast project (Dec 2026),yes
+785,5,558:4,The chomp-fast project (Dec 2026),yes
+786,5,272:2,The chomp-fast project (Dec 2026),yes
+787,5,384:3,The chomp-fast project (Dec 2026),yes
+788,5,274:2,The chomp-fast project (Dec 2026),yes
+789,5,386:3,The chomp-fast project (Dec 2026),yes
+790,5,273:2,The chomp-fast project (Dec 2026),yes
+791,5,562:4,The chomp-fast project (Dec 2026),yes
+792,5,275:2,The chomp-fast project (Dec 2026),yes
+793,5,633:5,The chomp-fast project (Dec 2026),yes
+794,5,569:4,The chomp-fast project (Dec 2026),yes
+795,5,402:3,The chomp-fast project (Dec 2026),yes
+796,5,389:3,The chomp-fast project (Dec 2026),yes
+797,5,277:2,The chomp-fast project (Dec 2026),yes
+798,5,391:3,The chomp-fast project (Dec 2026),yes
+799,5,276:2,The chomp-fast project (Dec 2026),yes
+800,5,639:5,The chomp-fast project (Dec 2026),yes
+801,5,392:3,The chomp-fast project (Dec 2026),yes
+802,5,674:5,The chomp-fast project (Dec 2026),yes
+803,5,278:2,The chomp-fast project (Dec 2026),yes
+804,5,395:3,The chomp-fast project (Dec 2026),yes
+805,5,572:4,The chomp-fast project (Dec 2026),yes
+806,5,705:5,The chomp-fast project (Dec 2026),yes
+807,5,279:2,The chomp-fast project (Dec 2026),yes
+808,5,688:5,The chomp-fast project (Dec 2026),yes
+809,5,280:2,The chomp-fast project (Dec 2026),yes
+810,5,576:4,The chomp-fast project (Dec 2026),yes
+811,5,396:3,The chomp-fast project (Dec 2026),yes
+812,5,281:2,The chomp-fast project (Dec 2026),yes
+813,5,581:4,The chomp-fast project (Dec 2026),yes
+814,5,282:2,The chomp-fast project (Dec 2026),yes
+815,5,400:3,The chomp-fast project (Dec 2026),yes
+816,5,398:3,The chomp-fast project (Dec 2026),yes
+817,5,399:3,The chomp-fast project (Dec 2026),yes
+818,5,582:4,The chomp-fast project (Dec 2026),yes
+819,5,283:2,The chomp-fast project (Dec 2026),yes
+820,5,405:3,The chomp-fast project (Dec 2026),yes
+821,5,401:3,The chomp-fast project (Dec 2026),yes
+822,5,284:2,The chomp-fast project (Dec 2026),yes
+823,5,588:4,The chomp-fast project (Dec 2026),yes
+824,5,404:3,The chomp-fast project (Dec 2026),yes
+825,5,587:4,The chomp-fast project (Dec 2026),yes
+826,5,285:2,The chomp-fast project (Dec 2026),yes
+827,5,420:3,The chomp-fast project (Dec 2026),yes
+828,5,407:3,The chomp-fast project (Dec 2026),yes
+829,5,286:2,The chomp-fast project (Dec 2026),yes
+830,5,658:5,The chomp-fast project (Dec 2026),yes
+831,5,287:2,The chomp-fast project (Dec 2026),yes
+832,5,408:3,The chomp-fast project (Dec 2026),yes
+833,5,288:2,The chomp-fast project (Dec 2026),yes
+834,5,590:4,The chomp-fast project (Dec 2026),yes
+835,5,290:2,The chomp-fast project (Dec 2026),yes
+836,5,730:5,The chomp-fast project (Dec 2026),yes
+837,5,289:2,The chomp-fast project (Dec 2026),yes
+838,5,411:3,The chomp-fast project (Dec 2026),yes
+839,5,410:3,The chomp-fast project (Dec 2026),yes
+840,5,597:4,The chomp-fast project (Dec 2026),yes
+841,5,412:3,The chomp-fast project (Dec 2026),yes
+842,5,735:5,The chomp-fast project (Dec 2026),yes
+843,5,604:4,The chomp-fast project (Dec 2026),yes
+844,5,291:2,The chomp-fast project (Dec 2026),yes
+845,5,293:2,The chomp-fast project (Dec 2026),yes
+846,5,292:2,The chomp-fast project (Dec 2026),yes
+847,5,414:3,The chomp-fast project (Dec 2026),yes
+848,5,415:3,The chomp-fast project (Dec 2026),yes
+849,5,605:4,The chomp-fast project (Dec 2026),yes
+850,5,418:3,The chomp-fast project (Dec 2026),yes
+851,5,416:3,The chomp-fast project (Dec 2026),yes
+852,5,295:2,The chomp-fast project (Dec 2026),yes
+853,5,741:5,The chomp-fast project (Dec 2026),yes
+854,5,294:2,The chomp-fast project (Dec 2026),yes
+855,5,419:3,The chomp-fast project (Dec 2026),yes
+856,5,614:4,The chomp-fast project (Dec 2026),yes
+857,5,296:2,The chomp-fast project (Dec 2026),yes
+858,5,724:5,The chomp-fast project (Dec 2026),yes
+859,5,680:5,The chomp-fast project (Dec 2026),yes
+860,5,297:2,The chomp-fast project (Dec 2026),yes
+861,5,618:4,The chomp-fast project (Dec 2026),yes
+862,5,711:5,The chomp-fast project (Dec 2026),yes
+863,5,298:2,The chomp-fast project (Dec 2026),yes
+864,5,299:2,The chomp-fast project (Dec 2026),yes
+865,5,300:2,The chomp-fast project (Dec 2026),yes
+866,5,430:3,The chomp-fast project (Dec 2026),yes
+867,5,751:5,The chomp-fast project (Dec 2026),yes
+868,5,425:3,The chomp-fast project (Dec 2026),yes
+869,5,424:3,The chomp-fast project (Dec 2026),yes
+870,5,427:3,The chomp-fast project (Dec 2026),yes
+871,5,620:4,The chomp-fast project (Dec 2026),yes
+872,5,301:2,The chomp-fast project (Dec 2026),yes
+873,5,302:2,The chomp-fast project (Dec 2026),yes
+874,5,429:3,The chomp-fast project (Dec 2026),yes
+875,5,303:2,The chomp-fast project (Dec 2026),yes
+876,5,304:2,The chomp-fast project (Dec 2026),yes
+877,5,428:3,The chomp-fast project (Dec 2026),yes
+878,5,625:4,The chomp-fast project (Dec 2026),yes
+879,5,432:3,The chomp-fast project (Dec 2026),yes
+880,5,431:3,The chomp-fast project (Dec 2026),yes
+881,5,626:4,The chomp-fast project (Dec 2026),yes
+882,5,434:3,The chomp-fast project (Dec 2026),yes
+883,5,305:2,The chomp-fast project (Dec 2026),yes
+884,5,306:2,The chomp-fast project (Dec 2026),yes
+885,5,632:4,The chomp-fast project (Dec 2026),yes
+886,5,435:3,The chomp-fast project (Dec 2026),yes
+887,5,633:4,The chomp-fast project (Dec 2026),yes
+888,5,433:3,The chomp-fast project (Dec 2026),yes
+889,5,307:2,The chomp-fast project (Dec 2026),yes
+890,5,436:3,The chomp-fast project (Dec 2026),yes
+891,5,437:3,The chomp-fast project (Dec 2026),yes
+892,5,311:2,The chomp-fast project (Dec 2026),yes
+893,5,308:2,The chomp-fast project (Dec 2026),yes
+894,5,309:2,The chomp-fast project (Dec 2026),yes
+895,5,310:2,The chomp-fast project (Dec 2026),yes
+896,5,641:4,The chomp-fast project (Dec 2026),yes
+897,5,643:4,The chomp-fast project (Dec 2026),yes
+898,5,640:4,The chomp-fast project (Dec 2026),yes
+899,5,440:3,The chomp-fast project (Dec 2026),yes
+900,5,752:5,The chomp-fast project (Dec 2026),yes
 6,6,2:2,Schuh (1952),proved
 7,6,5:5,Ekhad and Zeilberger (2018),yes
 8,6,4:3,Ekhad and Zeilberger (2018),yes
@@ -6289,212 +8433,256 @@ columns,rows,bites_column_row,first_published,checked_here
 48,6,21:3,Padhi (Aug 2026),yes
 49,6,22:3,Padhi (Aug 2026),yes
 50,6,47:6,Padhi (Aug 2026),yes
-51,6,15:2,Padhi (Aug 2026),no
-52,6,48:6,Padhi (Aug 2026),no
-53,6,16:2,Padhi (Aug 2026),no
-54,6,24:3,Padhi (Aug 2026),no
-55,6,39:5,Padhi (Aug 2026),no
-56,6,17:2,Padhi (Aug 2026),no
-57,6,52:6,Padhi (Aug 2026),no
-58,6,42:5,Padhi (Aug 2026),no
-59,6,53:6,Padhi (Aug 2026),no
-60,6,25:3,Padhi (Aug 2026),no
-61,6,18:2,Padhi (Aug 2026),no
-62,6,26:3,Padhi (Aug 2026),no
-63,6,45:5,Padhi (Aug 2026),no
-64,6,27:3,Padhi (Aug 2026),no
-65,6,19:2,Padhi (Aug 2026),no
-66,6,35:4,Padhi (Aug 2026),no
-67,6,29:3,Padhi (Aug 2026),no
-68,6,20:2,Padhi (Aug 2026),no
-69,6,59:6,Padhi (Aug 2026),no
-70,6,21:2,Padhi (Aug 2026),no
-71,6,31:3,Padhi (Aug 2026),no
-72,6,30:3,Padhi (Aug 2026),no
-73,6,43:4,Padhi (Aug 2026),no
-74,6,63:6,Padhi (Aug 2026),no
-75,6,22:2,Padhi (Aug 2026),no
-76,6,44:4,Padhi (Aug 2026),no
-77,6,62:6,Padhi (Aug 2026),no
-78,6,23:2,Padhi (Aug 2026),no
-79,6,33:3,Padhi (Aug 2026),no
-80,6,47:4,Padhi (Aug 2026),no
-81,6,24:2,Padhi (Aug 2026),no
-82,6,48:4,Padhi (Aug 2026),no
-83,6,35:3,Padhi (Aug 2026),no
-84,6,67:5,Padhi (Aug 2026),no
-85,6,78:6,Padhi (Aug 2026),no
-86,6,32:2,Padhi (Aug 2026),no
-87,6,26:2,Padhi (Aug 2026),no
-88,6,38:3,Padhi (Aug 2026),no
-89,6,52:4,Padhi (Aug 2026),no
-90,6,37:3,Padhi (Aug 2026),no
-91,6,27:2,Padhi (Aug 2026),no
-92,6,71:5,Padhi (Aug 2026),no
-93,6,52:2 39:3,Padhi (Aug 2026),earlier
-94,6,28:2,Padhi (Aug 2026),no
-95,6,87:6,Padhi (Aug 2026),no
-96,6,40:3,Padhi (Aug 2026),no
-97,6,70:5,Padhi (Aug 2026),no
-98,6,41:3,Padhi (Aug 2026),no
-99,6,29:2,Padhi (Aug 2026),no
-100,6,86:6,Padhi (Aug 2026),no
-101,6,43:3,Padhi (Aug 2026),no
-102,6,42:3,Padhi (Aug 2026),no
-103,6,30:2,Padhi (Aug 2026),no
-104,6,98:6,Padhi (Aug 2026),no
-105,6,45:3,Padhi (Aug 2026),no
-106,6,92:6,Padhi (Aug 2026),no
-107,6,31:2,Padhi (Aug 2026),no
-108,6,44:3,Padhi (Aug 2026),no
-109,6,81:5,Padhi (Aug 2026),no
-110,6,47:3,Padhi (Aug 2026),no
-111,6,79:5,Kitajima (Dec 2026),no
-112,6,66:4,Kitajima (Dec 2026),no
-113,6,48:3,Kitajima (Dec 2026),no
-114,6,33:2,Kitajima (Dec 2026),no
-115,6,34:2,Kitajima (Dec 2026),no
-116,6,51:3,Kitajima (Dec 2026),no
-117,6,86:5,Kitajima (Dec 2026),no
-118,6,49:3,Kitajima (Dec 2026),no
-119,6,109:6,Kitajima (Dec 2026),no
-120,6,35:2,Kitajima (Dec 2026),no
-121,6,50:3,Kitajima (Dec 2026),no
-122,6,74:4,Kitajima (Dec 2026),no
-123,6,36:2,Kitajima (Dec 2026),no
-124,6,115:6,Kitajima (Dec 2026),no
-125,6,75:4,Kitajima (Dec 2026),no
-126,6,53:3,Kitajima (Dec 2026),no
-127,6,92:5,Kitajima (Dec 2026),no
-128,6,37:2,Kitajima (Dec 2026),no
-129,6,55:3,Kitajima (Dec 2026),no
-130,6,54:3,Kitajima (Dec 2026),no
-131,6,77:4,Kitajima (Dec 2026),no
-132,6,38:2,Kitajima (Dec 2026),no
-133,6,58:2,Kitajima (Dec 2026),no
-134,6,40:2,Kitajima (Dec 2026),no
-135,6,113:6,Kitajima (Dec 2026),no
-136,6,39:2,Kitajima (Dec 2026),no
-137,6,58:3,Kitajima (Dec 2026),no
-138,6,103:5,Kitajima (Dec 2026),no
-139,6,120:6,Kitajima (Dec 2026),no
-140,6,60:3,Kitajima (Dec 2026),no
-141,6,42:2,Kitajima (Dec 2026),no
-142,6,84:4,Kitajima (Dec 2026),no
-143,6,41:2,Kitajima (Dec 2026),no
-144,6,107:5,Kitajima (Dec 2026),no
-145,6,61:3,Kitajima (Dec 2026),no
-146,6,86:4,Kitajima (Dec 2026),no
-147,6,59:2,Kitajima (Dec 2026),no
-148,6,63:3,Kitajima (Dec 2026),no
-149,6,43:2,Kitajima (Dec 2026),no
-150,6,128:6,Kitajima (Dec 2026),no
-151,6,90:4,Kitajima (Dec 2026),no
-152,6,129:6,Kitajima (Dec 2026),no
-153,6,44:2,Kitajima (Dec 2026),no
-154,6,65:3,Kitajima (Dec 2026),no
-155,6,91:4,Kitajima (Dec 2026),no
-156,6,116:5,Kitajima (Dec 2026),no
-157,6,45:2,Kitajima (Dec 2026),no
-158,6,66:3,Kitajima (Dec 2026),no
-159,6,46:2,Kitajima (Dec 2026),no
-160,6,67:3,Kitajima (Dec 2026),no
-161,6,112:5,Kitajima (Dec 2026),no
-162,6,47:2,Kitajima (Dec 2026),no
-163,6,97:4,Kitajima (Dec 2026),no
-164,6,69:3,Kitajima (Dec 2026),no
-165,6,143:6,Kitajima (Dec 2026),no
-166,6,70:3,Kitajima (Dec 2026),no
-167,6,99:4,Kitajima (Dec 2026),no
-168,6,48:2,Kitajima (Dec 2026),no
-169,6,123:5,Kitajima (Dec 2026),no
-170,6,49:2,Kitajima (Dec 2026),no
-171,6,147:6,Kitajima (Dec 2026),no
-172,6,101:4,Kitajima (Dec 2026),no
-173,6,72:3,Kitajima (Dec 2026),no
-174,6,51:2,Kitajima (Dec 2026),no
-175,6,50:2,Kitajima (Dec 2026),no
-176,6,128:5,Kitajima (Dec 2026),no
-177,6,160:6,Kitajima (Dec 2026),no
-178,6,74:3,Kitajima (Dec 2026),no
-179,6,126:5,Kitajima (Dec 2026),no
-180,6,132:5,Kitajima (Dec 2026),no
-181,6,53:2,Kitajima (Dec 2026),no
-182,6,76:3,Kitajima (Dec 2026),no
-183,6,77:3,Kitajima (Dec 2026),no
-184,6,108:4,Kitajima (Dec 2026),no
-185,6,135:5,Kitajima (Dec 2026),no
-186,6,54:2,Kitajima (Dec 2026),no
-187,6,80:3,Kitajima (Dec 2026),no
-188,6,159:6,Kitajima (Dec 2026),no
-189,6,78:3,Kitajima (Dec 2026),no
-190,6,81:3,Kitajima (Dec 2026),no
-191,6,55:2,Kitajima (Dec 2026),no
-192,6,138:5,Kitajima (Dec 2026),no
-193,6,56:2,Kitajima (Dec 2026),no
-194,6,82:3,Kitajima (Dec 2026),no
-195,6,57:2,Kitajima (Dec 2026),no
-196,6,118:4,Kitajima (Dec 2026),no
-197,6,84:3,Kitajima (Dec 2026),no
-198,6,139:5,Kitajima (Dec 2026),no
-199,6,85:3,Kitajima (Dec 2026),no
-200,6,120:4,Kitajima (Dec 2026),no
-201,6,88:3,Kitajima (Dec 2026),no
-202,6,87:3,Kitajima (Dec 2026),no
-203,6,86:3,Kitajima (Dec 2026),no
-204,6,147:5,Kitajima (Dec 2026),no
-205,6,151:5,Kitajima (Dec 2026),no
-206,6,60:2,Kitajima (Dec 2026),no
-207,6,126:4,Kitajima (Dec 2026),no
-208,6,61:2,Kitajima (Dec 2026),no
-209,6,149:5,Kitajima (Dec 2026),no
-210,6,114:3,Kitajima (Dec 2026),no
-211,6,124:4,Kitajima (Dec 2026),no
-212,6,62:2,Kitajima (Dec 2026),no
-213,6,91:3,Kitajima (Dec 2026),no
-214,6,92:3,Kitajima (Dec 2026),no
-215,6,100:2,Kitajima (Dec 2026),no
-216,6,128:4,Kitajima (Dec 2026),no
-217,6,63:2,Kitajima (Dec 2026),no
-218,6,129:4,Kitajima (Dec 2026),no
-219,6,64:2,Kitajima (Dec 2026),no
-220,6,131:4,Kitajima (Dec 2026),no
-221,6,163:5,Kitajima (Dec 2026),no
-222,6,94:3,Kitajima (Dec 2026),no
-223,6,193:6,Kitajima (Dec 2026),no
-224,6,65:2,Kitajima (Dec 2026),no
-225,6,95:3,Kitajima (Dec 2026),no
-226,6,66:2,Kitajima (Dec 2026),no
-227,6,165:5,Kitajima (Dec 2026),no
-228,6,98:3,Kitajima (Dec 2026),no
-229,6,97:3,Kitajima (Dec 2026),no
-230,6,67:2,Kitajima (Dec 2026),no
-231,6,200:6,Kitajima (Dec 2026),no
-232,6,164:5,Kitajima (Dec 2026),no
-233,6,210:6,Kitajima (Dec 2026),no
-234,6,68:2,Kitajima (Dec 2026),no
-235,6,101:3,Kitajima (Dec 2026),no
-236,6,172:5,Kitajima (Dec 2026),no
-237,6,221:6,Kitajima (Dec 2026),no
-238,6,69:2,Kitajima (Dec 2026),no
-239,6,170:5,Kitajima (Dec 2026),no
-240,6,102:3,Kitajima (Dec 2026),no
-241,6,144:4,Kitajima (Dec 2026),no
-242,6,70:2,Kitajima (Dec 2026),no
-243,6,104:3,Kitajima (Dec 2026),no
-244,6,106:3,Kitajima (Dec 2026),no
-245,6,105:3,Kitajima (Dec 2026),no
-246,6,71:2,Kitajima (Dec 2026),no
-247,6,151:4,Kitajima (Dec 2026),no
-248,6,147:4,Kitajima (Dec 2026),no
-249,6,176:5,Kitajima (Dec 2026),no
-250,6,72:2,Kitajima (Dec 2026),no
-251,6,109:3,Kitajima (Dec 2026),no
-252,6,73:2,Kitajima (Dec 2026),no
-253,6,107:3,Kitajima (Dec 2026),no
-254,6,150:4,Kitajima (Dec 2026),no
-255,6,74:2,Kitajima (Dec 2026),no
-256,6,108:3,Kitajima (Dec 2026),no
+51,6,15:2,Padhi (Aug 2026),yes
+52,6,48:6,Padhi (Aug 2026),yes
+53,6,16:2,Padhi (Aug 2026),yes
+54,6,24:3,Padhi (Aug 2026),yes
+55,6,39:5,Padhi (Aug 2026),yes
+56,6,17:2,Padhi (Aug 2026),yes
+57,6,52:6,Padhi (Aug 2026),yes
+58,6,42:5,Padhi (Aug 2026),yes
+59,6,53:6,Padhi (Aug 2026),yes
+60,6,25:3,Padhi (Aug 2026),yes
+61,6,18:2,Padhi (Aug 2026),yes
+62,6,26:3,Padhi (Aug 2026),yes
+63,6,45:5,Padhi (Aug 2026),yes
+64,6,27:3,Padhi (Aug 2026),yes
+65,6,19:2,Padhi (Aug 2026),yes
+66,6,35:4,Padhi (Aug 2026),yes
+67,6,29:3,Padhi (Aug 2026),yes
+68,6,20:2,Padhi (Aug 2026),yes
+69,6,59:6,Padhi (Aug 2026),yes
+70,6,21:2,Padhi (Aug 2026),yes
+71,6,31:3,Padhi (Aug 2026),yes
+72,6,30:3,Padhi (Aug 2026),yes
+73,6,43:4,Padhi (Aug 2026),yes
+74,6,63:6,Padhi (Aug 2026),yes
+75,6,22:2,Padhi (Aug 2026),yes
+76,6,44:4,Padhi (Aug 2026),yes
+77,6,62:6,Padhi (Aug 2026),yes
+78,6,23:2,Padhi (Aug 2026),yes
+79,6,33:3,Padhi (Aug 2026),yes
+80,6,47:4,Padhi (Aug 2026),yes
+81,6,24:2,Padhi (Aug 2026),yes
+82,6,48:4,Padhi (Aug 2026),yes
+83,6,35:3,Padhi (Aug 2026),yes
+84,6,67:5,Padhi (Aug 2026),yes
+85,6,78:6,Padhi (Aug 2026),yes
+86,6,32:2,Padhi (Aug 2026),yes
+87,6,26:2,Padhi (Aug 2026),yes
+88,6,38:3,Padhi (Aug 2026),yes
+89,6,52:4,Padhi (Aug 2026),yes
+90,6,37:3,Padhi (Aug 2026),yes
+91,6,27:2,Padhi (Aug 2026),yes
+92,6,71:5,Padhi (Aug 2026),yes
+93,6,52:2 39:3,Padhi (Aug 2026),yes
+94,6,28:2,Padhi (Aug 2026),yes
+95,6,87:6,Padhi (Aug 2026),yes
+96,6,40:3,Padhi (Aug 2026),yes
+97,6,70:5,Padhi (Aug 2026),yes
+98,6,41:3,Padhi (Aug 2026),yes
+99,6,29:2,Padhi (Aug 2026),yes
+100,6,86:6,Padhi (Aug 2026),yes
+101,6,43:3,Padhi (Aug 2026),yes
+102,6,42:3,Padhi (Aug 2026),yes
+103,6,30:2,Padhi (Aug 2026),yes
+104,6,98:6,Padhi (Aug 2026),yes
+105,6,45:3,Padhi (Aug 2026),yes
+106,6,92:6,Padhi (Aug 2026),yes
+107,6,31:2,Padhi (Aug 2026),yes
+108,6,44:3,Padhi (Aug 2026),yes
+109,6,81:5,Padhi (Aug 2026),yes
+110,6,47:3,Padhi (Aug 2026),yes
+111,6,79:5,Kitajima (Dec 2026),yes
+112,6,66:4,Kitajima (Dec 2026),yes
+113,6,48:3,Kitajima (Dec 2026),yes
+114,6,33:2,Kitajima (Dec 2026),yes
+115,6,34:2,Kitajima (Dec 2026),yes
+116,6,51:3,Kitajima (Dec 2026),yes
+117,6,86:5,Kitajima (Dec 2026),yes
+118,6,49:3,Kitajima (Dec 2026),yes
+119,6,109:6,Kitajima (Dec 2026),yes
+120,6,35:2,Kitajima (Dec 2026),yes
+121,6,50:3,Kitajima (Dec 2026),yes
+122,6,74:4,Kitajima (Dec 2026),yes
+123,6,36:2,Kitajima (Dec 2026),yes
+124,6,115:6,Kitajima (Dec 2026),yes
+125,6,75:4,Kitajima (Dec 2026),yes
+126,6,53:3,Kitajima (Dec 2026),yes
+127,6,92:5,Kitajima (Dec 2026),yes
+128,6,37:2,Kitajima (Dec 2026),yes
+129,6,55:3,Kitajima (Dec 2026),yes
+130,6,54:3,Kitajima (Dec 2026),yes
+131,6,77:4,Kitajima (Dec 2026),yes
+132,6,38:2,Kitajima (Dec 2026),yes
+133,6,58:2,Kitajima (Dec 2026),yes
+134,6,40:2,Kitajima (Dec 2026),yes
+135,6,113:6,Kitajima (Dec 2026),yes
+136,6,39:2,Kitajima (Dec 2026),yes
+137,6,58:3,Kitajima (Dec 2026),yes
+138,6,103:5,Kitajima (Dec 2026),yes
+139,6,120:6,Kitajima (Dec 2026),yes
+140,6,60:3,Kitajima (Dec 2026),yes
+141,6,42:2,Kitajima (Dec 2026),yes
+142,6,84:4,Kitajima (Dec 2026),yes
+143,6,41:2,Kitajima (Dec 2026),yes
+144,6,107:5,Kitajima (Dec 2026),yes
+145,6,61:3,Kitajima (Dec 2026),yes
+146,6,86:4,Kitajima (Dec 2026),yes
+147,6,59:2,Kitajima (Dec 2026),yes
+148,6,63:3,Kitajima (Dec 2026),yes
+149,6,43:2,Kitajima (Dec 2026),yes
+150,6,128:6,Kitajima (Dec 2026),yes
+151,6,90:4,Kitajima (Dec 2026),yes
+152,6,129:6,Kitajima (Dec 2026),yes
+153,6,44:2,Kitajima (Dec 2026),yes
+154,6,65:3,Kitajima (Dec 2026),yes
+155,6,91:4,Kitajima (Dec 2026),yes
+156,6,116:5,Kitajima (Dec 2026),yes
+157,6,45:2,Kitajima (Dec 2026),yes
+158,6,66:3,Kitajima (Dec 2026),yes
+159,6,46:2,Kitajima (Dec 2026),yes
+160,6,67:3,Kitajima (Dec 2026),yes
+161,6,112:5,Kitajima (Dec 2026),yes
+162,6,47:2,Kitajima (Dec 2026),yes
+163,6,97:4,Kitajima (Dec 2026),yes
+164,6,69:3,Kitajima (Dec 2026),yes
+165,6,143:6,Kitajima (Dec 2026),yes
+166,6,70:3,Kitajima (Dec 2026),yes
+167,6,99:4,Kitajima (Dec 2026),yes
+168,6,48:2,Kitajima (Dec 2026),yes
+169,6,123:5,Kitajima (Dec 2026),yes
+170,6,49:2,Kitajima (Dec 2026),yes
+171,6,147:6,Kitajima (Dec 2026),yes
+172,6,101:4,Kitajima (Dec 2026),yes
+173,6,72:3,Kitajima (Dec 2026),yes
+174,6,51:2,Kitajima (Dec 2026),yes
+175,6,50:2,Kitajima (Dec 2026),yes
+176,6,128:5,Kitajima (Dec 2026),yes
+177,6,160:6,Kitajima (Dec 2026),yes
+178,6,74:3,Kitajima (Dec 2026),yes
+179,6,126:5,Kitajima (Dec 2026),yes
+180,6,132:5,Kitajima (Dec 2026),yes
+181,6,53:2,Kitajima (Dec 2026),yes
+182,6,76:3,Kitajima (Dec 2026),yes
+183,6,77:3,Kitajima (Dec 2026),yes
+184,6,108:4,Kitajima (Dec 2026),yes
+185,6,135:5,Kitajima (Dec 2026),yes
+186,6,54:2,Kitajima (Dec 2026),yes
+187,6,80:3,Kitajima (Dec 2026),yes
+188,6,159:6,Kitajima (Dec 2026),yes
+189,6,78:3,Kitajima (Dec 2026),yes
+190,6,81:3,Kitajima (Dec 2026),yes
+191,6,55:2,Kitajima (Dec 2026),yes
+192,6,138:5,Kitajima (Dec 2026),yes
+193,6,56:2,Kitajima (Dec 2026),yes
+194,6,82:3,Kitajima (Dec 2026),yes
+195,6,57:2,Kitajima (Dec 2026),yes
+196,6,118:4,Kitajima (Dec 2026),yes
+197,6,84:3,Kitajima (Dec 2026),yes
+198,6,139:5,Kitajima (Dec 2026),yes
+199,6,85:3,Kitajima (Dec 2026),yes
+200,6,120:4,Kitajima (Dec 2026),yes
+201,6,88:3,Kitajima (Dec 2026),yes
+202,6,87:3,Kitajima (Dec 2026),yes
+203,6,86:3,Kitajima (Dec 2026),yes
+204,6,147:5,Kitajima (Dec 2026),yes
+205,6,151:5,Kitajima (Dec 2026),yes
+206,6,60:2,Kitajima (Dec 2026),yes
+207,6,126:4,Kitajima (Dec 2026),yes
+208,6,61:2,Kitajima (Dec 2026),yes
+209,6,149:5,Kitajima (Dec 2026),yes
+210,6,114:3,Kitajima (Dec 2026),yes
+211,6,124:4,Kitajima (Dec 2026),yes
+212,6,62:2,Kitajima (Dec 2026),yes
+213,6,91:3,Kitajima (Dec 2026),yes
+214,6,92:3,Kitajima (Dec 2026),yes
+215,6,100:2,Kitajima (Dec 2026),yes
+216,6,128:4,Kitajima (Dec 2026),yes
+217,6,63:2,Kitajima (Dec 2026),yes
+218,6,129:4,Kitajima (Dec 2026),yes
+219,6,64:2,Kitajima (Dec 2026),yes
+220,6,131:4,Kitajima (Dec 2026),yes
+221,6,163:5,Kitajima (Dec 2026),yes
+222,6,94:3,Kitajima (Dec 2026),yes
+223,6,193:6,Kitajima (Dec 2026),yes
+224,6,65:2,Kitajima (Dec 2026),yes
+225,6,95:3,Kitajima (Dec 2026),yes
+226,6,66:2,Kitajima (Dec 2026),yes
+227,6,165:5,Kitajima (Dec 2026),yes
+228,6,98:3,Kitajima (Dec 2026),yes
+229,6,97:3,Kitajima (Dec 2026),yes
+230,6,67:2,Kitajima (Dec 2026),yes
+231,6,200:6,Kitajima (Dec 2026),yes
+232,6,164:5,Kitajima (Dec 2026),yes
+233,6,210:6,Kitajima (Dec 2026),yes
+234,6,68:2,Kitajima (Dec 2026),yes
+235,6,101:3,Kitajima (Dec 2026),yes
+236,6,172:5,Kitajima (Dec 2026),yes
+237,6,221:6,Kitajima (Dec 2026),yes
+238,6,69:2,Kitajima (Dec 2026),yes
+239,6,170:5,Kitajima (Dec 2026),yes
+240,6,102:3,Kitajima (Dec 2026),yes
+241,6,144:4,Kitajima (Dec 2026),yes
+242,6,70:2,Kitajima (Dec 2026),yes
+243,6,104:3,Kitajima (Dec 2026),yes
+244,6,106:3,Kitajima (Dec 2026),yes
+245,6,105:3,Kitajima (Dec 2026),yes
+246,6,71:2,Kitajima (Dec 2026),yes
+247,6,151:4,Kitajima (Dec 2026),yes
+248,6,147:4,Kitajima (Dec 2026),yes
+249,6,176:5,Kitajima (Dec 2026),yes
+250,6,72:2,Kitajima (Dec 2026),yes
+251,6,109:3,Kitajima (Dec 2026),yes
+252,6,73:2,Kitajima (Dec 2026),yes
+253,6,107:3,Kitajima (Dec 2026),yes
+254,6,150:4,Kitajima (Dec 2026),yes
+255,6,74:2,Kitajima (Dec 2026),yes
+256,6,108:3,Kitajima (Dec 2026),yes
+257,6,186:5,The chomp-fast project (Dec 2026),yes
+258,6,110:3,The chomp-fast project (Dec 2026),yes
+259,6,75:2,The chomp-fast project (Dec 2026),yes
+260,6,111:3,The chomp-fast project (Dec 2026),yes
+261,6,155:4,The chomp-fast project (Dec 2026),yes
+262,6,112:3,The chomp-fast project (Dec 2026),yes
+263,6,76:2,The chomp-fast project (Dec 2026),yes
+264,6,232:6,The chomp-fast project (Dec 2026),yes
+265,6,154:4,The chomp-fast project (Dec 2026),yes
+266,6,159:4,The chomp-fast project (Dec 2026),yes
+267,6,77:2,The chomp-fast project (Dec 2026),yes
+268,6,238:6,The chomp-fast project (Dec 2026),yes
+269,6,192:5,The chomp-fast project (Dec 2026),yes
+270,6,105:2,The chomp-fast project (Dec 2026),yes
+271,6,78:2,The chomp-fast project (Dec 2026),yes
+272,6,116:3,The chomp-fast project (Dec 2026),yes
+273,6,79:2,The chomp-fast project (Dec 2026),yes
+274,6,162:4,The chomp-fast project (Dec 2026),yes
+275,6,117:3,The chomp-fast project (Dec 2026),yes
+276,6,256:6,The chomp-fast project (Dec 2026),yes
+277,6,80:2,The chomp-fast project (Dec 2026),yes
+278,6,120:3,The chomp-fast project (Dec 2026),yes
+279,6,119:3,The chomp-fast project (Dec 2026),yes
+280,6,81:2,The chomp-fast project (Dec 2026),yes
+281,6,252:6,The chomp-fast project (Dec 2026),yes
+282,6,247:6,The chomp-fast project (Dec 2026),yes
+283,6,195:5,The chomp-fast project (Dec 2026),yes
+284,6,82:2,The chomp-fast project (Dec 2026),yes
+285,6,173:4,The chomp-fast project (Dec 2026),yes
+286,6,174:4,The chomp-fast project (Dec 2026),yes
+287,6,83:2,The chomp-fast project (Dec 2026),yes
+288,6,85:2,The chomp-fast project (Dec 2026),yes
+289,6,169:4,The chomp-fast project (Dec 2026),yes
+290,6,123:3,The chomp-fast project (Dec 2026),yes
+291,6,84:2,The chomp-fast project (Dec 2026),yes
+292,6,254:6,The chomp-fast project (Dec 2026),yes
+293,6,124:3,The chomp-fast project (Dec 2026),yes
+294,6,125:3,The chomp-fast project (Dec 2026),yes
+295,6,272:6,The chomp-fast project (Dec 2026),yes
+296,6,265:6,The chomp-fast project (Dec 2026),yes
+297,6,250:6,The chomp-fast project (Dec 2026),yes
+298,6,126:3,The chomp-fast project (Dec 2026),yes
+299,6,218:5,The chomp-fast project (Dec 2026),yes
+300,6,86:2,The chomp-fast project (Dec 2026),yes
 7,7,2:2,Schuh (1952),proved
 8,7,3:3,Ekhad and Zeilberger (2018),yes
 9,7,4:3,Ekhad and Zeilberger (2018),yes
@@ -6538,77 +8726,77 @@ columns,rows,bites_column_row,first_published,checked_here
 47,7,24:4,Padhi (Aug 2026),yes
 48,7,12:2,Padhi (Aug 2026),yes
 49,7,38:6,Padhi (Aug 2026),yes
-50,7,24:3,Padhi (Aug 2026),no
-51,7,13:2,Padhi (Aug 2026),no
-52,7,19:3,Padhi (Aug 2026),no
-53,7,14:2,Padhi (Aug 2026),no
-54,7,20:3,Padhi (Aug 2026),no
-55,7,51:7,Padhi (Aug 2026),no
-56,7,44:7,Padhi (Aug 2026),no
-57,7,42:3 26:4,Padhi (Aug 2026),earlier
-58,7,22:3,Padhi (Aug 2026),no
-59,7,15:2,Padhi (Aug 2026),no
-60,7,46:6,Padhi (Aug 2026),no
-61,7,31:4,Padhi (Aug 2026),no
-62,7,40:4,Padhi (Aug 2026),no
-63,7,32:4,Padhi (Aug 2026),no
-64,7,16:2,Padhi (Aug 2026),no
-65,7,25:3,Padhi (Aug 2026),no
-66,7,26:2,Padhi (Aug 2026),no
-67,7,43:5,Padhi (Aug 2026),no
-68,7,17:2,Padhi (Aug 2026),no
-69,7,45:5,Padhi (Aug 2026),no
-70,7,42:5,Padhi (Aug 2026),no
-71,7,18:2,Padhi (Aug 2026),no
-72,7,54:6,Padhi (Aug 2026),no
-73,7,27:3,Padhi (Aug 2026),no
-74,7,49:5,Padhi (Aug 2026),no
-75,7,37:4,Padhi (Aug 2026),no
-76,7,41:4,Padhi (Aug 2026),no
-77,7,19:2,Padhi (Aug 2026),no
-78,7,42:4,Padhi (Aug 2026),no
-79,7,29:3,Padhi (Aug 2026),no
-80,7,20:2,Padhi (Aug 2026),no
-81,7,39:4,Padhi (Aug 2026),no
-82,7,53:5,Padhi (Aug 2026),no
-83,7,67:6,Padhi (Aug 2026),no
-84,7,21:2,Padhi (Aug 2026),no
-85,7,43:4,Padhi (Aug 2026),no
-86,7,31:3,Padhi (Aug 2026),no
-87,7,56:5,Padhi (Aug 2026),no
-88,7,22:2,Padhi (Aug 2026),no
-89,7,33:3,Padhi (Aug 2026),no
-90,7,46:4,Padhi (Aug 2026),no
-91,7,47:4,Padhi (Aug 2026),no
-92,7,23:2,Padhi (Aug 2026),no
-93,7,48:3,Padhi (Aug 2026),no
-94,7,35:3,Padhi (Aug 2026),no
-95,7,48:4,Padhi (Aug 2026),no
-96,7,24:2,Padhi (Aug 2026),no
-97,7,36:3,Padhi (Aug 2026),no
-98,7,92:7,Padhi (Aug 2026),no
-99,7,25:2,Padhi (Aug 2026),no
-100,7,88:7,Padhi (Aug 2026),no
-101,7,50:4,Padhi (Aug 2026),no
-102,7,37:3,Padhi (Aug 2026),no
-103,7,54:4,Padhi (Aug 2026),no
-104,7,39:3,Padhi (Aug 2026),no
-105,7,52:4,Padhi (Aug 2026),no
-106,7,64:5,Padhi (Aug 2026),no
-107,7,40:3,Padhi (Aug 2026),no
-108,7,27:2,Padhi (Aug 2026),no
-109,7,56:4,Padhi (Aug 2026),no
-110,7,59:4,Padhi (Aug 2026),no
-111,7,58:4,Kitajima (Dec 2026),no
-112,7,71:5,Kitajima (Dec 2026),no
-113,7,28:2,Kitajima (Dec 2026),no
-114,7,104:7,Kitajima (Dec 2026),no
-115,7,102:7,Kitajima (Dec 2026),no
-116,7,75:5,Kitajima (Dec 2026),no
-117,7,29:2,Kitajima (Dec 2026),no
-118,7,44:3,Kitajima (Dec 2026),no
-119,7,45:3,Kitajima (Dec 2026),no
-120,7,108:7,Kitajima (Dec 2026),no
+50,7,24:3,Padhi (Aug 2026),yes
+51,7,13:2,Padhi (Aug 2026),yes
+52,7,19:3,Padhi (Aug 2026),yes
+53,7,14:2,Padhi (Aug 2026),yes
+54,7,20:3,Padhi (Aug 2026),yes
+55,7,51:7,Padhi (Aug 2026),yes
+56,7,44:7,Padhi (Aug 2026),yes
+57,7,42:3 26:4,Padhi (Aug 2026),yes
+58,7,22:3,Padhi (Aug 2026),yes
+59,7,15:2,Padhi (Aug 2026),yes
+60,7,46:6,Padhi (Aug 2026),yes
+61,7,31:4,Padhi (Aug 2026),yes
+62,7,40:4,Padhi (Aug 2026),yes
+63,7,32:4,Padhi (Aug 2026),yes
+64,7,16:2,Padhi (Aug 2026),yes
+65,7,25:3,Padhi (Aug 2026),yes
+66,7,26:2,Padhi (Aug 2026),yes
+67,7,43:5,Padhi (Aug 2026),yes
+68,7,17:2,Padhi (Aug 2026),yes
+69,7,45:5,Padhi (Aug 2026),yes
+70,7,42:5,Padhi (Aug 2026),yes
+71,7,18:2,Padhi (Aug 2026),yes
+72,7,54:6,Padhi (Aug 2026),yes
+73,7,27:3,Padhi (Aug 2026),yes
+74,7,49:5,Padhi (Aug 2026),yes
+75,7,37:4,Padhi (Aug 2026),yes
+76,7,41:4,Padhi (Aug 2026),yes
+77,7,19:2,Padhi (Aug 2026),yes
+78,7,42:4,Padhi (Aug 2026),yes
+79,7,29:3,Padhi (Aug 2026),yes
+80,7,20:2,Padhi (Aug 2026),yes
+81,7,39:4,Padhi (Aug 2026),yes
+82,7,53:5,Padhi (Aug 2026),yes
+83,7,67:6,Padhi (Aug 2026),yes
+84,7,21:2,Padhi (Aug 2026),yes
+85,7,43:4,Padhi (Aug 2026),yes
+86,7,31:3,Padhi (Aug 2026),yes
+87,7,56:5,Padhi (Aug 2026),yes
+88,7,22:2,Padhi (Aug 2026),yes
+89,7,33:3,Padhi (Aug 2026),yes
+90,7,46:4,Padhi (Aug 2026),yes
+91,7,47:4,Padhi (Aug 2026),yes
+92,7,23:2,Padhi (Aug 2026),yes
+93,7,48:3,Padhi (Aug 2026),yes
+94,7,35:3,Padhi (Aug 2026),yes
+95,7,48:4,Padhi (Aug 2026),yes
+96,7,24:2,Padhi (Aug 2026),yes
+97,7,36:3,Padhi (Aug 2026),yes
+98,7,92:7,Padhi (Aug 2026),yes
+99,7,25:2,Padhi (Aug 2026),yes
+100,7,88:7,Padhi (Aug 2026),yes
+101,7,50:4,Padhi (Aug 2026),yes
+102,7,37:3,Padhi (Aug 2026),yes
+103,7,54:4,Padhi (Aug 2026),yes
+104,7,39:3,Padhi (Aug 2026),yes
+105,7,52:4,Padhi (Aug 2026),yes
+106,7,64:5,Padhi (Aug 2026),yes
+107,7,40:3,Padhi (Aug 2026),yes
+108,7,27:2,Padhi (Aug 2026),yes
+109,7,56:4,Padhi (Aug 2026),yes
+110,7,59:4,Padhi (Aug 2026),yes
+111,7,58:4,Kitajima (Dec 2026),yes
+112,7,71:5,Kitajima (Dec 2026),yes
+113,7,28:2,Kitajima (Dec 2026),yes
+114,7,104:7,Kitajima (Dec 2026),yes
+115,7,102:7,Kitajima (Dec 2026),yes
+116,7,75:5,Kitajima (Dec 2026),yes
+117,7,29:2,Kitajima (Dec 2026),yes
+118,7,44:3,Kitajima (Dec 2026),yes
+119,7,45:3,Kitajima (Dec 2026),yes
+120,7,108:7,Kitajima (Dec 2026),yes
 121,7,30:2,Kitajima (Dec 2026),no
 122,7,46:3,Kitajima (Dec 2026),no
 123,7,70:5,Kitajima (Dec 2026),no
@@ -6695,38 +8883,38 @@ columns,rows,bites_column_row,first_published,checked_here
 46,8,31:6,Padhi (Aug 2026),yes
 47,8,16:3,Padhi (Aug 2026),yes
 48,8,27:5,Padhi (Aug 2026),yes
-49,8,13:2,Padhi (Aug 2026),no
-50,8,23:4,Padhi (Aug 2026),no
-51,8,11:2,Padhi (Aug 2026),no
-52,8,12:2,Padhi (Aug 2026),no
-53,8,25:4,Padhi (Aug 2026),no
-54,8,45:7,Padhi (Aug 2026),no
-55,8,31:5,Padhi (Aug 2026),no
-56,8,38:6,Padhi (Aug 2026),no
-57,8,35:6,Padhi (Aug 2026),no
-58,8,24:3,Padhi (Aug 2026),no
-59,8,49:7,Padhi (Aug 2026),no
-60,8,59:8,Padhi (Aug 2026),no
-61,8,20:3,Kitajima (Dec 2026),no
-62,8,30:4,Kitajima (Dec 2026),no
-63,8,14:2,Kitajima (Dec 2026),no
-64,8,37:5,Kitajima (Dec 2026),no
-65,8,30:3,Kitajima (Dec 2026),no
-66,8,54:7,Kitajima (Dec 2026),no
-67,8,15:2,Kitajima (Dec 2026),no
-68,8,22:3,Kitajima (Dec 2026),no
-69,8,20:2,Kitajima (Dec 2026),no
-70,8,32:4,Kitajima (Dec 2026),no
-71,8,23:3,Kitajima (Dec 2026),no
-72,8,16:2,Kitajima (Dec 2026),no
-73,8,66:6 57:7,Kitajima (Dec 2026),earlier
-74,8,34:4,Kitajima (Dec 2026),no
-75,8,65:7,Kitajima (Dec 2026),no
-76,8,17:2,Kitajima (Dec 2026),no
-77,8,23:2,Kitajima (Dec 2026),no
-78,8,26:3,Kitajima (Dec 2026),no
-79,8,45:5,Kitajima (Dec 2026),no
-80,8,23:5,Kitajima (Dec 2026),no
+49,8,13:2,Padhi (Aug 2026),yes
+50,8,23:4,Padhi (Aug 2026),yes
+51,8,11:2,Padhi (Aug 2026),yes
+52,8,12:2,Padhi (Aug 2026),yes
+53,8,25:4,Padhi (Aug 2026),yes
+54,8,45:7,Padhi (Aug 2026),yes
+55,8,31:5,Padhi (Aug 2026),yes
+56,8,38:6,Padhi (Aug 2026),yes
+57,8,35:6,Padhi (Aug 2026),yes
+58,8,24:3,Padhi (Aug 2026),yes
+59,8,49:7,Padhi (Aug 2026),yes
+60,8,59:8,Padhi (Aug 2026),yes
+61,8,20:3,Kitajima (Dec 2026),yes
+62,8,30:4,Kitajima (Dec 2026),yes
+63,8,14:2,Kitajima (Dec 2026),yes
+64,8,37:5,Kitajima (Dec 2026),yes
+65,8,30:3,Kitajima (Dec 2026),yes
+66,8,54:7,Kitajima (Dec 2026),yes
+67,8,15:2,Kitajima (Dec 2026),yes
+68,8,22:3,Kitajima (Dec 2026),yes
+69,8,20:2,Kitajima (Dec 2026),yes
+70,8,32:4,Kitajima (Dec 2026),yes
+71,8,23:3,Kitajima (Dec 2026),yes
+72,8,16:2,Kitajima (Dec 2026),yes
+73,8,66:6 57:7,Kitajima (Dec 2026),yes
+74,8,34:4,Kitajima (Dec 2026),yes
+75,8,65:7,Kitajima (Dec 2026),yes
+76,8,17:2,Kitajima (Dec 2026),yes
+77,8,23:2,Kitajima (Dec 2026),yes
+78,8,26:3,Kitajima (Dec 2026),yes
+79,8,45:5,Kitajima (Dec 2026),yes
+80,8,23:5,Kitajima (Dec 2026),yes
 81,8,18:2,Kitajima (Dec 2026),no
 82,8,62:5,Kitajima (Dec 2026),no
 83,8,55:6 48:7,Kitajima (Dec 2026),earlier
@@ -6795,15 +8983,15 @@ columns,rows,bites_column_row,first_published,checked_here
 45,9,9:2,Padhi (Aug 2026),yes
 46,9,23:5,Padhi (Aug 2026),yes
 47,9,14:3,Padhi (Aug 2026),yes
-48,9,14:7,Padhi (Aug 2026),no
-49,9,29:6,Padhi (Aug 2026),no
-50,9,10:2,Padhi (Aug 2026),no
-51,9,24:5,Padhi (Aug 2026),no
-52,9,21:4,Padhi (Aug 2026),no
-53,9,16:3,Padhi (Aug 2026),no
-54,9,34:6,Padhi (Aug 2026),no
-55,9,45:8,Padhi (Aug 2026),no
-56,9,23:4,Kitajima (Dec 2026),no
+48,9,14:7,Padhi (Aug 2026),yes
+49,9,29:6,Padhi (Aug 2026),yes
+50,9,10:2,Padhi (Aug 2026),yes
+51,9,24:5,Padhi (Aug 2026),yes
+52,9,21:4,Padhi (Aug 2026),yes
+53,9,16:3,Padhi (Aug 2026),yes
+54,9,34:6,Padhi (Aug 2026),yes
+55,9,45:8,Padhi (Aug 2026),yes
+56,9,23:4,Kitajima (Dec 2026),yes
 57,9,17:3,Kitajima (Dec 2026),no
 58,9,51:8,Kitajima (Dec 2026),no
 59,9,12:2,Kitajima (Dec 2026),no
