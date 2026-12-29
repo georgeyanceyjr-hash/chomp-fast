@@ -176,15 +176,74 @@ It also checks that every block comes back from the disk unchanged. If one doesn
 Positions with the same bottom layers go in the same block. Inside a block, the solver works out the top layers for many positions at a time.</p>
 <p>A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.</p>
 <p>This method has no scratch file, so everything has to fit in memory.</p></div></section>
-<section class="sec" id="checking-a-run-against-itself"><h2>Checking a run against itself</h2><div class="b"><p>A run ends with <code>p_positions</code>, the number of <span class="nb">P-positions</span>, and <code>set_hash</code>, a short code worked out from all of them. If two runs find different <span class="nb">P-positions</span>, their codes will almost certainly be different.</p>
-<p>If you build the solver with <code>-DCROSSCHECK</code>, a square board gets two extra checks:</p>
+<section class="sec" id="how-we-check-the-results"><h2>How we check the results</h2><div class="b"><p>A mistake in the solver could give a wrong answer that looks right. So we check the results in several different ways.</p>
+<h3>What a correct answer looks like</h3>
+<p>A correct list of <span class="nb">P-positions</span> follows two rules:</p>
+<ol>
+<li>If a board is on the list, none of its bites leaves a board on the list.</li>
+<li>If a board is not on the list, at least one of its bites does.</li>
+</ol>
+<picture><source media="(prefers-color-scheme:dark)" srcset="assets/check-rules-dark.svg"><img src="assets/check-rules.svg" width="620" alt="The corner with three squares is a P-position, because neither of its bites leaves a P-position. The 2×2 board is not one, because biting (2,2) leaves that corner."></picture>
+<p>Only one list can follow both rules. We can show that by building it, from the smallest board up:</p>
 <ul>
-<li><strong>Flip every <span class="nb">P-position</span> over its diagonal.</strong> You should get the same set, so <code>mirror_hash</code> must equal <code>set_hash</code>.</li>
-<li><strong>Keep only the <span class="nb">P-positions</span> that fit in the next smaller square.</strong> You should get exactly that square's own <span class="nb">P-positions</span>. So <code>inner_count</code> and <code>inner_hash</code> must equal the <code>p_positions</code> and <code>set_hash</code> from a run of that square.</li>
+<li>The poison on its own is on the list, because there are no bites left that could break rule 1.</li>
+<li>For any other board, look at what its bites leave. Those boards are all smaller, so we already know which of them are on the list.</li>
+<li>If at least one is on the list, this board can't be. If none are, this board must be.</li>
 </ul>
-<p>The solver doesn't use either of these facts to find its answers, so they are a real test.</p>
+<p>There is never a choice to make, so there is only one possible list. Mathematicians call this kind of argument <em>induction</em>.</p>
+<p>This is what makes checking possible. Two correct solvers must give the same list, however differently they work. If their lists differ, at least one solver is wrong.</p>
+<h3>Comparing with a slow solver</h3>
+<p>We also wrote a very simple solver. It goes through the boards from small to large and applies the two rules directly.
+It's much too slow for big boards. But it's short enough to check by reading it, and it shares no code with the fast one.</p>
+<p>The two solvers must find exactly the same <span class="nb">P-positions</span> on 17 rectangles, such as 9×9 and 25×3, and on 8 small 3D blocks. You can run these tests yourself with <code>make check</code>. GitHub also runs them every time we change the code.</p>
+<h3>Solving the same board in different ways</h3>
+<p>The slow solver can't handle big boards, so for those we compare the fast methods with each other. Block Sieve, rows and layers work in very different ways, so they are unlikely to make the same mistake.</p>
+<p>When only one method can handle a board, we run it twice. If we can, we change something the second time, such as turning the board on its side or using a different number of processor cores.</p>
+<h3>The mirror test</h3>
+<p>Flip a board over its diagonal, so that its rows become columns. It's still the same game, because every bite has a mirror image too. So the mirror image of a <span class="nb">P-position</span> must also be a <span class="nb">P-position</span>.</p>
+<p>Here are all five <span class="nb">P-positions</span> that fit in a 3×3 square:</p>
+<picture><source media="(prefers-color-scheme:dark)" srcset="assets/check-flip-dark.svg"><img src="assets/check-flip.svg" width="620" alt="The five P-positions that fit in a 3×3 square. Three are their own mirror images, and the other two are mirror images of each other."></picture>
+<p>If the solver missed one of the bottom two, this test would catch it.</p>
+<h3>The smaller square test</h3>
+<p>Whether a board is a <span class="nb">P-position</span> depends only on its own shape, not on the size of the square you started from. So if you solve 3×3 and keep only the <span class="nb">P-positions</span> that fit in 2×2, you must get exactly the same list as solving 2×2.</p>
+<picture><source media="(prefers-color-scheme:dark)" srcset="assets/check-inside-dark.svg"><img src="assets/check-inside.svg" width="620" alt="Two of the five P-positions fit in a 2×2 square. The other three stick out."></picture>
+<p>Block Sieve doesn't use either fact to find its answers, so both are real tests. Our results for 22×22, 23×23 and 24×24 pass both.</p>
+<p>To run both tests yourself, build the solver this way and solve a square:</p>
 <pre><code class="language-sh">c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
-</code></pre></div></section>
+./chomp 14x14 --method sieve
+</code></pre>
+<p>It prints a few extra numbers. For the mirror test, <code>mirror_hash</code> must equal <code>set_hash</code>. For the smaller square test, <code>inner_count</code> and <code>inner_hash</code> must equal the <code>p_positions</code> and <code>set_hash</code> you get from 13×13.</p>
+<h3>Comparing billions of positions</h3>
+<p>24×24 has 71 billion <span class="nb">P-positions</span>, far too many to compare one by one. Instead, the solver turns the whole list into one short code, called a <em>hash</em>.</p>
+<p>It scrambles each <span class="nb">P-position</span> into a 64-bit number, then adds up all of those numbers and keeps the last 64 bits. The order doesn't change the total, so it doesn't matter which <span class="nb">P-positions</span> were found first.
+If even one is missing, the code changes completely:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th><span class="nb">P-positions</span> that fit in 3×3</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All five</td>
+<td><code>35ef864495e0bf3e</code></td>
+</tr>
+<tr>
+<td>One missing</td>
+<td><code>4d4c4f419bd6b863</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If two runs give the same code and the same count, their lists are almost certainly the same. The chance of two different lists having the same code is about 1 in 18 billion billion.</p>
+<h3>What &quot;Verified by us&quot; means</h3>
+<p>On <a href="grid.html">the grid</a>, a board says <strong>Verified by us</strong> in two cases:</p>
+<ul>
+<li><strong>Someone else published it first.</strong> We solved it too, and our winning bites match theirs.</li>
+<li><strong>We published it first.</strong> We solved it at least twice, and the results match.</li>
+</ul>
+<p>Boards that say <strong>Proved for every size</strong> don't need a computer. There is a proof that covers every board of that kind, however big it is.</p>
+<p>These checks are strong evidence, but they are not a mathematical proof. The best check of all is someone else solving the same boards with their own solver. If you do, <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new">tell us what you find</a>.</p></div></section>
 <section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
 <li>Block Sieve stops at width + height = 63.<br class="sb"> Past that, boards with more than about 10 rows need too much memory.</li>
 <li>You can't pause a run and continue it later.</li>

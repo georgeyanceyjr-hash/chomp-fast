@@ -30,7 +30,7 @@
 | 24×24 | 32,247,603,683,099 | 71,209,164,430 | 35,604,582,227 |
 
 18×18 through 21×21 match earlier solvers in the chomp-fast project. 22×22, 23×23 and 24×24 come from Block Sieve alone, and we could not find a complete solve of any of them published.
-All three pass the solver's [self-checks](how-it-works.md#checking-a-run-against-itself): each set equals its own mirror image, and contains exactly the set for the next smaller square.
+All three pass the [mirror test and the smaller square test](how-it-works.md#how-we-check-the-results).
 22×22 was also run on two different kinds of computer (Intel and Apple), 23×23 three times, and 24×24 twice, with identical results.
 
 **In 3D: P-positions that fit in an n×n×n cube**

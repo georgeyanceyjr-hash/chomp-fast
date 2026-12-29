@@ -146,20 +146,93 @@ A 3D bite can cut through several layers at once. To keep track, the solver has 
 
 This method has no scratch file, so everything has to fit in memory.
 
-## Checking a run against itself
+## How we check the results
 
-A run ends with `p_positions`, the number of P-positions, and `set_hash`, a short code worked out from all of them. If two runs find different P-positions, their codes will almost certainly be different.
+A mistake in the solver could give a wrong answer that looks right. So we check the results in several different ways.
 
-If you build the solver with `-DCROSSCHECK`, a square board gets two extra checks:
+### What a correct answer looks like
 
-- **Flip every P-position over its diagonal.** You should get the same set, so `mirror_hash` must equal `set_hash`.
-- **Keep only the P-positions that fit in the next smaller square.** You should get exactly that square's own P-positions. So `inner_count` and `inner_hash` must equal the `p_positions` and `set_hash` from a run of that square.
+A correct list of P-positions follows two rules:
 
-The solver doesn't use either of these facts to find its answers, so they are a real test.
+1. If a board is on the list, none of its bites leaves a board on the list.
+2. If a board is not on the list, at least one of its bites does.
+
+<img src="assets/check-rules.svg" width="620" alt="The corner with three squares is a P-position, because neither of its bites leaves a P-position. The 2×2 board is not one, because biting (2,2) leaves that corner.">
+
+Only one list can follow both rules. We can show that by building it, from the smallest board up:
+
+- The poison on its own is on the list, because there are no bites left that could break rule 1.
+- For any other board, look at what its bites leave. Those boards are all smaller, so we already know which of them are on the list.
+- If at least one is on the list, this board can't be. If none are, this board must be.
+
+There is never a choice to make, so there is only one possible list. Mathematicians call this kind of argument *induction*.
+
+This is what makes checking possible. Two correct solvers must give the same list, however differently they work. If their lists differ, at least one solver is wrong.
+
+### Comparing with a slow solver
+
+We also wrote a very simple solver. It goes through the boards from small to large and applies the two rules directly.
+It's much too slow for big boards. But it's short enough to check by reading it, and it shares no code with the fast one.
+
+The two solvers must find exactly the same P-positions on 17 rectangles, such as 9×9 and 25×3, and on 8 small 3D blocks. You can run these tests yourself with `make check`. GitHub also runs them every time we change the code.
+
+### Solving the same board in different ways
+
+The slow solver can't handle big boards, so for those we compare the fast methods with each other. Block Sieve, rows and layers work in very different ways, so they are unlikely to make the same mistake.
+
+When only one method can handle a board, we run it twice. If we can, we change something the second time, such as turning the board on its side or using a different number of processor cores.
+
+### The mirror test
+
+Flip a board over its diagonal, so that its rows become columns. It's still the same game, because every bite has a mirror image too. So the mirror image of a P-position must also be a P-position.
+
+Here are all five P-positions that fit in a 3×3 square:
+
+<img src="assets/check-flip.svg" width="620" alt="The five P-positions that fit in a 3×3 square. Three are their own mirror images, and the other two are mirror images of each other.">
+
+If the solver missed one of the bottom two, this test would catch it.
+
+### The smaller square test
+
+Whether a board is a P-position depends only on its own shape, not on the size of the square you started from. So if you solve 3×3 and keep only the P-positions that fit in 2×2, you must get exactly the same list as solving 2×2.
+
+<img src="assets/check-inside.svg" width="620" alt="Two of the five P-positions fit in a 2×2 square. The other three stick out.">
+
+Block Sieve doesn't use either fact to find its answers, so both are real tests. Our results for 22×22, 23×23 and 24×24 pass both.
+
+To run both tests yourself, build the solver this way and solve a square:
 
 ```sh
 c++ -DCROSSCHECK -O3 -march=native -std=c++17 -pthread src/chomp.cpp -o chomp
+./chomp 14x14 --method sieve
 ```
+
+It prints a few extra numbers. For the mirror test, `mirror_hash` must equal `set_hash`. For the smaller square test, `inner_count` and `inner_hash` must equal the `p_positions` and `set_hash` you get from 13×13.
+
+### Comparing billions of positions
+
+24×24 has 71 billion P-positions, far too many to compare one by one. Instead, the solver turns the whole list into one short code, called a *hash*.
+
+It scrambles each P-position into a 64-bit number, then adds up all of those numbers and keeps the last 64 bits. The order doesn't change the total, so it doesn't matter which P-positions were found first.
+If even one is missing, the code changes completely:
+
+| P-positions that fit in 3×3 | Code |
+|---|---|
+| All five | `35ef864495e0bf3e` |
+| One missing | `4d4c4f419bd6b863` |
+
+If two runs give the same code and the same count, their lists are almost certainly the same. The chance of two different lists having the same code is about 1 in 18 billion billion.
+
+### What "Verified by us" means
+
+On [the grid](grid.html), a board says **Verified by us** in two cases:
+
+- **Someone else published it first.** We solved it too, and our winning bites match theirs.
+- **We published it first.** We solved it at least twice, and the results match.
+
+Boards that say **Proved for every size** don't need a computer. There is a proof that covers every board of that kind, however big it is.
+
+These checks are strong evidence, but they are not a mathematical proof. The best check of all is someone else solving the same boards with their own solver. If you do, [tell us what you find](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
 
 ## Limits
 
