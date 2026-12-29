@@ -9,13 +9,16 @@
 #include "sieve.h"
 #include "rows.h"
 #include "layers.h"
+#ifdef __APPLE__
+#include <sys/sysctl.h>
+#endif
 #include <unistd.h>
 
 static const char*HELP=
 "usage: chomp SIZE [options]        SIZE is like 24x24, 100000x3 or 6x6x6\n"
 "  --openings          list every winning first bite of every board that fits inside\n"
 "  --out FILE          write every P-position to a new file\n"
-"  --workers N         cores to use (default: all of them)\n"
+"  --workers N         cores to use (default: all, or just the fast ones for 4 or 5 rows on a Mac)\n"
 "  --method NAME       sieve, rows or layers, instead of the one it would pick\n"
 "  --memory GB         how much memory it may use (default: 3/4 of what there is)\n"
 "  --scratch FILE      sieve: where finished work goes when it doesn't fit in memory\n"
@@ -23,6 +26,12 @@ static const char*HELP=
 "  --block N           sieve: 12 to 40 symbols are solved at a time\n"
 "  --depth N           layers: 2 to 4 layers are solved at a time; also keeps the block the way you typed it\n";
 
+// a Mac has fast and slow cores: how many are fast (elsewhere, all of them)
+static int fastCores(){
+#ifdef __APPLE__
+  int n=0;size_t z=sizeof n;if(!sysctlbyname("hw.perflevel0.logicalcpu",&n,&z,nullptr,0)&&n>0)return n;
+#endif
+  return 1<<20;}
 int main(int c,char**v){try{
   std::vector<int> d;int i=1,workers=0,block=0,depth=0;double memory=0;bool openings=false;const char*file=nullptr,*scratch=nullptr,*second=nullptr;double first=0;std::string method;bool old=false;
   auto number=[&](const char*s){char*e;const double x=strtod(s,&e);if(e==s||*e||!(x>0))throw std::runtime_error(std::string("not a number: ")+s);return x;};
@@ -37,7 +46,7 @@ int main(int c,char**v){try{
     old=true;if(c<4){fputs(HELP,stderr);return 2;}d={(int)number(v[1]),(int)number(v[2])};workers=number(v[3]);if(c>4){if(!strcmp(v[4],"openings"))openings=true;else if(strcmp(v[4],"-"))file=v[4];}
     if(c>5)block=number(v[5]);if(c>7){memory=number(v[6]);scratch=v[7];}if(c>9){first=number(v[8]);second=v[9];}}
   if(d.size()<2||d.size()>3)throw std::runtime_error("SIZE has two or three sides");
-  if(!workers)workers=std::max(1u,std::thread::hardware_concurrency());if(workers<1||workers>1024)throw std::runtime_error("workers: 1 to 1024");
+  const bool all=!workers;if(all)workers=std::max(1u,std::thread::hardware_concurrency());if(workers<1||workers>1024)throw std::runtime_error("workers: 1 to 1024");
   const double ram=(double)sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGESIZE)/1e9;const double most=(memory?memory:ram*.75)*1e9;
   const bool flat=d.size()==2;const int W=flat?std::max(d[0],d[1]):0,H=flat?std::min(d[0],d[1]):0;
   if(method.empty()){
@@ -46,6 +55,7 @@ int main(int c,char**v){try{
     else if(W+H>(H<8?0:H==8?46:55)&&H<=10&&rows::need(H,W,workers)<most)method="rows";   // where rows gets faster than the sieve, by timing both
     else if(W+H<=63)method="sieve";
     else method="layers";}
+  if(all&&method=="rows"&&(H==4||H==5))workers=std::min(workers,fastCores());   // with so few rows, the fast cores would only wait for the slow ones
   Result R;const u64 t0=now();
   if(method=="sieve"){if(!flat)throw std::runtime_error("the sieve method is for 2D");sieve::Options o;o.block=block;o.memory=memory?memory:ram*.6;o.scratch=scratch;o.second=second;o.first=first;o.file=file;o.openings=openings;
     if(file||old)sieve::run(d[0],d[1],workers,o,R);else sieve::run(W,H,workers,o,R);}

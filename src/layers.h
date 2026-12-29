@@ -261,7 +261,7 @@ static void run(const int d[3],int workers,int depth,bool openings,const char*fi
   if(!depth&&!file){                                           // no depth given: turn the block the fastest way, and pick the depth to go with it
     std::sort(w.begin(),w.end(),[&](int a,int b){return d[a]!=d[b]?d[a]<d[b]:a<b;});
     if(d[w[1]]<d[w[2]]||d[w[0]]<4)std::swap(w[0],w[1]);        // the short side and the long side make a layer, unless the two long sides are equal
-    double n=1;for(int i=1;i<=d[w[1]];++i)n=n*(d[w[2]]+i)/i;depth=n<200?4:n<(d[w[0]]<5?500:1000)?3:2;}
+    double n=1;for(int i=1;i<=d[w[1]];++i)n=n*(d[w[2]]+i)/i;depth=n<200?4:n<(d[w[0]]<5?500:1500)?3:2;}
   Sieve s(d[w[0]],d[w[1]],d[w[2]],workers,depth?depth:3,w);
   if(file){s.out=fopen(file,"wbx");if(!s.out)throw std::runtime_error("output exists or cannot be opened");}
   s.run();if(s.out){for(auto&k:s.ws)s.flush(k);if(fclose(s.out))throw std::runtime_error("write failed");}
