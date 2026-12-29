@@ -42,6 +42,8 @@ button{font:inherit;font-weight:600;padding:7px 13px;border:0;border-radius:8px;
 #d .cr{margin:8px 0 0;font-size:14px;color:var(--soft)}@media(max-width:700px){#d.low{max-height:46%;overflow:auto}}#d .go{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:right;text-decoration:underline;text-underline-offset:3px}#d tr.on td{background:var(--hit);color:#111}#d tr.on a{color:#111}#d dd a:hover{background:var(--hit);color:#111}#z button:disabled{opacity:.35;cursor:default}#d .cr .pl{float:right;font-weight:600;color:var(--two)}#d dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 0;font-size:14px}#d dt{color:var(--soft)}#d dd{margin:0}
 #d table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#d td{padding:3px 0;border-top:1px solid var(--line)}#d td+td{text-align:right}
 #x{position:absolute;right:10px;top:10px;background:none;color:var(--soft);padding:4px 8px}
+#big{position:absolute;right:42px;top:10px;background:none;color:var(--soft);padding:5px 7px;line-height:0;border:0;cursor:pointer}#big svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#x:hover,#big:hover{color:var(--ink)}#d:has(#big) h2{margin-right:60px}
+#d.full{left:12px;right:12px;top:12px;bottom:12px;width:auto;max-width:none;max-height:none;display:flex;flex-direction:column;padding:20px 24px;z-index:6}#d.full h2{font-size:30px;letter-spacing:-.03em}#d.full p{font-size:17px}#d.full .cr{font-size:14px}#d.full canvas{flex:1;height:auto;min-height:0;margin:16px 0}#d.full>*{flex-shrink:0}#d.full>canvas{flex-shrink:1}#d.full[hidden]{display:none}#d.full #x{right:18px;top:20px}#d.full #big{right:50px;top:20px}@media(max-width:640px){#d.full{padding:14px 16px}#d.full h2{font-size:22px}#d.full p{font-size:15px}#d.full #x{right:10px;top:10px}#d.full #big{right:42px;top:10px}}
 a{color:inherit}
 @media(max-width:640px){header{padding:12px 16px}#key{padding:9px 16px}nav{margin-left:0;font-size:15px}header img{height:34px}header p{display:none}#t{margin-left:0}input{font-size:16px}#w{width:158px}#n span{display:none}#t{column-gap:6px}#hl{width:62px}}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
@@ -141,20 +143,24 @@ const R='https://github.com/',K=R+'Kitatai/chomp-forward-sieve/blob/main/',SRC={
   'Garg (2026)':w=>'https://doi.org/10.5281/zenodo.'+(w>500?'25305142':'19543929'),'Padhi (Aug 2026)':(w,h,n)=>n>1?'https://arxiv.org/abs/2608.11290':R+'jaideepsaipadhi/chomp-three-winning-moves/blob/main/tb_'+{5:'5x150',6:'7x110',7:'7x110',8:'8x60',9:'9x55',10:'10x45'}[h]+'.out',
   [US]:(w,h)=>R+`georgeyanceyjr-hash/chomp-fast/blob/main/docs/${h===3?'three-rows':'first-moves'}.csv`},
   cite=(x,w,h,n)=>{const u=SRC[x];return u?`<a href="${typeof u==='string'?u:u(Math.max(w,h),Math.min(w,h),n)}" target="_blank" rel="noopener">${x}</a>`:x};
+// the panel can fill the screen, and stays that way from one to the next until it is closed or made small again
+const bigger=()=>`<button id="big" type="button" aria-label="${$('d').classList.contains('full')?'Make it small again':'Make it bigger'}" title="${$('d').classList.contains('full')?'Smaller':'Bigger'}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${$('d').classList.contains('full')?'M14 2 9.5 6.5M9.5 2.8v3.7h3.7M2 14l4.5-4.5M6.5 13.2V9.5H2.8':'M9.5 6.5 14 2M10 2h4v4M6.5 9.5 2 14M6 14H2v-4'}"/></svg></button>`;
 function show(w,h,go){
   leave();  sel=key(w,h);const b=get(w,h),d=$('d');
   if(go){mark('');if(Z<34){Z=60;size()}g.scrollLeft=(w-1)*Z-(g.clientWidth-HX-Z)/2;g.scrollTop=(h-1)*Z-(g.clientHeight-HY-Z)/3;}
   draw();d.hidden=false;
   if(!b){d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${wait&&Math.min(w,h)===3&&Math.max(w,h)>DATA?wait:'Not solved yet.'}</p>`;}
   else{const n=b.m.length;
-    d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${n?`<dl><dt>First published</dt><dd>${cite(b.by,w,h,n)}</dd>${(v=>v?`<dt>Verified by us</dt><dd>${v}</dd>`:'')({yes:'Yes',earlier:'Yes',proved:'Proved for every size'}[b.ok])}</dl><p class="cr"><a href="credits.html#how-credit-works">How credit works</a>${Math.max(w,h)<=21?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me">Play this board</a>`:''}</p>`:''}`;
-    const c=d.querySelector('canvas');if(c){const k=devicePixelRatio||1,W=278,z=Math.min(W/w,150/h),zx=h>60*w?5:z,zy=w>60*h?5:z,H=h*zy;c.width=W*k;c.height=H*k;c.style.height=H+'px';const t=c.getContext('2d'),v=css;t.scale(k,k);const e=z>4?Math.max(.5,z*.08):0,gx=zx>z?.5:e,gy=zy>z?.5:e,box=(x,y,n,o,f)=>{t.fillStyle=f;t.fillRect(x*zx+gx,(h-o-y)*zy+gy,n*zx-2*gx,o*zy-2*gy)},spot=(x,y,f)=>{const s=Math.max(3,zx),q=Math.max(3,zy);t.fillStyle=f;z>=3?box(x,y,1,1,f):t.fillRect(Math.min(W-s,(x+.5)*zx-s/2),Math.max(0,Math.min(H-q,(h-.5-y)*zy-q/2)),s,q)};
+    d.innerHTML=`${w*h>1?bigger():''}<button id="x" aria-label="Close">✕</button><h2>${w} × ${h}</h2><p>${n?`${['','One winning first bite','Two winning first bites','Three winning first bites'][n]}: <b>${b.m.map(m=>`(${m[0]},${m[1]})`).join(', ')}</b>`:'Only the poison is left, so whoever moves loses.'}</p>${w*h>1?'<canvas></canvas>':''}${n?`<dl><dt>First published</dt><dd>${cite(b.by,w,h,n)}</dd>${(v=>v?`<dt>Verified by us</dt><dd>${v}</dd>`:'')({yes:'Yes',earlier:'Yes',proved:'Proved for every size'}[b.ok])}</dl><p class="cr"><a href="credits.html#how-credit-works">How credit works</a>${Math.max(w,h)<=21?`<a class="pl" href="play.html#board=${w}x${h}&vs=bot&first=me">Play this board</a>`:''}</p>`:''}`;
+    const full=d.classList.contains('full'),c=d.querySelector('canvas');if(c&&full){c.style.width='100%';c.style.height='0'}
+    if($('big'))$('big').onclick=()=>{d.classList.toggle('full');pinned=true;show(w,h)};
+    if(c){const k=devicePixelRatio||1,W=full?c.clientWidth:278,T=full?c.clientHeight:150,z=Math.min(W/w,T/h,full?90:1e9),zx=h>60*w?(full?12:5):z,zy=w>60*h?(full?12:5):z,H=h*zy;c.width=W*k;c.height=(full?T:H)*k;c.style.height=full?'':H+'px';const t=c.getContext('2d'),v=css;t.scale(k,k);if(full)t.translate((W-w*zx)/2,(T-H)/2);const e=z>4?Math.max(.5,z*.08):0,gx=zx>z?.5:e,gy=zy>z?.5:e,box=(x,y,n,o,f)=>{t.fillStyle=f;t.fillRect(x*zx+gx,(h-o-y)*zy+gy,n*zx-2*gx,o*zy-2*gy)},spot=(x,y,f)=>{const s=Math.max(3,zx),q=Math.max(3,zy);t.fillStyle=f;z>=3?box(x,y,1,1,f):t.fillRect(Math.min(W-s,(x+.5)*zx-s/2),Math.max(0,Math.min(H-q,(h-.5-y)*zy-q/2)),s,q)};
       const cut=(i,n,all)=>all?Array.from({length:n+1},(_,k)=>k):[0,...b.m.map(m=>m[i]-1).filter(x=>x).sort((p,q)=>p-q),n],xs=cut(0,w,e||h>w&&w<100),ys=cut(1,h,e||h<=w&&h<100),bo=v('--board');   // big boards are drawn in runs, small ones square by square
       for(let j=0;j+1<ys.length;j++)for(let i=0;i+1<xs.length;i++){let gone=0;for(const m of b.m)if(xs[i]>=m[0]-1&&ys[j]>=m[1]-1)gone++;t.globalAlpha=gone?Math.max(.22,.62-.2*gone):1;box(xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j],bo)}
       t.globalAlpha=1;spot(0,0,v('--two'));for(const m of b.m)spot(m[0]-1,m[1]-1,v('--hit'))}}
   const a=d.querySelector('dd a');if(a){a.onpointerenter=e=>{if(e.pointerType==='mouse'){who=b.by;soon()}};a.onfocus=()=>{who=b.by;soon()};a.onpointerleave=a.onblur=()=>{who='';soon()}}   // the name lights up that person's boards
-  $('x').onclick=()=>{d.hidden=true;sel=null;pinned=false;leave();draw()};
-  clear(w,h);
+  $('x').onclick=()=>{d.hidden=true;d.classList.remove('full');sel=null;pinned=false;leave();draw()};
+  if(!d.classList.contains('full'))clear(w,h);
 }
 // keep the panel off the board it is about: move it to the other side, or, where there is no room beside it, scroll the board up
 function clear(w,h){const d=$('d'),near=m=>{const x=HX+(w-1)*Z-g.scrollLeft,y=HY+(h-1)*Z-g.scrollTop;return x+Z+m>d.offsetLeft&&x-m<d.offsetLeft+d.offsetWidth&&y+Z+m>d.offsetTop&&y-m<d.offsetTop+d.offsetHeight};
@@ -170,7 +176,7 @@ const addr=()=>{const h=pinned&&sel?`#${Math.floor(sel/2e5)}x${sel%2e5}`:held?'#
 function here(){const m=/^#(\d+)x(\d+)$/i.exec(location.hash),w=m&&+m[1],h=m&&+m[2];if(m&&w>0&&h>0&&w<=N&&h<=N){pinned=true;show(w,h,1);return}
   const k=/^#by=(.+)$/.exec(location.hash),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p)people(p[0])}   // links on the credits page end in #by=name
 addEventListener('hashchange',here);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){$('d').hidden=true;pinned=false;sel=null;leave();soon()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('d').hidden){if($('d').classList.contains('full')&&$('big')){$('big').click();return}$('d').classList.remove('full');$('d').hidden=true;pinned=false;sel=null;leave();soon()}});
 g.addEventListener('click',e=>{const c=pick(e);if(c){pinned=true;show(...c)}});
 g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||pinned)return;const c=pick(e);if(!c||!get(...c)){if(!$('d').hidden){$('d').hidden=true;sel=null;soon()}return}if(sel!==key(...c))show(...c)});
 g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!$('d').matches(':hover')){$('d').hidden=true;sel=null;soon()}});
@@ -190,7 +196,7 @@ const WHO=[['Schuh (1952)','https://aeb.win.tue.nl/games/chomp.html#:~:text=Thes
   credits=n=>`<table>${WHO.filter(w=>n[w[0]]).map(([k,u])=>`<tr data-by="${k}"><td><a href="${u}" target="_blank" rel="noopener">${k}</a></td><td><button type="button" class="go" title="Show them all">${typeof n[k]==='number'?n[k].toLocaleString('en-US'):n[k]}</button></td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`;
 let owed={};
 // Pointing at a name in the credits lights up that person's boards. The view stays as it is.
-const leave=()=>{who=held='';$('d').classList.remove('low')};
+const leave=()=>{who=held='';$('d').classList.remove('low')};addEventListener('resize',()=>{if(sel&&$('d').classList.contains('full'))show(Math.floor(sel/2e5),sel%2e5)});
 // zoom to fit everything someone published, clear of the credits panel: either above it or to its left, whichever is bigger
 const whole=k=>{let a=N,b=N,c=0,e=0;for(const [w,h,m,by] of cells)if(by===k&&w>=h){a=Math.min(a,w);b=Math.min(b,h);c=Math.max(c,w);e=Math.max(e,h)}if(!c)return;
   sel=null;MIN=VIEWS.all();if(k==='Schuh (1952)'){mark('all');Z=MIN;size();lim();g.scrollLeft=g.scrollTop=0;soon();return}
@@ -199,13 +205,13 @@ const whole=k=>{let a=N,b=N,c=0,e=0;for(const [w,h,m,by] of cells)if(by===k&&w>=
   const [x,y]=z(...up)>=z(...lf)?up:lf;
   mark('');Z=z(x,y);size();lim();g.scrollLeft=(a-1)*Z-(x-(c-a+1)*Z)/2;g.scrollTop=(b-1)*Z-(y-(e-b+1)*Z)/2;soon()};
 const people=k=>{const d=$('d');if(!k&&!d.hidden&&d.querySelector('tr[data-by]'))return;leave();pinned=true;sel=null;draw();
-  d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>How many boards each person published first. Point at a name to light up their boards. Click a number to see them all.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
+  d.classList.remove('full');d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>Credits</h2><p>How many boards each person published first. Point at a name to light up their boards. Click a number to see them all.</p>${credits(owed)}`;d.classList.add('low');d.scrollTop=0;
   const lit=k=>{who=k||held;for(const e of d.querySelectorAll('tr[data-by]'))e.classList.toggle('on',e.dataset.by===who);soon()};
   for(const e of d.querySelectorAll('tr[data-by]')){const k=e.dataset.by;e.onpointerenter=v=>{if(v.pointerType==='mouse')lit(k)};e.onpointerleave=v=>{if(v.pointerType==='mouse')lit('')};e.onfocusin=()=>lit(k);e.onfocusout=()=>lit('');e.querySelector('.go').onclick=()=>{held=k;lit(k);whole(k)}}
   $('x').onclick=()=>{d.hidden=true;pinned=false;sel=null;leave();soon()};
   if(k){const r=d.querySelector(`tr[data-by="${k}"]`);if(r){r.querySelector('.go').click();r.scrollIntoView({block:'nearest'})}}};
 $('cb').onclick=()=>people();
-$('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
+$('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.classList.remove('full');d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
 fetch('first-moves.csv?v=3a239115').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
   for(const [k,b] of M){const w=Math.floor(k/2e5),h=k%2e5;cells.push([w,h,b.m,b.by]);}
