@@ -50,8 +50,11 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 @media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding:32px 0}.sec h2{position:static}.in{font-size:18px}.side{grid-template-columns:minmax(0,1fr)}.t td,.t th{padding-right:16px}.t.who th{white-space:normal;padding-right:12px}.who th+th{width:72px}.who td{padding-right:12px}.who td+td.w{font-size:13px}.who td:first-child{font-size:16px}.who td+td{font-size:17px}pre{font-size:13px;padding:14px 16px}}
 .nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}.jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{padding:7px 14px;border-radius:9px;background:var(--head);color:var(--ink);font-size:15.5px;font-weight:600;text-decoration:none}.jump a:hover{background:var(--two);color:var(--twoi)}
 .sec{scroll-margin-top:8px}.b ul{padding:0;list-style:none}.bib li{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 20px;padding:14px 0;max-width:none;border-top:1px solid var(--line)}.bib li:first-child{border:0;padding-top:0}.bib li:last-child{padding-bottom:0}.bib .y{grid-column:2;grid-row:1;text-align:right;font-size:15.5px;line-height:1.7;color:var(--soft);font-variant-numeric:tabular-nums}.bib div{grid-column:1;grid-row:1}.bib div>em{font-style:normal}.bib div>:is(a,em):first-child{font-size:18.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}.bib .a{display:block;font-size:16px;color:var(--soft);line-height:1.5;margin-top:1px}.bib .sec p,.bib p{margin:2px 0 0;font-size:16.5px;line-height:1.5}
-.seq{margin-top:20px!important}.seq li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 18px;margin:0!important;padding:9px 0;max-width:none;border-top:1px solid var(--line);font-size:16.5px;line-height:1.45}.seq li>a{font-weight:600;font-variant-numeric:tabular-nums}
 .ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 28px}.ppl li{margin:0!important;padding:0!important;border:0!important;font-size:15.5px;color:var(--soft)}.ppl b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.01em}@media(max-width:480px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}}
+.in+.jump{margin-top:20px}.tm{display:flex;flex-wrap:wrap;gap:4px;height:34px;overflow:hidden;font-variant-numeric:tabular-nums}.tm i{font-style:normal;font-size:15px;font-weight:600;min-width:34px;height:34px;line-height:34px;padding:0 7px;text-align:center;border-radius:6px;background:var(--head);color:var(--ink)}.tm i:first-child{background:var(--two);color:var(--twoi)}
+.peek{display:block;margin-top:16px;text-decoration:none}.peek:hover i{background:var(--two);color:var(--twoi)}
+.oe li{margin:0!important;padding:20px 0;max-width:none;border-top:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;align-items:baseline}.oe li:first-child{border:0;padding-top:0}.oe li:last-child{padding-bottom:0}.oe li>a{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.oe p{margin:0;font-size:18px;line-height:1.4;max-width:none}.oe .a{grid-column:2;font-size:15px;color:var(--soft);line-height:1.5}.oe .tm{grid-column:1/-1;margin-top:12px}
+@media(max-width:760px){.oe li{grid-template-columns:minmax(0,1fr)}.oe .a{grid-column:1}.oe p{font-size:17px}.tm i{font-size:14px;min-width:30px;padding:0 6px}}
 </style>
 </head>
 <body>
@@ -113,39 +116,9 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <li><span class="y">2017</span><div><a href="https://arxiv.org/abs/1705.11034">Chomp on numerical semigroups</a><span class="a">García-Marco and Knauer</span></div></li>
 <li><span class="y">2026</span><div><a href="other-kinds.html">Other kinds of Chomp</a><span class="a">The <span class="nb">chomp-fast</span> project</span><p>Our own page, with divisors, endless boards, graphs and sets.</p></div></li>
 </ul></div></section>
-<section class="sec" id="sequences-in-the-oeis"><h2>Sequences in the OEIS</h2><div class="b"><p>Lists of numbers from Chomp in the <a href="https://oeis.org">On-Line Encyclopedia of Integer Sequences</a>. A Grundy value of 0 means a <span class="nb">P-position</span>.</p><ul class="seq">
-<li><a href="https://oeis.org/A029899">A029899</a><span>How many <span class="nb">P-positions</span> have up to three rows and n columns.</span></li>
-<li><a href="https://oeis.org/A029900">A029900</a><span>Three rows: the widths where the winning first bite is in row 2.</span></li>
-<li><a href="https://oeis.org/A029901">A029901</a><span>Three rows: the widths where the winning first bite is in row 3.</span></li>
-<li><a href="https://oeis.org/A029902">A029902</a><span>The winning column on each board in A029901, minus one.</span></li>
-<li><a href="https://oeis.org/A029903">A029903</a><span>Three rows: the gap between the two longer rows that repeats forever, for each shortest row in A029905.</span></li>
-<li><a href="https://oeis.org/A029904">A029904</a><span>Where each of those gaps starts to repeat.</span></li>
-<li><a href="https://oeis.org/A029905">A029905</a><span>Three rows: the shortest rows where one gap repeats forever.</span></li>
-<li><a href="https://oeis.org/A069001">A069001</a><span>The Grundy value of a 3×n board.</span></li>
-<li><a href="https://oeis.org/A112470">A112470</a><span>How many <span class="nb">P-positions</span> have n squares.</span></li>
-<li><a href="https://oeis.org/A112471">A112471</a><span>How many N-positions have n squares.</span></li>
-<li><a href="https://oeis.org/A112472">A112472</a><span>How many N-positions have n squares and exactly one winning bite.</span></li>
-<li><a href="https://oeis.org/A112473">A112473</a><span>How many N-positions have n squares and two or more winning bites.</span></li>
-<li><a href="https://oeis.org/A152001">A152001</a><span>Five rows: every p where rows of p, r, r, r, r make a <span class="nb">P-position</span>.</span></li>
-<li><a href="https://oeis.org/A152002">A152002</a><span>Five rows: every p where rows of p, p, r, r, r make a <span class="nb">P-position</span>.</span></li>
-<li><a href="https://oeis.org/A152003">A152003</a><span>Five rows: every r where rows of p, p, p, r, r make a <span class="nb">P-position</span>.</span></li>
-<li><a href="https://oeis.org/A152004">A152004</a><span>Four rows: every p where rows of p, p, r, r make a <span class="nb">P-position</span>.</span></li>
-<li><a href="https://oeis.org/A225366">A225366</a><span>The Grundy value of an n×n board.</span></li>
-<li><a href="https://oeis.org/A284686">A284686</a><span>All the winning bites on every position with n squares, added up.</span></li>
-<li><a href="https://oeis.org/A284687">A284687</a><span>How many positions have n squares and Grundy value 1.</span></li>
-<li><a href="https://oeis.org/A284688">A284688</a><span>How many positions have n squares and Grundy value 2.</span></li>
-<li><a href="https://oeis.org/A284689">A284689</a><span>How many positions have n squares and Grundy value 3.</span></li>
-<li><a href="https://oeis.org/A284690">A284690</a><span>How many positions have n squares and Grundy value 4.</span></li>
-<li><a href="https://oeis.org/A284692">A284692</a><span>How many positions have n squares and Grundy value 5.</span></li>
-<li><a href="https://oeis.org/A284693">A284693</a><span>How many positions have n squares and Grundy value 6.</span></li>
-<li><a href="https://oeis.org/A284780">A284780</a><span>How many positions have n squares and Grundy value 7.</span></li>
-<li><a href="https://oeis.org/A284781">A284781</a><span>How many positions have n squares and Grundy value 8.</span></li>
-<li><a href="https://oeis.org/A284782">A284782</a><span>How many positions have n squares and Grundy value 9.</span></li>
-<li><a href="https://oeis.org/A284784">A284784</a><span>How many positions have n squares and Grundy value 10.</span></li>
-<li><a href="https://oeis.org/A284965">A284965</a><span>The same as A284687, counting only shapes that are their own mirror image.</span></li>
-<li><a href="https://oeis.org/A395126">A395126</a><span>Four rows: the shortest row of every <span class="nb">P-position</span>, listed in order.</span></li>
-<li><a href="https://oeis.org/A401278">A401278</a><span>How many positions have n squares, split up by Grundy value. The first column is A112470.</span></li>
-</ul></div></section>
+<section class="sec" id="sequences-in-the-oeis"><h2>Sequences in the OEIS</h2><div class="b"><ul class="bib">
+<li><span class="y">2026</span><div><a href="chomp-oeis.html">Chomp OEIS</a><span class="a">The <span class="nb">chomp-fast</span> project</span><p>The 31 Chomp sequences we found in the OEIS, with the first numbers in each.</p></div></li>
+</ul><a class="peek" href="chomp-oeis.html" aria-label="Chomp OEIS"><span class="tm"><i>0</i> <i>1</i> <i>0</i> <i>1</i> <i>0</i> <i>3</i> <i>0</i> <i>3</i> <i>2</i> <i>5</i> <i>2</i> <i>3</i> <i>10</i> <i>9</i> <i>10</i> <i>9</i> <i>14</i> <i>17</i> <i>14</i> <i>23</i> <i>42</i> <i>45</i> <i>28</i> <i>55</i> <i>74</i> <i>67</i> </span></a></div></section>
 <section class="sec" id="people"><h2>People</h2><div class="b"><ul class="ppl">
 <li><b>Frederik Schuh</b><a href="https://en.wikipedia.org/wiki/Frederik_Schuh">Wikipedia</a></li>
 <li><b>David Gale</b><a href="https://senate.universityofcalifornia.edu/_files/inmemoriam/html/davidgale.html">UC Berkeley</a> · <a href="https://en.wikipedia.org/wiki/David_Gale">Wikipedia</a></li>
