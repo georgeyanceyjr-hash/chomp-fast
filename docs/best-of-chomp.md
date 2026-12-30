@@ -4,13 +4,8 @@
 - [Mathematical mysteries: Chomp](https://plus.maths.org/content/mathematical-mysteries-chomp), Helen Joyce, 2001: a friendly introduction.
 - [Andries Brouwer's Chomp page](https://aeb.win.tue.nl/games/chomp.html), 2004: the best overview, with three-row tables and history.
 - [Chaotic Chomp](https://www.sciencenews.org/article/chaotic-chomp), Science News, 2006: the story of the research, for everyone.
+- [A history of Chomp](chomp-history.html): our own page, from 1952 to today.
 - [Wikipedia](https://en.wikipedia.org/wiki/Chomp) and [MathWorld](https://mathworld.wolfram.com/Chomp.html).
-
-**Where it began**
-- Frederik Schuh, *Spel van delers* (The game of divisors), Nieuw Tijdschrift voor Wiskunde 39 (1952), 299–304. The same game, played with the divisors of a number. We could not find it online.
-- Martin Gardner gave the game its name in Scientific American, January 1973.
-- David Gale, [A curious Nim-type game](https://doi.org/10.2307/2319446), American Mathematical Monthly 81 (1974), 876–879. He reinvented it as a chocolate bar and showed that the first player can always win.
-- Berlekamp, Conway and Guy, *Winning Ways* (1982), with an early table of winning bites.
 
 **2D results and data**
 - [Ekhad and Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html), 2018: all the winning bites up to 14×14, with two challenges. The second was solved in 2026. The first, a 1001×1003 board, is still open.
