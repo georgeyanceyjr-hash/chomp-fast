@@ -212,7 +212,7 @@ const people=k=>{const d=$('d');if(!k&&!d.hidden&&d.querySelector('tr[data-by]')
   if(k){const r=d.querySelector(`tr[data-by="${k}"]`);if(r){r.querySelector('.go').click();r.scrollIntoView({block:'nearest'})}}};
 $('cb').onclick=()=>people();
 $('hf').onclick=()=>{const d=$('d');leave();pinned=true;sel=null;draw();d.classList.remove('full');d.hidden=false;d.innerHTML=`<button id="x" aria-label="Close">✕</button><h2>How far does it go?</h2>${reach}`;$('x').onclick=()=>{d.hidden=true;pinned=false}};
-fetch('first-moves.csv?v=795c0396').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
+fetch('first-moves.csv?v=6b462740').then(r=>r.text()).then(t=>{M.set(key(1,1),{m:[]});let n=0;
   for(const l of t.trim().split('\n').slice(1)){const [w,h,m,by,ok]=l.split(','),b=m.split(' ').map(x=>x.split(':').map(Number));M.set(key(+w,+h),{m:b,by,ok});if(easy(+w,+h))owed[by]='1 or 2 rows, squares';else{n++;owed[by]=(owed[by]||0)+1}if(w!==h)M.set(key(+h,+w),{m:b.map(x=>[x[1],x[0]]),by,ok});if(b.length>1)multi.push([+w,+h]);}
   for(const [k,b] of M){const w=Math.floor(k/2e5),h=k%2e5;cells.push([w,h,b.m,b.by]);}
   count=n;far();light();fit('box',1);here();
