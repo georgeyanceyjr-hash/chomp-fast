@@ -5,12 +5,12 @@
   </picture>
 </p>
 
-<p align="center"><b>New in 2D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html#203x7">203×7</a> is a double. Dec 29, 2026<br>
-<b>New in 3D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html#20x6x2">20×6×2</a> is a quintuple. Dec 28, 2026</p>
-
 <p align="center"><b>The P-position finder.</b><br>
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, on every board up to 24×24.<br>
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations_of_Chomp">3D Chomp</a>, on every block up to 6×6×6.</p>
+
+<p align="center"><b>New in 2D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html#203x7">203×7</a> is a double. Dec 29, 2026<br>
+<b>New in 3D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html#20x6x2">20×6×2</a> is a quintuple. Dec 28, 2026</p>
 
 <p align="center">
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-wide-dark.svg"><img src="docs/assets/card-grid-wide-light.svg" width="99%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
