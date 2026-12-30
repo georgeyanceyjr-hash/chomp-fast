@@ -89,7 +89,7 @@ function paint(w,h,m,q){                                 // q runs 0 to 1 while 
 function show(tr){
   if(on===tr)return;if(on)on.classList.remove('on');on=tr;tr.classList.add('on');
   const w=+tr.dataset.w,h=+tr.dataset.h,m=JSON.parse(tr.dataset.m);$('size').textContent=`${w} × ${h}`;$('by').innerHTML=`First published: ${tr.cells[2].innerHTML}`;
-  $('say').innerHTML=`Bite <b>${m.map(b=>`(${b[0]},${b[1]})`).join(m.length>2?', ':' or ')}</b>`.replace(/, (?=[^,]*,[^,]*$)/,' or ');
+  $('say').innerHTML=`<b>${(w*h).toLocaleString('en-US')} squares</b><br>Bite <b>${m.map(b=>`(${b[0]},${b[1]})`).join(m.length>2?', ':' or ')}</b>`.replace(/, (?=[^,]*,[^,]*$)/,' or ');
   $('box').firstChild.setAttribute('aria-label',`${w} by ${h} board with its winning first bites marked`);
   cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return paint(w,h,m,1);
   const s=performance.now(),f=n=>{const q=Math.min(1,Math.max(0,(n-s)/260));paint(w,h,m,1-(1-q)**3);if(q<1)raf=requestAnimationFrame(f)};paint(w,h,m,0);raf=requestAnimationFrame(f);

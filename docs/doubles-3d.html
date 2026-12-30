@@ -67,14 +67,14 @@ tr[data-n]{scroll-margin-top:110px}@media(max-width:760px){tr[data-n]{scroll-mar
 <script src="assets/bigger.js?v=3b073d4e"></script>
 <script>
 const $=i=>document.getElementById(i),C=Chomp3D,cv=$('box').firstChild;let big=()=>false,on=null,pic={h:C.full(1,1,1),dims:[1,1,1]};
-const V=C.view(cv,()=>pic,{spin:1});
+const V=C.view(cv,()=>pic,{spin:1,paint:P=>{const f=$('fi'),t=P.inside?`, ${P.inside} winning bite${P.inside===1?'':'s'} inside`:'';if(f&&f.textContent!==t)f.textContent=t}});
 $('cb').onclick=()=>$('who').showModal();$('wx').onclick=()=>$('who').close();$('who').onclick=e=>{if(e.target===$('who')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 // turning a block onto itself can turn one bite into another, so those count once
 const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],real=(k,w)=>{const S=P.filter(p=>p.every((v,i)=>k[v]===k[i]));return [...new Set(w.map(b=>S.map(p=>p.map(v=>b[v]).join('')).sort().pop()))].sort().reverse()},same=(k,r,w)=>[...new Set([r,...P.filter(p=>p.every((v,i)=>k[v]===k[i])).map(p=>p.map(v=>r[v]).join(''))])].filter(b=>w.includes(b)),U=k=>[...k].map(c=>c>'z'?c.charCodeAt(0)-256:parseInt(c,36)),at=m=>`(${U(m).join(',')})`;
 function show(tr){
   if(on===tr)return;if(on)on.classList.remove('on');on=tr;tr.classList.add('on');
   const D=U(tr.dataset.k),m=tr.dataset.m.split(' '),v=m.map(b=>U(b).map(x=>x-1)).sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);$('size').textContent=D.join(' × ');$('by').innerHTML=`First published: ${tr.cells[2].innerHTML}`;
-  $('say').innerHTML=`Bite <b>${m.map(at).join(m.length>2?', ':' or ')}</b>`.replace(/, (?=\([^(]*$)/,' or ');
+  $('say').innerHTML=`<b>${D.reduce((a,b)=>a*b,1).toLocaleString('en-US')} cubes</b><span id="fi"></span><br>Bite <b>${m.map(at).join(m.length>2?', ':' or ')}</b>`.replace(/, (?=\([^(]*$)/,' or ');
   pic={h:C.full(...D,Math.max(5,D[0],D[1])),dims:D,back:'--head',marks:v,through:true,max:46};if(big())pic.max=120;   // the whole block, with the winning bites showing through
   cv.setAttribute('aria-label',`${D.join(' by ')} block with its winning first bites in yellow. Drag or use the arrow keys to turn it.`);V.draw();
 }
