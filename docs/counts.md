@@ -56,7 +56,7 @@ Columns go across. With 2 rows, the count is always the same as the number of co
 
 | Rows | Board | P-positions |
 |---|---:|---:|
-| 3 | 20,000×3 | 68,653,702 |
+| 3 | 100,000×3 | 1,715,850,495 |
 | 4 | 12,000×4 | 62,128,547,432 |
 | 5 | 1,600×5 | 37,443,295,570 |
 | 6 | 490×6 | 22,947,982,458 |
@@ -124,4 +124,4 @@ The longest block we have counted for each pair of shorter sides.
 
 ## All of them
 
-[Download p-counts.csv](p-counts.csv), with all 23,739 counts. How long they took is on the [timings page](timings.md).
+[Download p-counts.csv](p-counts.csv), with all 24,000 counts. How long they took is on the [timings page](timings.md).
