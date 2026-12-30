@@ -19,7 +19,7 @@ This is how long the solver takes to find every P-position, on a Mac with an M4 
 
 24×24 doesn't fit in this Mac's memory. It used 14 GB, and kept the rest in a file on the drive.
 
-## Long boards
+## 4 to 9 rows
 
 | Board | Time | P-positions |
 |---|---:|---:|
@@ -30,7 +30,7 @@ This is how long the solver takes to find every P-position, on a Mac with an M4 
 | 132×8 | 2 min 8 s | 9,535,717,154 |
 | 85×9 | 1 min 43 s | 4,431,793,750 |
 
-## Rectangles
+## 11 to 23 rows
 
 | Board | Time | P-positions |
 |---|---:|---:|
