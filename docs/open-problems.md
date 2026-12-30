@@ -13,7 +13,7 @@ What nobody knows yet, and what somebody has worked out.
 
 **Three and four rows**
 - **Is there a fast way to spot a P-position with three rows?** Zeilberger calls this the "BIG PROBLEM". [Chomp, recurrences and chaos(?), 2003](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/byrnes.pdf)
-- **Why do three-row winning bites always land in the same two places?** On long boards the bite is about 59% of the way along in row 2, or about 71% in row 3. Friedman and Landsberg explained it with physics in 2007, but nobody has proved that it stays that way. [Brouwer and others, sections 8.4 and 8.6](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf) · [Friedman and Landsberg](https://core.ac.uk/download/70970358.pdf)
+- **Why do three-row winning bites always land in the same two places?** On long boards the bite is about 59% of the way along in row 2, or about 71% in row 3. Friedman and Landsberg explained it with physics in 2007, but nobody has proved that it stays that way. [Brouwer and others, sections 8.4 and 8.6](https://doi.org/10.5281/zenodo.7727233) · [Friedman and Landsberg](https://core.ac.uk/download/70970358.pdf)
 - **What shapes do four-row P-positions take?** They seem to fall into two families, and nobody knows a rule for which one comes next. [Garg, sections 4.7 and 8](https://arxiv.org/abs/2604.25952)
 
 **Bigger questions**
@@ -29,13 +29,13 @@ What nobody knows yet, and what somebody has worked out.
 - **Is there always just one winning first bite?** No. Ken Thompson and M. Beeler found the first double, [10×8](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html#10x8). [Brouwer's page](https://aeb.win.tue.nl/games/chomp.html) · [All the doubles](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html)
 
 **2003**
-- **Do the P-positions with three rows follow a pattern?** Yes. Keep the shortest row the same, and from some point on the gap between the other two repeats. Steven Byrnes proved it in high school. [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf) · [How it looks](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html)
+- **Do the P-positions with three rows follow a pattern?** Yes. Keep the shortest row the same, and from some point on the gap between the other two repeats. Steven Byrnes proved it in high school. [Poset game periodicity](https://doi.org/10.5281/zenodo.7608972) · [How it looks](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html)
 
 **2017**
 - **In the game of sets, does naming every letter always win?** No. Gale and Neyman thought so, and it's true up to 6 letters. It fails with 7. [Brouwer and Christensen](https://arxiv.org/abs/1702.03018) · [The game of sets](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html)
 
 **2018**
-- **Does biting off only the far corner always lose, with three or more rows and columns?** No. Gale thought so, but that bite wins on [11×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#11x6). [Ekhad and Zeilberger's table](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) · [Gale's guess, section 7.2](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf)
+- **Does biting off only the far corner always lose, with three or more rows and columns?** No. Gale thought so, but that bite wins on [11×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#11x6). [Ekhad and Zeilberger's table](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html) · [Gale's guess, section 7.2](https://doi.org/10.5281/zenodo.7727233)
 
 **2026**
 - **Can a board with 3 rows be a double?** No. Erez Sheiner proved that it always has exactly one winning first bite. [Sheiner](https://arxiv.org/abs/2605.23837)

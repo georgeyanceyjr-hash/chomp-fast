@@ -13,7 +13,7 @@
 - [A curious Nim-type game](https://doi.org/10.2307/2319446), David Gale, 1974. The first paper on the chocolate bar.
 - *Schuh’s Spel van Delers en Gale’s Chomp*, G. J. Westerink, 1975. The two games are one game.
 - [Winning Ways for Your Mathematical Plays](https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays), Berlekamp, Conway and Guy, 1982. The book, with a few pages on Chomp.
-- [Steven Byrnes wins the Siemens Westinghouse competition](https://www.maa.org/node/11136), MAA, 2003. A high school project on Chomp and games like it.
+- [Chomping to win](https://www.sciencenews.org/article/chomping-win), Ivars Peterson, Science News, 2003. Steven Byrnes and his high school project.
 - [Winning strategies](https://www.parabola.unsw.edu.au/sites/default/files/2024-04/vol48_no3_1.pdf), Michael Deakin, 2012. How the game began and the first double.
 - [History of Chomp](https://gameweave.com/games/chomp/history), Gameweave. More on Schuh and Westerink.
 - [A history of Chomp](chomp-history.html), the chomp-fast project, 2026. Our own page, from 1952 to today.
@@ -25,14 +25,14 @@
 - [Four rows, up to 500 columns](https://doi.org/10.5281/zenodo.19543928), Arnav Garg, 2026. Then [up to 3,000](https://doi.org/10.5281/zenodo.25305142), with [his solver](https://github.com/gargarnav/chomp-4xn).
 - [Chomp: three winning moves](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), Jaideep Sai Padhi, 2026. The search that found 42×10.
 - [Chomp forward sieve](https://github.com/Kitatai/chomp-forward-sieve), Taichi Kitajima, 2026. The widest survey of first bites, from a solver based on our Forward Sieve.
-- [Our 2D results](grid.html), the chomp-fast project, 2026. Every known winning first bite, with [the data](first-moves.csv), [boards with two or more](doubles.html) and [P-position counts](counts.html).
+- [Our 2D results](grid.html), the chomp-fast project, 2026. Every known winning first bite, the boards with two or more, and P-position counts.
 
 **2D papers**
 - [Three-rowed Chomp](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html), Doron Zeilberger, 2001. With a [table of P-positions](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115).
-- [Improvements on Chomp](https://emis.univie.ac.at/journals/INTEGERS/papers/cg1/cg1.pdf), Xinyu Sun, 2002. More than three rows. Also [his thesis](https://cst.temple.edu/sites/cst/files/theses9/xysun.pdf).
-- [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf), Steven Byrnes, 2003. Why the patterns have to repeat.
+- [Improvements on Chomp](https://doi.org/10.5281/zenodo.7590149), Xinyu Sun, 2002. More than three rows. Also [his thesis](https://cst.temple.edu/sites/cst/files/theses9/xysun.pdf).
+- [Poset game periodicity](https://doi.org/10.5281/zenodo.7608972), Steven Byrnes, 2003. Why the patterns have to repeat.
 - [Chomp, recurrences and chaos(?)](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/byrnes.html), Doron Zeilberger, 2003.
-- [On three-rowed Chomp](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf), Brouwer, Horváth, Molnár-Sáska and Szabó, 2005. Three rows up to 100,000 columns.
+- [On three-rowed Chomp](https://doi.org/10.5281/zenodo.7727233), Brouwer, Horváth, Molnár-Sáska and Szabó, 2005. Three rows up to 100,000 columns.
 - [Renormalizing Chomp](https://core.ac.uk/download/70970358.pdf), Friedman and Landsberg, 2007. Why the winning bites fall along two lines.
 - [Structural results for 4×n Chomp](https://arxiv.org/abs/2604.25952), Arnav Garg, 2026.
 - [Unique winning opening move in three-row Chomp](https://arxiv.org/abs/2605.23837), Erez Sheiner, 2026. The proof that three rows never have two.
@@ -44,7 +44,7 @@
 - [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf), Huddleston and Shurman, 2002. Blocks that go on forever, and 2×2 blocks of every height.
 - [Unsolved problems in combinatorial games](https://library.slmath.org/books/Book71/files/GONC6-04.pdf), problem D1, 2025. Gale's prize: who wins on a block that goes on forever in all three directions?
 - [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw), calr3, 2026. What's known so far about that block, with code.
-- [Our 3D results](grid-3d.html), the chomp-fast project, 2026. The same for blocks, with [the data](first-moves-3d.csv), [blocks with two or more](doubles-3d.html) and [P-position counts](counts.html#cubes).
+- [Our 3D results](grid-3d.html), the chomp-fast project, 2026. The same for blocks of cubes.
 
 **Other kinds of Chomp**
 - [How to chomp forests, and some other graphs](https://aeb.win.tue.nl/games/graphchomp.pdf), Draisma and van Rijnswou, 2002.
