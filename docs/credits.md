@@ -1,5 +1,7 @@
 # Credits
 
+The story behind these names is in [A history of Chomp](chomp-history.html).
+
 ## 2D Chomp
 
 | Who | Boards on the grid | Two or more |
