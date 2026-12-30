@@ -1,9 +1,11 @@
 <p align="center">
-  <picture>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img src="docs/assets/logo-light.svg" width="560" alt="chomp-fast">
-  </picture>
+    <img src="docs/assets/logo-light.svg" width="560" alt="chomp-fast website">
+  </picture></a>
 </p>
+
+<p align="center"><b><a href="https://georgeyanceyjr-hash.github.io/chomp-fast/">Go to the website →</a></b></p>
 
 <p align="center"><b>The P-position finder.</b><br>
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, on every board up to 24×24.<br>
