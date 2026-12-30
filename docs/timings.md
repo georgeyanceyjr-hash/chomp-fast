@@ -2,19 +2,17 @@
 
 How long our solver takes to find every P-position, on a Mac with an M4 Pro chip, 12 cores and 24 GB of memory. Each run counts the P-positions without saving them.
 
-\* Timed with Trident, the next version. It isn't out yet.
-
 ## Squares
 
 | Board | Time | P-positions |
 |---|---:|---:|
-| 18×18 | 0.4 s | 37,993,832 |
-| 19×19 | 1.5 s | 146,561,777 |
-| 20×20 | 5.5 s | 451,253,296 |
-| 21×21 | 23 s | 1,825,627,339 |
-| 22×22 | 1 min 25 s | 5,943,237,416 |
-| 23×23 | 5 min 45 s | 21,852,642,965 |
-| 24×24 | 32 min 47 s | 71,209,164,430 |
+| 18×18 | 0.35 s | 37,993,832 |
+| 19×19 | 1.4 s | 146,561,777 |
+| 20×20 | 4.8 s | 451,253,296 |
+| 21×21 | 20 s | 1,825,627,339 |
+| 22×22 | 1 min 18 s | 5,943,237,416 |
+| 23×23 | 5 min 12 s | 21,852,642,965 |
+| 24×24 | 28 min 18 s | 71,209,164,430 |
 
 24×24 doesn't fit in this Mac's memory. It used 14 GB, and kept the rest in a file on the drive.
 
@@ -22,20 +20,20 @@ How long our solver takes to find every P-position, on a Mac with an M4 Pro chip
 
 | Board | Time | P-positions |
 |---|---:|---:|
-| 12,000×4 | 18 min 42 s \* | 62,128,547,432 |
-| 1,600×5 | 5 min 7 s \* | 37,443,295,570 |
-| 490×6 | 3 min 50 s \* | 22,947,982,458 |
-| 228×7 | 3 min 36 s \* | 16,090,351,493 |
-| 132×8 | 3 min 47 s \* | 9,535,717,154 |
-| 85×9 | 3 min 39 s \* | 4,431,793,750 |
+| 12,000×4 | 14 min 7 s | 62,128,547,432 |
+| 1,600×5 | 4 min 15 s | 37,443,295,570 |
+| 490×6 | 2 min 6 s | 22,947,982,458 |
+| 228×7 | 1 min 35 s | 16,090,351,493 |
+| 132×8 | 2 min 8 s | 9,535,717,154 |
+| 85×9 | 1 min 43 s | 4,431,793,750 |
 
 ## Rectangles
 
 | Board | Time | P-positions |
 |---|---:|---:|
-| 48×11 | 1 min 33 s \* | 1,343,858,153 |
-| 47×12 | 4 min 42 s \* | 5,027,488,938 |
-| 46×13 | 13 min 29 s \* | 16,437,050,698 |
+| 48×11 | 1 min 12 s | 1,343,858,153 |
+| 47×12 | 3 min 57 s | 5,027,488,938 |
+| 46×13 | 11 min 18 s | 16,437,050,698 |
 | 42×14 | 14 min 33 s | 24,153,979,416 |
 | 41×15 | 43 min 43 s | 57,905,709,561 |
 | 38×16 | 1 h 2 min | 82,066,357,728 |
@@ -53,23 +51,24 @@ These also list the winning first bites of every smaller board inside. The ones 
 
 | Block | Time | P-positions |
 |---|---:|---:|
-| 2×4×95 | 23 min 14 s | 10,671,769,445 |
-| 2×6×33 | 12 min 37 s | 10,154,479,868 |
-| 2×11×11 | 2 min 21 s | 671,980,243 |
-| 3×3×46 | 3 min 46 s \* | 1,327,044,157 |
-| 3×4×29 | 11 min 11 s | 12,934,311,654 |
-| 3×8×9 | 2 min 41 s | 3,626,153,096 |
-| 4×6×9 | 5 min 19 s | 12,280,721,757 |
-| 4×7×7 | 1 min 42 s | 3,558,394,320 |
-| 5×5×5 | 0.1 s | 10,946,601 |
-| 5×5×8 | 1 min 37 s | 4,911,858,158 |
-| 5×6×7 | 7 min 15 s | 15,531,722,827 |
-| 6×6×6 | 7 min 25 s | 34,634,920,805 |
+| 2×4×95 | 11 min 45 s | 10,671,769,445 |
+| 2×6×33 | 10 min 7 s | 10,154,479,868 |
+| 2×11×11 | 2 min 25 s | 671,980,243 |
+| 3×3×46 | 55 s | 1,327,044,157 |
+| 3×4×29 | 7 min 6 s | 12,934,311,654 |
+| 3×8×9 | 2 min 32 s | 3,626,153,096 |
+| 4×6×9 | 4 min 38 s | 12,280,721,757 |
+| 4×7×7 | 36 s | 3,558,394,320 |
+| 5×5×5 | 0.11 s | 10,946,601 |
+| 5×5×8 | 1 min 43 s | 4,911,858,158 |
+| 5×6×7 | 6 min 23 s | 15,531,722,827 |
+| 6×6×6 | 6 min 56 s | 34,634,920,805 |
 
 ## Every version
 
 | Version | What was new | Board | Time |
 |---|---|---|---:|
+| [Trident](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v15) | One solver for every shape | 20×20 | 4.8 s |
 | [Version 14](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14) | 3D | 6×6×6 | 7 min 25 s |
 | [Block Sieve](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13) | Marks hundreds of boards at once | 20×20 | 5.5 s |
 | [Forward Sieve](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/forward-v1) | Starts from each P-position, not each board | 20×20 | 11 min 36 s |

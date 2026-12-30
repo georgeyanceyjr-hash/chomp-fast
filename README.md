@@ -27,19 +27,19 @@ Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations
 
 | Board | Time | P-positions |
 |---|---:|---:|
-| 18×18 | 0.38 s | 37,993,832 |
-| 19×19 | 1.5 s | 146,561,777 |
-| 20×20 | 5.5 s | 451,253,296 |
-| 21×21 | 23 s | 1,825,627,339 |
-| 22×22 | 1 min 25 s | 5,943,237,416 |
-| 23×23 | 5 min 45 s | 21,852,642,965 |
-| 24×24 | 32 min 47 s | 71,209,164,430 |
+| 18×18 | 0.35 s | 37,993,832 |
+| 19×19 | 1.4 s | 146,561,777 |
+| 20×20 | 4.8 s | 451,253,296 |
+| 21×21 | 20 s | 1,825,627,339 |
+| 22×22 | 1 min 18 s | 5,943,237,416 |
+| 23×23 | 5 min 12 s | 21,852,642,965 |
+| 24×24 | 28 min 18 s | 71,209,164,430 |
 
 | Block | Time | P-positions |
 |---|---:|---:|
-| 4×4×4 | 0.002 s | 19,675 |
-| 5×5×5 | 0.1 s | 10,946,601 |
-| 6×6×6 | 7 min 25 s | 34,634,920,805 |
+| 4×4×4 | 0.003 s | 19,675 |
+| 5×5×5 | 0.11 s | 10,946,601 |
+| 6×6×6 | 6 min 56 s | 34,634,920,805 |
 
 Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. [All the timings](https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html).
 
@@ -49,7 +49,7 @@ Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is
 the P-positions found so far. Forward Sieve worked like Eratosthenes: take each P-position and cross out every board that leads to it.
 This one builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time. [How it works →](https://georgeyanceyjr-hash.github.io/chomp-fast/how-it-works.html)
 
-**The code is free to use**, under the [MIT license](LICENSE). [Get version 14, for 2D and 3D →](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14)
+**The code is free to use**, under the [MIT license](LICENSE). [Get Trident, for 2D and 3D →](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v15)
 
 ## More about Chomp
 
