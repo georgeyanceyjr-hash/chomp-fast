@@ -51,7 +51,7 @@ i.new{background:var(--hit);color:#111}
 @media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
 #stage{background:var(--bg);grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:36px;padding-block:16px}#stage>#box{position:relative;order:-1;background:var(--head);border-radius:12px;height:100%;min-height:0;overflow:hidden}#stage #size{font-size:44px;line-height:1.1}#stage #say{color:var(--ink);margin:8px 0 2px}#by{margin:0}
 @media(max-width:760px){#stage{grid-template-columns:44% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:10px 16px}#stage #size{font-size:23px;display:block}#stage #say{display:block;margin:4px 0;font-size:14px;line-height:1.35}}@media(max-width:760px) and (orientation:portrait){#stage.isbig{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}}
-#stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
+tr[data-n]{scroll-margin-top:110px}@media(max-width:760px){tr[data-n]{scroll-margin-top:200px}}#stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
 </style>
 </head>
 <body>
@@ -100,7 +100,8 @@ fetch('play/grid-3d.json?v=059adab1').then(r=>r.json()).then(J=>{let o='',solved
   $('b').innerHTML=o;$('wl').innerHTML=`<table>${J.who.filter(w=>owed[w[0]]).map(w=>`<tr><td><a href="${w[1]}" target="_blank" rel="noopener">${w[0]}</a></td><td>${owed[w[0]]}</td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`;
   const go=d=>`<button type="button" data-go="${d.k}">${U(d.k).join(' × ')}</button>`,n=c=>D.filter(d=>d.r.length===c).length;
   $('facts').innerHTML=[[n(2),'doubles'],[n(3),n(3)===1?'triple':'triples'],...[4,5,6].filter(n).map(c=>[n(c),['quadruple','quintuple','sextuple'][c-4]+(n(c)>1?'s':'')]),[solved,'blocks solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(D.reduce((a,b)=>vol(b.k)>vol(a.k)?b:a)),'most cubes']].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
-  show($('b').querySelector('[data-n]'))}).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
+  const f=location.hash&&D.find(d=>'#'+U(d.k).join('x')===location.hash);   // the front page links to a block, like #20x6x2
+  if(f){const r=$('b').querySelector(`[data-k="${f.k}"]`);held=true;show(r);r.scrollIntoView({block:'center'})}else show($('b').querySelector('[data-n]'))}).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
 </body>
 </html>
