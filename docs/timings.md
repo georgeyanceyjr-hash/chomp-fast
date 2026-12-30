@@ -56,7 +56,16 @@ Solved with [Block Sieve](how-it-works.md#block-sieve).
 | 26×22 \* | 1 h 1 min | 110,186,861,265 |
 | 25×23 \* | 53 min 22 s | 102,009,437,905 |
 
-## 3D blocks
+## 3D cubes
+
+Solved with [Stack Sieve](how-it-works.md#stack-sieve).
+
+| Block | Time | P-positions |
+|---|---:|---:|
+| 5×5×5 | 0.11 s | 10,946,601 |
+| 6×6×6 | 6 min 56 s | 34,634,920,805 |
+
+## Other 3D blocks
 
 Solved with [Stack Sieve](how-it-works.md#stack-sieve).
 
@@ -70,10 +79,8 @@ Solved with [Stack Sieve](how-it-works.md#stack-sieve).
 | 3×8×9 | 2 min 32 s | 3,626,153,096 |
 | 4×6×9 | 4 min 38 s | 12,280,721,757 |
 | 4×7×7 | 36 s | 3,558,394,320 |
-| 5×5×5 | 0.11 s | 10,946,601 |
 | 5×5×8 | 1 min 43 s | 4,911,858,158 |
 | 5×6×7 | 6 min 23 s | 15,531,722,827 |
-| 6×6×6 | 6 min 56 s | 34,634,920,805 |
 
 ## Every version
 
