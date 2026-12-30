@@ -54,8 +54,6 @@ Solved with [Block Sieve](how-it-works.md#block-sieve).
 | 26×22 \* | 1 h 1 min | 110,186,861,265 |
 | 25×23 \* | 53 min 22 s | 102,009,437,905 |
 
-These also list the winning first bites of every smaller board inside. The ones that took over 40 minutes didn't fit in memory.
-
 ## 3D blocks
 
 Solved with [Stack Sieve](how-it-works.md#stack-sieve).
