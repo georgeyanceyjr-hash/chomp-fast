@@ -1,45 +1,75 @@
 # Papers and links
 
 **Start here**
-- [Mathematical mysteries: Chomp](https://plus.maths.org/content/mathematical-mysteries-chomp), Helen Joyce, 2001: a friendly introduction.
-- [Andries Brouwer's Chomp page](https://aeb.win.tue.nl/games/chomp.html), 2004: the best overview, with three-row tables and history.
-- [Chaotic Chomp](https://www.sciencenews.org/article/chaotic-chomp), Science News, 2006: the story of the research, for everyone.
-- [A history of Chomp](chomp-history.html): our own page, from 1952 to today.
-- [Wikipedia](https://en.wikipedia.org/wiki/Chomp) and [MathWorld](https://mathworld.wolfram.com/Chomp.html).
+- [Mathematical mysteries: Chomp](https://plus.maths.org/content/mathematical-mysteries-chomp), Helen Joyce, 2001. A friendly introduction.
+- [The game of Chomp](https://aeb.win.tue.nl/games/chomp.html), Andries Brouwer, 2004. The best overview, with three-row tables.
+- [Chaotic Chomp](https://www.sciencenews.org/article/chaotic-chomp), Ivars Peterson, Science News, 2006. The story of the research, for everyone.
+- [Chomp on Wikipedia](https://en.wikipedia.org/wiki/Chomp)
+- [Chomp on MathWorld](https://mathworld.wolfram.com/Chomp.html)
+
+**History**
+- [A history of Chomp](chomp-history.html), the chomp-fast project, 2026. Our own page, from 1952 to today.
+- [A curious Nim-type game](https://doi.org/10.2307/2319446), David Gale, 1974. The first paper on the chocolate bar.
+- [Winning Ways for Your Mathematical Plays](https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays), Berlekamp, Conway and Guy, 1982. The book, with a few pages on Chomp.
+- [Steven Byrnes wins the Siemens Westinghouse competition](https://www.maa.org/node/11136), MAA, 2003. A high school project on Chomp and games like it.
+- [Winning strategies](https://www.parabola.unsw.edu.au/sites/default/files/2024-04/vol48_no3_1.pdf), Michael Deakin, 2012. How the game began and the first double.
+- [History of Chomp](https://gameweave.com/games/chomp/history), Gameweave. More on Schuh and Westerink.
 
 **2D results and data**
-- [Ekhad and Zeilberger](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html), 2018: all the winning bites up to 14×14, with two challenges. The second was solved in 2026. The first, a 1001×1003 board, is still open.
-- [Kitajima's 2025 solver](https://github.com/Kitatai/chomp-memoized-search): every board up to 20×20.
-- [Garg's four-row data](https://doi.org/10.5281/zenodo.19543928), April 2026: up to 500 columns, then [up to 3,000](https://doi.org/10.5281/zenodo.25305142) in December. Also [his solver](https://github.com/gargarnav/chomp-4xn).
-- [Padhi's search](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), August 2026: the one that found 42×10.
-- [Kitajima's survey](https://github.com/Kitatai/chomp-forward-sieve), December 2026: the widest survey of first bites, from a solver based on our Forward Sieve.
-- Number sequences for three rows in the OEIS: [A029900](https://oeis.org/A029900) and [A029901](https://oeis.org/A029901).
+- [Chomp solver software is released](https://doi.org/10.3233/ICG-2013-36104), Kevin O'Gorman, 2013. Every board up to 16×16, with [his solver](https://sourceforge.net/p/chocoholic/code).
+- [All the winning bites up to 14×14](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html), Ekhad and Zeilberger, 2018. With [two challenges](chomp-history.html#two-challenges), one still open.
+- [Chomp memoized search](https://github.com/Kitatai/chomp-memoized-search), Taichi Kitajima, 2025. Every board up to 20×20.
+- [Four rows, up to 500 columns](https://doi.org/10.5281/zenodo.19543928), Arnav Garg, 2026. Then [up to 3,000](https://doi.org/10.5281/zenodo.25305142), with [his solver](https://github.com/gargarnav/chomp-4xn).
+- [Chomp: three winning moves](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), Jaideep Sai Padhi, 2026. The search that found 42×10.
+- [Chomp forward sieve](https://github.com/Kitatai/chomp-forward-sieve), Taichi Kitajima, 2026. The widest survey of first bites, from a solver based on our Forward Sieve.
+- [Three rows in the OEIS](https://oeis.org/A029900), number sequences. The boards you win in row 2, and [in row 3](https://oeis.org/A029901).
 
 **2D papers**
-- Zeilberger, [Three-rowed Chomp](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html) (2001), with a [table of P-positions](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115).
-- Sun, [Improvements on Chomp](https://doi.org/10.5281/zenodo.7590149) (2002): more than three rows.
-- Byrnes, [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf) (2003).
-- Zeilberger, [Chomp, recurrences and chaos(?)](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/byrnes.html) (2003).
-- Brouwer, Horváth, Molnár-Sáska and Szabó, [On three-rowed Chomp](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf) (2005).
-- Friedman and Landsberg, [Renormalizing Chomp](https://core.ac.uk/download/70970358.pdf) (2007).
-- O'Gorman, [Chomp solver software is released](https://doi.org/10.3233/ICG-2013-36104) (2013): every board up to 16×16.
-- Garg, [Structural results for 4×n Chomp](https://arxiv.org/abs/2604.25952) (2026).
-- Sheiner, [Unique winning opening move in three-row Chomp](https://arxiv.org/abs/2605.23837) (2026).
-- Padhi, [Solutions to five challenge problems](https://arxiv.org/abs/2608.11290) (2026).
+- [Three-rowed Chomp](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html), Doron Zeilberger, 2001. With a [table of P-positions](https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115).
+- [Improvements on Chomp](https://doi.org/10.5281/zenodo.7590149), Xinyu Sun, 2002. More than three rows. Also [his thesis](https://cst.temple.edu/sites/cst/files/theses9/xysun.pdf).
+- [Poset game periodicity](https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf), Steven Byrnes, 2003. Why the patterns have to repeat.
+- [Chomp, recurrences and chaos(?)](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/byrnes.html), Doron Zeilberger, 2003.
+- [On three-rowed Chomp](https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf), Brouwer, Horváth, Molnár-Sáska and Szabó, 2005. Three rows up to 100,000 columns.
+- [Renormalizing Chomp](https://core.ac.uk/download/70970358.pdf), Friedman and Landsberg, 2007. Why the winning bites fall along two lines.
+- [Structural results for 4×n Chomp](https://arxiv.org/abs/2604.25952), Arnav Garg, 2026.
+- [Unique winning opening move in three-row Chomp](https://arxiv.org/abs/2605.23837), Erez Sheiner, 2026. The proof that three rows never have two.
+- [Solutions to five challenge problems](https://arxiv.org/abs/2608.11290), Jaideep Sai Padhi, 2026. The first triple, in section 4.
 
 **3D Chomp**
-- Gale and Neyman, [Nim-type games](https://doi.org/10.1007/BF01771243) (1982): a game about naming sets. With three letters it is 2×2×2 Chomp.
-- [A 1996 newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html), saved by David Eppstein: early talk about 3D. Its answer for 3×3×3 is wrong.
-- Huddleston and Shurman, [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf) (2002): blocks that go on forever, and the P-positions of 2×2 blocks of every height.
-- [Unsolved problems in combinatorial games, D1](https://library.slmath.org/books/Book71/files/GONC6-04.pdf), 2025: David Gale offered a prize for the answer to one question. Who wins 3D Chomp on a block that goes on forever in all three directions?
-- calr3, [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw) (2026): new results on the block that goes on forever all three ways, with code.
+- [Nim-type games](https://doi.org/10.1007/BF01771243), Gale and Neyman, 1982. A game about naming letters. With three letters it's 2×2×2 Chomp.
+- [A newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html), saved by David Eppstein, 1996. Early talk about 3D. Its answer for 3×3×3 is wrong.
+- [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf), Huddleston and Shurman, 2002. Blocks that go on forever, and 2×2 blocks of every height.
+- [Unsolved problems in combinatorial games](https://library.slmath.org/books/Book71/files/GONC6-04.pdf), problem D1, 2025. Gale's prize: who wins on a block that goes on forever in all three directions?
+- [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw), calr3, 2026. What's known so far about that block, with code.
 
 **Other kinds of Chomp**
-- [Other kinds of Chomp](other-kinds.html): our own page, with divisors, endless boards, graphs and sets.
-- Graphs: Draisma and van Rijnswou, [How to chomp forests, and some other graphs](https://aeb.win.tue.nl/games/graphchomp.pdf) (2002).
-- Graphs and sets: Khandhawit and Ye, [Chomp on graphs and subsets](https://arxiv.org/abs/1101.2718) (2011).
-- Graphs: O'Sullivan, [A vertex and edge deletion game on graphs](https://arxiv.org/abs/1709.01354) (2017). It proves a guess that Khandhawit and Ye made.
-- Sets: Brouwer and Christensen, [Counterexamples to conjectures about subset takeaway](https://arxiv.org/abs/1702.03018) (2017). Gale and Neyman's guess fails with 7 letters.
-- Numbers: García-Marco and Knauer, [Chomp on numerical semigroups](https://arxiv.org/abs/1705.11034) (2017).
+- [Other kinds of Chomp](other-kinds.html), the chomp-fast project, 2026. Our own page, with divisors, endless boards, graphs and sets.
+- [How to chomp forests, and some other graphs](https://aeb.win.tue.nl/games/graphchomp.pdf), Draisma and van Rijnswou, 2002.
+- [Chomp on graphs and subsets](https://arxiv.org/abs/1101.2718), Khandhawit and Ye, 2011.
+- [A vertex and edge deletion game on graphs](https://arxiv.org/abs/1709.01354), O'Sullivan, 2017. It proves a guess that Khandhawit and Ye made.
+- [Counterexamples to conjectures about subset takeaway](https://arxiv.org/abs/1702.03018), Brouwer and Christensen, 2017. Gale and Neyman's guess fails with 7 letters.
+- [Chomp on numerical semigroups](https://arxiv.org/abs/1705.11034), García-Marco and Knauer, 2017.
+
+**People**
+- Frederik Schuh: [Wikipedia](https://en.wikipedia.org/wiki/Frederik_Schuh)
+- David Gale: [UC Berkeley](https://senate.universityofcalifornia.edu/_files/inmemoriam/html/davidgale.html) · [Wikipedia](https://en.wikipedia.org/wiki/David_Gale)
+- Martin Gardner: [Wikipedia](https://en.wikipedia.org/wiki/Martin_Gardner)
+- Ken Thompson: [Wikipedia](https://en.wikipedia.org/wiki/Ken_Thompson)
+- Elwyn Berlekamp: [UC Berkeley](https://math.berkeley.edu/people/past-department-members/memoriam/elwyn-r-berlekamp) · [Wikipedia](https://en.wikipedia.org/wiki/Elwyn_Berlekamp)
+- John Conway: [Princeton](https://www.princeton.edu/news/2020/04/14/mathematician-john-horton-conway-magical-genius-known-inventing-game-life-dies-age) · [Wikipedia](https://en.wikipedia.org/wiki/John_Horton_Conway)
+- Richard Guy: [Calgary](https://science.ucalgary.ca/mathematics-statistics/about/richard-guy) · [Wikipedia](https://en.wikipedia.org/wiki/Richard_K._Guy)
+- Abraham Neyman: [Hebrew University](https://abrahamneyman.huji.ac.il/) · [Wikipedia](https://en.wikipedia.org/wiki/Abraham_Neyman)
+- Doron Zeilberger: [Rutgers](https://sites.math.rutgers.edu/~zeilberg/) · [Wikipedia](https://en.wikipedia.org/wiki/Doron_Zeilberger)
+- Jerry Shurman: [Reed College](https://people.reed.edu/~jerry)
+- Steven Byrnes: [His website](https://sjbyrnes.com) · [GitHub](https://github.com/sbyrnes321)
+- Andries Brouwer: [Eindhoven](https://aeb.win.tue.nl/) · [Wikipedia](https://en.wikipedia.org/wiki/Andries_Brouwer)
+- Eric Friedman: [His website](https://sites.google.com/view/ericfriedman/home)
+- Adam Landsberg: [Claremont McKenna](https://cmc.edu/academic/faculty/profile/adam-landsberg)
+- J. Daniel Christensen: [Western University](https://jdc.math.uwo.ca/)
+- Taichi Kitajima: [GitHub](https://github.com/Kitatai)
+- Arnav Garg: [GitHub](https://github.com/gargarnav)
+- Erez Sheiner: [Bar-Ilan](https://math.biu.ac.il/en/node/677)
+- Jaideep Sai Padhi: [GitHub](https://github.com/jaideepsaipadhi)
+- calr3: [GitHub](https://github.com/calr3)
 
 Know a good page we've missed? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).

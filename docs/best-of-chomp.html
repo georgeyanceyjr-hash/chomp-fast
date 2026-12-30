@@ -48,54 +48,87 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 .side{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px 72px;align-items:start;margin-top:32px}
 .cmp table{min-width:620px}.cmp td:first-child{white-space:nowrap}
 @media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding:32px 0}.sec h2{position:static}.in{font-size:18px}.side{grid-template-columns:minmax(0,1fr)}.t td,.t th{padding-right:16px}.t.who th{white-space:normal;padding-right:12px}.who th+th{width:72px}.who td{padding-right:12px}.who td+td.w{font-size:13px}.who td:first-child{font-size:16px}.who td+td{font-size:17px}pre{font-size:13px;padding:14px 16px}}
-.nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}</style>
+.nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}.jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{padding:7px 14px;border-radius:9px;background:var(--head);color:var(--ink);font-size:15.5px;font-weight:600;text-decoration:none}.jump a:hover{background:var(--two);color:var(--twoi)}
+.sec{scroll-margin-top:8px}.b ul{padding:0;list-style:none}.bib li{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 20px;padding:14px 0;max-width:none;border-top:1px solid var(--line)}.bib li:first-child{border:0;padding-top:0}.bib li:last-child{padding-bottom:0}.bib .y{grid-column:2;grid-row:1;text-align:right;font-size:15.5px;line-height:1.7;color:var(--soft);font-variant-numeric:tabular-nums}.bib div{grid-column:1;grid-row:1}.bib div>a{font-size:18.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}.bib .a{display:block;font-size:16px;color:var(--soft);line-height:1.5;margin-top:1px}.bib .sec p,.bib p{margin:2px 0 0;font-size:16.5px;line-height:1.5}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 28px}.ppl li{margin:0!important;padding:0!important;border:0!important;font-size:15.5px;color:var(--soft)}.ppl b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.01em}@media(max-width:480px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}}
+</style>
 </head>
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">Papers and links</h1>
-
-<section class="sec" id="start-here"><h2>Start here</h2><div class="b rows"><ul>
-<li><a href="https://plus.maths.org/content/mathematical-mysteries-chomp">Mathematical mysteries: Chomp</a>, Helen Joyce, 2001: a friendly introduction.</li>
-<li><a href="https://aeb.win.tue.nl/games/chomp.html">Andries Brouwer's Chomp page</a>, 2004: the best overview, with three-row tables and history.</li>
-<li><a href="https://www.sciencenews.org/article/chaotic-chomp">Chaotic Chomp</a>, Science News, 2006: the story of the research, for everyone.</li>
-<li><a href="chomp-history.html">A history of Chomp</a>: our own page, from 1952 to today.</li>
-<li><a href="https://en.wikipedia.org/wiki/Chomp">Wikipedia</a> and <a href="https://mathworld.wolfram.com/Chomp.html">MathWorld</a>.</li>
+<nav class="jump" aria-label="On this page"><a href="#start-here">Start here</a><a href="#history">History</a><a href="#2d-results-and-data">2D results and data</a><a href="#2d-papers">2D papers</a><a href="#3d-chomp">3D Chomp</a><a href="#other-kinds-of-chomp">Other kinds of Chomp</a><a href="#people">People</a></nav>
+<section class="sec" id="start-here"><h2>Start here</h2><div class="b"><ul class="bib">
+<li><span class="y">2001</span><div><a href="https://plus.maths.org/content/mathematical-mysteries-chomp">Mathematical mysteries: Chomp</a><span class="a">Helen Joyce</span><p>A friendly introduction.</p></div></li>
+<li><span class="y">2004</span><div><a href="https://aeb.win.tue.nl/games/chomp.html">The game of Chomp</a><span class="a">Andries Brouwer</span><p>The best overview, with three-row tables.</p></div></li>
+<li><span class="y">2006</span><div><a href="https://www.sciencenews.org/article/chaotic-chomp">Chaotic Chomp</a><span class="a">Ivars Peterson, Science News</span><p>The story of the research, for everyone.</p></div></li>
+<li><span class="y"></span><div><a href="https://en.wikipedia.org/wiki/Chomp">Chomp on Wikipedia</a></div></li>
+<li><span class="y"></span><div><a href="https://mathworld.wolfram.com/Chomp.html">Chomp on MathWorld</a></div></li>
 </ul></div></section>
-<section class="sec" id="2d-results-and-data"><h2>2D results and data</h2><div class="b rows"><ul>
-<li><a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html">Ekhad and Zeilberger</a>, 2018: all the winning bites up to 14×14, with two challenges.<br class="sb"> The second was solved in 2026. The first, a 1001×1003 board, is still open.</li>
-<li><a href="https://github.com/Kitatai/chomp-memoized-search">Kitajima's 2025 solver</a>: every board up to 20×20.</li>
-<li><a href="https://doi.org/10.5281/zenodo.19543928">Garg's four-row data</a>, April 2026: up to 500 columns, then <a href="https://doi.org/10.5281/zenodo.25305142">up to 3,000</a> in December.<br class="sb"> Also <a href="https://github.com/gargarnav/chomp-4xn">his solver</a>.</li>
-<li><a href="https://github.com/jaideepsaipadhi/chomp-three-winning-moves">Padhi's search</a>, August 2026: the one that found 42×10.</li>
-<li><a href="https://github.com/Kitatai/chomp-forward-sieve">Kitajima's survey</a>, December 2026: the widest survey of first bites, from a solver based on our Forward Sieve.</li>
-<li>Number sequences for three rows in the OEIS: <a href="https://oeis.org/A029900">A029900</a> and <a href="https://oeis.org/A029901">A029901</a>.</li>
+<section class="sec" id="history"><h2>History</h2><div class="b"><ul class="bib">
+<li><span class="y">2026</span><div><a href="chomp-history.html">A history of Chomp</a><span class="a">The <span class="nb">chomp-fast</span> project</span><p>Our own page, from 1952 to today.</p></div></li>
+<li><span class="y">1974</span><div><a href="https://doi.org/10.2307/2319446">A curious Nim-type game</a><span class="a">David Gale</span><p>The first paper on the chocolate bar.</p></div></li>
+<li><span class="y">1982</span><div><a href="https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays">Winning Ways for Your Mathematical Plays</a><span class="a">Berlekamp, Conway and Guy</span><p>The book, with a few pages on Chomp.</p></div></li>
+<li><span class="y">2003</span><div><a href="https://www.maa.org/node/11136">Steven Byrnes wins the Siemens Westinghouse competition</a><span class="a">MAA</span><p>A high school project on Chomp and games like it.</p></div></li>
+<li><span class="y">2012</span><div><a href="https://www.parabola.unsw.edu.au/sites/default/files/2024-04/vol48_no3_1.pdf">Winning strategies</a><span class="a">Michael Deakin</span><p>How the game began and the first double.</p></div></li>
+<li><span class="y"></span><div><a href="https://gameweave.com/games/chomp/history">History of Chomp</a><span class="a">Gameweave</span><p>More on Schuh and Westerink.</p></div></li>
 </ul></div></section>
-<section class="sec" id="2d-papers"><h2>2D papers</h2><div class="b rows"><ul>
-<li>Zeilberger, <a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html">Three-rowed Chomp</a> (2001), with a <a href="https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115">table of <span class="nb">P-positions</span></a>.</li>
-<li>Sun, <a href="https://doi.org/10.5281/zenodo.7590149">Improvements on Chomp</a> (2002): more than three rows.</li>
-<li>Byrnes, <a href="https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf">Poset game periodicity</a> (2003).</li>
-<li>Zeilberger, <a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/byrnes.html">Chomp, recurrences and chaos(?)</a> (2003).</li>
-<li>Brouwer, Horváth, Molnár-Sáska and Szabó, <a href="https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf">On three-rowed Chomp</a> (2005).</li>
-<li>Friedman and Landsberg, <a href="https://core.ac.uk/download/70970358.pdf">Renormalizing Chomp</a> (2007).</li>
-<li>O'Gorman, <a href="https://doi.org/10.3233/ICG-2013-36104">Chomp solver software is released</a> (2013): every board up to 16×16.</li>
-<li>Garg, <a href="https://arxiv.org/abs/2604.25952">Structural results for 4×n Chomp</a> (2026).</li>
-<li>Sheiner, <a href="https://arxiv.org/abs/2605.23837">Unique winning opening move in three-row Chomp</a> (2026).</li>
-<li>Padhi, <a href="https://arxiv.org/abs/2608.11290">Solutions to five challenge problems</a> (2026).</li>
+<section class="sec" id="2d-results-and-data"><h2>2D results and data</h2><div class="b"><ul class="bib">
+<li><span class="y">2013</span><div><a href="https://doi.org/10.3233/ICG-2013-36104">Chomp solver software is released</a><span class="a">Kevin O'Gorman</span><p>Every board up to 16×16, with <a href="https://sourceforge.net/p/chocoholic/code">his solver</a>.</p></div></li>
+<li><span class="y">2018</span><div><a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html">All the winning bites up to 14×14</a><span class="a">Ekhad and Zeilberger</span><p>With <a href="chomp-history.html#two-challenges">two challenges</a>, one still open.</p></div></li>
+<li><span class="y">2025</span><div><a href="https://github.com/Kitatai/chomp-memoized-search">Chomp memoized search</a><span class="a">Taichi Kitajima</span><p>Every board up to 20×20.</p></div></li>
+<li><span class="y">2026</span><div><a href="https://doi.org/10.5281/zenodo.19543928">Four rows, up to 500 columns</a><span class="a">Arnav Garg</span><p>Then <a href="https://doi.org/10.5281/zenodo.25305142">up to 3,000</a>, with <a href="https://github.com/gargarnav/chomp-4xn">his solver</a>.</p></div></li>
+<li><span class="y">2026</span><div><a href="https://github.com/jaideepsaipadhi/chomp-three-winning-moves">Chomp: three winning moves</a><span class="a">Jaideep Sai Padhi</span><p>The search that found 42×10.</p></div></li>
+<li><span class="y">2026</span><div><a href="https://github.com/Kitatai/chomp-forward-sieve">Chomp forward sieve</a><span class="a">Taichi Kitajima</span><p>The widest survey of first bites, from a solver based on our Forward Sieve.</p></div></li>
+<li><span class="y"></span><div><a href="https://oeis.org/A029900">Three rows in the OEIS</a><span class="a">Number sequences</span><p>The boards you win in row 2, and <a href="https://oeis.org/A029901">in row 3</a>.</p></div></li>
 </ul></div></section>
-<section class="sec" id="3d-chomp"><h2>3D Chomp</h2><div class="b rows"><ul>
-<li>Gale and Neyman, <a href="https://doi.org/10.1007/BF01771243">Nim-type games</a> (1982): a game about naming sets.<br class="sb"> With three letters it is 2×2×2 Chomp.</li>
-<li><a href="https://ics.uci.edu/~eppstein/cgt/chomp.html">A 1996 newsgroup thread</a>, saved by David Eppstein: early talk about 3D.<br class="sb"> Its answer for 3×3×3 is wrong.</li>
-<li>Huddleston and Shurman, <a href="https://library.slmath.org/books/Book42/files/huddleston.pdf">Transfinite Chomp</a> (2002): blocks that go on forever, and the <span class="nb">P-positions</span> of 2×2 blocks of every height.</li>
-<li><a href="https://library.slmath.org/books/Book71/files/GONC6-04.pdf">Unsolved problems in combinatorial games, D1</a>, 2025: David Gale offered a prize for the answer to one question.<br class="sb"> Who wins 3D Chomp on a block that goes on forever in all three directions?</li>
-<li>calr3, <a href="https://github.com/calr3/transfinite-chomp-wxwxw">Chomp on ω×ω×ω</a> (2026): new results on the block that goes on forever all three ways, with code.</li>
+<section class="sec" id="2d-papers"><h2>2D papers</h2><div class="b"><ul class="bib">
+<li><span class="y">2001</span><div><a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chomp.html">Three-rowed Chomp</a><span class="a">Doron Zeilberger</span><p>With a <a href="https://sites.math.rutgers.edu/~zeilberg/tokhniot/oChomp115">table of <span class="nb">P-positions</span></a>.</p></div></li>
+<li><span class="y">2002</span><div><a href="https://doi.org/10.5281/zenodo.7590149">Improvements on Chomp</a><span class="a">Xinyu Sun</span><p>More than three rows. Also <a href="https://cst.temple.edu/sites/cst/files/theses9/xysun.pdf">his thesis</a>.</p></div></li>
+<li><span class="y">2003</span><div><a href="https://emis.univie.ac.at/journals/INTEGERS/papers/dg3/dg3.pdf">Poset game periodicity</a><span class="a">Steven Byrnes</span><p>Why the patterns have to repeat.</p></div></li>
+<li><span class="y">2003</span><div><a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/byrnes.html">Chomp, recurrences and chaos(?)</a><span class="a">Doron Zeilberger</span></div></li>
+<li><span class="y">2005</span><div><a href="https://emis.univie.ac.at/journals/INTEGERS/papers/fg7/fg7.pdf">On three-rowed Chomp</a><span class="a">Brouwer, Horváth, Molnár-Sáska and Szabó</span><p>Three rows up to 100,000 columns.</p></div></li>
+<li><span class="y">2007</span><div><a href="https://core.ac.uk/download/70970358.pdf">Renormalizing Chomp</a><span class="a">Friedman and Landsberg</span><p>Why the winning bites fall along two lines.</p></div></li>
+<li><span class="y">2026</span><div><a href="https://arxiv.org/abs/2604.25952">Structural results for 4×n Chomp</a><span class="a">Arnav Garg</span></div></li>
+<li><span class="y">2026</span><div><a href="https://arxiv.org/abs/2605.23837">Unique winning opening move in three-row Chomp</a><span class="a">Erez Sheiner</span><p>The proof that three rows never have two.</p></div></li>
+<li><span class="y">2026</span><div><a href="https://arxiv.org/abs/2608.11290">Solutions to five challenge problems</a><span class="a">Jaideep Sai Padhi</span><p>The first triple, in section 4.</p></div></li>
 </ul></div></section>
-<section class="sec" id="other-kinds-of-chomp"><h2>Other kinds of Chomp</h2><div class="b rows"><ul>
-<li><a href="other-kinds.html">Other kinds of Chomp</a>: our own page, with divisors, endless boards, graphs and sets.</li>
-<li>Graphs: Draisma and van Rijnswou, <a href="https://aeb.win.tue.nl/games/graphchomp.pdf">How to chomp forests, and some other graphs</a> (2002).</li>
-<li>Graphs and sets: Khandhawit and Ye, <a href="https://arxiv.org/abs/1101.2718">Chomp on graphs and subsets</a> (2011).</li>
-<li>Graphs: O'Sullivan, <a href="https://arxiv.org/abs/1709.01354">A vertex and edge deletion game on graphs</a> (2017). It proves a guess that Khandhawit and Ye made.</li>
-<li>Sets: Brouwer and Christensen, <a href="https://arxiv.org/abs/1702.03018">Counterexamples to conjectures about subset takeaway</a> (2017). Gale and Neyman's guess fails with 7 letters.</li>
-<li>Numbers: García-Marco and Knauer, <a href="https://arxiv.org/abs/1705.11034">Chomp on numerical semigroups</a> (2017).</li>
+<section class="sec" id="3d-chomp"><h2>3D Chomp</h2><div class="b"><ul class="bib">
+<li><span class="y">1982</span><div><a href="https://doi.org/10.1007/BF01771243">Nim-type games</a><span class="a">Gale and Neyman</span><p>A game about naming letters. With three letters it's 2×2×2 Chomp.</p></div></li>
+<li><span class="y">1996</span><div><a href="https://ics.uci.edu/~eppstein/cgt/chomp.html">A newsgroup thread</a><span class="a">Saved by David Eppstein</span><p>Early talk about 3D. Its answer for 3×3×3 is wrong.</p></div></li>
+<li><span class="y">2002</span><div><a href="https://library.slmath.org/books/Book42/files/huddleston.pdf">Transfinite Chomp</a><span class="a">Huddleston and Shurman</span><p>Blocks that go on forever, and 2×2 blocks of every height.</p></div></li>
+<li><span class="y">2025</span><div><a href="https://library.slmath.org/books/Book71/files/GONC6-04.pdf">Unsolved problems in combinatorial games</a><span class="a">Problem D1</span><p>Gale's prize: who wins on a block that goes on forever in all three directions?</p></div></li>
+<li><span class="y">2026</span><div><a href="https://github.com/calr3/transfinite-chomp-wxwxw">Chomp on ω×ω×ω</a><span class="a">calr3</span><p>What's known so far about that block, with code.</p></div></li>
+</ul></div></section>
+<section class="sec" id="other-kinds-of-chomp"><h2>Other kinds of Chomp</h2><div class="b"><ul class="bib">
+<li><span class="y">2026</span><div><a href="other-kinds.html">Other kinds of Chomp</a><span class="a">The <span class="nb">chomp-fast</span> project</span><p>Our own page, with divisors, endless boards, graphs and sets.</p></div></li>
+<li><span class="y">2002</span><div><a href="https://aeb.win.tue.nl/games/graphchomp.pdf">How to chomp forests, and some other graphs</a><span class="a">Draisma and van Rijnswou</span></div></li>
+<li><span class="y">2011</span><div><a href="https://arxiv.org/abs/1101.2718">Chomp on graphs and subsets</a><span class="a">Khandhawit and Ye</span></div></li>
+<li><span class="y">2017</span><div><a href="https://arxiv.org/abs/1709.01354">A vertex and edge deletion game on graphs</a><span class="a">O'Sullivan</span><p>It proves a guess that Khandhawit and Ye made.</p></div></li>
+<li><span class="y">2017</span><div><a href="https://arxiv.org/abs/1702.03018">Counterexamples to conjectures about subset takeaway</a><span class="a">Brouwer and Christensen</span><p>Gale and Neyman's guess fails with 7 letters.</p></div></li>
+<li><span class="y">2017</span><div><a href="https://arxiv.org/abs/1705.11034">Chomp on numerical semigroups</a><span class="a">García-Marco and Knauer</span></div></li>
+</ul></div></section>
+<section class="sec" id="people"><h2>People</h2><div class="b"><ul class="ppl">
+<li><b>Frederik Schuh</b><a href="https://en.wikipedia.org/wiki/Frederik_Schuh">Wikipedia</a></li>
+<li><b>David Gale</b><a href="https://senate.universityofcalifornia.edu/_files/inmemoriam/html/davidgale.html">UC Berkeley</a> · <a href="https://en.wikipedia.org/wiki/David_Gale">Wikipedia</a></li>
+<li><b>Martin Gardner</b><a href="https://en.wikipedia.org/wiki/Martin_Gardner">Wikipedia</a></li>
+<li><b>Ken Thompson</b><a href="https://en.wikipedia.org/wiki/Ken_Thompson">Wikipedia</a></li>
+<li><b>Elwyn Berlekamp</b><a href="https://math.berkeley.edu/people/past-department-members/memoriam/elwyn-r-berlekamp">UC Berkeley</a> · <a href="https://en.wikipedia.org/wiki/Elwyn_Berlekamp">Wikipedia</a></li>
+<li><b>John Conway</b><a href="https://www.princeton.edu/news/2020/04/14/mathematician-john-horton-conway-magical-genius-known-inventing-game-life-dies-age">Princeton</a> · <a href="https://en.wikipedia.org/wiki/John_Horton_Conway">Wikipedia</a></li>
+<li><b>Richard Guy</b><a href="https://science.ucalgary.ca/mathematics-statistics/about/richard-guy">Calgary</a> · <a href="https://en.wikipedia.org/wiki/Richard_K._Guy">Wikipedia</a></li>
+<li><b>Abraham Neyman</b><a href="https://abrahamneyman.huji.ac.il/">Hebrew University</a> · <a href="https://en.wikipedia.org/wiki/Abraham_Neyman">Wikipedia</a></li>
+<li><b>Doron Zeilberger</b><a href="https://sites.math.rutgers.edu/~zeilberg/">Rutgers</a> · <a href="https://en.wikipedia.org/wiki/Doron_Zeilberger">Wikipedia</a></li>
+<li><b>Jerry Shurman</b><a href="https://people.reed.edu/~jerry">Reed College</a></li>
+<li><b>Steven Byrnes</b><a href="https://sjbyrnes.com">His website</a> · <a href="https://github.com/sbyrnes321">GitHub</a></li>
+<li><b>Andries Brouwer</b><a href="https://aeb.win.tue.nl/">Eindhoven</a> · <a href="https://en.wikipedia.org/wiki/Andries_Brouwer">Wikipedia</a></li>
+<li><b>Eric Friedman</b><a href="https://sites.google.com/view/ericfriedman/home">His website</a></li>
+<li><b>Adam Landsberg</b><a href="https://cmc.edu/academic/faculty/profile/adam-landsberg">Claremont McKenna</a></li>
+<li><b>J. Daniel Christensen</b><a href="https://jdc.math.uwo.ca/">Western University</a></li>
+<li><b>Taichi Kitajima</b><a href="https://github.com/Kitatai">GitHub</a></li>
+<li><b>Arnav Garg</b><a href="https://github.com/gargarnav">GitHub</a></li>
+<li><b>Erez Sheiner</b><a href="https://math.biu.ac.il/en/node/677">Bar-Ilan</a></li>
+<li><b>Jaideep Sai Padhi</b><a href="https://github.com/jaideepsaipadhi">GitHub</a></li>
+<li><b>calr3</b><a href="https://github.com/calr3">GitHub</a></li>
 </ul></div></section>
 <p class="end">Know a good page we've missed? Email <a href="mailto:george.yanceyjr@gmail.com?subject=Chomp">george.yanceyjr@gmail.com</a> or <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new">open an issue</a>.</p>
 </main>
