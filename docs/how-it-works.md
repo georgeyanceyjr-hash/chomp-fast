@@ -8,13 +8,11 @@ No single method is fastest for every shape, so the solver has three. It picks t
 
 | Method | Used for |
 |---|---|
-| **Block Sieve** | Squares, and most other 2D boards |
-| **Gap Sieve** | Long 2D boards with up to 10 rows |
-| **Stack Sieve** | 3D blocks, and long 2D boards the other two can't handle |
+| **[Block Sieve](#block-sieve)** | Squares, and most other 2D boards |
+| **[Gap Sieve](#gap-sieve)** | Long 2D boards with up to 10 rows |
+| **[Stack Sieve](#stack-sieve)** | 3D blocks, and long 2D boards the other two can't handle |
 
 When two methods can solve the same board, they find exactly the same P-positions. We use that to test them.
-
-Most of this page is about Block Sieve. [Gap Sieve](#gap-sieve-long-boards) and [Stack Sieve](#stack-sieve-3d) come after it.
 
 ## Finding P-positions is like finding primes
 
@@ -38,7 +36,11 @@ Each instruction then marks 128 to 512 boards, depending on the processor.
 Stamps are easy to make for primes, because the multiples of a prime are evenly spaced. The boards crossed out by a P-position are not.
 Making a stamp for Chomp took two ideas. A bite can be written as a sort, and a set of boards can be solved one half at a time.
 
-## A bite is a sort
+## Block Sieve
+
+This is the one for squares and most other 2D boards.
+
+### A bite is a sort
 
 First, turn each board into a word made of `0` and `1`. Follow the staircase edge of the board from the top row down. Write `1` for each column you cross and `0` for each row you go down.
 A board with rows of 5, 3 and 2 squares becomes `11010110`.
@@ -51,17 +53,28 @@ Boards inside the same rectangle all get words of the same length. Smaller board
 
 Read as a binary number, a word always gets smaller when you bite. So if you go through the words in numerical order, you reach every board after all the boards its bites can leave.
 
-## Solving one half at a time
+### Solving one half at a time
 
-Sorting never changes how many ones a word has. So take all the words with a certain length and a certain number of ones, and solve them in three steps:
+Split the boards into two halves:
 
-1. Solve the words that start with `0`.
-2. Look at the words that start with `1`. Mark each one that has a bite leaving a P-position from step 1.
-3. Solve the words that start with `1`, skipping the marked ones.
+- **First half:** boards with an empty top row. Their words start with `0`.
+- **Second half:** boards with something in the top row. Their words start with `1`.
 
-Steps 1 and 3 are smaller versions of the same problem, so they are split in half too, and so on. The splitting stops at words of 12 symbols. There are at most 924 of those with the same number of ones, and small lookup tables finish the job.
+Here are all the boards in 2×2:
 
-Step 2 makes the stamp. The marks are stored as single bits, one for each word, so the computer can handle hundreds of them together.
+<img src="assets/half-split.svg" width="620" alt="The five boards in a 2×2 square. Two have an empty top row: the poison alone, and two squares side by side. Three have something in the top row: the column of two, the corner of three, and the full square.">
+
+A bite can empty the top row, but it can never fill it. So the first half never needs to know about the second. That lets the solver work in three steps:
+
+1. **Solve the first half.** The poison alone is a P-position. Two squares side by side isn't, because you can bite it down to the poison.
+2. **Stamp the second half.** Cross out every board that has a bite leaving a P-position from step 1. Here, that's the column of two.
+3. **Solve what's left of the second half.** The corner of three has no bite that leaves a P-position, so it is one. The full square isn't, because you can bite it down to that corner.
+
+<img src="assets/half-steps.svg" width="620" alt="Step 1: the poison alone is a P-position. Two squares side by side is not, because you can bite it down to the poison. Step 2: the column of two is crossed out, because you can bite it down to the poison. Step 3: the corner of three is a P-position. The full square is not, because you can bite it down to the corner.">
+
+On bigger boards, each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.
+
+Step 2 is what makes it fast. The crossings-out are stored as single bits, one for each board, so the computer can stamp hundreds of them at once.
 
 ### How the stamp is made
 
@@ -84,7 +97,7 @@ V(a,b) = 0·( X(a,b+1) ∪ V(a+1,b) )  ∪  1·V(a,b+1)
 `V(0,0)` is the finished stamp. To get it, the solver starts from the smallest sets and works back.
 After `d` symbols there are only `d+1` different sets, and each has about `1/2^d` as many bits as the whole stamp. Added together, they are only a few times the size of the stamp, so making it is cheap.
 
-## Blocks and threads
+### Blocks and threads
 
 The solver groups boards into blocks. All the boards in a block have words that begin with the same symbols.
 
@@ -94,7 +107,9 @@ A bite that leads to another block always leads to one with a lower score. So bl
 A finished block takes 2 bytes for each P-position. The solver deletes it as soon as no later block needs it.
 That is why 21×21, with 1.8 billion P-positions, never has more than 0.87 GB of them in memory.
 
-## Gap Sieve: long boards
+## Gap Sieve
+
+This is the one for long 2D boards with up to 10 rows.
 
 Take a board with 5 rows, with row 1 the longest. If you know the lengths of rows 2 to 5, **at most one length for row 1 gives a P-position**. If there were two, you could bite the longer one down to the shorter one, and a bite never leads from one P-position to another.
 
@@ -107,9 +122,9 @@ This is fast. Every board with 5 rows and up to 256 columns takes 2 seconds on t
 The limit is memory, because each extra row means many more lists. To save space, the solver throws away what it can't need again.
 Row 1 is never shorter than row 2, and row 2 only gets longer during a run. So any length shorter than row 2 can be dropped from every list. That is how 109×8 fits in 5 GB.
 
-## Stack Sieve: 3D
+## Stack Sieve
 
-Stack Sieve uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
+This is the one for 3D. It uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
 Positions with the same bottom layers go in the same block. Inside a block, the solver works out the top layers for many positions at a time.
 
 A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.

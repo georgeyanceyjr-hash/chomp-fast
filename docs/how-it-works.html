@@ -65,21 +65,20 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </thead>
 <tbody>
 <tr>
-<td><strong>Block Sieve</strong></td>
+<td><strong><a href="#block-sieve">Block Sieve</a></strong></td>
 <td>Squares, and most other 2D boards</td>
 </tr>
 <tr>
-<td><strong>Gap Sieve</strong></td>
+<td><strong><a href="#gap-sieve">Gap Sieve</a></strong></td>
 <td>Long 2D boards with up to 10 rows</td>
 </tr>
 <tr>
-<td><strong>Stack Sieve</strong></td>
+<td><strong><a href="#stack-sieve">Stack Sieve</a></strong></td>
 <td>3D blocks, and long 2D boards the other two can't handle</td>
 </tr>
 </tbody>
 </table></div>
-<p>When two methods can solve the same board, they find exactly the same <span class="nb">P-positions</span>. We use that to test them.</p>
-<p>Most of this page is about Block Sieve. <a href="#gap-sieve-long-boards">Gap Sieve</a> and <a href="#stack-sieve-3d">Stack Sieve</a> come after it.</p></div></section>
+<p>When two methods can solve the same board, they find exactly the same <span class="nb">P-positions</span>. We use that to test them.</p></div></section>
 <section class="sec" id="finding-p-positions-is-like-finding-primes"><h2>Finding <span class="nb">P-positions</span> is like finding primes</h2><div class="b"><p>A number is prime if no smaller prime divides it. A board is a <span class="nb">P-position</span> if no bite turns it into a smaller <span class="nb">P-position</span>.
 In both cases, you go from small to large and keep whatever the earlier finds don't rule out.</p>
 <p>People have found faster and faster ways to list primes. Our solvers went through the same three stages.</p>
@@ -115,20 +114,31 @@ But the sieve makes its marks one at a time, in places scattered all over memory
 Each instruction then marks 128 to 512 boards, depending on the processor.</p>
 <p>Stamps are easy to make for primes, because the multiples of a prime are evenly spaced. The boards crossed out by a <span class="nb">P-position</span> are not.
 Making a stamp for Chomp took two ideas. A bite can be written as a sort, and a set of boards can be solved one half at a time.</p></div></section>
-<section class="sec" id="a-bite-is-a-sort"><h2>A bite is a sort</h2><div class="b"><p>First, turn each board into a word made of <code>0</code> and <code>1</code>. Follow the staircase edge of the board from the top row down. Write <code>1</code> for each column you cross and <code>0</code> for each row you go down.
+<section class="sec" id="block-sieve"><h2>Block Sieve</h2><div class="b"><p>This is the one for squares and most other 2D boards.</p>
+<h3>A bite is a sort</h3>
+<p>First, turn each board into a word made of <code>0</code> and <code>1</code>. Follow the staircase edge of the board from the top row down. Write <code>1</code> for each column you cross and <code>0</code> for each row you go down.
 A board with rows of 5, 3 and 2 squares becomes <code>11010110</code>.</p>
 <p>To bite, pick a <code>1</code> and any <code>0</code> after it. Then <strong>sort</strong> the part of the word from that <code>1</code> to that <code>0</code>, so its zeros come first and its ones come last.</p>
 <picture><source media="(prefers-color-scheme:dark)" srcset="assets/bite-dark.svg"><img src="assets/bite.svg" width="620" alt="Biting the 5-3-2 board turns 11010110 into 10011110 by sorting 1010 into 0011"></picture>
 <p>Boards inside the same rectangle all get words of the same length. Smaller boards get extra zeros at the front, for the rows they don't have, and extra ones at the end, for the columns they don't have.</p>
-<p>Read as a binary number, a word always gets smaller when you bite. So if you go through the words in numerical order, you reach every board after all the boards its bites can leave.</p></div></section>
-<section class="sec" id="solving-one-half-at-a-time"><h2>Solving one half at a time</h2><div class="b"><p>Sorting never changes how many ones a word has. So take all the words with a certain length and a certain number of ones, and solve them in three steps:</p>
+<p>Read as a binary number, a word always gets smaller when you bite. So if you go through the words in numerical order, you reach every board after all the boards its bites can leave.</p>
+<h3>Solving one half at a time</h3>
+<p>Split the boards into two halves:</p>
+<ul>
+<li><strong>First half:</strong> boards with an empty top row. Their words start with <code>0</code>.</li>
+<li><strong>Second half:</strong> boards with something in the top row. Their words start with <code>1</code>.</li>
+</ul>
+<p>Here are all the boards in 2×2:</p>
+<picture><source media="(prefers-color-scheme:dark)" srcset="assets/half-split-dark.svg"><img src="assets/half-split.svg" width="620" alt="The five boards in a 2×2 square. Two have an empty top row: the poison alone, and two squares side by side. Three have something in the top row: the column of two, the corner of three, and the full square."></picture>
+<p>A bite can empty the top row, but it can never fill it. So the first half never needs to know about the second. That lets the solver work in three steps:</p>
 <ol>
-<li>Solve the words that start with <code>0</code>.</li>
-<li>Look at the words that start with <code>1</code>. Mark each one that has a bite leaving a <span class="nb">P-position</span> from step 1.</li>
-<li>Solve the words that start with <code>1</code>, skipping the marked ones.</li>
+<li><strong>Solve the first half.</strong> The poison alone is a <span class="nb">P-position</span>. Two squares side by side isn't, because you can bite it down to the poison.</li>
+<li><strong>Stamp the second half.</strong> Cross out every board that has a bite leaving a <span class="nb">P-position</span> from step 1. Here, that's the column of two.</li>
+<li><strong>Solve what's left of the second half.</strong> The corner of three has no bite that leaves a <span class="nb">P-position</span>, so it is one. The full square isn't, because you can bite it down to that corner.</li>
 </ol>
-<p>Steps 1 and 3 are smaller versions of the same problem, so they are split in half too, and so on. The splitting stops at words of 12 symbols. There are at most 924 of those with the same number of ones, and small lookup tables finish the job.</p>
-<p>Step 2 makes the stamp. The marks are stored as single bits, one for each word, so the computer can handle hundreds of them together.</p>
+<picture><source media="(prefers-color-scheme:dark)" srcset="assets/half-steps-dark.svg"><img src="assets/half-steps.svg" width="620" alt="Step 1: the poison alone is a P-position. Two squares side by side is not, because you can bite it down to the poison. Step 2: the column of two is crossed out, because you can bite it down to the poison. Step 3: the corner of three is a P-position. The full square is not, because you can bite it down to the corner."></picture>
+<p>On bigger boards, each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.</p>
+<p>Step 2 is what makes it fast. The crossings-out are stored as single bits, one for each board, so the computer can stamp hundreds of them at once.</p>
 <h3>How the stamp is made</h3>
 <p>This part has the most detail. You can skip it and still follow the rest.</p>
 <p>Every bite in step 2 starts at the first <code>1</code> of the word and stops at some later <code>0</code>. Read the word one symbol at a time from there, and count how many zeros and ones the bite has covered since that first <code>1</code>. Call them <code>a</code> and <code>b</code>.</p>
@@ -142,18 +152,20 @@ If the next symbol is <code>1</code>, the bite has to keep going. Together, that
 <pre><code>V(a,b) = 0·( X(a,b+1) ∪ V(a+1,b) )  ∪  1·V(a,b+1)
 </code></pre>
 <p><code>V(0,0)</code> is the finished stamp. To get it, the solver starts from the smallest sets and works back.
-After <code>d</code> symbols there are only <code>d+1</code> different sets, and each has about <code>1/2^d</code> as many bits as the whole stamp. Added together, they are only a few times the size of the stamp, so making it is cheap.</p></div></section>
-<section class="sec" id="blocks-and-threads"><h2>Blocks and threads</h2><div class="b"><p>The solver groups boards into blocks. All the boards in a block have words that begin with the same symbols.</p>
+After <code>d</code> symbols there are only <code>d+1</code> different sets, and each has about <code>1/2^d</code> as many bits as the whole stamp. Added together, they are only a few times the size of the stamp, so making it is cheap.</p>
+<h3>Blocks and threads</h3>
+<p>The solver groups boards into blocks. All the boards in a block have words that begin with the same symbols.</p>
 <p>Some blocks can be solved at the same time, on different processor cores. To find out which, each block gets a score. Every <code>1</code> at the start of its words adds points, and more points the further left it is.
 A bite that leads to another block always leads to one with a lower score. So blocks with the same score never depend on each other. The solver starts with the lowest score and does all the blocks with the same score together.</p>
 <p>A finished block takes 2 bytes for each <span class="nb">P-position</span>. The solver deletes it as soon as no later block needs it.<br class="sb"> That is why 21×21, with 1.8 billion <span class="nb">P-positions</span>, never has more than 0.87 GB of them in memory.</p></div></section>
-<section class="sec" id="gap-sieve-long-boards"><h2>Gap Sieve: long boards</h2><div class="b"><p>Take a board with 5 rows, with row 1 the longest. If you know the lengths of rows 2 to 5, <strong>at most one length for row 1 gives a <span class="nb">P-position</span></strong>. If there were two, you could bite the longer one down to the shorter one, and a bite never leads from one <span class="nb">P-position</span> to another.</p>
+<section class="sec" id="gap-sieve"><h2>Gap Sieve</h2><div class="b"><p>This is the one for long 2D boards with up to 10 rows.</p>
+<p>Take a board with 5 rows, with row 1 the longest. If you know the lengths of rows 2 to 5, <strong>at most one length for row 1 gives a <span class="nb">P-position</span></strong>. If there were two, you could bite the longer one down to the shorter one, and a bite never leads from one <span class="nb">P-position</span> to another.</p>
 <p>So Gap Sieve doesn't test every board. For each choice of rows 2 to 5, it finds that one length for row 1. It is the shortest length that no bite in the other rows rules out: the first gap in the list.</p>
 <p>To find it quickly, the solver keeps lists of the lengths that are ruled out. When a row gets one square longer, its list gains at most one new length, so the solver never has to make a list again from the beginning.</p>
 <p>This is fast. Every board with 5 rows and up to 256 columns takes 2 seconds on two cores.</p>
 <p>The limit is memory, because each extra row means many more lists. To save space, the solver throws away what it can't need again.
 Row 1 is never shorter than row 2, and row 2 only gets longer during a run. So any length shorter than row 2 can be dropped from every list. That is how 109×8 fits in 5 GB.</p></div></section>
-<section class="sec" id="stack-sieve-3d"><h2>Stack Sieve: 3D</h2><div class="b"><p>Stack Sieve uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
+<section class="sec" id="stack-sieve"><h2>Stack Sieve</h2><div class="b"><p>This is the one for 3D. It uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
 Positions with the same bottom layers go in the same block. Inside a block, the solver works out the top layers for many positions at a time.</p>
 <p>A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.</p></div></section>
 <section class="sec" id="how-we-check-the-results"><h2>How we check the results</h2><div class="b"><p><strong>Verified by us</strong> on <a href="grid.html">the grid</a> means we solved the board ourselves and the winning bites matched, either with whoever published them first or with a second run of our own.</p>
