@@ -21,7 +21,7 @@ Solved with [Block Sieve](how-it-works.md#block-sieve).
 
 24×24 doesn't fit in this Mac's memory. It used 14 GB, and kept the rest in a file on the drive.
 
-## 3 to 9 rows
+## 3 to 10 rows
 
 Solved with [Gap Sieve](how-it-works.md#gap-sieve).
 
@@ -34,6 +34,7 @@ Solved with [Gap Sieve](how-it-works.md#gap-sieve).
 | 228×7 | 1 min 35 s | 16,090,351,493 |
 | 132×8 | 2 min 8 s | 9,535,717,154 |
 | 85×9 | 1 min 43 s | 4,431,793,750 |
+| 63×10 | 2 min 48 s | 3,271,803,865 |
 
 ## 11 to 23 rows
 
