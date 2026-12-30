@@ -39,6 +39,6 @@ What nobody knows yet, and what somebody has worked out.
 
 **2026**
 - **Can a board with 3 rows be a double?** No. Erez Sheiner proved that it always has exactly one winning first bite. [Sheiner](https://arxiv.org/abs/2605.23837)
-- **Can three first bites win?** Yes, on [42×10](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html#42x10). Jaideep Sai Padhi found it, and met Ekhad and Zeilberger's second challenge. [Padhi](https://arxiv.org/abs/2608.11290)
+- **Can three first bites win?** Yes, on [42×10](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html#42x10). Jaideep Sai Padhi found it, and met Ekhad and Zeilberger's second challenge, which came with a promised $100 donation to the [OEIS](https://oeis.org). [Padhi](https://arxiv.org/abs/2608.11290)
 
 Know one we've missed, or solved one? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
