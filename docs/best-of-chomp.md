@@ -21,6 +21,7 @@
 **2D results and data**
 - [Chomp solver software is released](https://doi.org/10.3233/ICG-2013-36104), Kevin O'Gorman, 2013. Every board up to 16×16, with [his solver](https://sourceforge.net/p/chocoholic/code).
 - [All the winning bites up to 14×14](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html), Ekhad and Zeilberger, 2018. With [two challenges](chomp-history.html#two-challenges), one still open.
+- [Chomp analysis code](https://github.com/anematode/chomp/tree/winning_only), Timothy Herchen, 2021. How many P-positions have n squares, up to 129 squares.
 - [Chomp memoized search](https://github.com/Kitatai/chomp-memoized-search), Taichi Kitajima, 2025. Every board up to 20×20.
 - [Four rows, up to 500 columns](https://doi.org/10.5281/zenodo.19543928), Arnav Garg, 2026. Then [up to 3,000](https://doi.org/10.5281/zenodo.25305142), with [his solver](https://github.com/gargarnav/chomp-4xn).
 - [Chomp: three winning moves](https://github.com/jaideepsaipadhi/chomp-three-winning-moves), Jaideep Sai Padhi, 2026. The search that found 42×10.
