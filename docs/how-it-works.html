@@ -173,11 +173,8 @@ Positions with the same bottom layers go in the same block. Inside a block, the 
 <li><strong>The mirror test.</strong> Flip a <span class="nb">P-position</span> over its diagonal, and you must get another <span class="nb">P-position</span>.</li>
 <li><strong>The smaller square test.</strong> The <span class="nb">P-positions</span> of 3×3 that fit in 2×2 must be exactly the <span class="nb">P-positions</span> of 2×2.</li>
 </ul></div></section>
-<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><p>Block Sieve can keep part of its work on a drive. This is how we solve 24×24:</p>
-<pre><code class="language-sh">./chomp 24x24 --block 28 --memory 14 --scratch scratch.tmp
-</code></pre>
-<p>It keeps up to 14 GB of finished blocks in memory, and the rest wait in <code>scratch.tmp</code>. The whole run took 28 min 18 s, 17 GB of memory and about 28 GB on the drive.
-The file is deleted when the run ends.</p>
+<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><p>Block Sieve can keep part of its work on a drive. For 24×24, it kept up to 14 GB of finished blocks in memory, and the rest waited in a file on the drive.
+The whole run took 28 min 18 s, 17 GB of memory and about 28 GB on the drive.</p>
 <p>Trident knows the order of its work from the start, so it knows when it will need each block again. When memory is full, it moves out the blocks it won't need for the longest time.
 It also checks that every block comes back from the drive unchanged. If one doesn't, the run stops.</p>
 <p>Gap Sieve and Stack Sieve can't do this. With them, everything has to fit in memory.</p></div></section>

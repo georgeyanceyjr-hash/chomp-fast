@@ -136,14 +136,8 @@ We also test the solver in four ways:
 
 ## When a board doesn't fit in memory
 
-Block Sieve can keep part of its work on a drive. This is how we solve 24×24:
-
-```sh
-./chomp 24x24 --block 28 --memory 14 --scratch scratch.tmp
-```
-
-It keeps up to 14 GB of finished blocks in memory, and the rest wait in `scratch.tmp`. The whole run took 28 min 18 s, 17 GB of memory and about 28 GB on the drive.
-The file is deleted when the run ends.
+Block Sieve can keep part of its work on a drive. For 24×24, it kept up to 14 GB of finished blocks in memory, and the rest waited in a file on the drive.
+The whole run took 28 min 18 s, 17 GB of memory and about 28 GB on the drive.
 
 Trident knows the order of its work from the start, so it knows when it will need each block again. When memory is full, it moves out the blocks it won't need for the longest time.
 It also checks that every block comes back from the drive unchanged. If one doesn't, the run stops.
