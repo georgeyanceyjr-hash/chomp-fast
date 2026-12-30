@@ -34,4 +34,12 @@
 - [Unsolved problems in combinatorial games, D1](https://library.slmath.org/books/Book71/files/GONC6-04.pdf), 2025: David Gale offered a prize for the answer to one question. Who wins 3D Chomp on a block that goes on forever in all three directions?
 - calr3, [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw) (2026): new results on the block that goes on forever all three ways, with code.
 
+**Other kinds of Chomp**
+- [Other kinds of Chomp](other-kinds.html): our own page, with divisors, endless boards, graphs and sets.
+- Graphs: Draisma and van Rijnswou, [How to chomp forests, and some other graphs](https://aeb.win.tue.nl/games/graphchomp.pdf) (2002).
+- Graphs and sets: Khandhawit and Ye, [Chomp on graphs and subsets](https://arxiv.org/abs/1101.2718) (2011).
+- Graphs: O'Sullivan, [A vertex and edge deletion game on graphs](https://arxiv.org/abs/1709.01354) (2017). It proves a guess that Khandhawit and Ye made.
+- Sets: Brouwer and Christensen, [Counterexamples to conjectures about subset takeaway](https://arxiv.org/abs/1702.03018) (2017). Gale and Neyman's guess fails with 7 letters.
+- Numbers: García-Marco and Knauer, [Chomp on numerical semigroups](https://arxiv.org/abs/1705.11034) (2017).
+
 Know a good page we've missed? Email [george.yanceyjr@gmail.com](mailto:george.yanceyjr@gmail.com?subject=Chomp) or [open an issue](https://github.com/georgeyanceyjr-hash/chomp-fast/issues/new).
