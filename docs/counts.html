@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chomp P-position counts, 2D and 3D</title>
-<meta name="description" content="The number of P-positions in Chomp for every square board up to 24×24 and every cube up to 6×6×6.">
+<meta name="description" content="The number of P-positions in Chomp for thousands of boards: squares up to 24×24, long boards, cubes up to 6×6×6 and other blocks. Look one up or download them all.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Chomp P-position counts, 2D and 3D", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position counts"><meta property="og:description" content="The number of P-positions in Chomp for every square board up to 24×24 and every cube up to 6×6×6."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position counts"><meta property="og:description" content="The number of P-positions in Chomp for thousands of boards: squares up to 24×24, long boards, cubes up to 6×6×6 and other blocks. Look one up or download them all."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -48,20 +48,29 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 .side{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px 72px;align-items:start;margin-top:32px}
 .cmp table{min-width:620px}.cmp td:first-child{white-space:nowrap}
 @media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding:32px 0}.sec h2{position:static}.in{font-size:18px}.side{grid-template-columns:minmax(0,1fr)}.t td,.t th{padding-right:16px}.t.who th{white-space:normal;padding-right:12px}.who th+th{width:72px}.who td{padding-right:12px}.who td+td.w{font-size:13px}.who td:first-child{font-size:16px}.who td+td{font-size:17px}pre{font-size:13px;padding:14px 16px}}
-.nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}</style>
+.look{display:flex;flex-wrap:wrap;align-items:center;gap:22px 48px;background:var(--head);border-radius:16px;padding:24px 28px;margin-top:28px}.in3{display:flex;align-items:flex-end;gap:10px}.in3 label{font-size:14px;font-weight:600;color:var(--soft)}.in3 input{display:block;width:104px;margin-top:4px;padding:8px 10px;font:600 20px system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px}.in3 b{padding-bottom:9px;color:var(--soft)}.ans strong{display:block;font-size:32px;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}.ans span{color:var(--soft)}#every-board-up-to-1212 td,#every-board-up-to-1212 th{font-size:13.5px;padding:9px 0 9px 8px}#every-board-up-to-1212 :is(td,th):first-child{padding-left:0}@media(max-width:760px){.look{padding:18px;gap:16px}.in3{gap:7px}.in3 input{width:100%;min-width:0}.ans strong{font-size:26px}#squares th,#cubes th{white-space:normal}#squares td,#cubes td,#squares th,#cubes th{font-size:11px;letter-spacing:-.02em;padding-right:0;padding-left:5px}#squares :is(td,th):first-child,#cubes :is(td,th):first-child{padding-left:0}}.nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}</style>
 </head>
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">P-position counts</h1>
-<p class="in"><strong>In 2D: <span class="nb">P-positions</span> that fit in an n×n square</strong></p>
-<div class="side"><div class="t w3"><table>
+<p class="in">How many <span class="nb">P-positions</span> fit inside each board, in 2D and 3D.</p><form class="look" id="lk" onsubmit="return false"><div class="in3"><label>Columns<input id="lw" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Rows<input id="lh" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Layers<input id="ld" type="number" min="1" value="1" inputmode="numeric"></label></div><div class="ans" aria-live="polite"><strong id="la">71,209,164,430</strong><span id="lb"><span class="nb">P-positions</span>, about 1 in 453 positions</span></div></form>
+<script>(()=>{const $=i=>document.getElementById(i),I=[$('lw'),$('lh'),$('ld')];let D,no=0;
+const load=()=>D=D||fetch('p-counts.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const m=new Map;for(const l of t.trim().split('\n').slice(1)){const p=l.split(',');m.set(p.slice(0,3).map(Number).sort((a,b)=>a-b).join(),p[3])}return m}).catch(e=>{D=null;throw e});
+const total=(a,b,c)=>{let n=1n,d=1n;for(let i=1;i<=a;i++)for(let j=1;j<=b;j++){n*=BigInt(i+j+c-1);d*=BigInt(i+j-1)}return n/d-1n};
+const go=async()=>{const k=++no,v=I.map(x=>Math.floor(+x.value)),say=(a,b)=>{if(k===no){$('la').textContent=a;$('lb').textContent=b}};
+if(v.some(x=>!(x>=1)))return say('','Type a size.');const s=v.slice().sort((a,b)=>a-b);let n;
+if(s[1]===1)n='1';else if(s[0]===1&&s[1]===2)n=''+s[2];else{try{n=(await load()).get(s.join())}catch(e){return say('','The list of counts didn\'t load. Try again.')}}
+if(!n)return say('Not counted yet',v.filter((x,i)=>i<2||x>1).join('×'));const P=BigInt(n),q=s[0]*s[1]<=600?(total(...s)*10n+P*5n)/P/10n:0n;
+say(P.toLocaleString('en-US'),(n==='1'?'P-position':'P-positions')+(q>1n?', about 1 in '+q.toLocaleString('en-US')+' positions':''))};
+I.forEach(x=>{x.addEventListener('input',go);x.addEventListener('focus',()=>load().catch(()=>{}),{once:true})})})()</script>
+<section class="sec" id="squares"><h2>Squares</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
-<th>Square</th>
-<th style="text-align:right">Positions</th>
+<th>Board</th>
 <th style="text-align:right"><span class="nb">P-positions</span></th>
 <th style="text-align:right">Without turned copies</th>
+<th style="text-align:right">All positions</th>
 </tr>
 </thead>
 <tbody>
@@ -73,154 +82,475 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 </tr>
 <tr>
 <td>2×2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
 <td style="text-align:right">5</td>
-<td style="text-align:right">2</td>
-<td style="text-align:right">2</td>
 </tr>
 <tr>
 <td>3×3</td>
-<td style="text-align:right">19</td>
 <td style="text-align:right">5</td>
 <td style="text-align:right">4</td>
+<td style="text-align:right">19</td>
 </tr>
 <tr>
 <td>4×4</td>
-<td style="text-align:right">69</td>
 <td style="text-align:right">10</td>
 <td style="text-align:right">7</td>
+<td style="text-align:right">69</td>
 </tr>
 <tr>
 <td>5×5</td>
-<td style="text-align:right">251</td>
 <td style="text-align:right">23</td>
 <td style="text-align:right">14</td>
+<td style="text-align:right">251</td>
 </tr>
 <tr>
 <td>6×6</td>
-<td style="text-align:right">923</td>
 <td style="text-align:right">48</td>
 <td style="text-align:right">27</td>
+<td style="text-align:right">923</td>
 </tr>
 <tr>
 <td>7×7</td>
-<td style="text-align:right">3,431</td>
 <td style="text-align:right">129</td>
 <td style="text-align:right">68</td>
+<td style="text-align:right">3,431</td>
 </tr>
 <tr>
 <td>8×8</td>
-<td style="text-align:right">12,869</td>
 <td style="text-align:right">322</td>
 <td style="text-align:right">165</td>
+<td style="text-align:right">12,869</td>
 </tr>
 <tr>
 <td>9×9</td>
-<td style="text-align:right">48,619</td>
 <td style="text-align:right">867</td>
 <td style="text-align:right">438</td>
+<td style="text-align:right">48,619</td>
 </tr>
 <tr>
 <td>10×10</td>
-<td style="text-align:right">184,755</td>
 <td style="text-align:right">2,612</td>
 <td style="text-align:right">1,311</td>
+<td style="text-align:right">184,755</td>
 </tr>
 <tr>
 <td>11×11</td>
-<td style="text-align:right">705,431</td>
 <td style="text-align:right">8,037</td>
 <td style="text-align:right">4,024</td>
+<td style="text-align:right">705,431</td>
 </tr>
 <tr>
 <td>12×12</td>
-<td style="text-align:right">2,704,155</td>
 <td style="text-align:right">26,838</td>
 <td style="text-align:right">13,425</td>
+<td style="text-align:right">2,704,155</td>
 </tr>
 <tr>
 <td>13×13</td>
-<td style="text-align:right">10,400,599</td>
 <td style="text-align:right">85,555</td>
 <td style="text-align:right">42,784</td>
+<td style="text-align:right">10,400,599</td>
 </tr>
 <tr>
 <td>14×14</td>
-<td style="text-align:right">40,116,599</td>
 <td style="text-align:right">256,366</td>
 <td style="text-align:right">128,190</td>
+<td style="text-align:right">40,116,599</td>
 </tr>
 <tr>
 <td>15×15</td>
-<td style="text-align:right">155,117,519</td>
 <td style="text-align:right">829,383</td>
 <td style="text-align:right">414,699</td>
+<td style="text-align:right">155,117,519</td>
 </tr>
 <tr>
 <td>16×16</td>
-<td style="text-align:right">601,080,389</td>
 <td style="text-align:right">3,317,972</td>
 <td style="text-align:right">1,658,994</td>
+<td style="text-align:right">601,080,389</td>
 </tr>
 <tr>
 <td>17×17</td>
-<td style="text-align:right">2,333,606,219</td>
 <td style="text-align:right">10,862,859</td>
 <td style="text-align:right">5,431,438</td>
+<td style="text-align:right">2,333,606,219</td>
 </tr>
 <tr>
 <td>18×18</td>
-<td style="text-align:right">9,075,135,299</td>
 <td style="text-align:right">37,993,832</td>
 <td style="text-align:right">18,996,925</td>
+<td style="text-align:right">9,075,135,299</td>
 </tr>
 <tr>
 <td>19×19</td>
-<td style="text-align:right">35,345,263,799</td>
 <td style="text-align:right">146,561,777</td>
 <td style="text-align:right">73,280,898</td>
+<td style="text-align:right">35,345,263,799</td>
 </tr>
 <tr>
 <td>20×20</td>
-<td style="text-align:right">137,846,528,819</td>
 <td style="text-align:right">451,253,296</td>
 <td style="text-align:right">225,626,658</td>
+<td style="text-align:right">137,846,528,819</td>
 </tr>
 <tr>
 <td>21×21</td>
-<td style="text-align:right">538,257,874,439</td>
 <td style="text-align:right">1,825,627,339</td>
 <td style="text-align:right">912,813,680</td>
+<td style="text-align:right">538,257,874,439</td>
 </tr>
 <tr>
 <td>22×22</td>
-<td style="text-align:right">2,104,098,963,719</td>
 <td style="text-align:right">5,943,237,416</td>
 <td style="text-align:right">2,971,618,719</td>
+<td style="text-align:right">2,104,098,963,719</td>
 </tr>
 <tr>
 <td>23×23</td>
-<td style="text-align:right">8,233,430,727,599</td>
 <td style="text-align:right">21,852,642,965</td>
 <td style="text-align:right">10,926,321,494</td>
+<td style="text-align:right">8,233,430,727,599</td>
 </tr>
 <tr>
 <td>24×24</td>
-<td style="text-align:right">32,247,603,683,099</td>
 <td style="text-align:right">71,209,164,430</td>
 <td style="text-align:right">35,604,582,227</td>
+<td style="text-align:right">32,247,603,683,099</td>
 </tr>
 </tbody>
-</table></div><div class="b"><p>18×18 through 21×21 match earlier solvers in the <span class="nb">chomp-fast</span> project. 22×22, 23×23 and 24×24 come from Block Sieve alone, and we could not find a complete solve of any of them published.
-All three pass the <a href="how-it-works.html#how-we-check-the-results">mirror test and the smaller square test</a>.
-22×22 was also run on two different kinds of computer (Intel and Apple), 23×23 three times, and 24×24 twice, with identical results.</p>
-<p style="margin-top:36px"><strong>In 3D: <span class="nb">P-positions</span> that fit in an n×n×n cube</strong></p>
-<div class="t w3"><table>
+</table></div>
+<p>From 18×18 up, at least two separate runs agree on every count. <a href="how-it-works.html#how-we-check-the-results">How we check →</a></p></div></section>
+<section class="sec" id="every-board-up-to-1212"><h2>Every board up to 12×12</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
-<th>Cube</th>
-<th style="text-align:right">Positions</th>
+<th>Rows</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">5</th>
+<th style="text-align:right">6</th>
+<th style="text-align:right">7</th>
+<th style="text-align:right">8</th>
+<th style="text-align:right">9</th>
+<th style="text-align:right">10</th>
+<th style="text-align:right">11</th>
+<th style="text-align:right">12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">39</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">75</td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">107</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">35</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">77</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">141</td>
+<td style="text-align:right">195</td>
+<td style="text-align:right">263</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">35</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">142</td>
+<td style="text-align:right">179</td>
+<td style="text-align:right">287</td>
+<td style="text-align:right">429</td>
+<td style="text-align:right">575</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">129</td>
+<td style="text-align:right">225</td>
+<td style="text-align:right">312</td>
+<td style="text-align:right">447</td>
+<td style="text-align:right">811</td>
+<td style="text-align:right">1,278</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">77</td>
+<td style="text-align:right">142</td>
+<td style="text-align:right">225</td>
+<td style="text-align:right">322</td>
+<td style="text-align:right">594</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">1,746</td>
+<td style="text-align:right">2,334</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">179</td>
+<td style="text-align:right">312</td>
+<td style="text-align:right">594</td>
+<td style="text-align:right">867</td>
+<td style="text-align:right">1,739</td>
+<td style="text-align:right">3,377</td>
+<td style="text-align:right">4,981</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">75</td>
+<td style="text-align:right">141</td>
+<td style="text-align:right">287</td>
+<td style="text-align:right">447</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">1,739</td>
+<td style="text-align:right">2,612</td>
+<td style="text-align:right">5,324</td>
+<td style="text-align:right">8,772</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">195</td>
+<td style="text-align:right">429</td>
+<td style="text-align:right">811</td>
+<td style="text-align:right">1,746</td>
+<td style="text-align:right">3,377</td>
+<td style="text-align:right">5,324</td>
+<td style="text-align:right">8,037</td>
+<td style="text-align:right">17,437</td>
+</tr>
+<tr>
+<td><strong>12</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">107</td>
+<td style="text-align:right">263</td>
+<td style="text-align:right">575</td>
+<td style="text-align:right">1,278</td>
+<td style="text-align:right">2,334</td>
+<td style="text-align:right">4,981</td>
+<td style="text-align:right">8,772</td>
+<td style="text-align:right">17,437</td>
+<td style="text-align:right">26,838</td>
+</tr>
+</tbody>
+</table></div>
+<p>Columns go across. With 2 rows, the count is always the same as the number of columns.</p></div></section>
+<section class="sec" id="the-biggest-for-each-number-of-rows"><h2>The biggest for each number of rows</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Rows</th>
+<th style="text-align:right">Board</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td style="text-align:right">20,000×3</td>
+<td style="text-align:right">68,653,702</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">12,000×4</td>
+<td style="text-align:right">62,128,547,432</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align:right">1,600×5</td>
+<td style="text-align:right">37,443,295,570</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align:right">490×6</td>
+<td style="text-align:right">22,947,982,458</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align:right">228×7</td>
+<td style="text-align:right">16,090,351,493</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align:right">132×8</td>
+<td style="text-align:right">9,535,717,154</td>
+</tr>
+<tr>
+<td>9</td>
+<td style="text-align:right">85×9</td>
+<td style="text-align:right">4,431,793,750</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align:right">63×10</td>
+<td style="text-align:right">3,271,803,865</td>
+</tr>
+<tr>
+<td>11</td>
+<td style="text-align:right">60×11</td>
+<td style="text-align:right">10,199,249,973</td>
+</tr>
+<tr>
+<td>12</td>
+<td style="text-align:right">47×12</td>
+<td style="text-align:right">5,027,488,938</td>
+</tr>
+<tr>
+<td>13</td>
+<td style="text-align:right">46×13</td>
+<td style="text-align:right">16,437,050,698</td>
+</tr>
+<tr>
+<td>14</td>
+<td style="text-align:right">45×14</td>
+<td style="text-align:right">50,628,962,924</td>
+</tr>
+<tr>
+<td>15</td>
+<td style="text-align:right">41×15</td>
+<td style="text-align:right">57,905,709,561</td>
+</tr>
+<tr>
+<td>16</td>
+<td style="text-align:right">38×16</td>
+<td style="text-align:right">82,066,357,728</td>
+</tr>
+<tr>
+<td>17</td>
+<td style="text-align:right">35×17</td>
+<td style="text-align:right">73,258,007,608</td>
+</tr>
+<tr>
+<td>18</td>
+<td style="text-align:right">31×18</td>
+<td style="text-align:right">44,277,133,503</td>
+</tr>
+<tr>
+<td>19</td>
+<td style="text-align:right">31×19</td>
+<td style="text-align:right">105,026,276,523</td>
+</tr>
+<tr>
+<td>20</td>
+<td style="text-align:right">29×20</td>
+<td style="text-align:right">96,361,765,106</td>
+</tr>
+<tr>
+<td>21</td>
+<td style="text-align:right">28×21</td>
+<td style="text-align:right">143,212,295,234</td>
+</tr>
+<tr>
+<td>22</td>
+<td style="text-align:right">26×22</td>
+<td style="text-align:right">110,186,861,265</td>
+</tr>
+<tr>
+<td>23</td>
+<td style="text-align:right">25×23</td>
+<td style="text-align:right">102,009,437,905</td>
+</tr>
+<tr>
+<td>24</td>
+<td style="text-align:right">24×24</td>
+<td style="text-align:right">71,209,164,430</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="sec" id="cubes"><h2>Cubes</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Block</th>
 <th style="text-align:right"><span class="nb">P-positions</span></th>
 <th style="text-align:right">Without turned copies</th>
+<th style="text-align:right">All positions</th>
 </tr>
 </thead>
 <tbody>
@@ -232,37 +562,141 @@ All three pass the <a href="how-it-works.html#how-we-check-the-results">mirror t
 </tr>
 <tr>
 <td>2×2×2</td>
-<td style="text-align:right">19</td>
 <td style="text-align:right">5</td>
 <td style="text-align:right">3</td>
+<td style="text-align:right">19</td>
 </tr>
 <tr>
 <td>3×3×3</td>
-<td style="text-align:right">979</td>
 <td style="text-align:right">150</td>
 <td style="text-align:right">39</td>
+<td style="text-align:right">979</td>
 </tr>
 <tr>
 <td>4×4×4</td>
-<td style="text-align:right">232,847</td>
 <td style="text-align:right">19,675</td>
 <td style="text-align:right">3,477</td>
+<td style="text-align:right">232,847</td>
 </tr>
 <tr>
 <td>5×5×5</td>
-<td style="text-align:right">267,227,531</td>
 <td style="text-align:right">10,946,601</td>
 <td style="text-align:right">1,829,771</td>
+<td style="text-align:right">267,227,531</td>
 </tr>
 <tr>
 <td>6×6×6</td>
-<td style="text-align:right">1,478,619,421,135</td>
 <td style="text-align:right">34,634,920,805</td>
 <td style="text-align:right">5,772,899,931</td>
+<td style="text-align:right">1,478,619,421,135</td>
 </tr>
 </tbody>
 </table></div>
-<p>It gets out of hand fast. 7×7×7 has 39,405,996,318,420,159 positions, about 27,000 times as many as 6×6×6.</p></div></div>
+<p>7×7×7 has 39,405,996,318,420,159 positions, about 27,000 times as many as 6×6×6.</p></div></section>
+<section class="sec" id="the-biggest-blocks"><h2>The biggest blocks</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2×2×100</td>
+<td style="text-align:right">5,150</td>
+</tr>
+<tr>
+<td>2×3×100</td>
+<td style="text-align:right">23,704,380</td>
+</tr>
+<tr>
+<td>2×4×95</td>
+<td style="text-align:right">10,671,769,445</td>
+</tr>
+<tr>
+<td>2×5×47</td>
+<td style="text-align:right">4,545,298,940</td>
+</tr>
+<tr>
+<td>2×6×33</td>
+<td style="text-align:right">10,154,479,868</td>
+</tr>
+<tr>
+<td>2×7×25</td>
+<td style="text-align:right">11,095,969,687</td>
+</tr>
+<tr>
+<td>2×8×17</td>
+<td style="text-align:right">1,488,709,229</td>
+</tr>
+<tr>
+<td>2×9×15</td>
+<td style="text-align:right">2,081,776,408</td>
+</tr>
+<tr>
+<td>2×10×13</td>
+<td style="text-align:right">1,619,241,795</td>
+</tr>
+<tr>
+<td>2×11×12</td>
+<td style="text-align:right">2,068,831,935</td>
+</tr>
+<tr>
+<td>3×3×46</td>
+<td style="text-align:right">1,327,044,157</td>
+</tr>
+<tr>
+<td>3×4×29</td>
+<td style="text-align:right">12,934,311,654</td>
+</tr>
+<tr>
+<td>3×5×16</td>
+<td style="text-align:right">2,406,721,205</td>
+</tr>
+<tr>
+<td>3×6×13</td>
+<td style="text-align:right">5,573,865,204</td>
+</tr>
+<tr>
+<td>3×7×10</td>
+<td style="text-align:right">2,265,613,359</td>
+</tr>
+<tr>
+<td>3×8×9</td>
+<td style="text-align:right">3,626,153,096</td>
+</tr>
+<tr>
+<td>4×4×14</td>
+<td style="text-align:right">2,532,100,793</td>
+</tr>
+<tr>
+<td>4×5×11</td>
+<td style="text-align:right">7,973,149,275</td>
+</tr>
+<tr>
+<td>4×6×9</td>
+<td style="text-align:right">12,280,721,757</td>
+</tr>
+<tr>
+<td>4×7×7</td>
+<td style="text-align:right">3,558,394,320</td>
+</tr>
+<tr>
+<td>5×5×8</td>
+<td style="text-align:right">4,911,858,158</td>
+</tr>
+<tr>
+<td>5×6×7</td>
+<td style="text-align:right">15,531,722,827</td>
+</tr>
+<tr>
+<td>6×6×6</td>
+<td style="text-align:right">34,634,920,805</td>
+</tr>
+</tbody>
+</table></div>
+<p>The longest block we have counted for each pair of shorter sides.</p></div></section>
+<section class="sec" id="all-of-them"><h2>All of them</h2><div class="b"><p><a href="p-counts.csv">Download p-counts.csv</a>, with all 23,739 counts. How long they took is on the <a href="timings.html">timings page</a>.</p></div></section>
 
 </main>
 </body>

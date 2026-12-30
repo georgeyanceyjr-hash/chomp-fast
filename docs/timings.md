@@ -3,7 +3,7 @@
 **Tested with [Trident](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v15), version 15.**<br>
 Times marked \* are from version 14.
 
-This is how long the solver takes to find every P-position, on a Mac with an M4 Pro chip, 12 cores and 24 GB of memory. Each run counts the P-positions without saving them.
+This is how long the solver takes to find every P-position, on a Mac with an M4 Pro chip, 12 cores and 24 GB of memory. Each run counts the P-positions without saving them. For more counts, see [P-position counts](counts.md).
 
 ## Squares
 

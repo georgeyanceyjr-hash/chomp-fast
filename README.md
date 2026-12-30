@@ -57,7 +57,7 @@ at most one length of the longest row gives a P-position, so it only looks for t
 
 ## More about Chomp
 
-- [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): up to 24×24 and 6×6×6
+- [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): for thousands of boards, in 2D and 3D
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
 - [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, endless boards, graphs and sets
