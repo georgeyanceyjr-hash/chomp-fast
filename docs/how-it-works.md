@@ -159,10 +159,6 @@ We also test the solver in four ways:
 
 `make check` runs the first two.
 
-Here is the mirror test on all five P-positions of 3×3:
-
-<img src="assets/check-flip.svg" width="620" alt="The five P-positions that fit in a 3×3 square. Three are their own mirror images, and the other two are mirror images of each other.">
-
 ## Limits
 
 - Block Sieve stops at width + height = 71, or 63 when it saves the P-positions to a file. Wide boards near that limit need a lot of memory.
