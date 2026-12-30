@@ -153,29 +153,9 @@ A bite that leads to another block always leads to one with a lower score. So bl
 <p>This is fast. Every board with 5 rows and up to 256 columns takes 2 seconds on two cores.</p>
 <p>The limit is memory, because each extra row means many more lists. To save space, the solver throws away what it can't need again.
 Row 1 is never shorter than row 2, and row 2 only gets longer during a run. So any length shorter than row 2 can be dropped from every list. That is how 109×8 fits in 5 GB.</p></div></section>
-<section class="sec" id="options"><h2>Options</h2><div class="b"><pre><code>./chomp SIZE [options]
-</code></pre>
-<ul>
-<li><code>SIZE</code> is like <code>24x24</code>, <code>400x5</code> or <code>5x5x5</code>.</li>
-<li><code>--openings</code> lists the winning first bites of every board that fits inside that size. A bite is written <code>(column,row)</code>, and the poison is at <code>(1,1)</code>. In 3D, the three numbers are in the same order as the size you typed.</li>
-<li><code>--out FILE</code> saves every <span class="nb">P-position</span> to a new file. In 2D, each one is a 64-bit number (little-endian): the board's word, without the extra zeros and ones that made it longer. They are not in order.</li>
-<li><code>--scratch FILE</code> is for boards that don't fit in memory. Finished blocks use up to <code>--memory</code> GB, and the rest wait in this file. <a href="#when-a-board-doesnt-fit-in-memory">More below</a>.</li>
-<li><code>--scratch2 GB FILE</code> adds a second scratch file on another disk. The first file holds up to this many GB, and the second holds the rest.</li>
-<li><code>--block N</code> (12 to 40) sets the size of the blocks in Block Sieve: how many symbols of the word are solved inside each one. You don't need it, because the solver picks a good size.</li>
-<li><code>--depth N</code> (2 to 4) sets how many layers are solved together in 3D. It also keeps the block the way you typed it. Without it, the solver turns the block the way it expects to be fastest.</li>
-</ul>
-<p>The older way of typing it, <code>./chomp 20 20 12 openings</code>, still works. The 12 is the number of threads.</p>
-<p><code>./catalog raw.bin sorted.bin WIDTH HEIGHT</code> sorts a file made with <code>--out</code> into the same format as our downloads. <a href="catalogs.html">The catalog page</a> explains that format and how to look a board up.</p></div></section>
-<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><pre><code class="language-sh">./chomp 24x24 --block 28 --memory 14 --scratch scratch.tmp
-</code></pre>
-<p>This solves 24×24 with 14 GB of memory for finished blocks. The rest wait in <code>scratch.tmp</code>, which grew to 28.5 GB. The solver itself needs a few GB of memory more.
-The name must not be in use already. You won't see the file in the folder during the run, and its space is freed when the run ends.</p>
-<p>The solver knows the order of its work from the start, so it knows when it will need each block again. When memory is full, it moves out the blocks it won't need for the longest time.
-It also checks that every block comes back from the disk unchanged. If one doesn't, the run stops.</p></div></section>
 <section class="sec" id="in-3d"><h2>In 3D</h2><div class="b"><p>The layers method uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
 Positions with the same bottom layers go in the same block. Inside a block, the solver works out the top layers for many positions at a time.</p>
-<p>A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.</p>
-<p>This method has no scratch file, so everything has to fit in memory.</p></div></section>
+<p>A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.</p></div></section>
 <section class="sec" id="how-we-check-the-results"><h2>How we check the results</h2><div class="b"><p><strong>Verified by us</strong> on <a href="grid.html">the grid</a> means we solved the board ourselves and the winning bites matched, either with whoever published them first or with a second run of our own.</p>
 <p>We also test the solver in four ways:</p>
 <ul>
@@ -185,11 +165,53 @@ Positions with the same bottom layers go in the same block. Inside a block, the 
 <li><strong>The smaller square test.</strong> The <span class="nb">P-positions</span> of 3×3 that fit in 2×2 must be exactly the <span class="nb">P-positions</span> of 2×2.</li>
 </ul>
 <p><code>make check</code> runs the first two.</p></div></section>
+<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><p>Block Sieve can keep part of its work on a drive. This is how we solve 24×24:</p>
+<pre><code class="language-sh">./chomp 24x24 --block 28 --memory 14 --scratch scratch.tmp
+</code></pre>
+<p>It keeps up to 14 GB of finished blocks in memory, and the rest wait in <code>scratch.tmp</code>. The whole run took 28 min 18 s, 17 GB of memory and about 28 GB on the drive.
+The file is deleted when the run ends.</p>
+<p>Trident knows the order of its work from the start, so it knows when it will need each block again. When memory is full, it moves out the blocks it won't need for the longest time.
+It also checks that every block comes back from the drive unchanged. If one doesn't, the run stops.</p>
+<p>Rows and Layers can't do this. With them, everything has to fit in memory.</p></div></section>
 <section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
-<li>Block Sieve stops at width + height = 71, or 63 when it saves the <span class="nb">P-positions</span> to a file. Wide boards near that limit need a lot of memory.</li>
+<li><strong>Block Sieve</strong> stops at width + height = 71, or 63 when it saves the <span class="nb">P-positions</span> to a file.</li>
+<li><strong>Rows</strong> stops at 10 rows, and can't save the <span class="nb">P-positions</span> to a file.</li>
+<li><strong>Layers</strong> runs out of memory before it reaches a limit on size.</li>
 <li>You can't pause a run and continue it later.</li>
-<li>23×23 needs about 11 GB of memory, or less with a scratch file. 24×24 has up to 29 GB of <span class="nb">P-positions</span> waiting at once.</li>
-</ul></div></section>
+</ul>
+<p>Memory is usually what stops you. These are about as big as our 24 GB Mac can do:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Method</th>
+<th style="text-align:right">Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23×23</td>
+<td>Block Sieve</td>
+<td style="text-align:right">11 GB</td>
+</tr>
+<tr>
+<td>60×11</td>
+<td>Block Sieve</td>
+<td style="text-align:right">14 GB</td>
+</tr>
+<tr>
+<td>12,000×4</td>
+<td>Rows</td>
+<td style="text-align:right">16 GB</td>
+</tr>
+<tr>
+<td>6×6×6</td>
+<td>Layers</td>
+<td style="text-align:right">14 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>24×24 needs more than that, so it <a href="#when-a-board-doesnt-fit-in-memory">keeps part of its work on a drive</a>.</p></div></section>
 
 </main>
 </body>
