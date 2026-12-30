@@ -66,7 +66,7 @@ at most one length of the longest row gives a P-position, so it only looks for t
 - [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, endless boards, graphs and sets
 - [A history of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-history.html): who found what, from 1952 to today
 - [Papers and links](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best ones about Chomp
-- [Chomp OEIS](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-oeis.html): the 31 Chomp sequences we found in the OEIS
+- [Chomp OEIS](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-oeis.html): the 31 Chomp sequences in the OEIS
 - [Credits](https://georgeyanceyjr-hash.github.io/chomp-fast/credits.html): who first published each board, and how credit works
 - Every P-position, to download:
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts

@@ -56,7 +56,7 @@
 - [Other kinds of Chomp](other-kinds.html), the chomp-fast project, 2026. Our own page, with divisors, endless boards, graphs and sets.
 
 **Sequences in the OEIS**
-- [Chomp OEIS](chomp-oeis.html), the chomp-fast project, 2026. The 31 Chomp sequences we found in the OEIS, with the first numbers in each.
+- [Chomp OEIS](chomp-oeis.html), the chomp-fast project, 2026. The 31 Chomp sequences in the OEIS, with the first numbers in each.
 
 **People**
 - Frederik Schuh: [Wikipedia](https://en.wikipedia.org/wiki/Frederik_Schuh)
