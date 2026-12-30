@@ -181,7 +181,7 @@ It also checks that every block comes back from the drive unchanged. If one does
 <section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
 <li><strong>Block Sieve</strong> stops at width + height = 71, or 63 when it saves the <span class="nb">P-positions</span> to a file.</li>
 <li><strong>Gap Sieve</strong> stops at 10 rows, and can't save the <span class="nb">P-positions</span> to a file.</li>
-<li><strong>Stack Sieve</strong> runs out of memory before it reaches a limit on size.</li>
+<li><strong>Stack Sieve</strong> stops when one layer has more than 18,500 positions. A layer is usually the shortest side by the longest, so it can be up to 3×46, 4×23, 5×15 or 6×11.</li>
 <li>You can't pause a run and continue it later.</li>
 </ul>
 <p>Memory is usually what stops you. These are about as big as our 24 GB Mac can do:</p>
