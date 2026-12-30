@@ -16,7 +16,7 @@ Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="49%" alt="Play Chomp in 2D or 3D, against the bot or a friend"></picture></a>
   <br>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-p-dark.svg"><img src="docs/assets/card-p-light.svg" width="49%" alt="P-position gallery, in 2D and 3D"></picture></a>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-n-dark.svg"><img src="docs/assets/card-n-light.svg" width="49%" alt="N-position gallery: the most winning bites, in 2D and 3D"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-n-dark.svg"><img src="docs/assets/card-n-light.svg" width="49%" alt="N-position gallery, in 2D and 3D"></picture></a>
 </p>
 
 <p align="center">
