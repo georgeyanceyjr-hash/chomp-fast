@@ -125,8 +125,6 @@ We also test the solver in four ways:
 - **The mirror test.** Flip a P-position over its diagonal, and you must get another P-position.
 - **The smaller square test.** The P-positions of 3×3 that fit in 2×2 must be exactly the P-positions of 2×2.
 
-`make check` runs the first two.
-
 ## When a board doesn't fit in memory
 
 Block Sieve can keep part of its work on a drive. This is how we solve 24×24:

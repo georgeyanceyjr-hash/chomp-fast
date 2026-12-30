@@ -163,8 +163,7 @@ Positions with the same bottom layers go in the same block. Inside a block, the 
 <li><strong>Against itself.</strong> Block Sieve, Gap Sieve and Stack Sieve must agree on boards that all three can solve.</li>
 <li><strong>The mirror test.</strong> Flip a <span class="nb">P-position</span> over its diagonal, and you must get another <span class="nb">P-position</span>.</li>
 <li><strong>The smaller square test.</strong> The <span class="nb">P-positions</span> of 3×3 that fit in 2×2 must be exactly the <span class="nb">P-positions</span> of 2×2.</li>
-</ul>
-<p><code>make check</code> runs the first two.</p></div></section>
+</ul></div></section>
 <section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><p>Block Sieve can keep part of its work on a drive. This is how we solve 24×24:</p>
 <pre><code class="language-sh">./chomp 24x24 --block 28 --memory 14 --scratch scratch.tmp
 </code></pre>
