@@ -67,6 +67,7 @@
 - John Conway: [Princeton](https://www.princeton.edu/news/2020/04/14/mathematician-john-horton-conway-magical-genius-known-inventing-game-life-dies-age) · [Wikipedia](https://en.wikipedia.org/wiki/John_Horton_Conway)
 - Richard Guy: [Calgary](https://science.ucalgary.ca/mathematics-statistics/about/richard-guy) · [Wikipedia](https://en.wikipedia.org/wiki/Richard_K._Guy)
 - Abraham Neyman: [Hebrew University](https://abrahamneyman.huji.ac.il/) · [Wikipedia](https://en.wikipedia.org/wiki/Abraham_Neyman)
+- Fred Lunnon: [OEIS](https://oeis.org/wiki/User:Fred_Lunnon)
 - Doron Zeilberger: [Rutgers](https://sites.math.rutgers.edu/~zeilberg/) · [Wikipedia](https://en.wikipedia.org/wiki/Doron_Zeilberger)
 - Jerry Shurman: [Reed College](https://people.reed.edu/~jerry)
 - Steven Byrnes: [His website](https://sjbyrnes.com) · [GitHub](https://github.com/sbyrnes321)

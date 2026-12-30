@@ -88,4 +88,4 @@ Solved with [Stack Sieve](how-it-works.md#stack-sieve).
 | [Version 6](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v6-19x19) | Faster | 19×19 | 14 min 43 s |
 | [Version 5](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v5-19x19) | The first complete 19×19 | 19×19 | 37 min 54 s |
 
-Forward Sieve and the versions before it saved every P-position to a drive as they went, so their times include that. Block Sieve takes 8.6 s for 20×20 when it does the same, about 80 times faster than Forward Sieve.
+Forward Sieve and the versions before it saved every P-position to a drive as they went, so their times include that. In a rematch on the same Mac, with both saving every 20×20 position, Forward Sieve took 11 min 28 s and Trident took 5.3 s, about 130 times faster.

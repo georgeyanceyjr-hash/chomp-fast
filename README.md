@@ -46,7 +46,7 @@ Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations
 
 Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is too big for that much memory, so it also used 28 GB of disk. [All the timings](https://georgeyanceyjr-hash.github.io/chomp-fast/timings.html).
 
-**About 80 times faster than our older solver, Forward Sieve.** With both writing every 20×20 position to disk on the same Mac, it took 11 min 39 s and Block Sieve took 8.6 s.
+**About 130 times faster than our older solver, Forward Sieve.** With both writing every 20×20 position to disk on the same Mac, it took 11 min 28 s and Trident took 5.3 s.
 
 **From trial division, to the sieve of Eratosthenes, to a stamp.** Our first solvers worked like trial division: take each board and test it against
 the P-positions found so far. Forward Sieve worked like Eratosthenes: take each P-position and cross out every board that leads to it.
