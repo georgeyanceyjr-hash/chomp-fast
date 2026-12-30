@@ -7,6 +7,8 @@ This is how long the solver takes to find every P-position, on a Mac with an M4 
 
 ## Squares
 
+Solved with [Block Sieve](how-it-works.md#block-sieve).
+
 | Board | Time | P-positions |
 |---|---:|---:|
 | 18×18 | 0.35 s | 37,993,832 |
@@ -21,6 +23,8 @@ This is how long the solver takes to find every P-position, on a Mac with an M4 
 
 ## 4 to 9 rows
 
+Solved with [Gap Sieve](how-it-works.md#gap-sieve).
+
 | Board | Time | P-positions |
 |---|---:|---:|
 | 12,000×4 | 14 min 7 s | 62,128,547,432 |
@@ -31,6 +35,8 @@ This is how long the solver takes to find every P-position, on a Mac with an M4 
 | 85×9 | 1 min 43 s | 4,431,793,750 |
 
 ## 11 to 23 rows
+
+Solved with [Block Sieve](how-it-works.md#block-sieve).
 
 | Board | Time | P-positions |
 |---|---:|---:|
@@ -51,6 +57,8 @@ This is how long the solver takes to find every P-position, on a Mac with an M4 
 These also list the winning first bites of every smaller board inside. The ones that took over 40 minutes didn't fit in memory.
 
 ## 3D blocks
+
+Solved with [Stack Sieve](how-it-works.md#stack-sieve).
 
 | Block | Time | P-positions |
 |---|---:|---:|

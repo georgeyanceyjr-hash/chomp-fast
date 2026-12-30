@@ -57,7 +57,8 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <p class="in"><strong>Tested with <a href="https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v15">Trident</a>, version 15.</strong><br>
 Times marked * are from version 14.</p>
 <p>This is how long the solver takes to find every <span class="nb">P-position</span>, on a Mac with an M4 Pro chip, 12 cores and 24 GB of memory. Each run counts the <span class="nb">P-positions</span> without saving them.</p>
-<section class="sec" id="squares"><h2>Squares</h2><div class="b"><div class="t"><table>
+<section class="sec" id="squares"><h2>Squares</h2><div class="b"><p>Solved with <a href="how-it-works.html#block-sieve">Block Sieve</a>.</p>
+<div class="t"><table>
 <thead>
 <tr>
 <th>Board</th>
@@ -104,7 +105,8 @@ Times marked * are from version 14.</p>
 </tbody>
 </table></div>
 <p>24×24 doesn't fit in this Mac's memory. It used 14 GB, and kept the rest in a file on the drive.</p></div></section>
-<section class="sec" id="4-to-9-rows"><h2>4 to 9 rows</h2><div class="b"><div class="t"><table>
+<section class="sec" id="4-to-9-rows"><h2>4 to 9 rows</h2><div class="b"><p>Solved with <a href="how-it-works.html#gap-sieve">Gap Sieve</a>.</p>
+<div class="t"><table>
 <thead>
 <tr>
 <th>Board</th>
@@ -145,7 +147,8 @@ Times marked * are from version 14.</p>
 </tr>
 </tbody>
 </table></div></div></section>
-<section class="sec" id="11-to-23-rows"><h2>11 to 23 rows</h2><div class="b"><div class="t"><table>
+<section class="sec" id="11-to-23-rows"><h2>11 to 23 rows</h2><div class="b"><p>Solved with <a href="how-it-works.html#block-sieve">Block Sieve</a>.</p>
+<div class="t"><table>
 <thead>
 <tr>
 <th>Board</th>
@@ -222,7 +225,8 @@ Times marked * are from version 14.</p>
 </tbody>
 </table></div>
 <p>These also list the winning first bites of every smaller board inside. The ones that took over 40 minutes didn't fit in memory.</p></div></section>
-<section class="sec" id="3d-blocks"><h2>3D blocks</h2><div class="b"><div class="t"><table>
+<section class="sec" id="3d-blocks"><h2>3D blocks</h2><div class="b"><p>Solved with <a href="how-it-works.html#stack-sieve">Stack Sieve</a>.</p>
+<div class="t"><table>
 <thead>
 <tr>
 <th>Block</th>
