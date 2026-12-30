@@ -49,7 +49,7 @@ Counting only, on an Apple M4 Pro with 12 workers and 24 GB of memory. 24×24 is
 the P-positions found so far. Forward Sieve worked like Eratosthenes: take each P-position and cross out every board that leads to it.
 Block Sieve builds a whole pattern of crossings-out at once and stamps it onto hundreds of boards at a time.
 
-**Trident adds two more methods, and picks the best one for each shape.** **Gap Sieve** is for long boards. Once the other rows are set,
+**Trident adds two more methods, and picks the best one for each shape.** **Gap Sieve** is for long 2D boards with up to 10 rows. Once the other rows are set,
 at most one length of the longest row gives a P-position, so it only looks for that one.
 **Stack Sieve** is for 3D. It treats a block as a stack of flat boards, and solves the top layers of many blocks at a time. [How it works →](https://georgeyanceyjr-hash.github.io/chomp-fast/how-it-works.html)
 

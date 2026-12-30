@@ -83,7 +83,7 @@ Solved with [Stack Sieve](how-it-works.md#stack-sieve).
 | [Version 14](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v14) | 3D | 6×6×6 | 7 min 25 s |
 | [Block Sieve](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13) | Marks hundreds of boards at once | 20×20 | 5.5 s |
 | [Forward Sieve](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/forward-v1) | Starts from each P-position, not each board | 20×20 | 11 min 36 s |
-| [Version 12](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42) | Rectangles | 42×10 | 12 min 16 s |
+| [Version 12](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v12-10x42) | Any width and height, not only squares | 42×10 | 12 min 16 s |
 | [Version 11](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20) | 20×20, starting from a finished 19×19 | 20×20 | 22 min 24 s |
 | Versions 7 to 10 | Faster each time | 18×18 | [1 min 52 s](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v7-18x18), [1 min 14 s](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v8-18x18), [1 min 6 s](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v9-18x18), [1 min 5 s](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v10-18x18) |
 | [Version 6](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v6-19x19) | Faster | 19×19 | 14 min 43 s |
