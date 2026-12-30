@@ -60,19 +60,13 @@ Split the boards into two halves:
 - **First half:** boards with an empty top row. Their words start with `0`.
 - **Second half:** boards with something in the top row. Their words start with `1`.
 
-Here are all the boards in 2×2:
-
-<img src="assets/half-split.svg" width="620" alt="The five boards in a 2×2 square. Two have an empty top row: the poison alone, and two squares side by side. Three have something in the top row: the column of two, the corner of three, and the full square.">
-
 A bite can empty the top row, but it can never fill it. So the first half never needs to know about the second. That lets the solver work in three steps:
 
-1. **Solve the first half.** The poison alone is a P-position. Two squares side by side isn't, because you can bite it down to the poison.
-2. **Stamp the second half.** Cross out every board that has a bite leaving a P-position from step 1. Here, that's the column of two.
-3. **Solve what's left of the second half.** The corner of three has no bite that leaves a P-position, so it is one. The full square isn't, because you can bite it down to that corner.
+1. **Solve the first half.**
+2. **Stamp the second half.** Cross out every board that has a bite leaving a P-position from step 1.
+3. **Solve what's left of the second half.**
 
-<img src="assets/half-steps.svg" width="620" alt="Step 1: the poison alone is a P-position. Two squares side by side is not, because you can bite it down to the poison. Step 2: the column of two is crossed out, because you can bite it down to the poison. Step 3: the corner of three is a P-position. The full square is not, because you can bite it down to the corner.">
-
-On bigger boards, each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.
+Each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.
 
 Step 2 is what makes it fast. The crossings-out are stored as single bits, one for each board, so the computer can stamp hundreds of them at once.
 

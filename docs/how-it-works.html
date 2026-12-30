@@ -128,16 +128,13 @@ A board with rows of 5, 3 and 2 squares becomes <code>11010110</code>.</p>
 <li><strong>First half:</strong> boards with an empty top row. Their words start with <code>0</code>.</li>
 <li><strong>Second half:</strong> boards with something in the top row. Their words start with <code>1</code>.</li>
 </ul>
-<p>Here are all the boards in 2×2:</p>
-<picture><source media="(prefers-color-scheme:dark)" srcset="assets/half-split-dark.svg"><img src="assets/half-split.svg" width="620" alt="The five boards in a 2×2 square. Two have an empty top row: the poison alone, and two squares side by side. Three have something in the top row: the column of two, the corner of three, and the full square."></picture>
 <p>A bite can empty the top row, but it can never fill it. So the first half never needs to know about the second. That lets the solver work in three steps:</p>
 <ol>
-<li><strong>Solve the first half.</strong> The poison alone is a <span class="nb">P-position</span>. Two squares side by side isn't, because you can bite it down to the poison.</li>
-<li><strong>Stamp the second half.</strong> Cross out every board that has a bite leaving a <span class="nb">P-position</span> from step 1. Here, that's the column of two.</li>
-<li><strong>Solve what's left of the second half.</strong> The corner of three has no bite that leaves a <span class="nb">P-position</span>, so it is one. The full square isn't, because you can bite it down to that corner.</li>
+<li><strong>Solve the first half.</strong></li>
+<li><strong>Stamp the second half.</strong> Cross out every board that has a bite leaving a <span class="nb">P-position</span> from step 1.</li>
+<li><strong>Solve what's left of the second half.</strong></li>
 </ol>
-<picture><source media="(prefers-color-scheme:dark)" srcset="assets/half-steps-dark.svg"><img src="assets/half-steps.svg" width="620" alt="Step 1: the poison alone is a P-position. Two squares side by side is not, because you can bite it down to the poison. Step 2: the column of two is crossed out, because you can bite it down to the poison. Step 3: the corner of three is a P-position. The full square is not, because you can bite it down to the corner."></picture>
-<p>On bigger boards, each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.</p>
+<p>Each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.</p>
 <p>Step 2 is what makes it fast. The crossings-out are stored as single bits, one for each board, so the computer can stamp hundreds of them at once.</p>
 <h3>How the stamp is made</h3>
 <p>This part has the most detail. You can skip it and still follow the rest.</p>
