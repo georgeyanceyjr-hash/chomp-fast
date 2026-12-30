@@ -148,7 +148,7 @@ Gap Sieve and Stack Sieve can't do this. With them, everything has to fit in mem
 
 - **Block Sieve** stops at width + height = 71, or 63 when it saves the P-positions to a file.
 - **Gap Sieve** stops at 10 rows, and can't save the P-positions to a file.
-- **Stack Sieve** stops when one layer has more than 18,500 positions. A layer is usually the shortest side by the longest, so it can be up to 3×46, 4×23, 5×15 or 6×11.
+- **Stack Sieve** stops when one layer has more than 65,535 positions (18,500 in the version 15 download). A layer is usually the shortest side by the longest, so it can be up to 3×71, 4×32, 5×20 or 6×15. Most blocks run out of memory first.
 - You can't pause a run and continue it later.
 
 Memory is usually what stops you. These are about as big as our 24 GB Mac can do:
@@ -159,5 +159,6 @@ Memory is usually what stops you. These are about as big as our 24 GB Mac can do
 | 60×11 | Block Sieve | 14 GB |
 | 12,000×4 | Gap Sieve | 16 GB |
 | 6×6×6 | Stack Sieve | 14 GB |
+| 3×3×50 | Stack Sieve | 12 GB |
 
 24×24 needs more than that, so it [keeps part of its work on a drive](#when-a-board-doesnt-fit-in-memory).

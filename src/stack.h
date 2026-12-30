@@ -40,6 +40,7 @@ static std::vector<int> aboveAt;                // [p][m], or -1 when m can't be
 static std::vector<u8> cornerNo;static std::vector<u64> corners,hasCorner;static inline u64 kw(u32 p,int k){return corners[(size_t)p*KW+k];}static bool DIRECT;   // number the last two layers by their bit
 static std::vector<u32> sp[MAXD+1],off[MAXD+1]; // words for n more layers inside p; where layer q starts among them
 static inline const u32*offs(int n,u32 p){return off[n].data()+(size_t)p*N;}
+static bool LEAN;                               // big layers, solved two at a time: off[2] is made for one block at a time instead of kept
 static std::vector<u64> pairAt;static std::vector<u32> pairBit,pairFlip; // the last two layers inside p, numbered in order: their bit, and their mirror image's bit
 
 static void tables(int D){
@@ -60,23 +61,30 @@ static void tables(int D){
   for(int p=0;p<N;++p)FOR_CELLS(m,kw(p,k)){aboveAt[(size_t)p*CELLS+m]=above.size();above.resize(above.size()+W,0);}
   for(int q=0;q<N;++q)for(int m=0;m<CELLS;++m){int a=aboveAt[cut(q,m)*CELLS+m];if(a>=0)set(&above[a],q);}
   sp[1].resize(N);for(int p=0;p<N;++p)sp[1][p]=(p+128)/128*2;
-  for(int n=2;n<=D;++n){sp[n].resize(N);off[n].assign((size_t)N*N,0);for(int p=0;p<N;++p){u64 o=0;for(u16 q:subs[p]){off[n][(size_t)p*N+q]=o;o+=sp[n-1][q];}if(o>>32)fail("DEPTH too large");sp[n][p]=o;}}
   pairAt.assign(N+1,0);for(int p=0;p<N;++p){u64 t=0;for(u16 q:subs[p])t+=subs[q].size();pairAt[p+1]=pairAt[p]+t;}
-  DIRECT=B!=C&&pairAt[N]>50000000;if(DIRECT)return;
+  DIRECT=B!=C&&pairAt[N]>50000000;LEAN=DIRECT&&D==2;
+  for(int n=2;n<=D;++n){sp[n].resize(N);if(!LEAN)off[n].assign((size_t)N*N,0);for(int p=0;p<N;++p){u64 o=0;for(u16 q:subs[p]){if(!LEAN)off[n][(size_t)p*N+q]=o;o+=sp[n-1][q];}if(o>>32)fail("DEPTH too large");sp[n][p]=o;}}
+  if(DIRECT)return;
   pairBit.resize(pairAt[N]);if(B==C)pairFlip.resize(pairAt[N]);
   for(int p=0;p<N;++p){u64 i=pairAt[p];const u32*o=offs(2,p),*f=offs(2,flipT[p]);for(u16 q:subs[p])for(u16 y:subs[q]){pairBit[i]=o[q]*64+y;if(B==C)pairFlip[i]=f[flipT[q]]*64+flipT[y];++i;}}
 }
 
 // ---- worker: solves one block ----
+// Working memory that is not filled with zeros first, so the computer only hands over the part that gets used.
+struct Raw{u64*p=nullptr;size_t n=0;Raw()=default;Raw(const Raw&)=delete;Raw(Raw&&o)noexcept:p(o.p),n(o.n){o.p=nullptr;o.n=0;}~Raw(){free(p);}
+  size_t size()const{return n;}u64*data(){return p;}u64&operator[](size_t i){return p[i];}
+  void resize(size_t k){free(p);p=(u64*)malloc(k*8);n=k;if(!p)fail("out of memory");}};
 struct Worker{
+  std::vector<u32> o2;u32 o2of=~0u;                              // off[2] for the block being solved, when it isn't kept for all
+  const u32*two(u32 p){if(!LEAN)return offs(2,p);if(o2of!=p){o2.resize(N);u32 o=0;for(u16 q:subs[p]){o2[q]=o;o+=sp[1][q];}o2of=p;}return o2.data();}
   u16 at[MAXCELLS];                                                // the bottom layers of the block it is solving
-  std::vector<u64> S,P,X,Y[MAXD+1];std::vector<const u64*> yp[MAXD+1];std::vector<u8> pack,run,text;std::vector<u64> hist;u64 found=0,mirrored=0,ns[3]={};
+  Raw S,P,X,Y[MAXD+1];std::vector<const u64*> yp[MAXD+1];std::vector<u8> pack,run,text;std::vector<u64> hist;u64 found=0,mirrored=0,ns[3]={};
   // The last two layers inside p, when the block is solved two layers at a time.
   // S: endings already ruled out. low[q]: for each corner cell m that can be added to q, the last layers y for which q, y is a P-position after some bite at m lower down.
   // The bites in row r of q that land further in than its last cell are the same as for q after a bite at that last cell. So each row keeps one bitmap, and only the last cell's bite is new.
-  std::vector<u64> L,E;std::vector<u32> lowAt;std::vector<const u64*> rowT,cornerE;
+  Raw L,E;std::vector<u32> lowAt;std::vector<const u64*> rowT,cornerE;
   u32 last2(u32 p,u64*S,u64*P){
-    const u32*o=offs(2,p);const u32 full=sp[1][p];u32 total=0;const size_t room=(subs[p].size()*(2*B+1)+1)*full;if(E.size()<room)E.resize(room+room/4);u64*fresh=E.data();
+    const u32*o=two(p);const u32 full=sp[1][p];u32 total=0;const size_t room=(subs[p].size()*(2*B+1)+1)*full;if(E.size()<room)E.resize(room+room/4);u64*fresh=E.data();
     if(rowT.empty()){rowT.resize((size_t)N*B);cornerE.resize((size_t)N*(B+1));}
     for(const u16 q:subs[p]){const u32 w=sp[1][q];u64*s=S+o[q],*out=P+o[q];
       for(int y=0;y<B;++y){const End&e=ends[(size_t)q*B+y];const u64*&t=rowT[(size_t)q*B+y];if(e.cell<0){t=nullptr;continue;}
@@ -181,9 +189,9 @@ struct Sieve{
   std::array<int,3> way;                         // which side of the block that was asked for each of our LAYERS, ROWS, COLUMNS is
   std::array<int,3> named(int l,int y,int x)const{std::array<int,3> o;o[way[0]]=l;o[way[1]]=y;o[way[2]]=x;return o;}
   Sieve(int a,int b,int c,unsigned t,int d,std::array<int,3> turn):T(t),way(turn){A=a;B=b;C=c;if(a<1||b<1||c<1||t<1||t>1024)throw std::runtime_error("sizes and workers must be positive");if(b*c>MAXCELLS||a>MAXCELLS)throw std::runtime_error("a layer can have at most 1024 cells");
-    D=std::max(2,std::min(d,A));if(D>MAXD)throw std::runtime_error("DEPTH must be 2 to 4");T0=std::max(0,A-D);mirror=B==C;double n=1;for(int i=1;i<=B;++i)n=n*(C+i)/i;if(n>18500)throw std::runtime_error("too many boards in a layer");tables(D);
+    D=std::max(2,std::min(d,A));if(D>MAXD)throw std::runtime_error("DEPTH must be 2 to 4");T0=std::max(0,A-D);mirror=B==C;double n=1;for(int i=1;i<=B;++i)n=n*(C+i)/i;if(n>65535)throw std::runtime_error("too many boards in a layer");tables(D);
     cnt.assign(T0+1,std::vector<u32>(N,1));pre.assign(T0+1,{});
-    for(int l=1;l<=T0;++l){pre[l].assign((size_t)N*N,0);for(int p=0;p<N;++p){u64 s=0;for(u16 q:subs[p]){pre[l][(size_t)p*N+q]=s;s+=cnt[l-1][q];}if(s>>32)throw std::runtime_error("too many blocks: use fewer layers or a larger DEPTH");cnt[l][p]=s;}}
+    for(int l=1;l<=T0;++l){const bool top=l==T0;pre[l].assign(top?N:(size_t)N*N,0);for(int p=0;p<N;++p){u64 s=0;for(u16 q:subs[p]){if(!top)pre[l][(size_t)p*N+q]=s;else if(p==N-1)pre[l][q]=s;s+=cnt[l-1][q];}if(s>>32)throw std::runtime_error("too many blocks: use fewer layers or a larger DEPTH");cnt[l][p]=s;}}
     const u32 nb=cnt[T0][N-1];bl.resize(nb);
     const int LV=T0*CELLS+1;std::vector<u32> lv(nb);std::vector<u16> last(nb);levelAt.assign(LV+1,0);u16 r[MAXCELLS];u32 id=0;
     std::function<void(int,int,int,int)> go=[&](int i,int p,int s,int dir){if(i==T0){bool keep=true;if(mirror)for(int j=0;j<T0;++j)if(flipT[r[j]]!=r[j]){keep=r[j]<flipT[r[j]];break;}
@@ -209,9 +217,9 @@ struct Sieve{
   }
   // When this position's block is solved, note whether it is a P-position: in biteHit[no], or turnedHit[-no].
   void lookFor(std::vector<u16> z,int no){if(mirror)for(int j=0;j<T0;++j)if(flipT[z[j]]!=z[j]){if(z[j]>flipT[z[j]])for(auto&x:z)x=flipT[x];break;}
-    u32 o=0,p=T0?z[T0-1]:N-1;for(int n=D;n>1;--n){const u32 q=z[T0+D-n];o+=offs(n,p)[q];p=q;}const int y=z[T0+D-1];watch[number(z.data())].push_back({o+(u32)(y>>6),y&63,no});}
-  u32 number(const u16*r)const{u32 k=0,p=N-1;for(int i=0;i<T0;++i){k+=pre[T0-i][(size_t)p*N+r[i]];p=r[i];}return k;}
-  void layers(u32 k,u16*r)const{u32 p=N-1;for(int i=0;i<T0;++i){const u32*o=&pre[T0-i][(size_t)p*N];auto&s=subs[p];auto it=std::upper_bound(s.begin(),s.end(),k,[&](u32 v,u16 q){return v<o[q];});p=*--it;r[i]=p;k-=o[p];}}
+    u32 o=0,p=T0?z[T0-1]:N-1;for(int n=D;n>1;--n){const u32 q=z[T0+D-n];if(LEAN){for(u16 v:subs[p]){if(v==q)break;o+=sp[1][v];}}else o+=offs(n,p)[q];p=q;}const int y=z[T0+D-1];watch[number(z.data())].push_back({o+(u32)(y>>6),y&63,no});}
+  u32 number(const u16*r)const{u32 k=0,p=N-1;for(int i=0;i<T0;++i){k+=pre[T0-i][(i?(size_t)p*N:0)+r[i]];p=r[i];}return k;}
+  void layers(u32 k,u16*r)const{u32 p=N-1;for(int i=0;i<T0;++i){const u32*o=&pre[T0-i][i?(size_t)p*N:0];auto&s=subs[p];auto it=std::upper_bound(s.begin(),s.end(),k,[&](u32 v,u16 q){return v<o[q];});p=*--it;r[i]=p;k-=o[p];}}
   // A finished block: the layers down to the last two, how many P-positions follow, then the gaps between their numbers.
   static void put(std::vector<u8>&v,u32 x){while(x>127){v.push_back(x|128);x>>=7;}v.push_back(x);}
   static inline u32 take(const u8*&p){u32 x=*p++;if(x<128)return x;x&=127;for(int s=7;;s+=7){const u32 y=*p++;x|=(y&127)<<s;if(y<128)return x;}}
@@ -222,13 +230,13 @@ struct Sieve{
       const u32*bit=(flip?pairFlip:pairBit).data()+pairAt[k];
       for(u32 c=take(p);c;--c){id+=take(p);const u32 x=bit[id];d[x>>6]|=1ull<<(x&63);}}}
   // The same for a block two layers short, for the bite at m: its P-positions rule out endings of the block above it, and the ones that m can be added to are kept in w.L.
-  void read2(const Block&b,u32 R,bool flip,u32 above,int m,Worker&w)const{const u8*p=b.data;const u32 F=flip?flipT[R]:R;const u32*o=offs(2,above),*from=DIRECT?offs(2,F):nullptr;const auto&list=subs[F];
+  void read2(const Block&b,u32 R,bool flip,u32 above,int m,Worker&w)const{const u8*p=b.data;const u32 F=flip?flipT[R]:R;const u32*o=w.two(above);const auto&list=subs[F];
     size_t j=0;u32 base=0,id=0;const u16*in=subs[list[0]].data();u32 size=DIRECT?sp[1][list[0]]*64:subs[list[0]].size();
     for(u32 c=take(p);c;--c){id+=take(p);
       while(id-base>=size){base+=size;++j;const u16 q=list[j];in=subs[q].data();size=DIRECT?sp[1][q]*64:subs[q].size();}
       u32 q=list[j],y=DIRECT?id-base:in[id-base];if(flip){q=flipT[q];y=flipT[y];}
       w.S[o[q]+(y>>6)]|=1ull<<(y&63);if(kw(q,m>>6)>>(m&63)&1)w.L[w.lowAt[q]+(size_t)cornerNo[(size_t)q*CELLS+m]*sp[1][q]+(y>>6)]|=1ull<<(y&63);}
-    (void)from;}
+    }
   // OUTPUT.bin: ROWS bytes for each layer from the bottom up, saying how long each row is.
   void write(Worker&w,const u16*key,u32 q,u32 y,u32 mult){for(u32 f=0;f<mult;++f){int l=0;auto layer=[&](u32 p){if(l++<A)for(int x:rowsOf[f?flipT[p]:p])w.text.push_back(x);};
       for(int i=0;i<T0;++i)layer(w.at[i]);
@@ -237,7 +245,7 @@ struct Sieve{
     if(w.text.size()>1<<20)flush(w);}
   void flush(Worker&w){if(w.text.empty())return;std::lock_guard<std::mutex> g(outLock);if(fwrite(w.text.data(),1,w.text.size(),out)!=w.text.size())fail("write failed");w.text.clear();}
   template<int n>void store(Worker&w,u32 p,const u64*P,u32 size,u16*key,u32 mult){
-    if constexpr(n==2){const u32*o=offs(2,p);u32 last=0,c=0,base=0;w.run.clear();
+    if constexpr(n==2){const u32*o=w.two(p);u32 last=0,c=0,base=0;w.run.clear();
       for(u16 q:subs[p]){const u64*x=P+o[q];const u32 e=sp[1][q];u32 no=0;
         for(u32 i=0;i<e;++i){const u64 in=subMask[(size_t)q*W+i];
           for(u64 f=x[i];f;f&=f-1){const int b=__builtin_ctzll(f);const u32 id=DIRECT?(o[q]+i)*64+b:base+no+__builtin_popcountll(in&((1ull<<b)-1));w.hist[size+sizeOf[q]+sizeOf[i*64+b]]+=mult;
@@ -255,10 +263,10 @@ struct Sieve{
         best=std::max(best,s);}}
     return best;}
   int block(Worker&w,u32 id){u16*r=w.at,z[MAXCELLS];layers(id,r);const u32 R=T0?r[T0-1]:N-1;u64 t0=now(),t1;const u32 n=sp[D][R];
-    auto need=[](std::vector<u64>&v,size_t k){if(v.size()<k)v.resize(k+k/4);};need(w.S,n+8);need(w.P,n+8);memset(w.S.data(),0,n*8ull);
+    auto need=[](Raw&v,size_t k){if(v.size()<k)v.resize(k+k/8);};need(w.S,n+8);need(w.P,n+8);memset(w.S.data(),0,n*8ull);
     const u64*X[MAXCELLS];u64*xw[MAXCELLS];if(D==2){if(w.lowAt.empty())w.lowAt.resize(N);size_t t=0;for(u16 q:subs[R]){w.lowAt[q]=t;int c=0;for(int k=0;k<KW;++k)c+=__builtin_popcountll(kw(q,k));t+=(size_t)c*sp[1][q];}need(w.L,t+8);memset(w.L.data(),0,t*8);}
     else{size_t t=0;FOR_CELLS(m,cw(R,k))t+=sp[D][cut(R,m)];need(w.X,t+8);memset(w.X.data(),0,t*8);t=0;FOR_CELLS(m,cw(R,k)){X[m]=xw[m]=w.X.data()+t;t+=sp[D][cut(R,m)];}}
-    if(A==1)for(u16 q:subs[R])for(u32 i=0;i<sp[1][q];++i)w.S[offs(2,R)[q]+i]=i?~0ull:~1ull; // one layer only: the second must stay empty
+    if(A==1)for(u16 q:subs[R])for(u32 i=0;i<sp[1][q];++i)w.S[w.two(R)[q]+i]=i?~0ull:~1ull; // one layer only: the second must stay empty
     if(id==0)w.S[0]|=1;                                        // the empty block is not a P-position
     for(int i=0;i<T0;++i)FOR_CELLS(m,cw(r[i],k)){
       for(int l=0;l<T0;++l)z[l]=l<i?r[l]:cut(r[l],m);
