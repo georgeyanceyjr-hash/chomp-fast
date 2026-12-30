@@ -62,7 +62,7 @@ at most one length of the longest row gives a P-position, so it only looks for t
 
 - [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): for thousands of boards, in 2D and 3D
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
-- [Open problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and where it is asked
+- [Open and answered problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and what has been worked out
 - [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, endless boards, graphs and sets
 - [A history of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-history.html): who found what, from 1952 to today
 - [Papers and links](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best ones about Chomp
