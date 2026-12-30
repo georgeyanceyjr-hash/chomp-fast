@@ -374,10 +374,10 @@ columns,rows,layers,bites_column_row_layer,first_published,checked_here
 2,7,19,1:5:15 2:2:6,The chomp-fast project (Dec 2026),yes
 2,7,20,2:3:1,The chomp-fast project (Dec 2026),yes
 2,7,21,1:2:5 2:4:1,The chomp-fast project (Dec 2026),yes
-2,7,22,2:5:3,The chomp-fast project (Dec 2026),once
-2,7,23,2:1:10 2:5:7,The chomp-fast project (Dec 2026),once
-2,7,24,2:3:19,The chomp-fast project (Dec 2026),once
-2,7,25,2:3:16,The chomp-fast project (Dec 2026),once
+2,7,22,2:5:3,The chomp-fast project (Dec 2026),yes
+2,7,23,2:1:10 2:5:7,The chomp-fast project (Dec 2026),yes
+2,7,24,2:3:19,The chomp-fast project (Dec 2026),yes
+2,7,25,2:3:16,The chomp-fast project (Dec 2026),yes
 2,8,8,2:3:5 2:5:3,The chomp-fast project (Dec 2026),yes
 2,8,9,1:7:7 2:5:8 2:8:6,The chomp-fast project (Dec 2026),yes
 2,8,10,2:5:1,The chomp-fast project (Dec 2026),yes
@@ -400,7 +400,7 @@ columns,rows,layers,bites_column_row_layer,first_published,checked_here
 2,10,12,2:5:5,The chomp-fast project (Dec 2026),yes
 2,10,13,2:7:10,The chomp-fast project (Dec 2026),yes
 2,11,11,1:6:7 1:7:6,The chomp-fast project (Dec 2026),yes
-2,11,12,1:2:3,The chomp-fast project (Dec 2026),once
+2,11,12,1:2:3,The chomp-fast project (Dec 2026),yes
 3,3,3,2:2:2,calr3 (Nov 2026),yes
 3,3,4,3:3:4,The chomp-fast project (Dec 2026),yes
 3,3,5,2:2:4 3:3:1,The chomp-fast project (Dec 2026),yes
