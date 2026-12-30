@@ -1,4 +1,4 @@
-// Block Sieve for 3D Chomp: every P-position in a LAYERS x ROWS x COLUMNS block. The same ideas as sieve.h, one dimension up.
+// Stack Sieve, for 3D Chomp: every P-position in a LAYERS x ROWS x COLUMNS block. The same ideas as Block Sieve (sieve.h), one dimension up.
 //
 // A position is a stack of layers r1 >= r2 >= ... Each layer is a flat Chomp board, numbered so that every bite gives a smaller number.
 // The bottom layers name a block. The top DEPTH layers are solved inside it, a whole top layer (924 boards when it is 6 x 6) per step.
@@ -6,7 +6,7 @@
 // the endings that some bite at m lower down turns into a P-position. Bites that miss a layer pass its bitmap straight through.
 #pragma once
 #include "common.h"
-namespace layers{
+namespace stack{
 // ---- word-parallel primitives (lengths are always even word counts) ----
 #if defined(__AVX512F__)
 #define EACH(BODY) size_t i=0;for(;i+8<=n;i+=8){const __mmask8 k=0xff;BODY}if(i<n){const __mmask8 k=(__mmask8)((1u<<(n-i))-1);BODY}

@@ -69,17 +69,17 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <td>Squares, and most other 2D boards</td>
 </tr>
 <tr>
-<td><strong>Rows</strong></td>
+<td><strong>Gap Sieve</strong></td>
 <td>Long 2D boards with up to 10 rows</td>
 </tr>
 <tr>
-<td><strong>Layers</strong></td>
+<td><strong>Stack Sieve</strong></td>
 <td>3D blocks, and long 2D boards the other two can't handle</td>
 </tr>
 </tbody>
 </table></div>
 <p>When two methods can solve the same board, they find exactly the same <span class="nb">P-positions</span>. We use that to test them.</p>
-<p>Most of this page is about Block Sieve. <a href="#long-boards">Rows</a> and <a href="#in-3d">layers</a> come after it.</p></div></section>
+<p>Most of this page is about Block Sieve. <a href="#gap-sieve-long-boards">Gap Sieve</a> and <a href="#stack-sieve-3d">Stack Sieve</a> come after it.</p></div></section>
 <section class="sec" id="finding-p-positions-is-like-finding-primes"><h2>Finding <span class="nb">P-positions</span> is like finding primes</h2><div class="b"><p>A number is prime if no smaller prime divides it. A board is a <span class="nb">P-position</span> if no bite turns it into a smaller <span class="nb">P-position</span>.
 In both cases, you go from small to large and keep whatever the earlier finds don't rule out.</p>
 <p>People have found faster and faster ways to list primes. Our solvers went through the same three stages.</p>
@@ -147,20 +147,20 @@ After <code>d</code> symbols there are only <code>d+1</code> different sets, and
 <p>Some blocks can be solved at the same time, on different processor cores. To find out which, each block gets a score. Every <code>1</code> at the start of its words adds points, and more points the further left it is.
 A bite that leads to another block always leads to one with a lower score. So blocks with the same score never depend on each other. The solver starts with the lowest score and does all the blocks with the same score together.</p>
 <p>A finished block takes 2 bytes for each <span class="nb">P-position</span>. The solver deletes it as soon as no later block needs it.<br class="sb"> That is why 21×21, with 1.8 billion <span class="nb">P-positions</span>, never has more than 0.87 GB of them in memory.</p></div></section>
-<section class="sec" id="long-boards"><h2>Long boards</h2><div class="b"><p>Take a board with 5 rows, with row 1 the longest. If you know the lengths of rows 2 to 5, <strong>at most one length for row 1 gives a <span class="nb">P-position</span></strong>. If there were two, you could bite the longer one down to the shorter one, and a bite never leads from one <span class="nb">P-position</span> to another.</p>
-<p>So the rows method doesn't test every board. For each choice of rows 2 to 5, it finds that one length for row 1. It is the shortest length that no bite in the other rows rules out.</p>
+<section class="sec" id="gap-sieve-long-boards"><h2>Gap Sieve: long boards</h2><div class="b"><p>Take a board with 5 rows, with row 1 the longest. If you know the lengths of rows 2 to 5, <strong>at most one length for row 1 gives a <span class="nb">P-position</span></strong>. If there were two, you could bite the longer one down to the shorter one, and a bite never leads from one <span class="nb">P-position</span> to another.</p>
+<p>So Gap Sieve doesn't test every board. For each choice of rows 2 to 5, it finds that one length for row 1. It is the shortest length that no bite in the other rows rules out: the first gap in the list.</p>
 <p>To find it quickly, the solver keeps lists of the lengths that are ruled out. When a row gets one square longer, its list gains at most one new length, so the solver never has to make a list again from the beginning.</p>
 <p>This is fast. Every board with 5 rows and up to 256 columns takes 2 seconds on two cores.</p>
 <p>The limit is memory, because each extra row means many more lists. To save space, the solver throws away what it can't need again.
 Row 1 is never shorter than row 2, and row 2 only gets longer during a run. So any length shorter than row 2 can be dropped from every list. That is how 109×8 fits in 5 GB.</p></div></section>
-<section class="sec" id="in-3d"><h2>In 3D</h2><div class="b"><p>The layers method uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
+<section class="sec" id="stack-sieve-3d"><h2>Stack Sieve: 3D</h2><div class="b"><p>Stack Sieve uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
 Positions with the same bottom layers go in the same block. Inside a block, the solver works out the top layers for many positions at a time.</p>
 <p>A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.</p></div></section>
 <section class="sec" id="how-we-check-the-results"><h2>How we check the results</h2><div class="b"><p><strong>Verified by us</strong> on <a href="grid.html">the grid</a> means we solved the board ourselves and the winning bites matched, either with whoever published them first or with a second run of our own.</p>
 <p>We also test the solver in four ways:</p>
 <ul>
 <li><strong>Against a slow, simple solver.</strong> It shares no code with the fast one, and both must find exactly the same <span class="nb">P-positions</span> on small boards.</li>
-<li><strong>Against itself.</strong> Block Sieve, rows and layers must agree on boards that all three can solve.</li>
+<li><strong>Against itself.</strong> Block Sieve, Gap Sieve and Stack Sieve must agree on boards that all three can solve.</li>
 <li><strong>The mirror test.</strong> Flip a <span class="nb">P-position</span> over its diagonal, and you must get another <span class="nb">P-position</span>.</li>
 <li><strong>The smaller square test.</strong> The <span class="nb">P-positions</span> of 3×3 that fit in 2×2 must be exactly the <span class="nb">P-positions</span> of 2×2.</li>
 </ul>
@@ -172,11 +172,11 @@ Positions with the same bottom layers go in the same block. Inside a block, the 
 The file is deleted when the run ends.</p>
 <p>Trident knows the order of its work from the start, so it knows when it will need each block again. When memory is full, it moves out the blocks it won't need for the longest time.
 It also checks that every block comes back from the drive unchanged. If one doesn't, the run stops.</p>
-<p>Rows and Layers can't do this. With them, everything has to fit in memory.</p></div></section>
+<p>Gap Sieve and Stack Sieve can't do this. With them, everything has to fit in memory.</p></div></section>
 <section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
 <li><strong>Block Sieve</strong> stops at width + height = 71, or 63 when it saves the <span class="nb">P-positions</span> to a file.</li>
-<li><strong>Rows</strong> stops at 10 rows, and can't save the <span class="nb">P-positions</span> to a file.</li>
-<li><strong>Layers</strong> runs out of memory before it reaches a limit on size.</li>
+<li><strong>Gap Sieve</strong> stops at 10 rows, and can't save the <span class="nb">P-positions</span> to a file.</li>
+<li><strong>Stack Sieve</strong> runs out of memory before it reaches a limit on size.</li>
 <li>You can't pause a run and continue it later.</li>
 </ul>
 <p>Memory is usually what stops you. These are about as big as our 24 GB Mac can do:</p>
@@ -201,12 +201,12 @@ It also checks that every block comes back from the drive unchanged. If one does
 </tr>
 <tr>
 <td>12,000×4</td>
-<td>Rows</td>
+<td>Gap Sieve</td>
 <td style="text-align:right">16 GB</td>
 </tr>
 <tr>
 <td>6×6×6</td>
-<td>Layers</td>
+<td>Stack Sieve</td>
 <td style="text-align:right">14 GB</td>
 </tr>
 </tbody>

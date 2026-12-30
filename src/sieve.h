@@ -182,7 +182,7 @@ struct Sieve{
   FILE*out=nullptr;bool wantOpenings=false;std::vector<Worker> ws;u64 live=0,peak=0;
   Sieve(int w,int h,unsigned t,int m):W(w),H(h),H0(h),T(t){
     if(W<1||H<1||T<1||T>1024)throw std::runtime_error("width, height and workers must be positive");
-    if(W+H>MAXM+31)throw std::runtime_error("the sieve method takes boards up to width + height = 71");
+    if(W+H>MAXM+31)throw std::runtime_error("Block Sieve takes boards up to width + height = 71");
     if(W+H<L)H=L-W>0?std::max(H,L-W):H;
     int n=W+H; M=std::max(L,std::min({m,n,MAXM}));if(n-M>28)M=std::min(n-28,MAXM);
     AN=n-M;tables(M);at.bit.assign(((size_t)1<<AN)/64+1,0);at.before.resize(at.bit.size());

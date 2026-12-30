@@ -3,7 +3,7 @@ CXXFLAGS ?= -O3 -march=native
 FLAGS     = $(CXXFLAGS) -std=c++17 -pthread
 
 all: chomp catalog
-chomp: src/chomp.cpp src/common.h src/sieve.h src/rows.h src/layers.h
+chomp: src/chomp.cpp src/common.h src/sieve.h src/gap.h src/stack.h
 	$(CXX) $(FLAGS) $< -o $@
 catalog: src/catalog.cpp
 	$(CXX) $(FLAGS) $< -o $@

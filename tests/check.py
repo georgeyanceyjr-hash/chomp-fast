@@ -125,18 +125,18 @@ def main():
     same = 0
     for size in '7x2', '40x3', '30x4', '5x18', '25x6', '20x7', '18x8', '14x9', '12x10':
         seen = []
-        for method in 'sieve', 'rows', 'layers':
+        for method in 'block', 'gap', 'stack':
             *lines, last = run(size, '--openings', '--method', method); r = json.loads(last)
             seen.append((lines, r['p_positions'], r.get('set_hash')))
         assert seen[0] == seen[1] and seen[0][:2] == seen[2][:2], size
         same += 1
     long = {}                                                 # past what the sieve can do, rows against layers
-    for method in 'rows', 'layers':
+    for method in 'gap', 'stack':
         *lines, last = run('90x5', '--openings', '--method', method); long[method] = lines, json.loads(last)['p_positions']
-    assert long['rows'] == long['layers']
+    assert long['gap'] == long['stack']
     for size in '59x5', '62x6':                       # words of more than 63 symbols, sieve against rows
         seen = []
-        for method in 'sieve', 'rows':
+        for method in 'block', 'gap':
             *lines, last = run(size, '--openings', '--method', method); seen.append((lines, json.loads(last)['p_positions']))
         assert seen[0] == seen[1], size
     # a block turned another way has the same bites, turned

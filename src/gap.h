@@ -1,4 +1,4 @@
-// Boards with few rows, however long.
+// Gap Sieve: boards with few rows, however long.
 // Rows from the longest: r1 >= r2 >= ... >= rH. Once r2..rH are fixed, at most one r1 makes a P-position; call it F(r2..rH).
 // F is the first number from r2 up that no bite above row 1 rules out. Z(i) = the values ruled out by bites in row i: F of the same rows with row i, and any longer row after it, cut to x.
 // The Z(i) grow by one value each time row i grows by one, so they are kept and added to, never worked out again.
@@ -10,7 +10,7 @@
 // Three rows have their own version, light enough for 100,000 columns.
 #pragma once
 #include "common.h"
-namespace rows{
+namespace gap{
 template<int H>struct Rows{
   bool hashed;int N,T;                                        // hashed: small enough for the same hash of the whole set that the sieve gives
   size_t L,G,Q=0;                                             // bytes in a whole set (values 0 to N), how many go at a time, and how many every set leaves out for now
@@ -140,5 +140,5 @@ static void three(int H,int n,bool openings,Result&R){const u32 N=n,V=2*N+256;co
 static void run(int H,int N,int T,bool openings,Result&R){
   switch(H){case 1:case 2:case 3:return three(H,N,openings,R);case 4:return solve<4>(N,T,openings,R);case 5:return solve<5>(N,T,openings,R);case 6:return solve<6>(N,T,openings,R);
     case 7:return solve<7>(N,T,openings,R);case 8:return solve<8>(N,T,openings,R);case 9:return solve<9>(N,T,openings,R);case 10:return solve<10>(N,T,openings,R);}
-  throw std::runtime_error("the rows method takes up to 10 rows");}
+  throw std::runtime_error("Gap Sieve takes up to 10 rows");}
 }

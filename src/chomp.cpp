@@ -1,14 +1,14 @@
 // The chomp-fast solver: every P-position of a Chomp board, and every winning first bite of every board inside it. 2D and 3D, any shape.
 //
 // There is more than one method, because no single one is fastest everywhere:
-//   sieve    2D boards that are not too long: width + height up to 71 (sieve.h)
-//   rows     2D boards with few rows, however long (rows.h)
-//   layers   3D, and 2D boards too long for the sieve with too many rows for the memory that "rows" needs (layers.h)
+//   block    Block Sieve: 2D boards that are not too long, width + height up to 71 (sieve.h)
+//   gap      Gap Sieve: 2D boards with few rows, however long (gap.h)
+//   stack    Stack Sieve: 3D, and 2D boards too long for Block Sieve with too many rows for the memory that Gap Sieve needs (stack.h)
 // Give it a size and it picks.
 #include "common.h"
 #include "sieve.h"
-#include "rows.h"
-#include "layers.h"
+#include "gap.h"
+#include "stack.h"
 #ifdef __APPLE__
 #include <sys/sysctl.h>
 #endif
@@ -19,12 +19,12 @@ static const char*HELP=
 "  --openings          list every winning first bite of every board that fits inside\n"
 "  --out FILE          write every P-position to a new file\n"
 "  --workers N         cores to use (default: all, or just the fast ones for 4 or 5 rows on a Mac)\n"
-"  --method NAME       sieve, rows or layers, instead of the one it would pick\n"
+"  --method NAME       block, gap or stack, instead of the one it would pick\n"
 "  --memory GB         how much memory it may use (default: 3/4 of what there is)\n"
-"  --scratch FILE      sieve: where finished work goes when it doesn't fit in memory\n"
-"  --scratch2 GB FILE  sieve: put the first GB in the first file and the rest in this one\n"
-"  --block N           sieve: 12 to 40 symbols are solved at a time\n"
-"  --depth N           layers: 2 to 4 layers are solved at a time; also keeps the block the way you typed it\n";
+"  --scratch FILE      Block Sieve: where finished work goes when it doesn't fit in memory\n"
+"  --scratch2 GB FILE  Block Sieve: put the first GB in the first file and the rest in this one\n"
+"  --block N           Block Sieve: 12 to 40 symbols are solved at a time\n"
+"  --depth N           Stack Sieve: 2 to 4 layers are solved at a time; also keeps the block the way you typed it\n";
 
 // a Mac has fast and slow cores: how many are fast (elsewhere, all of them)
 static int fastCores(){
@@ -39,7 +39,7 @@ int main(int c,char**v){try{
   if(c<2||!strcmp(v[1],"--help")||!strcmp(v[1],"-h")){fputs(HELP,c<2?stderr:stdout);return c<2?2:0;}
   if(strchr(v[1],'x')){const char*p=v[1];for(;;){char*e;const long n=strtol(p,&e,10);if(e==p||n<1||n>1000000)throw std::runtime_error("SIZE should look like 24x24 or 6x6x6");d.push_back(n);if(!*e)break;if(*e!='x')throw std::runtime_error("SIZE should look like 24x24 or 6x6x6");p=e+1;}
     for(i=2;i<c;++i){const std::string a=v[i];
-      if(a=="--openings")openings=true;else if(a=="--out")file=next();else if(a=="--workers")workers=number(next());else if(a=="--method")method=next();else if(a=="--memory")memory=number(next());
+      if(a=="--openings")openings=true;else if(a=="--out")file=next();else if(a=="--workers")workers=number(next());else if(a=="--method"){method=next();if(method=="sieve")method="block";else if(method=="rows")method="gap";else if(method=="layers")method="stack";}else if(a=="--memory")memory=number(next());
       else if(a=="--scratch")scratch=next();else if(a=="--scratch2"){first=number(next());second=next();}else if(a=="--block")block=number(next());else if(a=="--depth")depth=number(next());
       else throw std::runtime_error("unknown option "+a);}
   }else{                                                       // the way it was typed up to version 14: WIDTH HEIGHT WORKERS [FILE|openings|-] [BLOCK] [GB SCRATCH [GB2 SCRATCH2]]
@@ -50,19 +50,19 @@ int main(int c,char**v){try{
   const double ram=(double)sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGESIZE)/1e9;const double most=(memory?memory:ram*.75)*1e9;
   const bool flat=d.size()==2;const int W=flat?std::max(d[0],d[1]):0,H=flat?std::min(d[0],d[1]):0;
   if(method.empty()){
-    if(!flat)method="layers";
-    else if(old||file||scratch||block)method="sieve";
-    else if(W+H>(H<8?0:H==8?46:55)&&H<=10&&rows::need(H,W,workers)<most)method="rows";   // where rows gets faster than the sieve, by timing both
-    else if(W+H<=63||(W+H<=71&&H>5&&sieve::fit(W,H,workers,(memory?memory:ram*.6)*1e9).first))method="sieve";
-    else method="layers";}
-  if(all&&method=="rows"&&(H==4||H==5))workers=std::min(workers,fastCores());   // with so few rows, the fast cores would only wait for the slow ones
+    if(!flat)method="stack";
+    else if(old||file||scratch||block)method="block";
+    else if(W+H>(H<8?0:H==8?46:55)&&H<=10&&gap::need(H,W,workers)<most)method="gap";   // where Gap Sieve gets faster than Block Sieve, by timing both
+    else if(W+H<=63||(W+H<=71&&H>5&&sieve::fit(W,H,workers,(memory?memory:ram*.6)*1e9).first))method="block";
+    else method="stack";}
+  if(all&&method=="gap"&&(H==4||H==5))workers=std::min(workers,fastCores());   // with so few rows, the fast cores would only wait for the slow ones
   Result R;const u64 t0=now();
-  if(method=="sieve"){if(!flat)throw std::runtime_error("the sieve method is for 2D");sieve::Options o;o.block=block;o.memory=memory?memory:ram*.6;o.scratch=scratch;o.second=second;o.first=first;o.file=file;o.openings=openings;
+  if(method=="block"){if(!flat)throw std::runtime_error("Block Sieve is for 2D");sieve::Options o;o.block=block;o.memory=memory?memory:ram*.6;o.scratch=scratch;o.second=second;o.first=first;o.file=file;o.openings=openings;
     if(file||old)sieve::run(d[0],d[1],workers,o,R);else sieve::run(W,H,workers,o,R);}
-  else if(method=="rows"){if(!flat||file)throw std::runtime_error("the rows method counts 2D boards and lists their winning bites; it can't write a file");
-    const double need=rows::need(H,W,workers);if(need>most)throw std::runtime_error("the rows method would need "+std::to_string((int)(need/1e9)+1)+" GB");rows::run(H,W,workers,openings,R);}
-  else if(method=="layers"){const int f[3]={H,1,W},*x=flat?f:d.data();if(flat&&file)throw std::runtime_error("use the sieve method to write a file");
-    const int dd=flat&&!depth?(W<=110&&H>5?4:3):depth;layers::run(x,workers,flat?std::min(dd,std::max(2,H)):dd,openings,file,R);
+  else if(method=="gap"){if(!flat||file)throw std::runtime_error("Gap Sieve counts 2D boards and lists their winning bites; it can't write a file");
+    const double need=gap::need(H,W,workers);if(need>most)throw std::runtime_error("Gap Sieve would need "+std::to_string((int)(need/1e9)+1)+" GB");gap::run(H,W,workers,openings,R);}
+  else if(method=="stack"){const int f[3]={H,1,W},*x=flat?f:d.data();if(flat&&file)throw std::runtime_error("use Block Sieve to write a file");
+    const int dd=flat&&!depth?(W<=110&&H>5?4:3):depth;stack::run(x,workers,flat?std::min(dd,std::max(2,H)):dd,openings,file,R);
     if(flat)for(auto&o:R.openings){o.box={o.box[2],o.box[0],1};o.bite={o.bite[2],o.bite[0],1};}}
   else throw std::runtime_error("no method called "+method);
   const double sec=(now()-t0)/1e9;
