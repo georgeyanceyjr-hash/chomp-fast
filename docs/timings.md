@@ -1,6 +1,9 @@
 # Timings
 
-How long our solver takes to find every P-position, on a Mac with an M4 Pro chip, 12 cores and 24 GB of memory. Each run counts the P-positions without saving them.
+**Tested with [Trident](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v15), version 15.**<br>
+Times marked \* are from version 14.
+
+This is how long the solver takes to find every P-position, on a Mac with an M4 Pro chip, 12 cores and 24 GB of memory. Each run counts the P-positions without saving them.
 
 ## Squares
 
@@ -34,16 +37,16 @@ How long our solver takes to find every P-position, on a Mac with an M4 Pro chip
 | 48×11 | 1 min 12 s | 1,343,858,153 |
 | 47×12 | 3 min 57 s | 5,027,488,938 |
 | 46×13 | 11 min 18 s | 16,437,050,698 |
-| 42×14 | 14 min 33 s | 24,153,979,416 |
-| 41×15 | 43 min 43 s | 57,905,709,561 |
-| 38×16 | 1 h 2 min | 82,066,357,728 |
-| 35×17 | 57 min 19 s | 73,258,007,608 |
-| 31×18 | 17 min 27 s | 44,277,133,503 |
-| 31×19 | 1 h 42 min | 105,026,276,523 |
-| 29×20 | 49 min 55 s | 96,361,765,106 |
-| 28×21 | 1 h 46 min | 143,212,295,234 |
-| 26×22 | 1 h 1 min | 110,186,861,265 |
-| 25×23 | 53 min 22 s | 102,009,437,905 |
+| 42×14 \* | 14 min 33 s | 24,153,979,416 |
+| 41×15 \* | 43 min 43 s | 57,905,709,561 |
+| 38×16 \* | 1 h 2 min | 82,066,357,728 |
+| 35×17 \* | 57 min 19 s | 73,258,007,608 |
+| 31×18 \* | 17 min 27 s | 44,277,133,503 |
+| 31×19 \* | 1 h 42 min | 105,026,276,523 |
+| 29×20 \* | 49 min 55 s | 96,361,765,106 |
+| 28×21 \* | 1 h 46 min | 143,212,295,234 |
+| 26×22 \* | 1 h 1 min | 110,186,861,265 |
+| 25×23 \* | 53 min 22 s | 102,009,437,905 |
 
 These also list the winning first bites of every smaller board inside. The ones that took over 40 minutes didn't fit in memory.
 
