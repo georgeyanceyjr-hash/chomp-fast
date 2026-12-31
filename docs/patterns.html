@@ -54,9 +54,8 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14
 <h3>3. Two facts are enough</h3>
 <p>Stand on any square of the table. One bite can take you to any square to the left, any square below, or any edge square lower down. We’ll prove two facts about the numbers on those squares:</p>
 <ul><li><b>Fact A:</b> the number you’re standing on is never there.</li><li><b>Fact B:</b> every smaller number, from 2 up, is always there.</li></ul>
-<p><b>If the shape matches the table, no bite leaves one that does.</b> Shortening the bottom row changes <i>n</i>, but not the number in the table. Cutting a column changes the number in the table, by fact A, but not <i>n</i>. Either way they’re different now. The only other thing a bite can leave is a line, and that’s an N-position.</p>
-<p><b>If it doesn’t match, some bite leaves one that does.</b> If <i>n</i> is bigger than the number in the table, shorten the bottom row to that number. If <i>n</i> is smaller, fact B says you can cut a column and move to a square with <i>n</i> on it.</p>
-<p>So once you leave your opponent a shape that matches, you can do it every turn. They always hand you back a shape that doesn’t match, or a line. The board keeps shrinking, so sooner or later it’s a line. You take all of it but the violet square, and you win.</p>
+<p>Why are they enough? From a P&#8209;position, no bite leaves a P&#8209;position. From an N-position, some bite does. So we only have to check that the table works the same way:</p>
+<ul><li><b>If <i>n</i> is the number in the table,</b> no bite keeps it that way. Shortening the bottom row changes <i>n</i> but not the number. Cutting a column changes the number, by fact A, but not <i>n</i>. And a straight line is an N-position, because you can take all of it but the violet square.</li><li><b>If <i>n</i> is bigger,</b> shorten the bottom row to the number in the table.</li><li><b>If <i>n</i> is smaller,</b> cut a column to move to a square with <i>n</i> on it. Fact B says there is one.</li></ul>
 <p>Now we only have to prove the two facts.</p>
 <h3>4. Where each number is in the table</h3>
 <p>Let <i>h</i> be half of <i>b</i>, rounded down. Then the formula splits into three cases:</p>
