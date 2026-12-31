@@ -3000,14 +3000,14 @@ columns,rows,bites_column_row,first_published,checked_here
 6,4,3:2,Gale (1974),yes
 7,4,4:3,Winning Ways (1982),yes
 8,4,4:2,Winning Ways (1982),yes
-9,4,8:4,Winning Ways (1982),yes
-10,4,6:3,Winning Ways (1982),yes
-11,4,5:2,Winning Ways (1982),yes
-12,4,6:2,Winning Ways (1982),yes
-13,4,7:3,Winning Ways (1982),yes
-14,4,8:3,Winning Ways (1982),yes
-15,4,13:4,Winning Ways (1982),yes
-16,4,7:2,Winning Ways (1982),yes
+9,4,8:4,Ekhad and Zeilberger (2018),yes
+10,4,6:3,Ekhad and Zeilberger (2018),yes
+11,4,5:2,Ekhad and Zeilberger (2018),yes
+12,4,6:2,Ekhad and Zeilberger (2018),yes
+13,4,7:3,Ekhad and Zeilberger (2018),yes
+14,4,8:3,Ekhad and Zeilberger (2018),yes
+15,4,13:4,Kitajima (2025),yes
+16,4,7:2,Kitajima (2025),yes
 17,4,16:4,Kitajima (2025),yes
 18,4,8:2,Kitajima (2025),yes
 19,4,17:4,Kitajima (2025),yes
@@ -14994,7 +14994,7 @@ columns,rows,bites_column_row,first_published,checked_here
 12000,4,5258:2,The chomp-fast project (Dec 2026),yes
 5,5,2:2,Schuh (1952),proved
 6,5,4:3,Winning Ways (1982),yes
-7,5,3:2,Ekhad and Zeilberger (2018),yes
+7,5,3:2,Winning Ways (1982),yes
 8,5,7:5,Ekhad and Zeilberger (2018),yes
 9,5,6:3,Ekhad and Zeilberger (2018),yes
 10,5,4:2,Ekhad and Zeilberger (2018),yes
