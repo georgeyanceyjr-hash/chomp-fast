@@ -12,7 +12,7 @@
 - *Mathematical Games*, Martin Gardner, Scientific American, 1973. The January column that named it Chomp.
 - [A curious Nim-type game](https://doi.org/10.2307/2319446), David Gale, 1974. The first paper on the chocolate bar.
 - *Schuh’s Spel van Delers en Gale’s Chomp*, G. J. Westerink, 1975. The two games are one game.
-- [Winning Ways for Your Mathematical Plays](https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays), Berlekamp, Conway and Guy, 1982. The book, with a few pages on Chomp.
+- [Winning Ways for Your Mathematical Plays](https://www.routledge.com/Winning-Ways-for-Your-Mathematical-Plays-Volume-3/Berlekamp-Conway-Guy/p/book/9781568811437), Berlekamp, Conway and Guy, 1982. The book, with a few pages on Chomp.
 - [Chomping to win](https://www.sciencenews.org/article/chomping-win), Ivars Peterson, Science News, 2003. Steven Byrnes and his high school project.
 - [Winning strategies](https://www.parabola.unsw.edu.au/sites/default/files/2024-04/vol48_no3_1.pdf), Michael Deakin, 2012. How the game began and the first double.
 - [History of Chomp](https://gameweave.com/games/chomp/history), Gameweave. More on Schuh and Westerink.
