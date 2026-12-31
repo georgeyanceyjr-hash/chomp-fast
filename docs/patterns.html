@@ -53,8 +53,8 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 14
 <p>Only a bite that cuts the first column to 1, or the bottom row to 1, leaves just a straight line of squares.</p>
 <h3>3. Two facts are enough</h3>
 <p>Stand on any square of the table. One bite can take you to any square to the left, any square below, or any edge square lower down. We’ll prove two facts about the numbers on those squares:</p>
-<ul><li><b>Fact A:</b> the number you’re standing on is never there. So no bite goes from one shape in the table to another.</li><li><b>Fact B:</b> every smaller number, from 2 up, is always there. So if the bottom row is too short, you can cut a column to get to a shape in the table. If it’s too long, just shorten it.</li></ul>
-<p>That’s all it takes for the shapes in the table to be the P&#8209;positions.</p>
+<ul><li><b>Fact A:</b> the number you’re standing on is never there. Cutting a column keeps the bottom row the same, but every square you can move to needs a different one. So one bite never takes you from a shape that matches the table to another that does.</li><li><b>Fact B:</b> every smaller number, from 2 up, is always there. So if the bottom row is too short for its columns, you can cut a column and move to a square it matches. If it’s too long, just shorten it.</li></ul>
+<p>That’s all it takes for the shapes that match the table to be the P&#8209;positions.</p>
 <h3>4. Where each number is in the table</h3>
 <p>Let <i>h</i> be <i>b</i>/2, rounded down. Then the three parts of the formula are:</p>
 <ul><li><b>Case 1.</b> If <i>a</i> + <i>b</i> is even, the number is <i>a</i> + <i>h</i>.</li><li><b>Case 2.</b> If <i>a</i> + <i>b</i> is odd and <i>a</i> is at least 2<i>b</i>, it’s <i>a</i> − <i>h</i>.</li><li><b>Case 3.</b> If <i>a</i> + <i>b</i> is odd and <i>a</i> is less than 2<i>b</i>, it’s 3(<i>a</i> − <i>b</i>)/2, rounded up.</li></ul>
