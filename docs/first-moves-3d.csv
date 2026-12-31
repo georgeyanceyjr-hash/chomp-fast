@@ -564,6 +564,7 @@ columns,rows,layers,bites_column_row_layer,first_published,checked_here
 5,5,6,3:3:3,The chomp-fast project (Dec 2026),yes
 5,5,7,3:3:5 5:5:4,The chomp-fast project (Dec 2026),yes
 5,5,8,4:5:8 5:4:8 5:5:7,The chomp-fast project (Dec 2026),yes
+5,5,9,2:3:5 2:4:4 3:2:5 4:2:4,The chomp-fast project (Dec 2026),yes
 5,6,6,3:5:5 4:3:5 4:5:3,The chomp-fast project (Dec 2026),yes
 5,6,7,4:5:5 5:2:5,The chomp-fast project (Dec 2026),yes
 6,6,6,1:6:6 2:2:2 6:1:6 6:6:1,The chomp-fast project (Dec 2026),yes
