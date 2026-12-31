@@ -28,7 +28,7 @@ See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/gr
 | [David Gale and Abraham Neyman, 1982](https://doi.org/10.1007/BF01771243) | [1](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=gale-and-neyman-1982) |  |
 | [Scott Huddleston and Jerry Shurman, 2002](https://library.slmath.org/books/Book42/files/huddleston.pdf) | [2×2×3 and taller](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=huddleston-and-shurman-2002) |  |
 | [calr3, November 2026](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=calr3-nov-2026) |  |
-| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [462](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [187](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [465](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [189](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
 
 ## How credit works
 
