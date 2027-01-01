@@ -40,20 +40,29 @@
 - [Solutions to five challenge problems](https://arxiv.org/abs/2608.11290), Jaideep Sai Padhi, 2026. The first triple, in section 4.
 
 **3D Chomp**
-- [Nim-type games](https://doi.org/10.1007/BF01771243), Gale and Neyman, 1982. A game about naming letters. With three letters it's 2×2×2 Chomp.
 - [A newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html), saved by David Eppstein, 1996. Early talk about 3D. Its answer for 3×3×3 is wrong.
-- [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf), Huddleston and Shurman, 2002. Blocks that go on forever, and 2×2 blocks of every height.
-- [Unsolved problems in combinatorial games](https://library.slmath.org/books/Book71/files/GONC6-04.pdf), problem D1, 2025. Gale's prize: who wins on a block that goes on forever in all three directions?
-- [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw), calr3, 2026. What's known so far about that block, with code.
 - [Our 3D results](grid-3d.html), the chomp-fast project, 2026. The same for blocks of cubes.
 
-**Other kinds of Chomp**
+**Higher dimensions**
+- [Nim-type games](https://doi.org/10.1007/BF01771243), Gale and Neyman, 1982. A game about naming letters, which is Chomp on a hypercube. Solved up to five dimensions.
+- [David Gale's subset take-away game](https://arxiv.org/abs/math/0207185), Christensen and Tilford, 1997. Six dimensions.
+- [Counterexamples to conjectures about subset takeaway](https://arxiv.org/abs/1702.03018), Brouwer and Christensen, 2017. Seven dimensions, where Gale and Neyman's guess fails.
+- [Our higher-dimensional results](higher-dimensions.html), the chomp-fast project, 2026. 4D and 5D blocks, and who solved each hypercube.
+
+**Infinite Chomp**
+- [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf), Huddleston and Shurman, 2002. Boards and blocks that go on forever, in any number of dimensions.
+- [Chomp on numerical semigroups](https://arxiv.org/abs/1705.11034), García-Marco and Knauer, 2017. Chomp on endless sets of numbers.
+- [Unsolved problems in combinatorial games](https://library.slmath.org/books/Book71/files/GONC6-04.pdf), problem D1, 2025. Gale's prize: who wins on a block that goes on forever in all three directions?
+- [Chomp on ω×ω×ω](https://github.com/calr3/transfinite-chomp-wxwxw), calr3, 2026. What's known so far about that block, with code.
+- [Infinite Chomp](infinite-chomp.html), the chomp-fast project, 2026. Our own page: who wins on each endless board.
+
+**Graphs and sets**
+- [A deletion game on hypergraphs](https://doi.org/10.1016/0166-218X(91)90041-T), Fraenkel and Scheinerman, 1991. It solves trees, grids, rings and more.
 - [How to chomp forests, and some other graphs](https://aeb.win.tue.nl/games/graphchomp.pdf), Draisma and van Rijnswou, 2002.
 - [Chomp on graphs and subsets](https://arxiv.org/abs/1101.2718), Khandhawit and Ye, 2011.
 - [A vertex and edge deletion game on graphs](https://arxiv.org/abs/1709.01354), O'Sullivan, 2017. It proves a guess that Khandhawit and Ye made.
-- [Counterexamples to conjectures about subset takeaway](https://arxiv.org/abs/1702.03018), Brouwer and Christensen, 2017. Gale and Neyman's guess fails with 7 letters.
-- [Chomp on numerical semigroups](https://arxiv.org/abs/1705.11034), García-Marco and Knauer, 2017.
-- [Other kinds of Chomp](other-kinds.html), the chomp-fast project, 2026. Our own page, with divisors, endless boards, graphs and sets.
+- [Chomp on generalized Kneser graphs and others](https://arxiv.org/abs/1803.03081), García-Marco, Knauer and Montejano, 2018.
+- [Chomp on graphs and sets](graphs-and-sets.html), the chomp-fast project, 2026. Our own page: who wins on each kind, and who proved it.
 
 **Sequences in the OEIS**
 - [Chomp OEIS](chomp-oeis.html), the chomp-fast project, 2026. The 31 Chomp sequences in the OEIS, with the first numbers in each.

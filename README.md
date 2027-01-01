@@ -65,7 +65,9 @@ at most one length of the longest row gives a P-position, so it only looks for t
 - [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): for thousands of boards, in 2D and 3D
 - [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
 - [Open and answered problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and what has been worked out
-- [Other kinds of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/other-kinds.html): divisors, endless boards, graphs and sets
+- [Higher dimensions](https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html): 4D blocks, hypercubes, and who solved them
+- [Infinite Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/infinite-chomp.html): who wins on boards that go on forever
+- [Chomp on graphs and sets](https://georgeyanceyjr-hash.github.io/chomp-fast/graphs-and-sets.html): the same game with dots, lines and letters
 - [A history of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-history.html): who found what, from 1952 to today
 - [Papers and links](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best ones about Chomp
 - [Chomp OEIS](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-oeis.html): the 31 Chomp sequences in the OEIS
