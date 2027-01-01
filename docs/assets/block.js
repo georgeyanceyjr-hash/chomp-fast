@@ -38,7 +38,7 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
   if(s.box==='fit'){const M=[A,B,D],look=[sa*ce,ca*ce,se],see=(i,u)=>(u?1:-1)*look[i]>0;t.strokeStyle=C.s;t.globalAlpha=.6;t.lineWidth=1;t.setLineDash([3,4]);
     for(const [d,i,j] of [[0,1,2],[1,0,2],[2,0,1]])for(const u of [0,1])for(const w of [0,1])if(see(i,u)!==see(j,w)){const p=[0,0,0];p[i]=u*M[i];p[j]=w*M[j];const q=[...p];q[d]=M[d];const [X,Y]=at(...p),[U,V]=at(...q);t.beginPath();t.moveTo(X,Y);t.lineTo(U,V);t.stroke()}t.setLineDash([]);t.globalAlpha=1}
   const run=(n,v)=>Array.from({length:n},(_,i)=>v>0?i:n-1-i),P=[],mine=[];t.lineJoin='round';
-  for(const h of run(D,se))for(const y of run(B,ca))for(const x of run(A,sa)){if(!is(x,y,h))continue;const so=solid(x,y,h),f=yel(x,y,h)?C.b:x+y+h?C.g:C.p;
+  for(const h of run(D,se))for(const y of run(B,ca))for(const x of run(A,sa)){if(!is(x,y,h))continue;const so=solid(x,y,h),f=yel(x,y,h)?C.b:x+y+h||s.safe?C.g:C.p;
     for(const [n,q] of F){if(n[0]*sa*ce+n[1]*ca*ce+n[2]*se<=1e-6)continue;const o=[x+n[0],y+n[1],h+n[2]];if(so?solid(...o):is(...o))continue;
       const v=q.map(p=>at(x+p[0],y+p[1],h+p[2]));t.beginPath();v.forEach(([X,Y],i)=>i?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();P.push([v,[x,y,h]]);
       if(so){t.fillStyle=shade(f,n[2]?1.16:.6+.38*Math.abs(n[0]*sa+n[1]*ca));t.fill();t.strokeStyle=C.l;t.lineWidth=Math.min(Math.max(1,z*.045),z*.1);t.stroke();if(s.plain&&own(x,y,h))mine.push(v)}
