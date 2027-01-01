@@ -33,73 +33,17 @@ But the sieve makes its marks one at a time, in places scattered all over memory
 A stamp makes many marks at once. Different P-positions often cross out some of the same boards, so the solver works out the shared parts once and copies them.
 Each instruction then marks 128 to 512 boards, depending on the processor.
 
-Stamps are easy to make for primes, because the multiples of a prime are evenly spaced. The boards crossed out by a P-position are not.
-Making a stamp for Chomp took two ideas. A bite can be written as a sort, and a set of boards can be solved one half at a time.
+Stamps are easy to make for primes, because the multiples of a prime are evenly spaced. The boards crossed out by a P-position are not, and that's the hard part.
 
 ## Block Sieve
 
 This is the one for squares and most other 2D boards.
 
-### A bite is a sort
+It goes from small boards to large ones. Every time it finds some P-positions, it crosses out all the larger boards that one bite can turn into them. Those can't be P-positions. Whatever is never crossed out is a P-position.
 
-First, turn each board into a word made of `0` and `1`. Follow the staircase edge of the board from the top row down. Write `1` for each column you cross and `0` for each row you go down.
-A board with rows of 5, 3 and 2 squares becomes `11010110`.
+It's fast because it doesn't cross boards out one at a time. It crosses out hundreds at once.
 
-To bite, pick a `1` and any `0` after it. Then **sort** the part of the word from that `1` to that `0`, so its zeros come first and its ones come last.
-
-<img src="assets/bite.svg" width="620" alt="Biting the 5-3-2 board turns 11010110 into 10011110 by sorting 1010 into 0011">
-
-Boards inside the same rectangle all get words of the same length. Smaller boards get extra zeros at the front, for the rows they don't have, and extra ones at the end, for the columns they don't have.
-
-Read as a binary number, a word always gets smaller when you bite. So if you go through the words in numerical order, you reach every board after all the boards its bites can leave.
-
-### Solving one half at a time
-
-Split the boards into two halves:
-
-- **First half:** boards with an empty top row. Their words start with `0`.
-- **Second half:** boards with something in the top row. Their words start with `1`.
-
-A bite can empty the top row, but it can never fill it. So the first half never needs to know about the second. That lets the solver work in three steps:
-
-1. **Solve the first half.**
-2. **Stamp the second half.** Cross out every board that has a bite leaving a P-position from step 1.
-3. **Solve what's left of the second half.**
-
-Each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.
-
-Step 2 is what makes it fast. The crossings-out are stored as single bits, one for each board, so the computer can stamp hundreds of them at once.
-
-### How the stamp is made
-
-This part has the most detail. You can skip it and still follow the rest.
-
-Every bite in step 2 starts at the first `1` of the word and stops at some later `0`. Read the word one symbol at a time from there, and count how many zeros and ones the bite has covered since that first `1`. Call them `a` and `b`.
-
-Now the question is how the word can end. The solver uses two kinds of sets of endings:
-
-- `X(a,b)` comes from the P-positions of step 1. Take the ones whose words begin with `0`, then `a` zeros, then `b` ones, and keep only what comes after that.
-- `V(a,b)` is what we want: the endings that let the bite stop somewhere later and leave a P-position.
-
-If the next symbol is `0`, the bite can stop there. Sorting then gives `0`, then `a` zeros, then `b+1` ones, so the ending must be in `X(a,b+1)`. Or the bite can keep going, with one more zero covered.
-If the next symbol is `1`, the bite has to keep going. Together, that gives a rule, where `∪` means "in either set":
-
-```
-V(a,b) = 0·( X(a,b+1) ∪ V(a+1,b) )  ∪  1·V(a,b+1)
-```
-
-`V(0,0)` is the finished stamp. To get it, the solver starts from the smallest sets and works back.
-After `d` symbols there are only `d+1` different sets, and each has about `1/2^d` as many bits as the whole stamp. Added together, they are only a few times the size of the stamp, so making it is cheap.
-
-### Blocks and threads
-
-The solver groups boards into blocks. All the boards in a block have words that begin with the same symbols.
-
-Some blocks can be solved at the same time, on different processor cores. To find out which, each block gets a score. Every `1` at the start of its words adds points, and more points the further left it is.
-A bite that leads to another block always leads to one with a lower score. So blocks with the same score never depend on each other. The solver starts with the lowest score and does all the blocks with the same score together.
-
-A finished block takes 2 bytes for each P-position. The solver deletes it as soon as no later block needs it.
-That is why 21×21, with 1.8 billion P-positions, never has more than 0.87 GB of them in memory.
+*A full explanation is coming soon.*
 
 ## Gap Sieve
 
@@ -119,7 +63,7 @@ Row 1 is never shorter than row 2, and row 2 only gets longer during a run. So a
 ## Stack Sieve
 
 This is the one for 3D. It uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
-Positions with the same bottom layers go in the same block. Inside a block, the solver works out the top layers for many positions at a time.
+The solver takes all the positions with the same bottom layers, and works out their top layers many at a time.
 
 A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.
 
@@ -136,11 +80,11 @@ We also test the solver in four ways:
 
 ## When a board doesn't fit in memory
 
-Block Sieve can keep part of its work on a drive. For 24×24, it kept up to 14 GB of finished blocks in memory, and the rest waited in a file on the drive.
+Block Sieve can keep part of its work on a drive. For 24×24, it kept up to 14 GB of finished work in memory, and the rest waited in a file on the drive.
 The whole run took 28 min 18 s, 17 GB of memory and about 28 GB on the drive.
 
-Trident knows the order of its work from the start, so it knows when it will need each block again. When memory is full, it moves out the blocks it won't need for the longest time.
-It also checks that every block comes back from the drive unchanged. If one doesn't, the run stops.
+Trident knows the order of its work from the start, so it knows when it will need each piece again. When memory is full, it moves out the pieces it won't need for the longest time.
+It also checks that every piece comes back from the drive unchanged. If one doesn't, the run stops.
 
 Gap Sieve and Stack Sieve can't do this. With them, everything has to fit in memory.
 

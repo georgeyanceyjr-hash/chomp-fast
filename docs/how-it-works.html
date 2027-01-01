@@ -111,49 +111,11 @@ In both cases, you go from small to large and keep whatever the earlier finds do
 But the sieve makes its marks one at a time, in places scattered all over memory, and that is slow.</p>
 <p>A stamp makes many marks at once. Different <span class="nb">P-positions</span> often cross out some of the same boards, so the solver works out the shared parts once and copies them.
 Each instruction then marks 128 to 512 boards, depending on the processor.</p>
-<p>Stamps are easy to make for primes, because the multiples of a prime are evenly spaced. The boards crossed out by a <span class="nb">P-position</span> are not.
-Making a stamp for Chomp took two ideas. A bite can be written as a sort, and a set of boards can be solved one half at a time.</p></div></section>
+<p>Stamps are easy to make for primes, because the multiples of a prime are evenly spaced. The boards crossed out by a <span class="nb">P-position</span> are not, and that's the hard part.</p></div></section>
 <section class="sec" id="block-sieve"><h2>Block Sieve</h2><div class="b"><p>This is the one for squares and most other 2D boards.</p>
-<h3>A bite is a sort</h3>
-<p>First, turn each board into a word made of <code>0</code> and <code>1</code>. Follow the staircase edge of the board from the top row down. Write <code>1</code> for each column you cross and <code>0</code> for each row you go down.
-A board with rows of 5, 3 and 2 squares becomes <code>11010110</code>.</p>
-<p>To bite, pick a <code>1</code> and any <code>0</code> after it. Then <strong>sort</strong> the part of the word from that <code>1</code> to that <code>0</code>, so its zeros come first and its ones come last.</p>
-<picture><source media="(prefers-color-scheme:dark)" srcset="assets/bite-dark.svg"><img src="assets/bite.svg" width="620" alt="Biting the 5-3-2 board turns 11010110 into 10011110 by sorting 1010 into 0011"></picture>
-<p>Boards inside the same rectangle all get words of the same length. Smaller boards get extra zeros at the front, for the rows they don't have, and extra ones at the end, for the columns they don't have.</p>
-<p>Read as a binary number, a word always gets smaller when you bite. So if you go through the words in numerical order, you reach every board after all the boards its bites can leave.</p>
-<h3>Solving one half at a time</h3>
-<p>Split the boards into two halves:</p>
-<ul>
-<li><strong>First half:</strong> boards with an empty top row. Their words start with <code>0</code>.</li>
-<li><strong>Second half:</strong> boards with something in the top row. Their words start with <code>1</code>.</li>
-</ul>
-<p>A bite can empty the top row, but it can never fill it. So the first half never needs to know about the second. That lets the solver work in three steps:</p>
-<ol>
-<li><strong>Solve the first half.</strong></li>
-<li><strong>Stamp the second half.</strong> Cross out every board that has a bite leaving a <span class="nb">P-position</span> from step 1.</li>
-<li><strong>Solve what's left of the second half.</strong></li>
-</ol>
-<p>Each half is split in half again by the next symbol of the word, and so on until the pieces are small. The smallest have at most 924 boards, and lookup tables finish the job.</p>
-<p>Step 2 is what makes it fast. The crossings-out are stored as single bits, one for each board, so the computer can stamp hundreds of them at once.</p>
-<h3>How the stamp is made</h3>
-<p>This part has the most detail. You can skip it and still follow the rest.</p>
-<p>Every bite in step 2 starts at the first <code>1</code> of the word and stops at some later <code>0</code>. Read the word one symbol at a time from there, and count how many zeros and ones the bite has covered since that first <code>1</code>. Call them <code>a</code> and <code>b</code>.</p>
-<p>Now the question is how the word can end. The solver uses two kinds of sets of endings:</p>
-<ul>
-<li><code>X(a,b)</code> comes from the <span class="nb">P-positions</span> of step 1. Take the ones whose words begin with <code>0</code>, then <code>a</code> zeros, then <code>b</code> ones, and keep only what comes after that.</li>
-<li><code>V(a,b)</code> is what we want: the endings that let the bite stop somewhere later and leave a <span class="nb">P-position</span>.</li>
-</ul>
-<p>If the next symbol is <code>0</code>, the bite can stop there. Sorting then gives <code>0</code>, then <code>a</code> zeros, then <code>b+1</code> ones, so the ending must be in <code>X(a,b+1)</code>. Or the bite can keep going, with one more zero covered.
-If the next symbol is <code>1</code>, the bite has to keep going. Together, that gives a rule, where <code>∪</code> means &quot;in either set&quot;:</p>
-<pre><code>V(a,b) = 0·( X(a,b+1) ∪ V(a+1,b) )  ∪  1·V(a,b+1)
-</code></pre>
-<p><code>V(0,0)</code> is the finished stamp. To get it, the solver starts from the smallest sets and works back.
-After <code>d</code> symbols there are only <code>d+1</code> different sets, and each has about <code>1/2^d</code> as many bits as the whole stamp. Added together, they are only a few times the size of the stamp, so making it is cheap.</p>
-<h3>Blocks and threads</h3>
-<p>The solver groups boards into blocks. All the boards in a block have words that begin with the same symbols.</p>
-<p>Some blocks can be solved at the same time, on different processor cores. To find out which, each block gets a score. Every <code>1</code> at the start of its words adds points, and more points the further left it is.
-A bite that leads to another block always leads to one with a lower score. So blocks with the same score never depend on each other. The solver starts with the lowest score and does all the blocks with the same score together.</p>
-<p>A finished block takes 2 bytes for each <span class="nb">P-position</span>. The solver deletes it as soon as no later block needs it.<br class="sb"> That is why 21×21, with 1.8 billion <span class="nb">P-positions</span>, never has more than 0.87 GB of them in memory.</p></div></section>
+<p>It goes from small boards to large ones. Every time it finds some <span class="nb">P-positions</span>, it crosses out all the larger boards that one bite can turn into them. Those can't be <span class="nb">P-positions</span>. Whatever is never crossed out is a <span class="nb">P-position</span>.</p>
+<p>It's fast because it doesn't cross boards out one at a time. It crosses out hundreds at once.</p>
+<p><em>A full explanation is coming soon.</em></p></div></section>
 <section class="sec" id="gap-sieve"><h2>Gap Sieve</h2><div class="b"><p>This is the one for long 2D boards with up to 10 rows.</p>
 <p>Take a board with 5 rows, with row 1 the longest. If you know the lengths of rows 2 to 5, <strong>at most one length for row 1 gives a <span class="nb">P-position</span></strong>. If there were two, you could bite the longer one down to the shorter one, and a bite never leads from one <span class="nb">P-position</span> to another.</p>
 <p>So Gap Sieve doesn't test every board. For each choice of rows 2 to 5, it finds that one length for row 1. It is the shortest length that no bite in the other rows rules out: the first gap in the list.</p>
@@ -162,7 +124,7 @@ A bite that leads to another block always leads to one with a lower score. So bl
 <p>The limit is memory, because each extra row means many more lists. To save space, the solver throws away what it can't need again.
 Row 1 is never shorter than row 2, and row 2 only gets longer during a run. So any length shorter than row 2 can be dropped from every list. That is how 109×8 fits in 5 GB.</p></div></section>
 <section class="sec" id="stack-sieve"><h2>Stack Sieve</h2><div class="b"><p>This is the one for 3D. It uses the same ideas as Block Sieve. A 2D board is a stack of rows, and a 3D position is a stack of flat boards, called layers.
-Positions with the same bottom layers go in the same block. Inside a block, the solver works out the top layers for many positions at a time.</p>
+The solver takes all the positions with the same bottom layers, and works out their top layers many at a time.</p>
 <p>A 3D bite can cut through several layers at once. To keep track, the solver has a separate set of marks for each square where a bite can start.</p></div></section>
 <section class="sec" id="how-we-check-the-results"><h2>How we check the results</h2><div class="b"><p><strong>Verified by us</strong> on <a href="grid.html">the grid</a> means we solved the board ourselves and the winning bites matched, either with whoever published them first or with a second run of our own.</p>
 <p>We also test the solver in four ways:</p>
@@ -172,10 +134,10 @@ Positions with the same bottom layers go in the same block. Inside a block, the 
 <li><strong>The mirror test.</strong> Flip a <span class="nb">P-position</span> over its diagonal, and you must get another <span class="nb">P-position</span>.</li>
 <li><strong>The smaller square test.</strong> The <span class="nb">P-positions</span> of 3×3 that fit in 2×2 must be exactly the <span class="nb">P-positions</span> of 2×2.</li>
 </ul></div></section>
-<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><p>Block Sieve can keep part of its work on a drive. For 24×24, it kept up to 14 GB of finished blocks in memory, and the rest waited in a file on the drive.
+<section class="sec" id="when-a-board-doesnt-fit-in-memory"><h2>When a board doesn't fit in memory</h2><div class="b"><p>Block Sieve can keep part of its work on a drive. For 24×24, it kept up to 14 GB of finished work in memory, and the rest waited in a file on the drive.
 The whole run took 28 min 18 s, 17 GB of memory and about 28 GB on the drive.</p>
-<p>Trident knows the order of its work from the start, so it knows when it will need each block again. When memory is full, it moves out the blocks it won't need for the longest time.
-It also checks that every block comes back from the drive unchanged. If one doesn't, the run stops.</p>
+<p>Trident knows the order of its work from the start, so it knows when it will need each piece again. When memory is full, it moves out the pieces it won't need for the longest time.
+It also checks that every piece comes back from the drive unchanged. If one doesn't, the run stops.</p>
 <p>Gap Sieve and Stack Sieve can't do this. With them, everything has to fit in memory.</p></div></section>
 <section class="sec" id="limits"><h2>Limits</h2><div class="b"><ul>
 <li><strong>Block Sieve</strong> stops at width + height = 71, or 63 when it saves the <span class="nb">P-positions</span> to a file.</li>
