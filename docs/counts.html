@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chomp P-position counts, 2D and 3D</title>
-<meta name="description" content="The number of P-positions in Chomp for thousands of boards: squares up to 24×24, long boards, cubes up to 6×6×6 and other blocks. Look one up or download them all.">
+<title>Chomp P-position counts in 2D, 3D and up</title>
+<meta name="description" content="The number of P-positions in Chomp for thousands of boards: squares up to 24×24, long boards, cubes up to 6×6×6, and blocks in 4D and up. Look one up or download them all.">
 <link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Chomp P-position counts, 2D and 3D", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position counts"><meta property="og:description" content="The number of P-positions in Chomp for thousands of boards: squares up to 24×24, long boards, cubes up to 6×6×6 and other blocks. Look one up or download them all."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Chomp P-position counts in 2D, 3D and up", "url": "https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html", "author": {"@type": "Person", "name": "georgeyanceyjr-hash", "url": "https://github.com/georgeyanceyjr-hash"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="P-position counts"><meta property="og:description" content="The number of P-positions in Chomp for thousands of boards: squares up to 24×24, long boards, cubes up to 6×6×6, and blocks in 4D and up. Look one up or download them all."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html">
 <meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg">
 <style>
@@ -47,22 +47,23 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 .side{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px 72px;align-items:start;margin-top:32px}
 .cmp table{min-width:620px}.cmp td:first-child{white-space:nowrap}
 @media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding:32px 0}.sec h2{position:static}.in{font-size:18px}.side{grid-template-columns:minmax(0,1fr)}.t td,.t th{padding-right:16px}.t.who th{white-space:normal;padding-right:12px}.who th+th{width:72px}.who td{padding-right:12px}.who td+td.w{font-size:13px}.who td:first-child{font-size:16px}.who td+td{font-size:17px}pre{font-size:13px;padding:14px 16px}}
-.look{display:flex;flex-wrap:wrap;align-items:center;gap:22px 48px;background:var(--head);border-radius:16px;padding:24px 28px;margin-top:28px}.in3{display:flex;align-items:flex-end;gap:10px}.in3 label{font-size:14px;font-weight:600;color:var(--soft)}.in3 input{display:block;width:104px;margin-top:4px;padding:8px 10px;font:600 20px system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px}.in3 b{padding-bottom:9px;color:var(--soft)}.ans strong{display:block;font-size:32px;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}.ans span{color:var(--soft)}#every-board-up-to-1212 td,#every-board-up-to-1212 th{font-size:13.5px;padding:9px 0 9px 8px}#every-board-up-to-1212 :is(td,th):first-child{padding-left:0}@media(max-width:760px){.look{padding:18px;gap:16px}.in3{gap:7px}.in3 input{width:100%;min-width:0}.ans strong{font-size:26px}#squares th,#cubes th{white-space:normal}#squares td,#cubes td,#squares th,#cubes th{font-size:11px;letter-spacing:-.02em;padding-right:0;padding-left:5px}#squares :is(td,th):first-child,#cubes :is(td,th):first-child{padding-left:0}}.nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}</style>
+.look{display:flex;flex-wrap:wrap;align-items:center;gap:22px 48px;background:var(--head);border-radius:16px;padding:24px 28px;margin-top:28px}.in3{display:flex;align-items:flex-end;gap:10px}.in3 label{font-size:14px;font-weight:600;color:var(--soft)}.in3 input{display:block;width:104px;margin-top:4px;padding:8px 10px;font:600 20px system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px}.in3 b{padding-bottom:9px;color:var(--soft)}.in3{flex-wrap:wrap}.in3 button{width:42px;height:42px;padding:0;font:600 22px system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;cursor:pointer}.hi .in3 input{width:72px}@media(max-width:760px){.in3 label{width:68px}}.ans strong{display:block;font-size:32px;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}.ans span{color:var(--soft)}#every-board-up-to-1212 td,#every-board-up-to-1212 th{font-size:13.5px;padding:9px 0 9px 8px}#every-board-up-to-1212 :is(td,th):first-child{padding-left:0}@media(max-width:760px){.look{padding:18px;gap:16px}.in3{gap:7px}.in3 input{width:100%;min-width:0}.ans strong{font-size:26px}#squares th,#cubes th{white-space:normal}#squares td,#cubes td,#squares th,#cubes th{font-size:11px;letter-spacing:-.02em;padding-right:0;padding-left:5px}#squares :is(td,th):first-child,#cubes :is(td,th):first-child{padding-left:0}}.nb{white-space:nowrap}.dim2{margin:44px 0 18px}.dim2 h2{font-size:34px;letter-spacing:-.035em;margin:0 0 6px}.dim2 p{color:var(--soft);margin:0}.t.who+.dim2{margin-top:72px}.who+.sec,.d3+.sec{margin-top:56px}</style>
 </head>
 <body>
 <header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><nav><a href="./">Main</a><a href="grid.html">The Grid</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav></header>
 <main>
 <h1 class="ti">P-position counts</h1>
-<p class="in">How many <span class="nb">P-positions</span> fit inside each board, in 2D and 3D.</p><form class="look" id="lk" onsubmit="return false"><div class="in3"><label>Columns<input id="lw" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Rows<input id="lh" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Layers<input id="ld" type="number" min="1" value="1" inputmode="numeric"></label></div><div class="ans" aria-live="polite"><strong id="la">71,209,164,430</strong><span id="lb"><span class="nb">P-positions</span>, about 1 in 453 positions</span></div></form>
-<script>(()=>{const $=i=>document.getElementById(i),I=[$('lw'),$('lh'),$('ld')];let D,no=0;
+<p class="in">How many <span class="nb">P-positions</span> fit inside each board, in 2D, 3D and up.</p><form class="look" id="lk" onsubmit="return false"><div class="in3"><label>Columns<input id="lw" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Rows<input id="lh" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Layers<input id="ld" type="number" min="1" value="1" inputmode="numeric"></label><button id="more" type="button" aria-label="Add a dimension" title="Add a dimension">+</button></div><div class="ans" aria-live="polite"><strong id="la">71,209,164,430</strong><span id="lb"><span class="nb">P-positions</span>, about 1 in 453 positions</span></div></form>
+<script>(()=>{const $=i=>document.getElementById(i),I=[$('lw'),$('lh'),$('ld')];let D,E,no=0;const high=()=>E=E||fetch('higher-dimensions.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new Map(t.trim().split('\n').slice(1).map(l=>{const p=l.split(',');return [p[0],p]}))).catch(e=>{E=null;throw e});
 const load=()=>D=D||fetch('p-counts.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const m=new Map;for(const l of t.trim().split('\n').slice(1)){const p=l.split(',');m.set(p.slice(0,3).map(Number).sort((a,b)=>a-b).join(),p[3])}return m}).catch(e=>{D=null;throw e});
 const total=(a,b,c)=>{let n=1n,d=1n;for(let i=1;i<=a;i++)for(let j=1;j<=b;j++){n*=BigInt(i+j+c-1);d*=BigInt(i+j-1)}return n/d-1n};
 const go=async()=>{const k=++no,v=I.map(x=>Math.floor(+x.value)),say=(a,b)=>{if(k===no){$('la').textContent=a;$('lb').textContent=b}};
-if(v.some(x=>!(x>=1)))return say('','Type a size.');const s=v.slice().sort((a,b)=>a-b);let n;
-if(s[1]===1)n='1';else if(s[0]===1&&s[1]===2)n=''+s[2];else{try{n=(await load()).get(s.join())}catch(e){return say('','The list of counts didn\'t load. Try again.')}}
-if(!n)return say('Not counted yet',v.filter((x,i)=>i<2||x>1).join('×'));const P=BigInt(n),q=s[0]*s[1]<=600?(total(...s)*10n+P*5n)/P/10n:0n;
+if(v.some(x=>!(x>=1)))return say('','Type a size.');const s=v.filter(x=>x>1).sort((a,b)=>a-b);while(s.length<3)s.unshift(1);let n,all;
+if(s.length>3){try{const p=(await high()).get(s.slice().reverse().join('x'));if(p){n=p[2];all=BigInt(p[3])}}catch(e){return say('','The list of counts didn\'t load. Try again.')}}else if(s[1]===1)n='1';else if(s[0]===1&&s[1]===2)n=''+s[2];else{try{n=(await load()).get(s.join())}catch(e){return say('','The list of counts didn\'t load. Try again.')}}
+if(!n)return say('Not counted yet',v.filter((x,i)=>i<2||x>1).join('×'));const P=BigInt(n),q=all||s[0]*s[1]<=600?((all||total(...s))*10n+P*5n)/P/10n:0n;
 say(P.toLocaleString('en-US'),(n==='1'?'P-position':'P-positions')+(q>1n?', about 1 in '+q.toLocaleString('en-US')+' positions':''))};
-I.forEach(x=>{x.addEventListener('input',go);x.addEventListener('focus',()=>load().catch(()=>{}),{once:true})})})()</script>
+const on=x=>{x.addEventListener('input',go);x.addEventListener('focus',()=>load().catch(()=>{}),{once:true})};I.forEach(on);
+$('more').onclick=()=>{const m=$('more'),n=I.length+1,b=document.createElement('b'),l=document.createElement('label'),x=document.createElement('input');b.textContent='×';l.textContent=n+'th side';Object.assign(x,{type:'number',min:1,value:2,inputMode:'numeric'});l.append(x);m.before(b,l);if(n===4)I.forEach(y=>y.value=2);I.push(x);on(x);$('lk').classList.add('hi');if(n===7)m.remove();go()}})()</script>
 <section class="sec" id="squares"><h2>Squares</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
@@ -592,7 +593,7 @@ I.forEach(x=>{x.addEventListener('input',go);x.addEventListener('focus',()=>load
 </tbody>
 </table></div>
 <p>7×7×7 has 39,405,996,318,420,159 positions, about 27,000 times as many as 6×6×6.</p></div></section>
-<section class="sec" id="the-biggest-blocks"><h2>The biggest blocks</h2><div class="b"><div class="t"><table>
+<section class="sec" id="the-biggest-3d-blocks"><h2>The biggest 3D blocks</h2><div class="b"><div class="t"><table>
 <thead>
 <tr>
 <th>Block</th>
@@ -601,95 +602,95 @@ I.forEach(x=>{x.addEventListener('input',go);x.addEventListener('focus',()=>load
 </thead>
 <tbody>
 <tr>
-<td>2×2×100</td>
+<td>100×2×2</td>
 <td style="text-align:right">5,150</td>
 </tr>
 <tr>
-<td>2×3×100</td>
+<td>100×3×2</td>
 <td style="text-align:right">23,704,380</td>
 </tr>
 <tr>
-<td>2×4×100</td>
+<td>100×4×2</td>
 <td style="text-align:right">15,260,173,333</td>
 </tr>
 <tr>
-<td>2×5×58</td>
+<td>58×5×2</td>
 <td style="text-align:right">28,386,202,719</td>
 </tr>
 <tr>
-<td>2×6×37</td>
+<td>37×6×2</td>
 <td style="text-align:right">31,681,127,524</td>
 </tr>
 <tr>
-<td>2×7×27</td>
+<td>27×7×2</td>
 <td style="text-align:right">25,921,743,595</td>
 </tr>
 <tr>
-<td>2×8×22</td>
+<td>22×8×2</td>
 <td style="text-align:right">32,011,138,022</td>
 </tr>
 <tr>
-<td>2×9×18</td>
+<td>18×9×2</td>
 <td style="text-align:right">20,262,535,065</td>
 </tr>
 <tr>
-<td>2×10×15</td>
+<td>15×10×2</td>
 <td style="text-align:right">10,697,221,455</td>
 </tr>
 <tr>
-<td>2×11×13</td>
+<td>13×11×2</td>
 <td style="text-align:right">6,131,277,417</td>
 </tr>
 <tr>
-<td>3×3×62</td>
+<td>62×3×3</td>
 <td style="text-align:right">12,309,289,462</td>
 </tr>
 <tr>
-<td>3×4×32</td>
+<td>32×4×3</td>
 <td style="text-align:right">33,558,897,870</td>
 </tr>
 <tr>
-<td>3×5×20</td>
+<td>20×5×3</td>
 <td style="text-align:right">29,494,596,561</td>
 </tr>
 <tr>
-<td>3×6×15</td>
+<td>15×6×3</td>
 <td style="text-align:right">34,491,238,775</td>
 </tr>
 <tr>
-<td>3×7×12</td>
+<td>12×7×3</td>
 <td style="text-align:right">26,383,269,212</td>
 </tr>
 <tr>
-<td>3×8×10</td>
+<td>10×8×3</td>
 <td style="text-align:right">18,644,499,384</td>
 </tr>
 <tr>
-<td>3×9×9</td>
+<td>9×9×3</td>
 <td style="text-align:right">20,970,607,853</td>
 </tr>
 <tr>
-<td>4×4×17</td>
+<td>17×4×4</td>
 <td style="text-align:right">25,222,258,883</td>
 </tr>
 <tr>
-<td>4×5×12</td>
+<td>12×5×4</td>
 <td style="text-align:right">24,965,363,981</td>
 </tr>
 <tr>
-<td>4×6×9</td>
+<td>9×6×4</td>
 <td style="text-align:right">12,280,721,757</td>
 </tr>
 <tr>
-<td>4×7×8</td>
+<td>8×7×4</td>
 <td style="text-align:right">29,163,399,735</td>
 </tr>
 <tr>
-<td>5×5×9</td>
+<td>9×5×5</td>
 <td style="text-align:right">31,936,956,983</td>
 </tr>
 <tr>
-<td>5×6×7</td>
+<td>7×6×5</td>
 <td style="text-align:right">15,531,722,827</td>
 </tr>
 <tr>
@@ -699,7 +700,89 @@ I.forEach(x=>{x.addEventListener('input',go);x.addEventListener('focus',()=>load
 </tbody>
 </table></div>
 <p>The longest block we have counted for each pair of shorter sides.</p></div></section>
-<section class="sec" id="all-of-them"><h2>All of them</h2><div class="b"><p><a href="p-counts.csv">Download p-counts.csv</a>, with all 115,199 counts. How long they took is on the <a href="timings.html">timings page</a>.</p></div></section>
+<section class="sec" id="hypercubes"><h2>Hypercubes</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+<th style="text-align:right">All positions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2×2×2×2</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">167</td>
+</tr>
+<tr>
+<td>3×3×3×3</td>
+<td style="text-align:right">842,306</td>
+<td style="text-align:right">17,792,747</td>
+</tr>
+<tr>
+<td>2×2×2×2×2</td>
+<td style="text-align:right">1,049</td>
+<td style="text-align:right">7,580</td>
+</tr>
+<tr>
+<td>2×2×2×2×2×2</td>
+<td style="text-align:right">636,013</td>
+<td style="text-align:right">7,828,353</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="sec" id="the-biggest-blocks-in-4d-and-up"><h2>The biggest blocks in 4D and up</h2><div class="b"><div class="t"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th style="text-align:right"><span class="nb">P-positions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24×2×2×2</td>
+<td style="text-align:right">2,425,154</td>
+</tr>
+<tr>
+<td>14×3×2×2</td>
+<td style="text-align:right">48,486,179</td>
+</tr>
+<tr>
+<td>9×4×2×2</td>
+<td style="text-align:right">80,845,208</td>
+</tr>
+<tr>
+<td>7×5×2×2</td>
+<td style="text-align:right">122,697,018</td>
+</tr>
+<tr>
+<td>7×3×3×2</td>
+<td style="text-align:right">48,741,826</td>
+</tr>
+<tr>
+<td>5×4×3×2</td>
+<td style="text-align:right">71,068,477</td>
+</tr>
+<tr>
+<td>4×3×3×3</td>
+<td style="text-align:right">26,951,744</td>
+</tr>
+<tr>
+<td>8×2×2×2×2</td>
+<td style="text-align:right">116,509,777</td>
+</tr>
+<tr>
+<td>4×3×2×2×2</td>
+<td style="text-align:right">20,664,974</td>
+</tr>
+<tr>
+<td>3×2×2×2×2×2</td>
+<td style="text-align:right">116,103,522</td>
+</tr>
+</tbody>
+</table></div>
+<p>The longest block we have counted for each set of shorter sides.</p></div></section>
+<section class="sec" id="all-of-them"><h2>All of them</h2><div class="b"><p><a href="p-counts.csv">Download p-counts.csv</a>, with all 115,199 counts in 2D and 3D. <a href="higher-dimensions.csv">Download higher-dimensions.csv</a>, with every count in 4D and up. How long they took is on the <a href="timings.html">timings page</a>.</p></div></section>
 
 </main>
 </body>
