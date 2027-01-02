@@ -13,7 +13,7 @@ What nobody knows yet, and what somebody has worked out.
 - **Where else does the far corner win?** With three or more rows and columns, biting off only the far corner wins on [11×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#11x6), [15×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#15x6) and [27×6](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html#27x6). We know of no others.
 
 **Higher dimensions**
-- **What's the winning first bite on the hypercube with eight dimensions?** Nobody knows. Taking only the far corner wins up to six dimensions, but not in seven. [Brouwer and Christensen](https://arxiv.org/abs/1702.03018) · [Hypercubes](https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html#hypercubes)
+- **What's the winning first bite on 2×2×2×2×2×2×2×2?** Nobody knows. Taking only the far corner wins up to six dimensions, but not in seven. [Brouwer and Christensen](https://arxiv.org/abs/1702.03018) · [Every side is 2](https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html#hypercubes)
 - **If every side is 3, does biting the middle always win?** It does on 3×3, 3×3×3 and 3×3×3×3. We don't know past that. [3×3×3×3](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-4d.html#3x3x3x3)
 
 **Three and four rows**

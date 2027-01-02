@@ -30,6 +30,15 @@ See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/gr
 | [calr3, November 2026](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=calr3-nov-2026) |  |
 | [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [495](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [202](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
 
+## 4D and up
+
+| Who | Blocks on the grid | Two or more |
+|---|---:|---:|
+| [David Gale and Abraham Neyman, 1982](https://doi.org/10.1007/BF01771243) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-4d.html#by=gale-and-neyman-1982) |  |
+| [J. Daniel Christensen and Mark Tilford, 1997](https://arxiv.org/abs/math/0207185) | [1](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-4d.html#by=christensen-and-tilford-1997) |  |
+| [Andries Brouwer and J. Daniel Christensen, 2017](https://arxiv.org/abs/1702.03018) | [1](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-4d.html#by=brouwer-and-christensen-2017) |  |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [61](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-4d.html#by=the-chomp-fast-project-dec-2026) | [20](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-4d.html) |
+
 ## How credit works
 
 A rectangle or block is credited to whoever first **published its winning bites**, or a table they can be read straight from. Saying it was solved is not enough, and the results have to be online where anyone can check them now. The only exceptions are the historical sources: Schuh, Gale, *Winning Ways*, Thompson and Beeler, and Gale and Neyman. If older results turn up again and can be checked, we'll update the credit.

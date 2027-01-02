@@ -9,19 +9,21 @@
 
 <p align="center"><b>The P-position finder.</b><br>
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, on every board up to 24×24.<br>
-Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations_of_Chomp">3D Chomp</a>, on every block up to 6×6×6.</p>
+Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations_of_Chomp">3D Chomp</a>, on every block up to 6×6×6.<br>
+Every winning first bite we can find in <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html">4D and up</a>.</p>
 
 <p align="center"><b>New in 2D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html#203x7">203×7</a> is a double. Dec 29, 2026<br>
-<b>New in 3D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html#20x6x2">20×6×2</a> is a quintuple. Dec 28, 2026</p>
+<b>New in 3D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html#20x6x2">20×6×2</a> is a quintuple. Dec 28, 2026<br>
+<b>New in 4D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-4d.html#9x4x2x2">9×4×2×2</a> is a quadruple. Jan 1, 2027</p>
 
 <p align="center">
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-wide-dark.svg"><img src="docs/assets/card-grid-wide-light.svg" width="99%" alt="Open the grid: every known winning first bite, in 2D and 3D"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-grid-wide-dark.svg"><img src="docs/assets/card-grid-wide-light.svg" width="99%" alt="Open the grid: every known winning first bite, in 2D, 3D and up"></picture></a>
   <br>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-doubles-dark.svg"><img src="docs/assets/card-doubles-light.svg" width="49%" alt="Open Two or More: every board and block with two or more winning first bites"></picture></a>
   <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/play.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-play-dark.svg"><img src="docs/assets/card-play-light.svg" width="49%" alt="Play Chomp in 2D or 3D, against the bot or a friend"></picture></a>
   <br>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-p-dark.svg"><img src="docs/assets/card-p-light.svg" width="49%" alt="P-position gallery, in 2D and 3D"></picture></a>
-  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-n-dark.svg"><img src="docs/assets/card-n-light.svg" width="49%" alt="N-position gallery, in 2D and 3D"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/gallery.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-p-dark.svg"><img src="docs/assets/card-p-light.svg" width="49%" alt="P-position gallery, in 2D, 3D and up"></picture></a>
+  <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/most-bites.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-n-dark.svg"><img src="docs/assets/card-n-light.svg" width="49%" alt="N-position gallery, in 2D, 3D and up"></picture></a>
 </p>
 
 <p align="center">
