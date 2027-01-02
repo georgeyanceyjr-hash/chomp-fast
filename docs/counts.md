@@ -57,16 +57,16 @@ Columns go across. With 2 rows, the count is always the same as the number of co
 | Rows | Board | P-positions |
 |---|---:|---:|
 | 3 | 100,000×3 | 1,715,850,495 |
-| 4 | 12,000×4 | 62,128,547,432 |
-| 5 | 1,600×5 | 37,443,295,570 |
-| 6 | 490×6 | 22,947,982,458 |
-| 7 | 228×7 | 16,090,351,493 |
-| 8 | 132×8 | 9,535,717,154 |
-| 9 | 85×9 | 4,431,793,750 |
+| 4 | 12,400×4 | 68,557,155,299 |
+| 5 | 1,673×5 | 44,772,487,366 |
+| 6 | 523×6 | 31,721,695,447 |
+| 7 | 241×7 | 22,187,381,649 |
+| 8 | 138×8 | 12,866,708,539 |
+| 9 | 87×9 | 5,196,565,547 |
 | 10 | 63×10 | 3,271,803,865 |
 | 11 | 60×11 | 10,199,249,973 |
-| 12 | 47×12 | 5,027,488,938 |
-| 13 | 46×13 | 16,437,050,698 |
+| 12 | 52×12 | 14,447,663,107 |
+| 13 | 48×13 | 25,513,116,057 |
 | 14 | 45×14 | 50,628,962,924 |
 | 15 | 41×15 | 57,905,709,561 |
 | 16 | 38×16 | 82,066,357,728 |
@@ -158,4 +158,4 @@ The longest block we have counted for each set of shorter sides.
 
 ## All of them
 
-[Download p-counts.csv](p-counts.csv), with all 115,313 counts. How long they took is on the [timings page](timings.md).
+[Download p-counts.csv](p-counts.csv), with all 115,330 counts. How long they took is on the [timings page](timings.md).

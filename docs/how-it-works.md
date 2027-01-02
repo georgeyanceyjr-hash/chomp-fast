@@ -99,7 +99,7 @@ About as big as our 24 GB Mac can do:
 |---|---|---:|
 | 23×23 | Block Sieve | 11 GB |
 | 60×11 | Block Sieve | 14 GB |
-| 12,000×4 | Gap Sieve | 16 GB |
+| 12,400×4 | Gap Sieve | 18 GB |
 | 6×6×6 | Stack Sieve | 14 GB |
 | 3×3×50 | Stack Sieve | 12 GB |
 

@@ -16,7 +16,7 @@ Each file has every P-position that fits in the board, smaller boards included.
 |---|---|---:|
 | 2D grid | Every known winning first bite on 118,337 boards | [4.4 MB](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-2d.csv) |
 | 3D and 4D+ grids | Every known winning first bite on 711 blocks | [38 KB](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d-and-up.csv) |
-| P-position counts | How many, for 115,313 boards and blocks | [2.0 MB](https://georgeyanceyjr-hash.github.io/chomp-fast/p-counts.csv) |
+| P-position counts | How many, for 115,330 boards and blocks | [2.0 MB](https://georgeyanceyjr-hash.github.io/chomp-fast/p-counts.csv) |
 
 ## Unpack it
 
