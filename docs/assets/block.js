@@ -33,7 +33,7 @@ function paint(c,s,view){const t=c.getContext('2d'),k=devicePixelRatio||1,W=c.cl
   const [A,B,D]=s.dims,R=Math.sqrt(s.h.length),{a,e}=view,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),g=Math.hypot(A,B),z=Math.min(W/(g+.3),H/(D*.94+g*.62+.3),s.max||90);
   const at=(x,y,h)=>{x-=A/2;y-=B/2;h-=D/2;const X=x*ca-y*sa,Y=x*sa+y*ca;return [W/2+X*z,H/2-(h*ce-Y*se)*z]};
   const C={g:css('--board'),p:css('--two'),b:css('--hit'),l:css(s.back||'--bg'),s:css('--soft')},is=(x,y,h)=>x>=0&&y>=0&&h>=0&&x<A&&y<B&&h<(s.h[x*R+y]||0);
-  const m=s.aim,go=(x,y,h)=>m&&x>=m[0]&&y>=m[1]&&h>=m[2],own=(x,y,h)=>m&&x===m[0]&&y===m[1]&&h===m[2],yel=(x,y,h)=>(m&&!s.plain&&x===m[0]&&y===m[1]&&h===m[2])||(s.marks||[]).some(q=>q[0]===x&&q[1]===y&&q[2]===h),solid=(x,y,h)=>is(x,y,h)&&(!go(x,y,h)||own(x,y,h)&&s.ghost===undefined);
+  const m=s.aim,go=(x,y,h)=>m&&x>=m[0]&&y>=m[1]&&h>=m[2],own=(x,y,h)=>m&&!s.far&&x===m[0]&&y===m[1]&&h===m[2],yel=(x,y,h)=>(m&&!s.plain&&!s.far&&x===m[0]&&y===m[1]&&h===m[2])||(s.marks||[]).some(q=>q[0]===x&&q[1]===y&&q[2]===h),solid=(x,y,h)=>is(x,y,h)&&(!go(x,y,h)||own(x,y,h)&&s.ghost===undefined);
   // the outline of the block it fits in, behind the cubes: only the edges where a side you can see meets one you can't
   if(s.box==='fit'){const M=[A,B,D],look=[sa*ce,ca*ce,se],see=(i,u)=>(u?1:-1)*look[i]>0;t.strokeStyle=C.s;t.globalAlpha=.6;t.lineWidth=1;t.setLineDash([3,4]);
     for(const [d,i,j] of [[0,1,2],[1,0,2],[2,0,1]])for(const u of [0,1])for(const w of [0,1])if(see(i,u)!==see(j,w)){const p=[0,0,0];p[i]=u*M[i];p[j]=w*M[j];const q=[...p];q[d]=M[d];const [X,Y]=at(...p),[U,V]=at(...q);t.beginPath();t.moveTo(X,Y);t.lineTo(U,V);t.stroke()}t.setLineDash([]);t.globalAlpha=1}

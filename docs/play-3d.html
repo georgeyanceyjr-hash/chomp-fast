@@ -57,7 +57,7 @@ main{min-height:0}
 </head>
 <body>
 <noscript><p>3D Chomp is Chomp on a block of cubes. Each bite takes a cube and every cube beyond it, in all three directions away from the violet one. Whoever eats the violet cube loses. The game needs JavaScript.</p></noscript>
-<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Play Chomp</h1><div class="dim" role="group" aria-label="2D or 3D"><a href="play.html">2D</a><a href="play-3d.html" aria-current="page">3D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="doubles-3d.html">Two or More</a></nav></header>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Play Chomp</h1><div class="dim" role="group" aria-label="2D, 3D or 4D"><a href="play.html">2D</a><a href="play-3d.html" aria-current="page">3D</a><a href="play-4d.html">4D</a></div><nav><a href="./">Main</a><a href="grid-3d.html">The Grid</a><a href="doubles-3d.html">Two or More</a></nav></header>
 <main>
 <aside>
   <fieldset><legend>Play against</legend><div class="seg"><label><input type="radio" name="vs" value="bot" checked><span>The bot</span></label><label><input type="radio" name="vs" value="friend"><span>A friend</span></label></div></fieldset>
@@ -77,7 +77,7 @@ main{min-height:0}
 <canvas id="demo" style="width:100%;height:210px;display:block" aria-hidden="true"></canvas>
 <ol><li>Take turns. Pick any cube that's left.</li><li>It goes, along with everything beyond it, in all three directions away from the violet cube.</li><li>Whoever has to eat the violet cube loses.</li></ol><p>Drag the block to turn it. The layers beside it show the cubes inside, and you can bite there too.</p>
 <form method="dialog"><button class="go">Got it</button></form></dialog>
-<script src="assets/block.js?v=44a01931"></script>
+<script src="assets/block.js?v=d21f843f"></script>
 <script>
 const $=i=>document.getElementById(i),{css,full,count,bite,bites}=Chomp3D,val=n=>document.querySelector(`[name=${n}]:checked`).value,pick=(n,v)=>{const e=document.querySelector(`[name=${n}][value="${v}"]`);if(e)e.checked=true};
 const any=a=>a[Math.random()*a.length|0],same=(p,q)=>p&&q&&p.every((v,i)=>v===q[i]);
