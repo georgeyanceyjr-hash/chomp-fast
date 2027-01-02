@@ -143,7 +143,7 @@ fetch('play/grid-4d.json?v=855e4617').then(r=>r.json()).then(J=>{WHO=J.who;for(c
   for(const n of [4,5,6,7]){const T=A.filter(k=>k.length===n),tails=[...new Set(T.map(k=>k.slice(2).join('x')))].map(U).sort((p,q)=>p.reduce((a,b)=>a*b)-q.reduce((a,b)=>a*b)||p[0]-q[0]);
     o+=`<section class="dd" id="d${n}"><h2>${n}D</h2><p>${SAY[n]}</p><div class="ps">`;
     for(const t of tails){const Q=T.filter(k=>k.slice(2).join()===t.join()),w=Math.max(...Q.map(k=>k[0])),h=Math.max(...Q.map(k=>k[1]));
-      o+=`<div class="sl"><h2>Columns × rows × ${name(t)}</h2><div class="b" style="--w:${w-1};--h:${h-1};--k:${n<5?1:n/4+(n>5?.12:0)}"><span class="r"></span>`;for(let x=2;x<=w;x++)o+=`<span class="r" data-x="${x}">${x}</span>`;
+      o+=`<div class="sl"><h2>Columns × rows × ${name(t)}</h2><div class="b" style="--w:${w-1};--h:${h-1};--k:${n<5?(w>9?1.25:1):n/4+(n>5?.12:0)}"><span class="r"></span>`;for(let x=2;x<=w;x++)o+=`<span class="r" data-x="${x}">${x}</span>`;
       for(let y=2;y<=h;y++){o+=`<span data-y="${y}" style="grid-area:${y}/1">${y}</span>`;for(let x=2;x<=w;x++){const D=[x,y,...t],b=block(D);if(!b)continue;const c=b.r.length;
         o+=`<button type="button" data-k="${D.join('x')}" class="${c>4?'t3 t4 t5':c>3?'t3 t4':c>2?'t3':c>1?'t2':D.every(v=>v===x)?'q':''}" style="grid-area:${y}/${x}" aria-label="${D.join(' by ')}: ${b.r.map(G=>G[0].join(',')).join(' or ')}">${b.r.map(G=>G[0].join(',')).join('\n')}</button>`}}
       o+='</div></div>'}
