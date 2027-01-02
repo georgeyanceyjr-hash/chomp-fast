@@ -79,9 +79,9 @@ at most one length of the longest row gives a P-position, so it only looks for t
   - [How to use them](https://georgeyanceyjr-hash.github.io/chomp-fast/catalogs.html): unpack one, look up a board, or make your own
 - The grids and counts, to download:
   - [**The 2D grid**](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-2d.csv): every known winning first bite on 117,803 boards, 4.3 MB
-  - [**The 3D grid**](https://georgeyanceyjr-hash.github.io/chomp-fast/first-moves-3d.csv): every known winning first bite on 594 blocks, 32 KB
+  - [**The 3D grid**](https://georgeyanceyjr-hash.github.io/chomp-fast/first-moves-3d.csv): every known winning first bite on 595 blocks, 32 KB
   - [**4D and 5D**](https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.csv): winning first bites and P-position counts for 38 blocks, 3 KB
-  - [**P-position counts**](https://georgeyanceyjr-hash.github.io/chomp-fast/p-counts.csv): 115,197 boards and blocks, 2.3 MB
+  - [**P-position counts**](https://georgeyanceyjr-hash.github.io/chomp-fast/p-counts.csv): 115,198 boards and blocks, 2.3 MB
 
 ## Run it yourself
 
