@@ -75,14 +75,7 @@ at most one length of the longest row gives a P-position, so it only looks for t
 - [Papers and links](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best ones about Chomp
 - [Chomp OEIS](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-oeis.html): the 31 Chomp sequences in the OEIS
 - [Credits](https://georgeyanceyjr-hash.github.io/chomp-fast/credits.html): who first published each board, and how credit works
-- Every P-position, to download:
-  - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
-  - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
-  - [**5×5×5**](https://georgeyanceyjr-hash.github.io/chomp-fast/play/chomp_5x5x5.bin.gz): 10,946,601 positions in 3D, 39 MB in one file
-- The grids and counts, to download:
-  - [**The 2D grid**](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-2d.csv): every known winning first bite on 117,864 boards, 4.3 MB
-  - [**The 3D and 4D+ grids**](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d-and-up.csv): every known winning first bite on 661 blocks, 35 KB
-  - [**P-position counts**](https://georgeyanceyjr-hash.github.io/chomp-fast/p-counts.csv): 115,263 boards and blocks, 2.0 MB
+- [Download P-positions](https://georgeyanceyjr-hash.github.io/chomp-fast/catalogs.html): in 2D, 3D, 4D and 6D, plus the grids and counts
 
 ## Run it yourself
 
