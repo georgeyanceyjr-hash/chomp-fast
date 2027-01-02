@@ -17,7 +17,7 @@ The story behind these names is in [A history of Chomp](chomp-history.html).
 | [Arnav Garg, 2026](https://doi.org/10.5281/zenodo.19543928) | 2,480 |  |
 | [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11 |
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
-| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 14,886 | 9 |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 14,888 | 9 |
 
 See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html) and [the Two or More page](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html).
 
@@ -28,7 +28,7 @@ See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/gr
 | [David Gale and Abraham Neyman, 1982](https://doi.org/10.1007/BF01771243) | [1](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=gale-and-neyman-1982) |  |
 | [Scott Huddleston and Jerry Shurman, 2002](https://library.slmath.org/books/Book42/files/huddleston.pdf) | [2×2×3 and taller](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=huddleston-and-shurman-2002) |  |
 | [calr3, November 2026](https://github.com/calr3/transfinite-chomp-wxwxw#3-first-computations-tools) | [2](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=calr3-nov-2026) |  |
-| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [494](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [202](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | [495](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d.html#by=the-chomp-fast-project-dec-2026) | [202](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html) |
 
 ## How credit works
 

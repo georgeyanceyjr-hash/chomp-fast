@@ -46,6 +46,8 @@ a{color:inherit}
 @media(max-width:640px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
 @media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
 
+@media(max-width:480px){header .dim a{padding:5px 9px;font-size:14px}}
+
 #g{padding:18px 24px 40px}#s{display:grid;grid-template-columns:repeat(auto-fill,calc(var(--hx) + var(--n)*var(--z)));gap:26px 34px;justify-content:start;--hx:34px}
 .sl h2{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}.sl.off{display:none}
 .b{display:grid;grid-template-columns:var(--hx) repeat(var(--n),var(--z));background:var(--none);color:var(--soft)}
@@ -65,8 +67,6 @@ a{color:inherit}
 @media(max-width:640px){#mn{width:100%}#mn button{flex:auto;justify-content:center;padding:7px 2px;font-size:12px;letter-spacing:-.01em}#mn i{margin-right:3px!important;width:9px;height:9px}#p p{left:14px;bottom:12px}}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 @media(max-width:640px){#nb{width:100%}#nb input{flex:1;width:auto;min-width:0}#g{padding:14px 12px 60px}.b span[data-y]{left:-12px}#s{gap:22px}#d:not(.full) canvas{height:170px}.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}nav{font-size:14px;gap:11px}}
-
-@media(max-width:480px){header .dim a{padding:5px 9px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -188,7 +188,7 @@ const fill=l=>{if(l.firstChild)return;const c=LY.indexOf(l)+1;let h='<span class
 const near=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting)fill(e.target);else if(!e.target.contains(document.activeElement))e.target.replaceChildren();if(sel)mark()},{root:g,rootMargin:'700px'}),AT={};
 const grow=n=>{N=n;$('nr').value=n;$('no').textContent=`${n}×${n}×${n}`;if(pat){PV.draw();return}near.disconnect();s.style.setProperty('--n',n);s.innerHTML=Array.from({length:n},(_,i)=>`<section class="sl"><h2>${i+1} ${i?'layers':'layer'}</h2><div class="b"></div></section>`).join('');LY=[...s.querySelectorAll('.b')];fit();for(const l of LY)near.observe(l);if(hl||who)lit()};
 $('nr').addEventListener('input',()=>{if(!d.hidden)shut();grow(+$('nr').value);g.scrollTo(0,0)});
-fetch('play/grid-3d.json?v=72acb9af').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);
+fetch('play/grid-3d.json?v=40ef16a3').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);
   for(const [k,[m,w,ok]] of Object.entries(J.blocks))for(const p of P){const q=p.map(i=>k[i]).join('');if(!B[q]){const M=m.map(b=>p.map(i=>b[i]).join(''));B[q]={m:M,r:real(q,M),by:J.who[w][0],url:J.who[w][2]?J.links[k]||J.who[w][1]:J.who[w][1],ok};const D=U(q);(AT[D[2]]=AT[D[2]]||[]).push([D[0],D[1],q])}}
   $('k3').hidden=$('k4').hidden=$('k5').hidden=false;grow(N);addEventListener('resize',fit);here()}).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
