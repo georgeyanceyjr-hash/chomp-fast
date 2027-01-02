@@ -64,13 +64,13 @@ at most one length of the longest row gives a P-position, so it only looks for t
 ## More about Chomp
 
 - [Chomp in 2D](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-2d.html): the best of flat boards, all in one place
-- [Chomp in 3D](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-3d.html): the same for blocks of cubes
-- [Chomp in higher dimensions](https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html): 4D blocks, hypercubes, and who solved them
-- [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): for thousands of boards, in 2D and 3D
-- [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
-- [Open and answered problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and what has been worked out
+- [Chomp in 3D](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-3d.html): the best of blocks made of cubes, all in one place
+- [Chomp in higher dimensions](https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html): blocks from 4D to 7D, and who solved them
 - [Infinite Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/infinite-chomp.html): who wins on boards that go on forever
-- [Chomp on graphs and sets](https://georgeyanceyjr-hash.github.io/chomp-fast/graphs-and-sets.html): the same game with dots, lines and letters
+- [Chomp on graphs and sets](https://georgeyanceyjr-hash.github.io/chomp-fast/graphs-and-sets.html): Chomp with dots, lines and letters
+- [Patterns in the winning bites](https://georgeyanceyjr-hash.github.io/chomp-fast/patterns.html): what's proven, and what we've only seen
+- [P-position counts](https://georgeyanceyjr-hash.github.io/chomp-fast/counts.html): for thousands of boards, in 2D, 3D and up
+- [Open and answered problems](https://georgeyanceyjr-hash.github.io/chomp-fast/open-problems.html): what nobody knows yet, and what has been worked out
 - [A history of Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-history.html): who found what, from 1952 to today
 - [Papers and links](https://georgeyanceyjr-hash.github.io/chomp-fast/best-of-chomp.html): the best ones about Chomp
 - [Chomp OEIS](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-oeis.html): the 31 Chomp sequences in the OEIS
