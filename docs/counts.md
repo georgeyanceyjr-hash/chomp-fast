@@ -136,11 +136,12 @@ The longest block we have counted for each pair of shorter sides.
 
 | Block | P-positions |
 |---|---:|
-| 32×2×2×2 | 15,253,322 |
+| 34×2×2×2 | 22,786,786 |
 | 18×3×2×2 | 445,626,679 |
-| 14×4×2×2 | 10,784,277,658 |
+| 15×4×2×2 | 24,243,069,509 |
 | 10×5×2×2 | 11,090,891,423 |
 | 8×6×2×2 | 12,078,455,579 |
+| 7×7×2×2 | 19,272,045,322 |
 | 10×3×3×2 | 2,968,725,349 |
 | 7×4×3×2 | 7,403,990,322 |
 | 5×5×3×2 | 1,833,945,304 |
@@ -157,4 +158,4 @@ The longest block we have counted for each set of shorter sides.
 
 ## All of them
 
-[Download p-counts.csv](p-counts.csv), with all 115,306 counts. How long they took is on the [timings page](timings.md).
+[Download p-counts.csv](p-counts.csv), with all 115,310 counts. How long they took is on the [timings page](timings.md).
