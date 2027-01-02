@@ -54,13 +54,13 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}:not(pre)>co
 <main>
 <h1 class="ti">P-position counts</h1>
 <p class="in">How many <span class="nb">P-positions</span> fit inside each board, in 2D, 3D and up.</p><form class="look" id="lk" onsubmit="return false"><div class="in3"><label>Columns<input id="lw" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Rows<input id="lh" type="number" min="1" value="24" inputmode="numeric"></label><b>×</b><label>Layers<input id="ld" type="number" min="1" value="1" inputmode="numeric"></label><button id="more" type="button" aria-label="Add a dimension" title="Add a dimension">+</button></div><div class="ans" aria-live="polite"><strong id="la">71,209,164,430</strong><span id="lb"><span class="nb">P-positions</span>, about 1 in 453 positions</span></div></form>
-<script>(()=>{const $=i=>document.getElementById(i),I=[$('lw'),$('lh'),$('ld')];let D,E,no=0;const high=()=>E=E||fetch('higher-dimensions.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new Map(t.trim().split('\n').slice(1).map(l=>{const p=l.split(',');return [p[0],p]}))).catch(e=>{E=null;throw e});
-const load=()=>D=D||fetch('p-counts.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const m=new Map;for(const l of t.trim().split('\n').slice(1)){const p=l.split(',');m.set(p.slice(0,3).map(Number).sort((a,b)=>a-b).join(),p[3])}return m}).catch(e=>{D=null;throw e});
+<script>(()=>{const $=i=>document.getElementById(i),I=[$('lw'),$('lh'),$('ld')];let D,no=0;
+const load=()=>D=D||fetch('p-counts.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const m=new Map;for(const l of t.trim().split('\n').slice(1)){const p=l.split(',');m.set(p[0],p[1])}return m}).catch(e=>{D=null;throw e});
 const total=(a,b,c)=>{let n=1n,d=1n;for(let i=1;i<=a;i++)for(let j=1;j<=b;j++){n*=BigInt(i+j+c-1);d*=BigInt(i+j-1)}return n/d-1n};
 const go=async()=>{const k=++no,v=I.map(x=>Math.floor(+x.value)),say=(a,b)=>{if(k===no){$('la').textContent=a;$('lb').textContent=b}};
-if(v.some(x=>!(x>=1)))return say('','Type a size.');const s=v.filter(x=>x>1).sort((a,b)=>a-b);while(s.length<3)s.unshift(1);let n,all;
-if(s.length>3){try{const p=(await high()).get(s.slice().reverse().join('x'));if(p){n=p[2];all=BigInt(p[3])}}catch(e){return say('','The list of counts didn\'t load. Try again.')}}else if(s[1]===1)n='1';else if(s[0]===1&&s[1]===2)n=''+s[2];else{try{n=(await load()).get(s.join())}catch(e){return say('','The list of counts didn\'t load. Try again.')}}
-if(!n)return say('Not counted yet',v.filter((x,i)=>i<2||x>1).join('×'));const P=BigInt(n),q=all||s[0]*s[1]<=600?((all||total(...s))*10n+P*5n)/P/10n:0n;
+if(v.some(x=>!(x>=1)))return say('','Type a size.');const s=v.filter(x=>x>1).sort((a,b)=>b-a);while(s.length<2)s.push(1);let n;
+if(s[1]===1)n='1';else if(s.length===2&&s[1]===2)n=''+s[0];else{try{n=(await load()).get(s.join('x'))}catch(e){return say('','The list of counts didn\'t load. Try again.')}}
+if(!n)return say('Not counted yet',v.filter((x,i)=>i<2||x>1).join('×'));const P=BigInt(n),q=s.length<4&&(s[2]||1)*s[1]<=600?(total(s[2]||1,s[1],s[0])*10n+P*5n)/P/10n:0n;
 say(P.toLocaleString('en-US'),(n==='1'?'P-position':'P-positions')+(q>1n?', about 1 in '+q.toLocaleString('en-US')+' positions':''))};
 const on=x=>{x.addEventListener('input',go);x.addEventListener('focus',()=>load().catch(()=>{}),{once:true})};I.forEach(on);
 $('more').onclick=()=>{const m=$('more'),n=I.length+1,b=document.createElement('b'),l=document.createElement('label'),x=document.createElement('input');b.textContent='×';l.textContent=n+'th side';Object.assign(x,{type:'number',min:1,value:2,inputMode:'numeric'});l.append(x);m.before(b,l);if(n===4)I.forEach(y=>y.value=2);I.push(x);on(x);$('lk').classList.add('hi');if(n===7)m.remove();go()}})()</script>
@@ -782,7 +782,7 @@ $('more').onclick=()=>{const m=$('more'),n=I.length+1,b=document.createElement('
 </tbody>
 </table></div>
 <p>The longest block we have counted for each set of shorter sides.</p></div></section>
-<section class="sec" id="all-of-them"><h2>All of them</h2><div class="b"><p><a href="p-counts.csv">Download p-counts.csv</a>, with all 115,199 counts in 2D and 3D. <a href="higher-dimensions.csv">Download higher-dimensions.csv</a>, with every count in 4D and up. How long they took is on the <a href="timings.html">timings page</a>.</p></div></section>
+<section class="sec" id="all-of-them"><h2>All of them</h2><div class="b"><p><a href="p-counts.csv">Download p-counts.csv</a>, with all 115,263 counts. How long they took is on the <a href="timings.html">timings page</a>.</p></div></section>
 
 </main>
 </body>
