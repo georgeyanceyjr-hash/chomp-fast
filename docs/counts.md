@@ -115,7 +115,7 @@ Columns go across. With 2 rows, the count is always the same as the number of co
 | 9×9×3 | 20,970,607,853 |
 | 17×4×4 | 25,222,258,883 |
 | 12×5×4 | 24,965,363,981 |
-| 9×6×4 | 12,280,721,757 |
+| 10×6×4 | 60,257,490,544 |
 | 8×7×4 | 29,163,399,735 |
 | 9×5×5 | 31,936,956,983 |
 | 7×6×5 | 15,531,722,827 |
@@ -157,4 +157,4 @@ The longest block we have counted for each set of shorter sides.
 
 ## All of them
 
-[Download p-counts.csv](p-counts.csv), with all 115,305 counts. How long they took is on the [timings page](timings.md).
+[Download p-counts.csv](p-counts.csv), with all 115,306 counts. How long they took is on the [timings page](timings.md).
