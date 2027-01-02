@@ -63,8 +63,8 @@ at most one length of the longest row gives a P-position, so it only looks for t
 
 ## More about Chomp
 
-- [Chomp in 2D](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-2d.html): the best of flat boards, all in one place
-- [Chomp in 3D](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-3d.html): the best of blocks made of cubes, all in one place
+- [Chomp in 2D](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-2d.html): who solved what on flat boards
+- [Chomp in 3D](https://georgeyanceyjr-hash.github.io/chomp-fast/chomp-3d.html): who solved what on blocks of cubes
 - [Chomp in higher dimensions](https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html): blocks from 4D to 7D, and who solved them
 - [Infinite Chomp](https://georgeyanceyjr-hash.github.io/chomp-fast/infinite-chomp.html): who wins on boards that go on forever
 - [Chomp on graphs and sets](https://georgeyanceyjr-hash.github.io/chomp-fast/graphs-and-sets.html): Chomp with dots, lines and letters

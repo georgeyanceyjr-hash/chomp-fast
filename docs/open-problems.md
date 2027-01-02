@@ -1,7 +1,5 @@
 # Open and answered problems in Chomp
 
-What nobody knows yet, and what somebody has worked out.
-
 # Open
 
 **Winning bites**

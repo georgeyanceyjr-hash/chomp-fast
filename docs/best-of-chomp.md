@@ -41,13 +41,13 @@
 
 **3D Chomp**
 - [A newsgroup thread](https://ics.uci.edu/~eppstein/cgt/chomp.html), saved by David Eppstein, 1996. Early talk about 3D. Its answer for 3×3×3 is wrong.
-- [Our 3D results](grid-3d.html), the chomp-fast project, 2026. The same for blocks of cubes.
+- [Our 3D results](grid-3d.html), the chomp-fast project, 2026. Every known winning first bite on blocks of cubes, and P-position counts.
 
 **Higher dimensions**
 - [Nim-type games](https://doi.org/10.1007/BF01771243), Gale and Neyman, 1982. A game about naming letters, which is Chomp on a hypercube. Solved up to five dimensions.
 - [David Gale's subset take-away game](https://arxiv.org/abs/math/0207185), Christensen and Tilford, 1997. Six dimensions.
 - [Counterexamples to conjectures about subset takeaway](https://arxiv.org/abs/1702.03018), Brouwer and Christensen, 2017. Seven dimensions, where Gale and Neyman's guess fails.
-- [Our higher-dimensional results](higher-dimensions.html), the chomp-fast project, 2026. 4D and 5D blocks, and who solved each hypercube.
+- [Our higher-dimensional results](higher-dimensions.html), the chomp-fast project, 2026. Blocks from 4D to 7D, and who solved them.
 
 **Infinite Chomp**
 - [Transfinite Chomp](https://library.slmath.org/books/Book42/files/huddleston.pdf), Huddleston and Shurman, 2002. Boards and blocks that go on forever, in any number of dimensions.
