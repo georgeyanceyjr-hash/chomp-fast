@@ -138,7 +138,7 @@ $('w').addEventListener('input',()=>$('w').setCustomValidity(''));$('hl').addEve
 function here(){const h=location.hash,m=/^#(\d+(?:x\d+){3,6})$/i.exec(h);if(m){pinned=true;show(m[1],1);return}const k=/^#by=(.+)$/.exec(h),p=k&&WHO.find(x=>slug(x[0])===k[1]);if(p){people(p[0]);return}const n=/^#(\d)d$/.exec(h);if(n&&$('d'+n[1]))$('d'+n[1]).scrollIntoView()}
 addEventListener('hashchange',here);addEventListener('resize',()=>{if(!d.hidden&&pic.isConnected)V.again()});
 const SAY={4:'Every grid has two sides that stay the same. The other two go across and down.',5:'Three sides stay the same.',6:'Four sides stay the same.',7:'One block, solved in 2017. Nobody has gone further.'};
-fetch('play/grid-4d.json?v=048d2bbe').then(r=>r.json()).then(J=>{WHO=J.who;for(const [k,[m,w,p,n]] of Object.entries(J.blocks)){const D=U(k);B[k]={m,r:sort(D,m),by:WHO[w][0],url:WHO[w][1],p,n,turn:{}}}
+fetch('play/grid-4d.json?v=855e4617').then(r=>r.json()).then(J=>{WHO=J.who;for(const [k,[m,w,p,n]] of Object.entries(J.blocks)){const D=U(k);B[k]={m,r:sort(D,m),by:WHO[w][0],url:WHO[w][1],p,n,turn:{}}}
   const A=Object.keys(B).map(U);let o='';
   for(const n of [4,5,6,7]){const T=A.filter(k=>k.length===n),tails=[...new Set(T.map(k=>k.slice(2).join('x')))].map(U).sort((p,q)=>p.reduce((a,b)=>a*b)-q.reduce((a,b)=>a*b)||p[0]-q[0]);
     o+=`<section class="dd" id="d${n}"><h2>${n}D</h2><p>${SAY[n]}</p><div class="ps">`;

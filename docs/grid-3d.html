@@ -188,7 +188,7 @@ const fill=l=>{if(l.firstChild)return;const c=LY.indexOf(l)+1;let h='<span class
 const near=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting)fill(e.target);else if(!e.target.contains(document.activeElement))e.target.replaceChildren();if(sel)mark()},{root:g,rootMargin:'700px'}),AT={};
 const grow=n=>{N=n;$('nr').value=n;$('no').textContent=`${n}×${n}×${n}`;if(pat){PV.draw();return}near.disconnect();s.style.setProperty('--n',n);s.innerHTML=Array.from({length:n},(_,i)=>`<section class="sl"><h2>${i+1} ${i?'layers':'layer'}</h2><div class="b"></div></section>`).join('');LY=[...s.querySelectorAll('.b')];fit();for(const l of LY)near.observe(l);if(hl||who)lit()};
 $('nr').addEventListener('input',()=>{if(!d.hidden)shut();grow(+$('nr').value);g.scrollTo(0,0)});
-fetch('play/grid-3d.json?v=e2e87ba0').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);
+fetch('play/grid-3d.json?v=32c5924b').then(r=>r.json()).then(J=>{WHO=J.who.map(w=>[w[0],w[1]]);
   for(const [k,[m,w,ok]] of Object.entries(J.blocks))for(const p of P){const q=p.map(i=>k[i]).join('');if(!B[q]){const M=m.map(b=>p.map(i=>b[i]).join(''));B[q]={m:M,r:real(q,M),by:J.who[w][0],url:J.who[w][2]?J.links[k]||J.who[w][1]:J.who[w][1],ok};const D=U(q);(AT[D[2]]=AT[D[2]]||[]).push([D[0],D[1],q])}}
   $('k3').hidden=$('k4').hidden=$('k5').hidden=false;grow(N);addEventListener('resize',fit);here()}).catch(()=>{$('n').textContent='The list could not be loaded. Try reloading the page.'});
 </script>
