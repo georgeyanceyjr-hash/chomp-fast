@@ -57,7 +57,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}.btn.b2{backgrou
 <script>
 (async()=>{const $=i=>document.getElementById(i),say=n=>n.toLocaleString('en-US');
 folds();bigger(document.querySelector('.find'),v=>{});const C=Chomp3D,H=s=>Uint8Array.from(s,Number),six=s=>{const R=Math.sqrt(s.length);let o='';for(let x=0;x<6;x++)for(let y=0;y<6;y++)o+=x<R&&y<R?s[x*R+y]:0;return o},size=h=>{const R=Math.sqrt(h.length),n=[0,0,0];h.forEach((t,j)=>{if(t){n[0]=Math.max(n[0],(j/R|0)+1);n[1]=Math.max(n[1],j%R+1);n[2]=Math.max(n[2],t)}});return n};
-const D=await fetch('play/3d-pages.json?v=c1c9fe1d').then(r=>r.json());
+const D=await fetch('play/3d-pages.json?v=f61d8e75').then(r=>r.json());
 let cur='',box=[6,6,6];const tiles=[],U=C.view($('any'),()=>({h:cur?H(cur):C.full(1,1,1),dims:box,back:'--head',box:'fit'})),put=(s,t)=>{s=six(s);cur=s;const h=H(s),n=C.count(h),c=D.count[n],e=n===1?'':'s';box=size(h);
   $('fn').textContent=`${n} cube${e}`;$('fb').innerHTML=`Fits in <b>${size(h).sort((a,b)=>b-a).join('×')}</b>`;$('fc').textContent=`${c===1?'The only P-position':`One of ${say(c)} P-positions`} with ${n} cube${e}, on blocks up to 6×6×6.`;U.draw();for(const b of tiles)b.classList.toggle('on',b===t)};
 const step=d=>{let i=tiles.findIndex(b=>b.classList.contains('on')),n=tiles.length;do i=(i+d+tiles.length)%tiles.length;while(--n>0&&tiles[i].closest('[hidden]'));const b=tiles[i],v=document.querySelector('.find').getBoundingClientRect();b.click();if(v.top<1){const q=b.getBoundingClientRect();if(q.top<v.bottom+12||q.bottom>innerHeight-12)scrollBy(0,q.top-v.bottom-24)}};   // through everything listed below that isn't hidden, round and round; the page follows once you have scrolled down

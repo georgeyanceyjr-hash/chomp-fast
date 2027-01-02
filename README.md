@@ -9,8 +9,7 @@
 
 <p align="center"><b>The P-position finder.</b><br>
 Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp">2D Chomp</a>, on every board up to 24×24.<br>
-Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations_of_Chomp">3D Chomp</a>, on every block up to 6×6×6.<br>
-Every winning first bite we can find in <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/higher-dimensions.html">4D and up</a>.</p>
+Every P-position in <a href="https://en.wikipedia.org/wiki/Chomp#Generalisations_of_Chomp">3D Chomp</a>, on every block up to 6×6×6.</p>
 
 <p align="center"><b>New in 2D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html#203x7">203×7</a> is a double. Dec 29, 2026<br>
 <b>New in 3D:</b> <a href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-3d.html#20x6x2">20×6×2</a> is a quintuple. Dec 28, 2026<br>
