@@ -79,7 +79,6 @@ at most one length of the longest row gives a P-position, so it only looks for t
   - [**21×21**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v13): 1,825,627,339 positions, 4.4 GB in 3 parts
   - [**20×20**](https://github.com/georgeyanceyjr-hash/chomp-fast/releases/tag/v11-20x20): 451,253,296 positions, 1.1 GB in one file
   - [**5×5×5**](https://georgeyanceyjr-hash.github.io/chomp-fast/play/chomp_5x5x5.bin.gz): 10,946,601 positions in 3D, 39 MB in one file
-  - [How to use them](https://georgeyanceyjr-hash.github.io/chomp-fast/catalogs.html): unpack one, look up a board, or make your own
 - The grids and counts, to download:
   - [**The 2D grid**](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-2d.csv): every known winning first bite on 117,864 boards, 4.3 MB
   - [**The 3D and 4D+ grids**](https://georgeyanceyjr-hash.github.io/chomp-fast/grid-3d-and-up.csv): every known winning first bite on 661 blocks, 35 KB
