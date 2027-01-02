@@ -17,7 +17,7 @@ The story behind these names is in [A history of Chomp](chomp-history.html).
 | [Arnav Garg, 2026](https://doi.org/10.5281/zenodo.19543928) | 2,480 |  |
 | [Jaideep Sai Padhi, August 2026](https://arxiv.org/abs/2608.11290) | 410 | 11 |
 | [Taichi Kitajima, December 2026](https://github.com/Kitatai/chomp-forward-sieve) | 1,041 | 21 |
-| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 14,947 | 9 |
+| [The chomp-fast project, December 2026](https://github.com/georgeyanceyjr-hash/chomp-fast) | 15,352 | 9 |
 
 See the boards on [the grid](https://georgeyanceyjr-hash.github.io/chomp-fast/grid.html) and [the Two or More page](https://georgeyanceyjr-hash.github.io/chomp-fast/doubles.html).
 
