@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4D Chomp and up: every block with two or more winning first moves</title>
+<meta name="description" content="Every known block in Chomp from four to seven dimensions with more than one winning first move, with a picture of each you can turn, and who published it first.">
+<link rel="canonical" href="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-4d.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="chomp-fast"><meta property="og:title" content="Chomp blocks in 4D and up with more than one winning first bite"><meta property="og:description" content="Every known block in Chomp from four to seven dimensions with more than one winning first move, with a picture of each you can turn, and who published it first."><meta property="og:url" content="https://georgeyanceyjr-hash.github.io/chomp-fast/doubles-4d.html">
+<meta property="og:image" content="https://georgeyanceyjr-hash.github.io/chomp-fast/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="chomp-fast, the P-position finder"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root{--bg:#ffffff;--ink:#111111;--soft:#666666;--line:#e0e0e0;--head:#f3f3f3;--one:#ffffff;--none:#f7f7f7;--two:#6a35e8;--twoi:#ffffff;--three:#111111;--threei:#ffffff;--dot:#8f8f8f;--sq:#e2e2e2;--sqi:#111111;--hit:#ffd23f;--board:#3a3a3a;--panel:#ffffff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f5f5f5;--soft:#9c9c9c;--line:#2a2a2a;--head:#181818;--one:#141414;--none:#0a0a0a;--two:#9b78ff;--twoi:#0f0526;--three:#ffffff;--threei:#111111;--dot:#8a8a8a;--sq:#343434;--sqi:#ffffff;--hit:#ffd23f;--board:#8a8a8a;--panel:#181818}}
+*{box-sizing:border-box}
+:root{--stage:330px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 24px}
+header img{height:46px;display:block}h1{font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0}nav{margin-left:auto;display:flex;gap:18px}
+#facts{margin:0;border-top:1px solid var(--line);padding:16px max(24px,calc((100vw - 1180px)/2)) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;min-height:91px}
+#facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}#facts dt{font-size:14px;color:var(--soft)}#facts dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#facts button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--two)}
+#stage{position:sticky;top:0;z-index:3;height:var(--stage);background:var(--head);border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(190px,270px) 1fr;gap:28px;align-items:center;padding:0 max(24px,calc((100vw - 1180px)/2))}
+#size{font-size:clamp(34px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#say{margin:10px 0 0;color:var(--soft)}#say b{color:var(--ink);font-variant-numeric:tabular-nums}
+#box{min-width:0;display:flex;justify-content:center;align-items:center;height:100%}#box canvas{display:block}
+main{max-width:1180px;margin:0 auto;padding:0 24px 90px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);padding:16px 12px 10px;position:sticky;top:var(--stage);z-index:2;background:var(--bg);box-shadow:inset 0 -1px var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line)}
+td:first-child{font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr.on td{background:var(--two);color:var(--twoi);border-color:var(--two)}
+i{font-style:normal;font-size:12px;font-weight:600;letter-spacing:0;margin-left:10px;padding:3px 8px;border-radius:5px;vertical-align:3px;background:var(--three);color:var(--threei)}
+#cb{font:inherit;font-weight:500;margin-left:10px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+dialog{width:min(400px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog h2{margin:0;font-size:24px;letter-spacing:-.03em}dialog p{margin:4px 0 10px;color:var(--soft)}dialog .cr{margin:14px 0 0}#wx{float:right;font:inherit;border:0;background:none;color:var(--soft);cursor:pointer;padding:4px 6px}
+dialog td,dialog td:first-child{display:table-cell!important;font-size:15px;font-weight:400;letter-spacing:0;white-space:normal;padding:8px 0}dialog td:last-child{text-align:right;font-weight:600}
+.sz{display:inline-block;min-width:3.9em;white-space:nowrap}.pl{font-size:13px;font-weight:600;letter-spacing:0;margin-left:10px;padding:3px 10px;border-radius:6px;vertical-align:2px;border:1px solid var(--two);color:var(--two);text-decoration:none}.pl:hover,tr.on .pl{background:var(--twoi);color:var(--two)}
+i.new{background:var(--hit);color:#111}
+.sec th:last-child{display:table-cell}.sec th{padding:0;top:calc(var(--stage) + var(--th));z-index:1}.sec button{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink);background:none;border:0;padding:16px 12px 12px;cursor:pointer;text-align:left}.sec button::before{content:"";width:15px;height:15px;border-radius:4px;background:var(--two)}.sec .n3::before{background:var(--three)}.sec .n4::before{background:#ffc421}.sec .n5::before,.sec .n6::before{background:linear-gradient(135deg,#0a84ff,#7a3cff 52%,#d6309f)}.sec span{font-size:14px;font-weight:600;letter-spacing:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}:root{--th:47px}@media(min-height:700px),(min-width:761px) and (min-height:560px){.sec th{top:var(--th)}}
+:focus-visible{outline:3px solid var(--two);outline-offset:-3px}tr.on:focus-visible{outline-color:var(--ink)}
+@media(max-width:760px){:root{--stage:246px}header{padding:12px 16px}header img{height:34px}nav{margin-left:0;font-size:15px}
+#stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px;padding:12px 16px 14px}#size{font-size:28px;display:inline}#say{display:inline;margin-left:10px;font-size:15px}
+#facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 12px;padding:12px 16px 14px;min-height:0}#facts dd{font-size:19px}#facts dt{font-size:12px}#facts button{text-underline-offset:4px}main{padding:0 8px 70px}td,th{padding:9px 7px;font-size:14px}td:first-child{font-size:16px}th:last-child,td:last-child{display:none}#cb{display:block;margin:2px 0 0}}
+/* The top stays put and only the list scrolls, unless the screen is too short for that. */
+@media(min-width:761px) and (max-height:760px){:root{--stage:240px}}
+@media(min-height:700px),(min-width:761px) and (min-height:560px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header,#facts,#stage{flex:none}#stage{position:relative}
+#list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}th{top:0}}
+.dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+@media(max-width:760px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
+@media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
+#stage{background:var(--bg);grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:36px;padding-block:16px}#stage>#box{position:relative;order:-1;background:var(--head);border-radius:12px;height:100%;min-height:0;overflow:hidden}#stage #size{font-size:44px;line-height:1.1}#stage #say{color:var(--ink);margin:8px 0 2px}#by{margin:0}
+@media(max-width:760px){#stage{grid-template-columns:44% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:10px 16px}#stage #size{font-size:23px;display:block}#stage #say{display:block;margin:4px 0;font-size:14px;line-height:1.35}}@media(max-width:760px) and (orientation:portrait){#stage.isbig{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}}
+tr[data-n]{scroll-margin-top:110px}@media(max-width:760px){tr[data-n]{scroll-margin-top:200px}}#stage{grid-template-rows:minmax(0,1fr)}#box{position:relative;min-height:0}#box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#box canvas:active{cursor:grabbing}.sz{min-width:5.2em}@media(max-width:760px){#facts{grid-template-columns:repeat(3,auto)}.sz{min-width:0}.pl{margin-left:7px;padding:3px 8px}i{margin-left:7px;padding:3px 6px}}
+
+@media(max-width:480px){header .dim a{padding:5px 9px;font-size:14px}}
+#box{display:flex;align-items:center;justify-content:center}#pic{width:100%;padding:14px}.sz{min-width:7em}@media(max-width:480px){.dim a{padding:5px 9px!important;font-size:14px}}
+</style>
+</head>
+<body>
+<noscript><p>This page lists the known blocks in Chomp from four to seven dimensions with two or more winning first moves. The same data is in <a href="higher-dimensions.csv">higher-dimensions.csv</a>. The list needs JavaScript.</p></noscript>
+<header><a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a><h1>Two or more winning first bites</h1><div class="dim" role="group" aria-label="2D, 3D, or more"><a href="doubles.html">2D</a><a href="doubles-3d.html">3D</a><a href="doubles-4d.html" aria-current="page" aria-label="4D and up">4D+</a></div><nav><a href="./">Main</a><a href="grid-4d.html">The Grid</a><a href="higher-dimensions.html">Higher Dimensions</a></nav></header>
+<dl id="facts"></dl>
+<section id="stage" aria-live="polite"><div><span id="size"></span><p id="say"></p><p id="by" class="by"></p></div><div id="box"><div id="pic"></div></div></section>
+<div id="list" tabindex="-1"><main>
+<dialog id="who" aria-labelledby="wt"><button id="wx" type="button" aria-label="Close">✕</button><h2 id="wt">Credits</h2><p>How many blocks on this list each person published first.</p><div id="wl"></div></dialog>
+<table><thead><tr><th scope="col">Sides</th><th scope="col">Winning first bites <span style="display:block;font-weight:400;font-size:13px">turned copies left out</span></th><th scope="col">First published <button id="cb" type="button">Credits</button></th><th scope="col"><a href="how-it-works.html#how-we-check-the-results">Verified by us</a></th></tr></thead><tbody id="b"></tbody></table>
+</main></div>
+<script src="assets/block.js?v=44a01931"></script>
+<script src="assets/higher.js?v=b87c6498"></script>
+<script src="assets/bigger.js?v=3b073d4e"></script>
+<script>
+const $=i=>document.getElementById(i),U=k=>k.split('x').map(Number),at=b=>'('+b.join(',')+')',box=$('box'),DATA={};let on=null,big=()=>false;
+const V=Higher.view($('pic'),{back:'--head',spin:1,max:200,room:()=>[box.clientWidth-30,Math.max(140,(big()?box.clientHeight:Math.min(box.clientHeight,innerHeight*.42))-30)]});addEventListener('resize',()=>V.again());
+$('cb').onclick=()=>$('who').showModal();$('wx').onclick=()=>$('who').close();$('who').onclick=e=>{if(e.target===$('who')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
+// every way to rearrange n sides
+const perms=n=>n?perms(n-1).flatMap(p=>Array.from({length:n},(_,i)=>[...p.slice(0,i),n-1,...p.slice(i)])):[[]],PM={};const ways=n=>PM[n]=PM[n]||perms(n);
+// bites that are the same when the block is turned onto itself count once
+const sort=(D,M)=>{const S=ways(D.length).filter(p=>p.every((v,i)=>D[v]===D[i])),left=new Map(M.map(b=>[b.join(),b])),o=[];while(left.size){const b=[...left.values()][0],G=[];for(const p of S){const q=p.map(v=>b[v]),k=q.join();if(left.has(k)){G.push(left.get(k));left.delete(k)}}G.sort((x,y)=>{for(const i in x)if(x[i]!==y[i])return y[i]-x[i];return 0});o.push(G)}return o.sort((p,q)=>p.length-q.length)};
+function show(tr){
+  if(on===tr)return;if(on)on.classList.remove('on');on=tr;tr.classList.add('on');const k=tr.dataset.k,D=U(k);$('size').textContent=D.join(' × ');$('by').innerHTML=`First published: ${tr.cells[2].innerHTML}`;
+  $('say').innerHTML=`<b>${D.length}D, ${D.reduce((a,b)=>a*b,1).toLocaleString('en-US')} cells</b><br>Winning bites: <b>${DATA[k].r.map(G=>at(G[0])).join(', ')}</b>`;V.show(D,DATA[k].m)}
+// one title for the doubles, one for the triples and so on; each hides or shows its rows
+const NAMES={2:'Double',3:'Triple',4:'Quadruple',5:'Quintuple',6:'Sextuple'},title=(n,c)=>`<tr class="sec"><th colspan="4" scope="colgroup"><button type="button" class="n${n}" data-sec="${n}" aria-expanded="true">${NAMES[n]}s - ${c} <span>Hide</span></button></th></tr>`;
+function fold(n,open){const b=$('b').querySelector(`[data-sec="${n}"]`);b.setAttribute('aria-expanded',open);b.lastChild.textContent=open?'Hide':'Show';for(const r of $('b').querySelectorAll(`[data-n="${n}"]`))r.hidden=!open;return b}
+new ResizeObserver(([e])=>document.documentElement.style.setProperty('--th',e.target.offsetHeight+'px')).observe(document.querySelector('thead th'));   // the titles stop just under the column names
+$('b').addEventListener('click',e=>{const q=e.target.closest('[data-sec]');if(!q)return;const r=q.closest('tr'),up=r.nextElementSibling;let y=null;if(q.ariaExpanded==='true'&&up&&up.getBoundingClientRect().top<r.firstChild.getBoundingClientRect().bottom-2)y=1;
+  fold(q.dataset.sec,q.getAttribute('aria-expanded')!=='true');if(y){r.scrollIntoView({block:'start'});const l=$('list');(getComputedStyle(l).overflowY==='auto'?l:window).scrollBy(0,-document.querySelector('thead th').offsetHeight-(getComputedStyle(l).overflowY==='auto'?0:$('stage').offsetHeight))}});
+const row=e=>e.target.closest('tr[data-n]');
+// stopping on a row shows it, moving across does not; a click keeps it there until another click
+let held=false,wait=0;const drop=()=>clearTimeout(wait);
+$('b').addEventListener('pointermove',e=>{drop();const r=row(e);if(!held&&e.pointerType==='mouse'&&r&&r!==on)wait=setTimeout(()=>show(r),90)});
+$('b').addEventListener('pointerleave',drop);
+const next=n=>{const L=[...$('b').querySelectorAll('[data-n]:not([hidden])')];if(!L.length)return;const i=L.indexOf(on),r=L[(i+n+L.length)%L.length];held=true;show(r);r.scrollIntoView({block:'center'})};big=bigger($('stage'),()=>requestAnimationFrame(V.again),next);   // the arrows button: fill the screen
+$('b').addEventListener('click',e=>{const r=row(e);if(!r||e.target.closest('a'))return;drop();held=!(held&&r===on);show(r)});
+$('b').addEventListener('focusin',e=>{const r=row(e);if(r&&r.matches(':focus-visible'))show(r)});
+$('facts').addEventListener('click',e=>{const q=e.target.closest('[data-go]');if(!q)return;const r=$('b').querySelector(`[data-k="${q.dataset.go}"]`);fold(r.dataset.n,true);show(r);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+fetch('play/grid-4d.json?v=048d2bbe').then(r=>r.json()).then(J=>{let o='',solved=0;const D=[],vol=k=>U(k).reduce((a,b)=>a*b,1),owed={};
+  for(const [k,[m,w]] of Object.entries(J.blocks)){solved++;const r=sort(U(k),m);if(r.length>1)D.push(DATA[k]={k,r,m,by:J.who[w]})}
+  D.sort((a,b)=>a.r.length-b.r.length||U(a.k).length-U(b.k).length||vol(a.k)-vol(b.k)||(a.k<b.k?-1:1));   // doubles first, then triples and so on, each with the fewest sides and cells first
+  for(const [i,d] of D.entries()){if(!i||D[i-1].r.length!==d.r.length)o+=title(d.r.length,D.filter(q=>q.r.length===d.r.length).length);owed[d.by[0]]=(owed[d.by[0]]||0)+1;o+=`<tr tabindex="0" data-n="${d.r.length}" data-k="${d.k}"><td><span class="sz">${U(d.k).join(' × ')}</span></td><td>${d.r.map(G=>at(G[0])).join(' ')}</td><td><a href="${d.by[1]}" target="_blank" rel="noopener">${d.by[0]}</a></td><td>Yes</td></tr>`}
+  $('b').innerHTML=o;$('wl').innerHTML=`<table>${J.who.filter(w=>owed[w[0]]).map(w=>`<tr><td><a href="${w[1]}" target="_blank" rel="noopener">${w[0]}</a></td><td>${owed[w[0]]}</td></tr>`).join('')}</table><p class="cr"><a href="credits.html#how-credit-works">How credit works</a></p>`;
+  const go=d=>`<button type="button" data-go="${d.k}">${U(d.k).join(' × ')}</button>`,n=c=>D.filter(d=>d.r.length===c).length;
+  $('facts').innerHTML=[[n(2),'doubles'],[n(3),n(3)===1?'triple':'triples'],...[4,5,6].filter(n).map(c=>[n(c),['quadruple','quintuple','sextuple'][c-4]+(n(c)>1?'s':'')]),[solved,'blocks solved'],['1 in '+Math.round(solved/D.length),'has two or more'],[go(D.reduce((a,b)=>vol(b.k)>vol(a.k)?b:a)),'most cells']].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+  const f=location.hash&&D.find(d=>'#'+d.k===location.hash);
+  if(f){const r=$('b').querySelector(`[data-k="${f.k}"]`);held=true;show(r);r.scrollIntoView({block:'center'})}else show($('b').querySelector('[data-n]'))}).catch(()=>{$('say').textContent='The list could not be loaded. Try reloading the page.'});
+</script>
+</body>
+</html>

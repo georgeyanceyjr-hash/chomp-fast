@@ -49,6 +49,8 @@ a{color:inherit}
 .dim{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.dim a{padding:6px 16px;font-weight:700;font-size:15px;text-decoration:none}.dim a+a{border-left:1px solid var(--line)}.dim a[aria-current]{background:var(--two);color:var(--twoi)}.dim a:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 @media(max-width:640px){.dim a{padding:5px 13px}}@media(max-width:480px){header{gap:10px 14px}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dim{margin-left:auto}}
 @media(min-width:761px) and (max-width:1100px){header{column-gap:14px}header img{height:38px}header h1{font-size:17px}header nav{font-size:15px;column-gap:13px}header .dim a{padding:6px 12px}}
+
+@media(max-width:480px){header .dim a{padding:5px 9px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -56,7 +58,7 @@ a{color:inherit}
 <header>
   <a href="./"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/logo-dark.svg"><img src="assets/logo-light.svg" alt="chomp-fast main page"></picture></a>
   <h1>Every known winning first bite</h1>
-  <div class="dim" role="group" aria-label="2D or 3D"><a href="grid.html" aria-current="page">2D</a><a href="grid-3d.html">3D</a></div>
+  <div class="dim" role="group" aria-label="2D, 3D, or more"><a href="grid.html" aria-current="page">2D</a><a href="grid-3d.html">3D</a><a href="grid-4d.html" aria-label="4D and up">4D+</a></div>
   <nav><a href="./">Main</a><a href="doubles.html">Two or More</a><a href="play.html">Play Chomp</a></nav>
 </header>
 <div id="key"><span><i id="k1" style="background:var(--one)"></i>1 bite</span><span><i style="background:var(--two)"></i>2</span><span><i style="background:var(--three)"></i>3</span><span><i style="background:var(--sq)"></i>square board</span><span><i style="background:var(--none)"></i>not solved</span><button id="hf" type="button">How far does it go?</button><button id="cb" type="button">Credits</button><span id="t"><form id="f" role="search"><input id="w" type="search" inputmode="text" enterkeyhint="go" autocomplete="off" placeholder="Size, like 42×10" aria-label="Find a size, columns by rows"></form><span id="hb"><label for="hl">Highlight</label><input id="hl" type="number" min="0" max="100000" placeholder="any"><span id="n" role="status"></span></span><span id="z"><span id="v" role="group" aria-label="View"><button type="button" id="all" aria-pressed="false">All</button><button type="button" id="pat" aria-pressed="false">Pattern</button><button type="button" id="box" aria-pressed="false">24×24</button></span><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button></span></span></div>
